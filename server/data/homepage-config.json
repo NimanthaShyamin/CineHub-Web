@@ -1,0 +1,610 @@
+{
+  "showHero": true,
+  "showGenreBar": true,
+  "showFooter": true,
+  "navbarElements": [
+    {
+      "id": "logo",
+      "label": "CINEHUB Logo",
+      "kind": "brand",
+      "visible": true,
+      "hoverEnabled": false,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "search",
+      "label": "Search Bar",
+      "kind": "control",
+      "visible": true,
+      "hoverEnabled": false,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "datamode",
+      "label": "Data Saver",
+      "kind": "control",
+      "visible": true,
+      "hoverEnabled": false,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "watchlist",
+      "label": "Watchlist ♥",
+      "kind": "control",
+      "visible": true,
+      "hoverEnabled": false,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "films",
+      "label": "Films",
+      "kind": "link",
+      "visible": true,
+      "hoverEnabled": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "series",
+      "label": "TV Series",
+      "kind": "link",
+      "visible": true,
+      "hoverEnabled": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "kind": "link",
+      "visible": true,
+      "hoverEnabled": true,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  ],
+  "navLanguages": [
+    "English",
+    "Hindi",
+    "Tamil",
+    "Telugu",
+    "Malayalam",
+    "Kannada",
+    "Sinhala",
+    "Korean",
+    "Japanese"
+  ],
+  "heroElements": [
+    {
+      "id": "imdb",
+      "label": "★ IMDB",
+      "group": "badge",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "featured",
+      "label": "FEATURED SPOTLIGHT",
+      "group": "badge",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "group": "badge",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "year",
+      "label": "Year",
+      "group": "badge",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "duration",
+      "label": "Runtime",
+      "group": "badge",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "title",
+      "label": "Title",
+      "group": "block",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "synopsis",
+      "label": "Synopsis",
+      "group": "block",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "watch",
+      "label": "▶ Watch Now",
+      "group": "action",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "info",
+      "label": "ⓘ More Info",
+      "group": "action",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  ],
+  "genrePills": [
+    "All Genres",
+    "Action",
+    "Sci-Fi",
+    "Thriller",
+    "Cyberpunk",
+    "Adventure",
+    "Drama",
+    "Horror"
+  ],
+  "genrePillOffsets": {},
+  "peoplePills": [
+    {
+      "label": "All Stars",
+      "filter": "all"
+    },
+    {
+      "label": "Actors",
+      "filter": "role:actor"
+    },
+    {
+      "label": "Actresses",
+      "filter": "role:actress"
+    },
+    {
+      "label": "Directors",
+      "filter": "role:director"
+    },
+    {
+      "label": "Hollywood",
+      "filter": "industry:Hollywood"
+    },
+    {
+      "label": "Kollywood",
+      "filter": "industry:Kollywood"
+    },
+    {
+      "label": "Bollywood",
+      "filter": "industry:Bollywood"
+    },
+    {
+      "label": "Korean",
+      "filter": "industry:Korean"
+    }
+  ],
+  "rows": [
+    {
+      "id": "continue-watching",
+      "type": "builtin",
+      "key": "continue-watching",
+      "value": "continue-watching",
+      "title": "Continue Watching",
+      "subtitle": "Pick up right where you left off",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "trending",
+      "type": "builtin",
+      "key": "trending",
+      "value": "trending",
+      "title": "Trending",
+      "subtitle": "Top watched releases this week",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "all",
+      "type": "all",
+      "key": "all",
+      "value": "all",
+      "title": "All",
+      "subtitle": "Complete catalog — newest releases first",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "people",
+      "type": "builtin",
+      "key": "people",
+      "value": "people",
+      "title": "Find Your Favorite Person",
+      "subtitle": "Actors, directors & creators in Cinehub",
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": "telegram",
+      "platform": "telegram",
+      "label": "Telegram",
+      "color": "#229ED9",
+      "url": "https://t.me/cinehub"
+    },
+    {
+      "id": "whatsapp",
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "color": "#25D366",
+      "url": "https://wa.me/1234567890"
+    },
+    {
+      "id": "facebook",
+      "platform": "facebook",
+      "label": "Facebook",
+      "color": "#1877F2",
+      "url": "https://facebook.com/cinehub"
+    }
+  ],
+  "footerLinks": [
+    {
+      "id": "terms",
+      "label": "Terms",
+      "mode": "modal",
+      "url": "#terms",
+      "visible": true,
+      "modalTitle": "Terms of Service",
+      "modalContent": "Welcome to Cinehub.\n\nBy accessing and browsing Cinehub, you agree to use our platform responsibly for personal, non-commercial entertainment discovery and streaming previews.\n\nAll catalog metadata, artwork, and stream routing links are provided on an as-is basis for rapid, low-bandwidth viewing across desktop and mobile devices.",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy",
+      "mode": "modal",
+      "url": "#privacy",
+      "visible": true,
+      "modalTitle": "Privacy Policy",
+      "modalContent": "Cinehub respects your privacy and minimizes data collection.\n\nYour Watchlist, Continue Watching progress, and Data Saver preferences are stored locally in your browser. Optional community review names and email addresses are never sold or displayed publicly when email privacy is selected.",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "proxy",
+      "label": "Proxy Telemetry",
+      "mode": "modal",
+      "url": "#proxy",
+      "visible": true,
+      "modalTitle": "First-Party Stream Proxy Telemetry",
+      "modalContent": "Cinehub operates a lightweight first-party stream proxy to protect playback reliability when third-party CDNs or strict network filters block direct manifest delivery.\n\nNo personal browsing history or device fingerprints are logged by the proxy relay.",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "faq",
+      "label": "FAQ",
+      "mode": "modal",
+      "url": "#faq",
+      "visible": true,
+      "modalTitle": "Frequently Asked Questions",
+      "modalContent": "How does Low-Data Mode work?\nLow-Data Mode switches posters to compact compressed WebP assets and prioritizes data-friendly playback settings.\n\nHow do I filter by Language or IMDb Rating?\nHover over Films, TV Series, or People in the top navbar on desktop to pick a language, or click any ★ IMDB badge to open the IMDb Rating Explorer.",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
+      "id": "admin",
+      "label": "Admin CMS",
+      "mode": "link",
+      "url": "admin.html",
+      "visible": true,
+      "modalTitle": "",
+      "modalContent": "",
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  ],
+  "mobileLayout": {
+    "showHomeHero": true,
+    "showHomeGenreBar": true,
+    "homeHeader": [
+      {
+        "id": "logo",
+        "label": "CINEHUB Logo",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "search",
+        "label": "Search Bar",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "datamode",
+        "label": "Data Saver",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "watchlist",
+        "label": "Watchlist ♥",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "homeHeroElements": [
+      {
+        "id": "imdb",
+        "label": "★ IMDB",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "featured",
+        "label": "FEATURED SPOTLIGHT",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "quality",
+        "label": "Quality",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "year",
+        "label": "Year",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "duration",
+        "label": "Runtime",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "group": "block",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "synopsis",
+        "label": "Synopsis",
+        "group": "block",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "watch",
+        "label": "▶ Watch Now",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "info",
+        "label": "ⓘ More Info",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "homeRows": [
+      {
+        "id": "continue-watching",
+        "title": "Continue Watching",
+        "type": "builtin",
+        "key": "continue-watching",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "trending",
+        "title": "Trending",
+        "type": "builtin",
+        "key": "trending",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "all",
+        "title": "All",
+        "type": "all",
+        "key": "all",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "people",
+        "title": "Find Your Favorite Person",
+        "type": "builtin",
+        "key": "people",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "movieHeroElements": [
+      {
+        "id": "rating",
+        "label": "★ IMDB",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "type",
+        "label": "FEATURED",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "quality",
+        "label": "4K UHD",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "year",
+        "label": "Year",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "duration",
+        "label": "Runtime",
+        "group": "badge",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "title",
+        "label": "Movie Title",
+        "group": "block",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "genres",
+        "label": "Genres",
+        "group": "block",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "synopsis",
+        "label": "Synopsis",
+        "group": "block",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "watch",
+        "label": "▶ Watch Now",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "trailer",
+        "label": "▶ Trailer",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "watchlist",
+        "label": "♡ Watchlist",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "downloads",
+        "label": "💾 Downloads",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "movieBlocks": [
+      {
+        "id": "specs",
+        "label": "Specs & Audio",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "cast",
+        "label": "Cast & Starring",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "episodes",
+        "label": "Seasons & Episodes",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "downloads",
+        "label": "Download Links",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "related",
+        "label": "You May Also Like",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "comments",
+        "label": "Community Discussion",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ]
+  }
+}

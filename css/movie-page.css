@@ -1,0 +1,1447 @@
+/* ==========================================================================
+   CINEHUB DEDICATED MOVIE & SERIES PAGE STYLESHEET
+   Phase 7 — Full-Width Cinematic Alignment & Dark Glassmorphism
+   Matches Home Page Alignment (var(--gutter-sm) / max-width: 1440px)
+   ========================================================================== */
+
+/* ─── SPA View Wrappers ─────────────────────────────────────────────────────── */
+.spa-view {
+  width: 100%;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 1. Cinematic Hero Section (Full-Width Edge-to-Edge) ─────────────────── */
+.movie-hero {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--bg-main);
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .movie-hero {
+    min-height: 540px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .movie-hero {
+    min-height: 600px;
+  }
+}
+
+.movie-hero__backdrop-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.movie-hero__backdrop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.65);
+  transition: opacity 0.4s ease-in-out;
+}
+
+.movie-hero__gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(to top, var(--bg-main) 12%, rgba(10, 13, 20, 0.78) 55%, rgba(10, 13, 20, 0.3) 100%),
+    linear-gradient(to right, var(--bg-main) 10%, rgba(10, 13, 20, 0.65) 50%, transparent 90%);
+}
+
+.movie-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px var(--gutter-sm) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── Breadcrumb Navigation (Left-Aligned with Logo) ───────────────────────── */
+.movie-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.movie-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.movie-breadcrumb a:hover {
+  color: var(--primary-accent);
+}
+
+.bc-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.bc-current {
+  color: var(--text-main);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+}
+
+/* ─── Hero Showcase: Left-Aligned Text + Optional Aside Poster ─────────────── */
+.movie-hero__showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 992px) {
+  .movie-hero__showcase {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+}
+
+.movie-hero__details-col {
+  display: flex;
+  flex-direction: column;
+  max-width: 780px;
+  flex: 1;
+}
+
+.movie-hero__badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.movie-hero__title {
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text-main);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  margin-bottom: 12px;
+}
+
+.movie-hero__genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.movie-hero__genres .badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+}
+
+.movie-hero__synopsis-teaser {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 22px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.synopsis-toggle-btn {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  margin-left: 2px;
+  color: var(--primary-accent);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.synopsis-toggle-btn:hover {
+  color: var(--primary-accent-hover);
+  text-decoration: underline;
+}
+
+.movie-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Trailer Button */
+.btn--trailer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.34);
+  background: rgba(18, 22, 34, 0.78);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-main);
+  transition: all var(--transition-smooth);
+}
+
+.btn--trailer:hover {
+  background: rgba(var(--primary-accent-rgb), 0.16);
+  color: var(--primary-accent-hover);
+  border-color: var(--primary-accent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(var(--primary-accent-rgb), 0.32);
+  transform: translateY(-2px);
+}
+
+/* Optional Right-Side Poster Card (Desktop only, never causes left indentation) */
+.movie-hero__poster-aside {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .movie-hero__poster-aside {
+    display: block;
+    width: 220px;
+    flex-shrink: 0;
+  }
+
+  .movie-hero__poster-frame {
+    width: 220px;
+    aspect-ratio: 2 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 20px var(--primary-accent-glow);
+    background: var(--bg-surface);
+  }
+
+  .movie-hero__poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* ─── 2. Main Content Container (Full-Width with Ambient Depth Glows) ─────── */
+.movie-content-container {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter-sm) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  z-index: 1;
+}
+
+/* Tasteful ambient background depth glows (Orange & Cinematic Deep Blue) */
+.movie-content-container::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: -40px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 146, 2, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.movie-content-container::after {
+  content: "";
+  position: absolute;
+  top: 520px;
+  right: -40px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─── Common Futuristic Glassmorphic Card Surface (GPU Scroll Ghost-Free) ───── */
+.bento-card,
+.episode-panel,
+.downloads-panel,
+.related-panel,
+.comments-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e121c;
+  background: rgba(14, 18, 28, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.24);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 28px;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: paint;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Subtle glowing accent highlight line across top edge */
+.bento-card::before,
+.episode-panel::before,
+.downloads-panel::before,
+.related-panel::before,
+.comments-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 146, 2, 0.5), transparent);
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.28s ease;
+}
+
+.bento-card:hover,
+.episode-panel:hover,
+.downloads-panel:hover,
+.related-panel:hover,
+.comments-panel:hover {
+  border-color: rgba(251, 146, 2, 0.36);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(251, 146, 2, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.bento-card:hover::before,
+.episode-panel:hover::before,
+.downloads-panel:hover::before,
+.related-panel:hover::before,
+.comments-panel:hover::before {
+  opacity: 1;
+}
+
+/* Strict Auto-Hiding for empty sections */
+[hidden],
+.episode-panel[hidden],
+.downloads-panel[hidden],
+#episode-selector[hidden],
+#download-section[hidden],
+#spec-subtitle-item[hidden] {
+  display: none !important;
+}
+
+/* ─── 3. Modern Bento-Style Overview Grid ─────────────────────────────────── */
+.movie-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .movie-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bento-card--specs,
+  .bento-card--cast {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Bento Header Component */
+.bento-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.bento-header__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(251, 146, 2, 0.12);
+  border: 1px solid rgba(251, 146, 2, 0.3);
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(251, 146, 2, 0.15);
+}
+
+.bento-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--primary-accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.bento-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Storyline Text Typography */
+.storyline-text {
+  font-size: 0.975rem;
+  line-height: 1.8;
+  color: #d1d5db;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Production Specs Modern Metadata Tiles */
+.movie-specs-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  min-width: 0;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.spec-item:hover {
+  background: rgba(251, 146, 2, 0.06);
+  border-color: rgba(251, 146, 2, 0.35);
+  transform: translateY(-2px);
+}
+
+.spec-item__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-accent);
+  min-width: 0;
+}
+
+.spec-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary-accent);
+  white-space: nowrap;
+}
+
+.spec-val {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .movie-specs-table {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cast & Starring Rounded-Square Portrait Cards Carousel */
+.cast-carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 12px 10px 18px;
+  scroll-padding-inline: 10px;
+  scroll-behavior: auto;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.cast-carousel::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.cast-portrait-card {
+  flex: 0 0 140px;
+  width: 140px;
+  max-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  background-color: #121622;
+  background: rgba(18, 22, 34, 0.9);
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.24);
+  cursor: pointer;
+  user-select: none;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.cast-portrait-card:hover {
+  transform: translateY(-4px) translateZ(0);
+  -webkit-transform: translateY(-4px) translateZ(0);
+  border-color: var(--primary-accent);
+  background: rgba(var(--primary-accent-rgb), 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(var(--primary-accent-rgb), 0.24);
+}
+
+.cast-portrait-card__media {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0d14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 10px;
+}
+
+.cast-portrait-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.cast-portrait-card__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(251, 146, 2, 0.22) 0%, rgba(16, 20, 32, 0.96) 100%);
+  color: var(--primary-accent);
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.cast-portrait-card__info {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cast-portrait-card__name {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cast-portrait-card:hover .cast-portrait-card__name {
+  color: var(--primary-accent-hover);
+}
+
+.cast-portrait-card__character {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+}
+
+body.low-data-mode .cast-portrait-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ─── 4. TV Series Season & Episode Selector ──────────────────────────────── */
+.episode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.season-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.season-tabs::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.season-tab {
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.24);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.season-tab:hover {
+  color: var(--primary-accent-hover);
+  border-color: var(--primary-accent);
+  background: rgba(var(--primary-accent-rgb), 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(var(--primary-accent-rgb), 0.22);
+}
+
+.season-tab.is-active {
+  background: linear-gradient(135deg, var(--primary-accent) 0%, var(--primary-accent-dark) 100%);
+  color: var(--text-inverse);
+  border-color: var(--primary-accent);
+  box-shadow: 0 2px 14px var(--primary-accent-glow);
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.episode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  gap: 12px;
+}
+
+.episode-btn:hover {
+  border-color: rgba(251, 146, 2, 0.4);
+  background: rgba(251, 146, 2, 0.08);
+  transform: translateY(-2px);
+}
+
+.episode-btn.is-active {
+  border-color: var(--primary-accent);
+  background: rgba(251, 146, 2, 0.16);
+  box-shadow: 0 0 16px rgba(251, 146, 2, 0.12);
+}
+
+.ep-num {
+  font-weight: 800;
+  color: var(--primary-accent);
+  font-size: 0.875rem;
+}
+
+.ep-title {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ep-dur {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* ─── 5. Download Options Panel ───────────────────────────────────────────── */
+.downloads-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-header-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.download-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  transition: all var(--transition-fast);
+}
+
+.download-card:hover {
+  border-color: rgba(251, 146, 2, 0.4);
+  background: rgba(251, 146, 2, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(251, 146, 2, 0.1);
+}
+
+.dl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dl-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dl-quality {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--primary-accent);
+}
+
+.dl-size {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dl-filename {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-download-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, #ffa31a, #f87201);
+  color: #000;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 14px var(--primary-accent-glow);
+  transition: all var(--transition-fast);
+}
+
+.btn-download-action:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(251, 146, 2, 0.5);
+}
+
+/* ─── 6. Related Titles Rail ──────────────────────────────────────────────── */
+.related-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.related-rail-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 14px 12px 20px;
+  scroll-padding-inline: 12px;
+  scroll-behavior: auto;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.related-rail-scroll::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.related-rail-scroll::-webkit-scrollbar-track {
+  display: none !important;
+}
+
+.related-rail-scroll::-webkit-scrollbar-thumb {
+  display: none !important;
+}
+
+/* ─── 7. Community Discussion (Comments) ──────────────────────────────────── */
+.comments-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comments-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comment-count-pill {
+  padding: 5px 14px;
+  background: rgba(251, 146, 2, 0.12);
+  border: 1px solid rgba(251, 146, 2, 0.35);
+  color: var(--primary-accent);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.comment-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .comment-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.form-label .req {
+  color: var(--primary-accent);
+}
+
+/* Dark Glassmorphic Form Inputs (Rule 6 Compliant) */
+.form-input {
+  width: 100%;
+  background: rgba(10, 13, 20, 0.78) !important;
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.28) !important;
+  border-radius: 16px !important;
+  color: var(--text-main) !important;
+  padding: 14px 18px !important;
+  font-family: inherit !important;
+  font-size: 0.95rem !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.form-input:focus {
+  border-color: var(--primary-accent) !important;
+  box-shadow: 0 0 18px rgba(251, 146, 2, 0.26) !important;
+  outline: none !important;
+  background: rgba(10, 13, 20, 0.94) !important;
+}
+
+.form-input::placeholder {
+  color: var(--text-dim) !important;
+}
+
+.form-input.is-invalid,
+.form-input.is-invalid:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.24), 0 0 18px rgba(239, 68, 68, 0.16) !important;
+}
+
+.form-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f87171;
+}
+
+.form-error[hidden] {
+  display: none !important;
+}
+
+.comment-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.comment-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.remember-label input[type="checkbox"] {
+  accent-color: var(--primary-accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.comment-feedback {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.comment-feedback.is-success {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  transition: border-color var(--transition-fast);
+}
+
+.comment-item:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.comment-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffa31a, #f87201);
+  color: #000;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(251, 146, 2, 0.2);
+}
+
+.comment-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.comment-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comment-author {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.comment-date {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.comment-content {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+.comments-empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+  font-size: 0.925rem;
+}
+
+/* ─── GPU Optimization: Low Data Mode Overrides (Rule 1) ──────────────────── */
+body.low-data-mode .movie-content-container::before,
+body.low-data-mode .movie-content-container::after {
+  display: none !important;
+}
+
+body.low-data-mode .movie-hero__backdrop {
+  filter: brightness(0.5) !important;
+  transition: none !important;
+}
+
+body.low-data-mode .bento-card,
+body.low-data-mode .episode-panel,
+body.low-data-mode .downloads-panel,
+body.low-data-mode .related-panel,
+body.low-data-mode .comments-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #121622 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  contain: none !important;
+}
+
+body.low-data-mode .bento-card::before,
+body.low-data-mode .episode-panel::before,
+body.low-data-mode .downloads-panel::before,
+body.low-data-mode .related-panel::before,
+body.low-data-mode .comments-panel::before {
+  display: none !important;
+}
+
+body.low-data-mode .bento-card:hover,
+body.low-data-mode .episode-panel:hover,
+body.low-data-mode .downloads-panel:hover,
+body.low-data-mode .related-panel:hover,
+body.low-data-mode .comments-panel:hover,
+body.low-data-mode .spec-item:hover,
+body.low-data-mode .download-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+body.low-data-mode .movie-hero__poster-frame,
+body.low-data-mode .floating-player {
+  box-shadow: none !important;
+}
+
+body.low-data-mode .btn--trailer:hover,
+body.low-data-mode .btn-download-action:hover {
+  box-shadow: none !important;
+}
+
+/* ─── Phase 9: Rich Metadata & Person Profile Styles ───────────────────────── */
+.movie-original-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: -6px;
+  margin-bottom: 8px;
+}
+
+.clickable-person {
+  color: inherit;
+  cursor: pointer;
+  border-bottom: 1px dotted rgba(251, 146, 2, 0.4);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  display: inline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.clickable-person:hover {
+  color: var(--primary-accent);
+  border-bottom-color: var(--primary-accent);
+}
+
+/* ─── Dedicated Person Profile View ────────────────────────────────────────── */
+.person-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.person-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.person-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.person-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: rgba(14, 18, 28, 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-card);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: paint;
+}
+
+.person-avatar-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(251, 146, 2, 0.5);
+  box-shadow: 0 0 25px rgba(251, 146, 2, 0.25);
+  flex-shrink: 0;
+  background: var(--surface-card);
+}
+
+.person-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.person-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #000;
+  background: linear-gradient(135deg, #ffa31a, #f87201);
+}
+
+.person-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.person-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.person-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.person-roles-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.person-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 4px;
+}
+
+.person-meta-grid[hidden] {
+  display: none !important;
+}
+
+.person-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.person-meta-item[hidden] {
+  display: none !important;
+}
+
+.person-meta-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-accent);
+}
+
+.person-meta-val {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.person-bio {
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid rgba(var(--primary-accent-rgb), 0.75);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.person-bio[hidden] {
+  display: none !important;
+}
+
+.person-filmography-section {
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: rgba(14, 18, 28, 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: paint;
+}
+
+/* ─── Filmography Chronological Year Groups & Compact Grid ───────────────── */
+.filmography-years-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.filmography-year-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.filmography-year-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.filmography-year-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.filmography-year-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 146, 2, 0.14);
+  border: 1px solid rgba(251, 146, 2, 0.4);
+  color: var(--primary-accent);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px rgba(251, 146, 2, 0.15);
+}
+
+.filmography-year-count {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.filmography-year-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+}
+
+/* Compact Responsive Grid matching regular Home Page movie cards */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .movies-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .movies-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+  }
+}
+
+.movies-grid .movie-card {
+  flex: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.movies-grid .movie-card__media {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.movies-grid .movie-card__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .person-hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .person-badge-row,
+  .person-roles-wrap,
+  .person-meta-grid {
+    justify-content: center;
+  }
+  .person-bio {
+    text-align: left;
+  }
+  .person-avatar-wrap {
+    width: 96px;
+    height: 96px;
+  }
+}
+

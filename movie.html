@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Cinehub — High Performance Streaming</title>
+  <meta name="description" content="Ultra-lightweight, high-performance movie streaming platform with low data saver mode and fuzzy smart search.">
+  <meta name="theme-color" content="#0a0d14">
+
+  <!-- Resource Preconnects -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+
+  <!-- Modular CSS Architecture (Zero Frameworks) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/movie-page.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon / Brand Symbol (Pure SVG) & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="apple-touch-icon" href="cinehub%20Logo.jpeg">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- =========================================================================
+       RULE 2 HOOK: Hidden DOM Honeypot for Client-Side Adblock Detection
+       ========================================================================= -->
+  <div id="ad-bait-slot" class="adsbox pub_300x250 ad-banner doubleclick" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; pointer-events: none;"></div>
+
+  <!-- =========================================================================
+       STICKY HEADER WITH BRAND, SMART SEARCH, AND DATA SAVER TOGGLE
+       ========================================================================= -->
+  <header class="header glass-panel" id="main-header">
+    <div class="header__container">
+      
+      <!-- Brand Logo (Pure Inline SVG) -->
+      <a href="index.html" class="header__brand" id="header-brand-logo" aria-label="Cinehub Home">
+        <svg class="brand__logo-svg" width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="header-brand-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFA31A" />
+              <stop offset="100%" stop-color="#F87201" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#121622" stroke="url(#header-brand-grad)" stroke-width="2" />
+          <path d="M14 11.5L24.5 18L14 24.5V11.5Z" fill="url(#header-brand-grad)" />
+          <circle cx="25" cy="11.5" r="2" fill="#FB9202" />
+        </svg>
+        <span class="brand__text">CINE<span class="brand__accent">HUB</span></span>
+      </a>
+
+      <!-- Smart Fuzzy Search Bar Wrapper -->
+      <div class="header__search" id="search-wrapper">
+        <form class="search-form" role="search" onsubmit="event.preventDefault();">
+          <label for="search-input" class="visually-hidden">Search movies, series, directors, and genres</label>
+          <span class="search-form__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-form__input"
+            placeholder="Search movies, cast, genres..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-autocomplete="list"
+            aria-controls="search-results"
+            aria-expanded="false"
+          >
+          <button type="button" id="search-clear-btn" class="search-form__clear-btn" aria-label="Clear search input" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Dropdown Container for Fuse.js Typo-Tolerant Results -->
+        <div id="search-results" class="search-dropdown glass-panel" role="region" aria-live="polite" aria-label="Search results" hidden>
+          <div class="search-dropdown__header">
+            <span class="search-dropdown__hint">Fuzzy search matches</span>
+            <span id="search-count" class="search-dropdown__badge">0 found</span>
+          </div>
+          <ul id="search-results-list" class="search-dropdown__list" role="listbox">
+            <!-- Populated dynamically by search.js -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Controls & Low Data Optimization Toggle -->
+      <div class="header__actions">
+        <!-- Low Data Mode Toggle (Accessible Switch) -->
+        <div class="data-mode-control" title="Toggle Low Data Mode to save bandwidth and reduce GPU load">
+          <button 
+            type="button" 
+            id="data-mode-toggle" 
+            class="data-mode-btn" 
+            role="switch" 
+            aria-checked="false" 
+            aria-label="Toggle Low Data Saver Mode"
+          >
+            <span class="data-mode-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              </svg>
+            </span>
+            <span class="data-mode-btn__label">Data Saver</span>
+            <span class="data-mode-btn__state" id="data-mode-state">OFF</span>
+          </button>
+        </div>
+
+        <!-- Navbar Watchlist Heart Button & Glassmorphic Popup -->
+        <div class="watchlist-nav-wrap" id="watchlist-nav-wrap">
+          <button
+            type="button"
+            id="nav-watchlist-btn"
+            class="watchlist-nav-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="watchlist-popover"
+            aria-label="Open My Watchlist"
+            title="My Watchlist"
+          >
+            <svg class="watchlist-nav-btn__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="nav-watchlist-badge" class="watchlist-nav-badge" hidden>0</span>
+          </button>
+
+          <div
+            id="watchlist-popover"
+            class="watchlist-popover glass-panel"
+            role="dialog"
+            aria-label="My Watchlist"
+            hidden
+          >
+            <div class="watchlist-popover__header">
+              <span class="watchlist-popover__title">My Watchlist</span>
+              <span id="watchlist-popover-count" class="watchlist-popover__count">0 saved</span>
+            </div>
+            <ul id="watchlist-popover-list" class="watchlist-popover__list"></ul>
+          </div>
+        </div>
+
+        <!-- PWA Native App Install Button (Dynamic) -->
+        <button type="button" id="pwa-install-btn" class="btn btn--secondary btn--sm pwa-install-btn" aria-label="Install Cinehub App" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Install</span>
+        </button>
+
+        <!-- Navigation Menu Links (Desktop) -->
+        <nav class="header__nav" aria-label="Primary Navigation">
+          <div class="nav-item-wrap" data-nav-id="films">
+            <a href="javascript:void(0)" class="nav-link" id="nav-films-btn">Films</a>
+            <div class="nav-lang-card" id="nav-lang-card-films" data-nav-target="films" role="menu" aria-label="Filter Films by Language"></div>
+          </div>
+          <div class="nav-item-wrap" data-nav-id="series">
+            <a href="javascript:void(0)" class="nav-link" id="nav-series-btn">TV Series</a>
+            <div class="nav-lang-card" id="nav-lang-card-series" data-nav-target="series" role="menu" aria-label="Filter TV Series by Language"></div>
+          </div>
+          <div class="nav-item-wrap" data-nav-id="people">
+            <a href="javascript:void(0)" class="nav-link" id="nav-people-btn">People</a>
+            <div class="nav-lang-card" id="nav-lang-card-people" data-nav-target="people" role="menu" aria-label="Filter People by Language"></div>
+          </div>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN STREAMING EXPERIENCE
+       ========================================================================= -->
+  <main id="main-content">
+
+    <!-- =======================================================================
+         VIEW 1: HOME PAGE VIEW (Default View)
+         ======================================================================= -->
+    <div id="view-home" class="spa-view">
+
+      <!-- FEATURED HERO BANNER -->
+      <section class="hero" id="hero-banner" aria-label="Featured Movie">
+        <div class="hero__backdrop-wrapper">
+          <img 
+            src="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg" 
+            alt="Hero Backdrop" 
+            class="hero__backdrop"
+            id="hero-backdrop-img"
+            data-src-normal="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg"
+            data-src-low="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX600_.jpg"
+            width="1600" 
+            height="900" 
+            fetchpriority="high"
+          >
+          <div class="hero__gradient-overlay"></div>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__badge-row" id="hero-badge-row">
+            <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span id="hero-rating-text">IMDB 8.5</span>
+            </button>
+            <span class="badge badge--primary" id="hero-featured-badge">FEATURED SPOTLIGHT</span>
+            <span class="badge badge--quality" id="hero-badge-quality">4K ULTRA HD</span>
+            <span class="badge badge--meta" id="hero-badge-year">2024</span>
+            <span class="badge badge--meta" id="hero-badge-duration">2h 46m</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">Dune: Part Two</h1>
+          <p class="hero__synopsis" id="hero-synopsis">
+            Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the universe.
+          </p>
+
+          <div class="hero__actions" id="hero-actions-row">
+            <button 
+              type="button" 
+              class="btn btn--primary btn--play" 
+              id="hero-play-btn"
+              data-movie-id="dune-part-two"
+              data-video-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+              data-title="Dune: Part Two"
+              aria-label="Stream Dune: Part Two now"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
+              </svg>
+              <span>Watch Now</span>
+            </button>
+            
+            <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>More Info</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Milestone E2: Hero Carousel Navigation -->
+        <div class="hero__carousel-nav" id="hero-carousel-nav" aria-label="Hero Carousel Controls" hidden>
+          <button type="button" class="hero-nav-btn hero-nav-btn--prev" id="hero-prev-btn" aria-label="Previous featured movie">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Featured titles"></div>
+          <button type="button" class="hero-nav-btn hero-nav-btn--next" id="hero-next-btn" aria-label="Next featured movie">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- HORIZONTAL GENRE FILTER RAIL + COMPACT MULTI-FILTER POPOVER -->
+      <nav class="genre-rail" id="genres" aria-label="Genre Filter Navigation">
+        <div class="home-filter-wrap" id="home-filters-wrap">
+          <button type="button" id="home-filters-btn" class="filters-toggle-btn" aria-haspopup="true" aria-expanded="false" aria-controls="home-filters-popover">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Filters</span>
+            <span id="home-filters-badge" class="filters-badge" hidden>0</span>
+          </button>
+
+          <div id="home-filters-popover" class="filters-popover glass-panel" role="dialog" aria-label="Multi-Category Catalog Filters" hidden>
+            <div class="filters-popover__header">
+              <span class="filters-popover__title">6-Category Catalog Filters</span>
+              <button type="button" id="home-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
+            </div>
+            <div class="filters-popover__grid">
+              <div class="filter-field">
+                <span class="filter-field__label">Story Genre</span>
+                <select id="home-filter-genre" class="filter-select" aria-label="Story Genre"><option value="all">All Genres</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Format &amp; Medium</span>
+                <select id="home-filter-format" class="filter-select" aria-label="Format and Medium"><option value="">All Formats</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Film Industry</span>
+                <select id="home-filter-industry" class="filter-select" aria-label="Film Industry"><option value="">All Industries</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Age Rating</span>
+                <select id="home-filter-rating" class="filter-select" aria-label="Age Rating"><option value="">All Ratings</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Production Scale</span>
+                <select id="home-filter-scale" class="filter-select" aria-label="Production Scale"><option value="">All Scales</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Sub-Genre / Tag</span>
+                <select id="home-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="genre-rail__container">
+          <button type="button" class="genre-pill active" data-genre="all">All Genres</button>
+          <button type="button" class="genre-pill" data-genre="Action">Action</button>
+          <button type="button" class="genre-pill" data-genre="Sci-Fi">Sci-Fi</button>
+          <button type="button" class="genre-pill" data-genre="Thriller">Thriller</button>
+          <button type="button" class="genre-pill" data-genre="Cyberpunk">Cyberpunk</button>
+          <button type="button" class="genre-pill" data-genre="Adventure">Adventure</button>
+          <button type="button" class="genre-pill" data-genre="Drama">Drama</button>
+          <button type="button" class="genre-pill" data-genre="Horror">Horror</button>
+        </div>
+      </nav>
+
+      <!-- DYNAMIC CONFIGURABLE HOME PAGE ROWS -->
+      <div id="home-rows-root" class="home-rows-root">
+        <section class="catalog-section" id="trending" aria-labelledby="trending-title">
+          <div class="catalog-section__header">
+            <div class="catalog-section__title-group">
+              <span class="section-indicator" aria-hidden="true"></span>
+              <h2 id="trending-title" class="catalog-section__title catalog-section__title--trending" aria-label="Trending">
+                <span class="trending-lockup">
+                  <svg class="trending-lockup__flame" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="trending-flame-main" x1="18" y1="2" x2="18" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ff5e3a" />
+                        <stop offset="50%" stop-color="#eb121b" />
+                        <stop offset="100%" stop-color="#9e0008" />
+                      </linearGradient>
+                      <linearGradient id="trending-core-main" x1="18" y1="16" x2="18" y2="39" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ff9138" />
+                        <stop offset="100%" stop-color="#f22916" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M22.2 2.2C20.5 7.4 15.6 10.6 12.2 15.8C8.6 21.4 8.8 27.6 11.4 31.8C8.7 30 6.8 26.5 6.8 22C6.8 18.8 7.8 15.8 9.2 13.8C4.4 17 2 22.4 2 27.4C2 35.4 8.9 40.4 17.8 40.4C26.7 40.4 33.6 35.1 33.6 26.8C33.6 21.2 31 16 26.6 12.8C27.5 16.5 26.8 19.6 24.4 21.6C25.2 15.5 24 8.6 22.2 2.2Z" fill="url(#trending-flame-main)" />
+                    <path d="M18.8 17.2C17.2 20.6 14 23.2 14 27.6C14 31.8 16.8 35.2 20.8 36.2C17.2 37.8 12.8 35.6 12.2 30.8C11.6 26.4 14.8 22.1 18.8 17.2Z" fill="url(#trending-core-main)" />
+                  </svg>
+                  <span class="trending-lockup__text">Trending</span>
+                </span>
+              </h2>
+            </div>
+            <span class="catalog-section__subtitle">Top watched releases this week</span>
+          </div>
+
+          <div class="movie-carousel" tabindex="0" role="region" aria-label="Trending movies carousel" data-rail="trending" id="trending-rail">
+            <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__media skeleton-shimmer"></div><div class="skeleton-card__info"><div class="skeleton-card__line skeleton-shimmer"></div><div class="skeleton-card__line skeleton-card__line--short skeleton-shimmer"></div></div></div>
+            <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__media skeleton-shimmer"></div><div class="skeleton-card__info"><div class="skeleton-card__line skeleton-shimmer"></div><div class="skeleton-card__line skeleton-card__line--short skeleton-shimmer"></div></div></div>
+            <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__media skeleton-shimmer"></div><div class="skeleton-card__info"><div class="skeleton-card__line skeleton-shimmer"></div><div class="skeleton-card__line skeleton-card__line--short skeleton-shimmer"></div></div></div>
+            <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__media skeleton-shimmer"></div><div class="skeleton-card__info"><div class="skeleton-card__line skeleton-shimmer"></div><div class="skeleton-card__line skeleton-card__line--short skeleton-shimmer"></div></div></div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- =======================================================================
+         VIEW 2: DEDICATED MOVIE & SERIES VIEW (Zero Reload Soft Navigation)
+         ======================================================================= -->
+    <div id="view-movie" class="spa-view" hidden>
+
+      <!-- 1. CINEMATIC HERO SPOTLIGHT (Edge-to-Edge Backdrop — No giant black box) -->
+      <section class="movie-hero" id="movie-hero" aria-label="Featured Title Spotlight">
+        <div class="movie-hero__backdrop-wrapper">
+          <img 
+            id="movie-hero-backdrop" 
+            class="movie-hero__backdrop" 
+            src="" 
+            alt="Movie Backdrop" 
+            fetchpriority="high"
+          >
+          <div class="movie-hero__gradient-overlay"></div>
+        </div>
+
+        <div class="movie-hero__container">
+          <!-- Breadcrumb Navigation -->
+          <nav class="movie-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" id="breadcrumb-home-link" class="bc-link">Home</a>
+            <span class="bc-sep">/</span>
+            <a href="javascript:void(0)" id="bc-category" class="bc-link">Movies</a>
+            <span class="bc-sep">/</span>
+            <a href="javascript:void(0)" id="bc-title" class="bc-link bc-current">Loading movie...</a>
+          </nav>
+
+          <!-- Hero Showcase: Details (Left) + Optional Poster Frame (Right) -->
+          <div class="movie-hero__showcase">
+            <div class="movie-hero__details-col">
+              <!-- Badges Row -->
+              <div class="movie-hero__badge-row">
+                <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="movie-rating" title="Explore titles by IMDb rating">★ IMDB 8.5</button>
+                <span class="badge badge--primary" id="badge-content-type">FEATURED</span>
+                <span class="badge badge--quality" id="movie-certification" hidden>PG-13</span>
+                <span class="badge badge--quality" id="movie-quality">4K ULTRA HD</span>
+                <span class="badge badge--meta" id="movie-imdb-votes" hidden></span>
+                <span class="badge badge--meta" id="movie-year">2024</span>
+                <span class="badge badge--meta" id="movie-duration">2h 46m</span>
+                <span class="badge badge--meta" id="movie-views">👁️ 0 plays</span>
+              </div>
+
+              <!-- Title -->
+              <h1 class="movie-hero__title" id="movie-title">Loading movie...</h1>
+              <div class="movie-original-title" id="movie-original-title" hidden></div>
+
+              <!-- Genre Tags -->
+              <div class="movie-hero__genres" id="movie-genres"></div>
+
+              <!-- Plot Teaser -->
+              <p class="movie-hero__synopsis-teaser" id="movie-synopsis-teaser">Loading storyline overview...</p>
+
+              <!-- Actions Row -->
+              <div class="movie-hero__actions">
+                <!-- Primary Watch Now Button -->
+                <button 
+                  type="button" 
+                  class="btn btn--primary btn--play" 
+                  id="hero-watch-btn" 
+                  aria-label="Stream title now"
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
+                  </svg>
+                  <span id="hero-watch-btn-text">Watch Now</span>
+                </button>
+
+                <!-- Trailer Button -->
+                <button 
+                  type="button" 
+                  class="btn btn--trailer" 
+                  id="hero-trailer-btn" 
+                  aria-label="Watch movie trailer" 
+                  hidden
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"></rect>
+                    <path d="M10 8.8L15.8 12L10 15.2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"></path>
+                  </svg>
+                  <span>Watch Trailer</span>
+                </button>
+
+                <!-- Watchlist Toggle Button -->
+                <button 
+                  type="button" 
+                  class="btn btn--glass" 
+                  id="watchlist-toggle-btn" 
+                  aria-label="Toggle title in watchlist"
+                >
+                  ♡ Add to Watchlist
+                </button>
+
+                <!-- Jump to Download Button -->
+                <button 
+                  type="button" 
+                  class="btn btn--glass" 
+                  id="hero-download-jump-btn" 
+                  aria-label="Jump to download options" 
+                  hidden
+                >
+                  💾 Downloads
+                </button>
+              </div>
+            </div>
+
+            <!-- Right-Side Poster Card (Desktop only, never pushes left layout) -->
+            <aside class="movie-hero__poster-aside" aria-label="Movie Poster Showcase">
+              <div class="movie-hero__poster-frame">
+                <img 
+                  id="movie-poster" 
+                  class="movie-hero__poster-img" 
+                  src="" 
+                  alt="Movie Poster" 
+                  loading="eager"
+                >
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MAIN CONTENT CONTAINER (Spacious Full-Width Grid matching Home Page) -->
+      <div class="movie-content-container">
+
+        <!-- Bento-Style Modern Overview Grid -->
+        <div class="movie-bento-grid">
+
+          <!-- Bento Card: Production Details (Compact modern metadata tiles) -->
+          <section class="bento-card bento-card--specs glass-panel" id="bento-specs-card" aria-label="Production and Audio Details">
+            <div class="bento-header">
+              <div class="bento-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div class="bento-header__text">
+                <span class="bento-badge">PRODUCTION</span>
+                <h2 class="bento-title">Specs &amp; Audio</h2>
+              </div>
+            </div>
+            <div class="movie-specs-table">
+              <div class="spec-item" id="spec-director-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                  <span class="spec-label">Director</span>
+                </div>
+                <span class="spec-val" id="movie-director"></span>
+              </div>
+              <div class="spec-item" id="spec-writers-item" hidden>
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+                  <span class="spec-label">Writers</span>
+                </div>
+                <span class="spec-val" id="movie-writers"></span>
+              </div>
+              <div class="spec-item" id="spec-producers-item" hidden>
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line></svg>
+                  <span class="spec-label">Producers</span>
+                </div>
+                <span class="spec-val" id="movie-producers"></span>
+              </div>
+              <div class="spec-item" id="spec-country-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  <span class="spec-label">Country</span>
+                </div>
+                <span class="spec-val" id="movie-country"></span>
+              </div>
+              <div class="spec-item" id="spec-language-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  <span class="spec-label">Language</span>
+                </div>
+                <span class="spec-val" id="movie-language"></span>
+              </div>
+              <div class="spec-item" id="spec-release-date-item" hidden>
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span class="spec-label">Release Date</span>
+                </div>
+                <span class="spec-val" id="movie-release-date"></span>
+              </div>
+              <div class="spec-item" id="spec-subtitle-item" hidden>
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path></svg>
+                  <span class="spec-label">Subtitles</span>
+                </div>
+                <span class="spec-val" id="movie-subtitle-author"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bento Card 3: Cast & Starring (Sleek interactive glass chips) -->
+          <section class="bento-card bento-card--cast glass-panel" id="bento-cast-card" aria-label="Cast and Starring">
+            <div class="bento-header">
+              <div class="bento-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="bento-header__text">
+                <span class="bento-badge">HEADLINERS</span>
+                <h2 class="bento-title">Cast &amp; Starring</h2>
+              </div>
+            </div>
+            <div class="cast-text" id="movie-cast">Loading cast...</div>
+          </section>
+
+        </div>
+
+        <!-- TV Series Season & Episode Selector -->
+        <section class="episode-panel glass-panel" id="episode-selector" aria-label="Episodes and Seasons" hidden>
+          <h2 class="section-subheading">📺 Seasons &amp; Episodes</h2>
+          <div id="season-tabs" class="season-tabs"></div>
+          <div id="episode-grid" class="episode-grid"></div>
+        </section>
+
+        <!-- Download Links Section -->
+        <section class="downloads-panel glass-panel" id="download-section" aria-label="Download Options" hidden>
+          <div class="section-header-row">
+            <h2 class="section-subheading">💾 High-Speed Direct Downloads</h2>
+            <span class="badge badge--quality">Direct HTTP Links</span>
+          </div>
+          <div class="download-cards-grid" id="download-links-list"></div>
+        </section>
+
+        <!-- Related Titles Rail -->
+        <section class="related-panel glass-panel" id="related-section" aria-label="Related Titles">
+          <div class="section-header-row">
+            <h2 class="section-subheading">🎬 You May Also Like</h2>
+            <span class="trending-lockup trending-lockup--compact" aria-label="Trending">
+              <svg class="trending-lockup__flame" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="trending-flame-related" x1="18" y1="2" x2="18" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff5e3a" />
+                    <stop offset="50%" stop-color="#eb121b" />
+                    <stop offset="100%" stop-color="#9e0008" />
+                  </linearGradient>
+                  <linearGradient id="trending-core-related" x1="18" y1="16" x2="18" y2="39" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff9138" />
+                    <stop offset="100%" stop-color="#f22916" />
+                  </linearGradient>
+                </defs>
+                <path d="M22.2 2.2C20.5 7.4 15.6 10.6 12.2 15.8C8.6 21.4 8.8 27.6 11.4 31.8C8.7 30 6.8 26.5 6.8 22C6.8 18.8 7.8 15.8 9.2 13.8C4.4 17 2 22.4 2 27.4C2 35.4 8.9 40.4 17.8 40.4C26.7 40.4 33.6 35.1 33.6 26.8C33.6 21.2 31 16 26.6 12.8C27.5 16.5 26.8 19.6 24.4 21.6C25.2 15.5 24 8.6 22.2 2.2Z" fill="url(#trending-flame-related)" />
+                <path d="M18.8 17.2C17.2 20.6 14 23.2 14 27.6C14 31.8 16.8 35.2 20.8 36.2C17.2 37.8 12.8 35.6 12.2 30.8C11.6 26.4 14.8 22.1 18.8 17.2Z" fill="url(#trending-core-related)" />
+              </svg>
+              <span class="trending-lockup__text">Trending</span>
+            </span>
+          </div>
+          <div class="related-rail-scroll" id="related-rail"></div>
+        </section>
+
+        <!-- Public Community Discussion -->
+        <section class="comments-panel glass-panel" id="comments-section" aria-label="Community Discussion">
+          <div class="comments-header-row">
+            <h2 class="section-subheading">💬 Community Discussion</h2>
+            <span class="comment-count-pill" id="comment-count-badge">0 comments</span>
+          </div>
+
+          <!-- Glassmorphic Comment Submission Form -->
+          <form class="comment-form" id="comment-form" novalidate>
+            <div class="comment-form__row">
+              <div class="form-field">
+                <label for="comment-name" class="form-label">Your Name <span class="req">*</span></label>
+                <input 
+                  type="text" 
+                  id="comment-name" 
+                  class="form-input" 
+                  required 
+                  placeholder="Enter display name"
+                  autocomplete="name"
+                >
+                <span class="form-error" id="comment-name-error" role="alert" hidden></span>
+              </div>
+              <div class="form-field">
+                <label for="comment-email" class="form-label">Email (Optional — never published)</label>
+                <input 
+                  type="text" 
+                  inputmode="email"
+                  id="comment-email" 
+                  class="form-input" 
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                >
+                <span class="form-error" id="comment-email-error" role="alert" hidden></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="comment-text" class="form-label">Comment or Review <span class="req">*</span></label>
+              <textarea 
+                id="comment-text" 
+                class="form-input comment-textarea" 
+                rows="3" 
+                required 
+                placeholder="What did you think of this title? Share your review with fellow moviegoers..."
+              ></textarea>
+              <span class="form-error" id="comment-text-error" role="alert" hidden></span>
+            </div>
+
+            <div class="comment-form__footer">
+              <label class="remember-label" for="remember-info">
+                <input type="checkbox" id="remember-info">
+                <span>Remember my name &amp; email in this browser</span>
+              </label>
+              <button type="submit" id="comment-submit-btn" class="btn btn--primary">
+                Post Comment
+              </button>
+            </div>
+
+            <div id="comment-feedback" class="comment-feedback" hidden></div>
+          </form>
+
+          <!-- Comments Dynamic List -->
+          <div class="comments-list" id="comments-list"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- 3. PERSON PROFILE VIEW (Zero-Reload Soft Navigation) -->
+    <div id="view-person" class="spa-view" hidden>
+      <div class="person-container">
+        <!-- Top Navigation Bar -->
+        <div class="person-nav-bar">
+          <button type="button" class="btn btn--glass person-back-btn" id="person-back-btn" aria-label="Go back">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <!-- Person Hero Showcase -->
+        <div class="person-hero-card glass-panel">
+          <div class="person-avatar-wrap">
+            <img id="person-photo" class="person-photo" src="" alt="Person Profile" loading="lazy">
+            <div id="person-avatar-fallback" class="person-avatar-fallback" aria-hidden="true">?</div>
+          </div>
+          <div class="person-info-col">
+            <div class="person-badge-row">
+              <span class="badge badge--primary" id="person-primary-role">HEADLINER</span>
+              <span class="badge badge--meta" id="person-movie-count">0 Titles</span>
+            </div>
+            <h1 class="person-name" id="person-name">Loading...</h1>
+            <div class="person-roles-wrap" id="person-roles"></div>
+            <div class="person-meta-grid" id="person-meta-grid" hidden>
+              <div class="person-meta-item" id="person-industry-item" hidden>
+                <span class="person-meta-label">Industry</span>
+                <span class="person-meta-val" id="person-industry"></span>
+              </div>
+              <div class="person-meta-item" id="person-country-item" hidden>
+                <span class="person-meta-label">Country</span>
+                <span class="person-meta-val" id="person-country"></span>
+              </div>
+              <div class="person-meta-item" id="person-language-item" hidden>
+                <span class="person-meta-label">Language</span>
+                <span class="person-meta-val" id="person-language"></span>
+              </div>
+            </div>
+            <p class="person-bio" id="person-bio" hidden></p>
+          </div>
+        </div>
+
+        <!-- Person Filmography Section -->
+        <section class="person-filmography-section glass-panel">
+          <div class="section-header-row">
+            <h2 class="section-subheading">🎬 Filmography on Cinehub</h2>
+            <span class="section-header-hint" id="person-filmography-subtitle">Available in catalog</span>
+          </div>
+          <div class="movies-grid" id="person-movies-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 4: PEOPLE DIRECTORY VIEW (Zero-Reload Soft Navigation)
+         ======================================================================= -->
+    <div id="view-people-directory" class="spa-view" hidden>
+      <div class="person-container">
+        <!-- Top Navigation Bar -->
+        <div class="person-nav-bar">
+          <button type="button" class="btn btn--glass person-back-btn" id="directory-back-btn" aria-label="Return to Home">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to Home</span>
+          </button>
+        </div>
+
+        <!-- Directory Header -->
+        <header class="directory-header glass-card">
+          <div class="directory-header__info">
+            <div class="directory-badge">CINEHUB PEOPLE DIRECTORY</div>
+            <h1 class="directory-title">Find Your Favorite Person</h1>
+            <p class="directory-desc">Browse actors, directors, writers, and creators across global cinema with instant filmography lookup.</p>
+          </div>
+
+          <!-- Directory Search & Filters Bar -->
+          <div class="directory-controls">
+            <input
+              type="search"
+              id="dir-search-input"
+              class="admin-input directory-search-input"
+              placeholder="Search people by name..."
+              aria-label="Search people"
+            >
+            <div class="directory-filters-row">
+              <select id="dir-role-select" class="admin-select directory-select" aria-label="Filter by role">
+                <option value="">All Roles</option>
+                <option value="actor">Actors</option>
+                <option value="actress">Actresses</option>
+                <option value="director">Directors</option>
+                <option value="writer">Writers</option>
+                <option value="producer">Producers</option>
+              </select>
+              <select id="dir-industry-select" class="admin-select directory-select" aria-label="Filter by industry">
+                <option value="">All Industries</option>
+                <option value="Hollywood">Hollywood</option>
+                <option value="Kollywood">Kollywood</option>
+                <option value="Bollywood">Bollywood</option>
+                <option value="Tollywood">Tollywood</option>
+                <option value="Korean">Korean</option>
+                <option value="Sri Lankan">Sri Lankan</option>
+                <option value="Anime / Japanese">Anime / Japanese</option>
+                <option value="European">European</option>
+              </select>
+              <select id="dir-language-select" class="admin-select directory-select" aria-label="Filter by language">
+                <option value="">All Languages</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Sinhala">Sinhala</option>
+                <option value="Korean">Korean</option>
+                <option value="Japanese">Japanese</option>
+              </select>
+              <select id="dir-sort-select" class="admin-select directory-select" aria-label="Sort people">
+                <option value="name">Sort: Name (A-Z)</option>
+                <option value="movies">Sort: Most Titles</option>
+                <option value="recent">Sort: Recently Added</option>
+              </select>
+            </div>
+          </div>
+        </header>
+
+        <!-- People Grid -->
+        <div class="directory-grid-wrap">
+          <div class="directory-count-bar">
+            <span id="directory-count">Loading people...</span>
+          </div>
+          <div class="people-directory-grid" id="people-directory-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand-col">
+        <a href="index.html" class="footer__logo" id="footer-brand-logo" aria-label="Cinehub Home">
+          <svg class="brand__logo-svg" width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="footer-brand-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFA31A" />
+                <stop offset="100%" stop-color="#F87201" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#121622" stroke="url(#footer-brand-grad)" stroke-width="2" />
+            <path d="M14 11.5L24.5 18L14 24.5V11.5Z" fill="url(#footer-brand-grad)" />
+            <circle cx="25" cy="11.5" r="2" fill="#FB9202" />
+          </svg>
+          <span class="brand__text">CINE<span class="brand__accent">HUB</span></span>
+        </a>
+        <p class="footer__tagline">Engineered for ultra-fast, data-conscious cinema streaming.</p>
+      </div>
+
+      <div class="footer__meta-col">
+        <ul class="footer__links" id="footer-links-list">
+          <li><a href="#terms" data-footer-id="terms">Terms</a></li>
+          <li><a href="#privacy" data-footer-id="privacy">Privacy</a></li>
+          <li><a href="#proxy" data-footer-id="proxy">Proxy Telemetry</a></li>
+          <li><a href="#faq" data-footer-id="faq">FAQ</a></li>
+          <li><a href="admin.html" data-footer-id="admin">Admin CMS</a></li>
+        </ul>
+        <p class="footer__copyright">&copy; 2026 Cinehub Inc. All rights reserved. Vanilla Stack Architecture.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       PERSISTENT FLOATING VIDEO PLAYER (Non-blocking across Home & Movie views)
+       ========================================================================= -->
+  <div id="cinehub-floating-player" class="floating-player is-hidden" hidden style="display: none;">
+    <!-- Header -->
+    <div class="floating-player__header">
+      <div class="floating-player__header-left">
+        <span class="stream-badge" id="floating-stream-badge">Auto (HLS)</span>
+        <h3 class="floating-player__title" id="floating-player-title">Now Playing</h3>
+      </div>
+      <div class="floating-player__header-actions">
+        <!-- Multi-Server Picker -->
+        <div class="server-picker" id="floating-server-picker">
+          <button type="button" class="server-picker-btn" id="floating-server-btn" aria-label="Select streaming server">
+            <span id="floating-server-name">Server 1</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="server-dropdown-menu" id="floating-server-dropdown" hidden></div>
+        </div>
+        <!-- Mode Toggle (Mini vs Large Floating) -->
+        <button type="button" class="floating-btn" id="floating-mode-btn" title="Toggle Mini-Player / Large Player" aria-label="Toggle Mini-Player">
+          <svg id="icon-minimize" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <rect x="11" y="11" width="8" height="6" rx="1.5" fill="currentColor"></rect>
+          </svg>
+          <svg id="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+        <!-- Close Button -->
+        <button type="button" class="floating-btn floating-btn--close" id="floating-close-btn" title="Close Video" aria-label="Close streaming video">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="floating-player__viewport" id="floating-viewport">
+      <video id="floating-video" class="floating-player__video" playsinline preload="metadata" aria-label="Stream Video"></video>
+      <div class="floating-player__brightness-overlay" id="floating-brightness-overlay" hidden></div>
+      <div class="floating-player__gesture-layer" id="floating-gesture-layer" aria-hidden="true"></div>
+      <iframe id="floating-trailer-iframe" class="floating-player__trailer" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Trailer" hidden></iframe>
+      <button type="button" id="floating-center-play-btn" class="floating-center-play" aria-label="Play or pause video">
+        <svg id="center-icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
+        <svg id="center-icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+      </button>
+      <div class="floating-player__overlay" id="floating-overlay" hidden>
+        <div class="spinner" aria-label="Loading stream"></div>
+      </div>
+      <div class="floating-player__speed-pill" id="floating-speed-pill" hidden>2x ⏩</div>
+      <div class="floating-player__osd" id="floating-osd" aria-live="polite" hidden></div>
+      <button type="button" id="floating-unlock-btn" class="floating-unlock-btn" hidden aria-label="Unlock screen controls">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Screen Locked • Tap to Unlock</span>
+      </button>
+    </div>
+
+    <!-- Custom Player Controls Bar -->
+    <div class="floating-player__controls" id="floating-controls">
+      <div class="floating-player__progress">
+        <input type="range" id="floating-seek" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek Video">
+      </div>
+      <div class="player-controls__bottom">
+        <div class="player-controls__group-left">
+          <!-- Play / Pause -->
+          <button type="button" class="ctrl-btn" id="floating-play-btn" aria-label="Play or pause video">
+            <svg id="floating-icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
+            <svg id="floating-icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+          </button>
+          <!-- Mute & Volume -->
+          <div class="volume-container">
+            <button type="button" class="ctrl-btn" id="floating-mute-btn" aria-label="Mute audio">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <input type="range" id="floating-volume" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume slider">
+          </div>
+          <!-- Time -->
+          <div class="player-time">
+            <span id="floating-time-cur">00:00</span> / <span id="floating-time-dur">00:00</span>
+          </div>
+        </div>
+        <div class="player-controls__group-right">
+          <!-- Watchlist Heart Toggle -->
+          <button type="button" class="ctrl-btn floating-watchlist-btn" id="floating-watchlist-btn" aria-label="Add or remove from Watchlist" title="Toggle Watchlist">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+          <!-- Screen Lock (Mobile / Fullscreen) -->
+          <button type="button" class="ctrl-btn floating-lock-btn" id="floating-lock-btn" aria-label="Lock Screen Controls" title="Lock Screen">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
+          <!-- Subtitles CC -->
+          <button type="button" class="ctrl-btn" id="floating-cc-btn" aria-label="Subtitles CC" title="Toggle Subtitles">CC</button>
+          <!-- Playback Speed Selector -->
+          <select id="floating-speed-select" class="ctrl-select" aria-label="Playback Speed" title="Playback Speed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <!-- Quality / Settings Selector -->
+          <select id="floating-quality-select" class="ctrl-select" aria-label="Stream Quality Bitrate">
+            <option value="-1">Quality: Auto (HLS)</option>
+          </select>
+          <!-- Fullscreen -->
+          <button type="button" class="ctrl-btn" id="floating-fs-btn" aria-label="Toggle Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       IMDb RATING EXPLORER MODAL
+       ========================================================================= -->
+  <dialog id="imdb-explorer-modal" class="imdb-explorer-modal glass-dialog" aria-labelledby="imdb-explorer-title" aria-modal="true">
+    <div class="imdb-explorer__header">
+      <div class="imdb-explorer__title-group">
+        <span class="imdb-explorer__star" aria-hidden="true">★</span>
+        <div>
+          <h2 id="imdb-explorer-title" class="imdb-explorer__title">IMDb Rating Explorer</h2>
+          <p class="imdb-explorer__subtitle">Browse movies &amp; series matching your selected IMDb rating</p>
+        </div>
+      </div>
+      <button type="button" id="imdb-explorer-close-btn" class="imdb-explorer__close" aria-label="Close IMDb explorer">✕</button>
+    </div>
+
+    <div class="imdb-explorer__controls">
+      <div class="imdb-explorer__rating-bar">
+        <div class="imdb-explorer__score-pill" id="imdb-explorer-score-pill">IMDB 8.5+</div>
+        <div class="imdb-explorer__slider-wrap">
+          <input type="range" id="imdb-rating-slider" class="imdb-rating-slider" min="1.0" max="9.5" step="0.1" value="8.5" aria-label="IMDb rating threshold">
+        </div>
+        <div class="imdb-explorer__mode-group" role="group" aria-label="Rating match mode">
+          <button type="button" class="imdb-mode-btn active" data-mode="min" id="imdb-mode-min">≥ Min</button>
+          <button type="button" class="imdb-mode-btn" data-mode="exact" id="imdb-mode-exact">= Exact</button>
+        </div>
+        <button type="button" id="imdb-filters-btn" class="filters-toggle-btn" aria-expanded="false" aria-controls="imdb-filters-panel">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filters</span>
+          <span id="imdb-filters-badge" class="filters-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="imdb-explorer__presets" id="imdb-rating-presets">
+        <button type="button" class="imdb-preset-pill" data-rating="0" data-mode="min">All Ratings</button>
+        <button type="button" class="imdb-preset-pill" data-rating="6.0" data-mode="min">6.0+</button>
+        <button type="button" class="imdb-preset-pill" data-rating="7.0" data-mode="min">7.0+</button>
+        <button type="button" class="imdb-preset-pill" data-rating="7.5" data-mode="min">7.5+</button>
+        <button type="button" class="imdb-preset-pill" data-rating="8.0" data-mode="min">8.0+</button>
+        <button type="button" class="imdb-preset-pill" data-rating="8.5" data-mode="min">8.5+</button>
+        <button type="button" class="imdb-preset-pill" data-rating="9.0" data-mode="min">9.0+</button>
+      </div>
+
+      <div id="imdb-filters-panel" class="imdb-filters-panel" hidden>
+        <div class="filters-popover__header">
+          <span class="filters-popover__title">6-Category Catalog Filters</span>
+          <button type="button" id="imdb-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
+        </div>
+        <div class="filters-popover__grid imdb-filters-grid">
+          <div class="filter-field">
+            <span class="filter-field__label">Story Genre</span>
+            <select id="imdb-filter-genre" class="filter-select" aria-label="Story Genre"><option value="all">All Genres</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Format &amp; Medium</span>
+            <select id="imdb-filter-format" class="filter-select" aria-label="Format and Medium"><option value="">All Formats</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Film Industry</span>
+            <select id="imdb-filter-industry" class="filter-select" aria-label="Film Industry"><option value="">All Industries</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Age Rating</span>
+            <select id="imdb-filter-rating" class="filter-select" aria-label="Age Rating"><option value="">All Ratings</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Production Scale</span>
+            <select id="imdb-filter-scale" class="filter-select" aria-label="Production Scale"><option value="">All Scales</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Sub-Genre / Tag</span>
+            <select id="imdb-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imdb-explorer__meta-bar">
+      <span id="imdb-explorer-count">0 matching titles</span>
+    </div>
+
+    <div class="imdb-explorer__body">
+      <div class="imdb-explorer__grid" id="imdb-explorer-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Dynamic Footer Info Modal (Supports Sinhala & English content edited in Admin CMS) -->
+  <dialog id="footer-info-modal" class="footer-info-dialog glass-dialog" aria-labelledby="footer-info-title" aria-modal="true">
+    <div class="footer-info-dialog__header">
+      <div class="footer-info-dialog__title-group">
+        <span class="footer-info-dialog__icon" aria-hidden="true">★</span>
+        <h2 id="footer-info-title" class="footer-info-dialog__title">Information</h2>
+      </div>
+      <button type="button" id="footer-info-close-btn" class="imdb-explorer__close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="footer-info-dialog__body" id="footer-info-body"></div>
+  </dialog>
+
+  <!-- =========================================================================
+       RULE 2: NON-INTRUSIVE ADBLOCK NOTIFICATION MODAL
+       ========================================================================= -->
+  <dialog id="adblock-modal" class="adblock-dialog glass-dialog" aria-labelledby="adblock-title" aria-modal="true">
+    <div class="adblock-dialog__content">
+      <div class="adblock-dialog__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 id="adblock-title" class="adblock-dialog__title">Adblocker Detected</h2>
+      <p class="adblock-dialog__desc">
+        Cinehub operates with lightweight, zero-pop-up streaming. If streaming issues occur due to adblock blocking stream segments, our first-party proxy fallback will keep your stream playing smoothly.
+      </p>
+      <div class="adblock-dialog__actions">
+        <button type="button" id="adblock-dismiss-btn" class="btn btn--primary">Continue Streaming</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       PERMITTED CDN LIBRARIES (DEFERRED) & ES6+ APPLICATION BOOTSTRAP
+       ========================================================================= -->
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.basic.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.8/dist/hls.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
+

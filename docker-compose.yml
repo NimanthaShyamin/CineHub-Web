@@ -1,0 +1,43 @@
+# Cinehub Production Stack — Single-Command Offshore Self-Hosted Deployment
+# Usage: docker compose up -d
+
+services:
+  cinehub-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cinehub-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://cinehub-mongo:27017/cinehub
+      - ADMIN_DEFAULT_PASSWORD=${ADMIN_DEFAULT_PASSWORD:-change_this_strong_admin_password}
+      - NODE_ENV=production
+    volumes:
+      # Persistent local media storage (HLS playlists and video segments)
+      - ./media:/app/media
+      # Persistent JSON storage fallback
+      - ./server/data:/app/server/data
+    depends_on:
+      - cinehub-mongo
+    networks:
+      - cinehub-net
+
+  cinehub-mongo:
+    image: mongo:7-jammy
+    container_name: cinehub-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - cinehub-net
+
+networks:
+  cinehub-net:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    driver: local

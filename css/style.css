@@ -1,0 +1,134 @@
+/* ==========================================================================
+   CINEHUB BASE STYLES & RESET
+   Rules 1, 5 & 6 Compliant
+   Note: All 5 modular stylesheets are linked directly in index.html to
+   eliminate @import network waterfall latency.
+   ========================================================================== */
+
+/* Modern CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Hide native browser scrollbars globally while preserving wheel, trackpad & touch scroll */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 3px;
+}
+
+/* Reset search inputs to prevent ugly rectangular focus outlines */
+input[type="search"],
+.search-form__input,
+.search-bar input {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  -webkit-appearance: none;
+}
+
+input[type="search"]:focus,
+input[type="search"]:focus-visible,
+.search-form__input:focus,
+.search-form__input:focus-visible,
+.search-bar input:focus,
+.search-bar input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Custom Text Selection Highlight */
+::selection {
+  background-color: var(--primary-accent);
+  color: var(--text-inverse);
+}
+
+/* Accessible Screen Reader Utility */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Enforce [hidden] attribute above author display overrides (e.g. svg { display: block; }) */
+[hidden] {
+  display: none !important;
+}
+
+/* Images & Media Defaults */
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Links & Buttons Reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Form Controls Reset */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+

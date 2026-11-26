@@ -1,0 +1,14 @@
+# Local Environment & Secrets
+.env
+*.env
+*.env.local
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Sensitive Auth & User Uploads
+data/admin-auth.json
+uploads/*
+!uploads/.gitkeep

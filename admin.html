@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Cinehub CMS — Admin Panel</title>
+  <meta name="theme-color" content="#0a0d14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+
+  <!-- Modular CSS Architecture (Zero Frameworks) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/movie-page.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <!-- Favicon (Pure SVG) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+</head>
+
+<body class="admin-page">
+
+  <!-- =========================================================================
+       D1: ADMIN LOGIN OVERLAY
+       ========================================================================= -->
+  <div id="admin-login-overlay" class="admin-login-overlay">
+    <div class="admin-login-card glass-panel">
+      <div class="admin-login-logo" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="login-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFA31A" />
+              <stop offset="100%" stop-color="#F87201" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#121622" stroke="url(#login-grad)" stroke-width="2" />
+          <path d="M14 11.5L24.5 18L14 24.5V11.5Z" fill="url(#login-grad)" />
+          <circle cx="25" cy="11.5" r="2" fill="#FB9202" />
+        </svg>
+      </div>
+      <h1 class="admin-login-title">CMS Admin Access</h1>
+      <p class="admin-login-desc">Sign in with your administrator password to access the Cinehub dashboard</p>
+      <div class="form-group">
+        <div class="login-password-wrap">
+          <input type="password" id="login-password-input" class="form-input admin-input" placeholder="Admin Password"
+            autocomplete="current-password" aria-label="Admin Password">
+          <button type="button" id="login-password-toggle" class="login-pw-toggle" aria-label="Show password"
+            title="Show/hide password">👁️</button>
+        </div>
+      </div>
+      <div class="login-options-row">
+        <label class="login-trust-label" for="login-trust-checkbox">
+          <input type="checkbox" id="login-trust-checkbox" checked>
+          <span>Trust this device (90 days)</span>
+        </label>
+        <button type="button" id="login-forgot-btn" class="login-forgot-btn">Forgot Password?</button>
+      </div>
+      <button type="button" id="login-submit-btn" class="btn btn--primary admin-login-btn">🔓 Sign In</button>
+      <p id="login-error-msg" class="login-error" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ADMIN HEADER BAR & API KEY GATE
+       ========================================================================= -->
+  <header class="header glass-header admin-header">
+    <div class="header__container admin-header__container">
+      <div class="admin-header__left">
+        <a href="index.html" class="header__brand" aria-label="Return to Cinehub Home">
+          <svg class="brand__logo-svg" width="32" height="32" viewBox="0 0 36 36" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="admin-brand-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFA31A" />
+                <stop offset="100%" stop-color="#F87201" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#121622" stroke="url(#admin-brand-grad)"
+              stroke-width="2" />
+            <path d="M14 11.5L24.5 18L14 24.5V11.5Z" fill="url(#admin-brand-grad)" />
+            <circle cx="25" cy="11.5" r="2" fill="#FB9202" />
+          </svg>
+          <span class="brand__text">CINE<span class="brand__accent">HUB</span> <span
+              class="admin-badge-tag">CMS</span></span>
+        </a>
+
+        <a href="index.html" class="admin-back-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>View Site</span>
+        </a>
+        <button type="button" id="admin-security-btn" class="admin-security-btn"
+          title="Manage password, trusted devices & backup codes" hidden>
+          🛡️ Security
+        </button>
+        <button type="button" id="admin-lock-btn" class="admin-lock-btn" title="Lock dashboard and return to login"
+          hidden>
+          🔒 Lock
+        </button>
+      </div>
+
+      <!-- API Connection Status Pill (Key managed via login overlay session) -->
+      <div class="admin-key-gate" role="region" aria-label="Admin Connection Status">
+        <span class="admin-status-pill" id="storage-status-pill" title="Backend Persistence Engine">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="storage-status-text">Checking API...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       ADMIN MAIN WORKSPACE
+       ========================================================================= -->
+  <main class="admin-main">
+    <!-- Offline / Static Server Warning Banner (shown only if Express API unreachable) -->
+    <div id="api-offline-banner" class="admin-alert admin-alert--warning glass-panel" role="alert" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div>
+        <strong>Express API unreachable.</strong> Make sure the backend server is running via
+        <code>cd server &amp;&amp; npm start</code> and open <code>http://localhost:5000/admin.html</code>.
+      </div>
+    </div>
+
+    <!-- Milestone E1: Platform Telemetry Analytics Strip -->
+    <section class="admin-analytics-strip" aria-label="Platform Telemetry Summary">
+      <div class="analytics-card glass-panel">
+        <div class="analytics-card__icon" aria-hidden="true">🎬</div>
+        <div class="analytics-card__data">
+          <span class="analytics-card__value" id="stat-total-titles">--</span>
+          <span class="analytics-card__label">Total Titles</span>
+        </div>
+      </div>
+
+      <div class="analytics-card glass-panel">
+        <div class="analytics-card__icon" aria-hidden="true">📊</div>
+        <div class="analytics-card__data">
+          <span class="analytics-card__value" id="stat-content-split">-- / --</span>
+          <span class="analytics-card__label">Movies / Series</span>
+        </div>
+      </div>
+
+      <div class="analytics-card glass-panel">
+        <div class="analytics-card__icon" aria-hidden="true">👁️</div>
+        <div class="analytics-card__data">
+          <span class="analytics-card__value" id="stat-total-views">--</span>
+          <span class="analytics-card__label">Total Plays</span>
+        </div>
+      </div>
+
+      <div class="analytics-card glass-panel">
+        <div class="analytics-card__icon" aria-hidden="true">🔥</div>
+        <div class="analytics-card__data">
+          <span class="analytics-card__value analytics-card__value--highlight" id="stat-top-title">--</span>
+          <span class="analytics-card__label">Top Watched Title</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Navigation Tabs Bar (Home Page, Movie Catalog, People Manager) -->
+    <div class="admin-tabs-bar" role="tablist" aria-label="CMS Navigation Tabs">
+      <button type="button" class="admin-tab-btn" id="tab-homepage-btn" role="tab" aria-selected="false"
+        aria-controls="section-homepage">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+        <span>Home Page</span>
+      </button>
+      <button type="button" class="admin-tab-btn is-active" id="tab-movies-btn" role="tab" aria-selected="true"
+        aria-controls="section-movies">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="2" y1="7" x2="7" y2="7"></line>
+          <line x1="2" y1="17" x2="7" y2="17"></line>
+          <line x1="17" y1="17" x2="22" y2="17"></line>
+          <line x1="17" y1="7" x2="22" y2="7"></line>
+        </svg>
+        <span>Movie Catalog</span>
+      </button>
+      <button type="button" class="admin-tab-btn" id="tab-people-btn" role="tab" aria-selected="false"
+        aria-controls="section-people">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>People Manager</span>
+        <span class="admin-tab-badge" id="people-tab-count">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 0: Home Page 1:1 Visual Skeleton Builder -->
+    <div id="section-homepage" hidden>
+      <section class="admin-panel glass-panel admin-homepage-section" aria-label="Home Page Visual Skeleton Builder">
+        <div class="admin-catalog-header">
+          <div class="admin-catalog-header__left">
+            <h2 class="admin-panel__title">1:1 Home Page Visual Builder <span class="catalog-count-badge" id="hp-rows-count-badge">4 Rows</span></h2>
+            <p class="admin-panel__subtitle">Live wireframe replica of your public Home Page. Drag pills or rows directly in place and click Save to publish live.</p>
+          </div>
+          <div class="admin-catalog-toolbar">
+            <button type="button" id="hp-reset-btn" class="btn btn--glass admin-btn-sm" title="Restore default Home Page layout">
+              ↺ Reset Defaults
+            </button>
+            <button type="button" id="hp-save-btn" class="btn btn--primary admin-btn-sm">
+              Save Home Page Layout
+            </button>
+          </div>
+        </div>
+
+        <!-- 1:1 Public Home Layout Replica -->
+        <div class="hp-canvas-frame">
+          <!-- 0. Top Navigation Bar Skeleton (1:1 Horizontal Bar + Language Card Controls) -->
+          <div class="hp-navbar-skeleton" id="hp-navbar-skeleton">
+            <div class="hp-hero-skeleton__topbar">
+              <span class="hp-skel-zone-tag">0. Top Navigation Bar</span>
+              <span class="hp-zone-hint">Drag horizontally along line to slide/swap • Toggle 🌐 Hover Cards &amp; Languages</span>
+            </div>
+            <div class="hp-navbar-strip" id="hp-navbar-list" aria-label="Editable Top Navbar Elements"></div>
+            <div class="hp-nav-languages-bar" id="hp-nav-languages-bar" aria-label="Manage Hover Card Languages">
+              <span class="hp-hero-hidden-label">Hover Languages:</span>
+              <div class="hp-nav-languages-list" id="hp-nav-languages-list"></div>
+              <button type="button" id="hp-add-lang-btn" class="hp-add-pill-btn">+ Add Language</button>
+            </div>
+            <div class="hp-hero-hidden-strip" id="hp-navbar-hidden-strip" hidden></div>
+          </div>
+
+          <!-- 1. Hero Spotlight Skeleton (Top) -->
+          <div class="hp-hero-skeleton" id="hp-hero-skeleton">
+            <div class="hp-hero-skeleton__topbar">
+              <span class="hp-skel-zone-tag">1. Hero Spotlight Banner</span>
+              <div class="hp-hero-skeleton__controls">
+                <button type="button" id="hp-hero-toggle-btn" class="hp-toggle-pill is-on" aria-pressed="true" title="Show or hide Hero Spotlight on Home Page">
+                  👁 Hero Visible
+                </button>
+                <button type="button" id="hp-hero-manage-btn" class="btn btn--glass admin-btn-sm" title="Jump to Movie Catalog to edit Spotlight titles">
+                  ★ Manage Spotlights
+                </button>
+              </div>
+            </div>
+
+            <div class="hp-hero-skeleton__body" id="hp-hero-elements-body"></div>
+            <div class="hp-hero-hidden-strip" id="hp-hero-hidden-strip" hidden></div>
+          </div>
+
+          <!-- 2. Home Genre Pills Bar Skeleton (Directly Below Hero) -->
+          <div class="hp-genre-rail-skeleton" id="hp-genre-rail-skeleton">
+            <div class="hp-genre-rail-skeleton__meta">
+              <div class="hp-skel-filters-btn">
+                <span aria-hidden="true">⚙</span>
+                <span>Filters</span>
+              </div>
+              <div class="hp-pills-editor" id="hp-genre-pills-list" aria-label="Editable Home Genre Pills"></div>
+              <button type="button" id="hp-genre-toggle-btn" class="hp-toggle-pill is-on" aria-pressed="true" title="Show or hide Genre Rail on Home Page" style="margin-left:auto;">
+                👁 Visible
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Draggable Home Rows Stack (Directly Below Genre Pills) -->
+          <div class="hp-rows-region">
+            <div class="hp-rows-stack" id="hp-rows-stack" aria-label="Home Page Rows Skeleton Stack"></div>
+            <div class="hp-add-row-slot">
+              <button type="button" id="hp-add-row-btn" class="hp-add-row-btn">+ Add a Row</button>
+            </div>
+          </div>
+
+          <!-- 4. Bottom Bar (Footer) Skeleton (1:1 Split Brand + Inline Links) -->
+          <div class="hp-footer-skeleton" id="hp-footer-skeleton">
+            <div class="hp-hero-skeleton__topbar">
+              <span class="hp-skel-zone-tag">4. Bottom Bar (Footer)</span>
+              <div class="hp-hero-skeleton__controls">
+                <button type="button" id="hp-footer-toggle-btn" class="hp-toggle-pill is-on" aria-pressed="true" title="Show or hide Footer">
+                  👁 Footer Visible
+                </button>
+                <button type="button" id="hp-footer-add-btn" class="hp-add-pill-btn">
+                  + Add Footer Item
+                </button>
+              </div>
+            </div>
+            <div class="hp-footer-replica">
+              <div class="hp-footer-replica__brand">
+                <div class="hp-footer-replica__logo">▶ <span>CINE<strong>HUB</strong></span></div>
+                <p class="hp-footer-replica__tagline">Engineered for ultra-fast, data-conscious cinema streaming.</p>
+              </div>
+              <div class="hp-footer-replica__meta">
+                <div class="hp-footer-strip" id="hp-footer-links-list" aria-label="Editable Footer Links"></div>
+                <p class="hp-footer-replica__copy">&copy; 2026 Cinehub Inc. All rights reserved. Vanilla Stack Architecture.</p>
+              </div>
+            </div>
+            <div class="hp-hero-hidden-strip" id="hp-footer-hidden-strip" hidden></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 1: Movie Catalog Section -->
+    <div id="section-movies">
+      <section class="admin-panel glass-panel admin-catalog-section" aria-label="Live Catalog Management">
+        <div class="admin-catalog-header">
+          <div class="admin-catalog-header__left">
+            <h2 class="admin-panel__title">Live Catalog <span class="catalog-count-badge"
+                id="catalog-count-badge">0</span></h2>
+            <p class="admin-panel__subtitle">Manage catalog titles. Click any movie to edit via 1:1 Visual WYSIWYG
+              Skeleton Editor.</p>
+          </div>
+
+          <div class="admin-catalog-toolbar">
+            <button type="button" id="import-movie-btn" class="btn btn--primary admin-btn-import"
+              title="Open 1:1 Visual Skeleton Movie Editor">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Import to Movie Catalog</span>
+            </button>
+            <input type="search" id="table-filter-input" class="admin-input admin-filter-input"
+              placeholder="Filter catalog..." aria-label="Filter movies in catalog table">
+            <div class="admin-filter-wrap" id="admin-filters-wrap">
+              <button type="button" id="admin-filters-btn" class="btn btn--glass admin-btn-sm filters-toggle-btn"
+                aria-haspopup="true" aria-expanded="false" aria-controls="admin-filters-popover">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Filters</span>
+                <span id="admin-filters-badge" class="filters-badge" hidden>0</span>
+              </button>
+
+              <div id="admin-filters-popover" class="filters-popover glass-panel" role="dialog"
+                aria-label="Admin Catalog Filters" hidden>
+                <div class="filters-popover__header">
+                  <span class="filters-popover__title">6-Category Catalog Filters</span>
+                  <button type="button" id="admin-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
+                </div>
+                <div class="filters-popover__grid">
+                  <div class="filter-field">
+                    <span class="filter-field__label">Story Genre</span>
+                    <select id="admin-filter-genre" class="filter-select" aria-label="Story Genre"><option value="all">All Genres</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Format &amp; Medium</span>
+                    <select id="admin-filter-format" class="filter-select" aria-label="Format and Medium"><option value="">All Formats</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Film Industry</span>
+                    <select id="admin-filter-industry" class="filter-select" aria-label="Film Industry"><option value="">All Industries</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Age Rating</span>
+                    <select id="admin-filter-rating" class="filter-select" aria-label="Age Rating"><option value="">All Ratings</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Production Scale</span>
+                    <select id="admin-filter-scale" class="filter-select" aria-label="Production Scale"><option value="">All Scales</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Sub-Genre / Tag</span>
+                    <select id="admin-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Release Year</span>
+                    <select id="admin-filter-year" class="filter-select" aria-label="Release Year"><option value="">All Years</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="restore-curated-btn" class="btn btn--glass admin-btn-sm"
+              title="Restore 10 verified real cinema blockbusters">
+              Reset to Blockbusters
+            </button>
+            <button type="button" id="clear-all-btn" class="btn admin-btn-danger admin-btn-sm"
+              title="Delete every movie from database">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="catalog-table">
+            <thead>
+              <tr>
+                <th>Movie</th>
+                <th>Type &amp; Plays</th>
+                <th>Quality</th>
+                <th>Rating</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-table-body">
+              <!-- Populated dynamically by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: People Manager Section -->
+    <div id="section-people" hidden>
+      <section class="admin-panel glass-panel admin-people-section" aria-label="People Database Management">
+        <div class="admin-catalog-header">
+          <div class="admin-catalog-header__left">
+            <h2 class="admin-panel__title">People Manager <span class="catalog-count-badge"
+                id="people-count-badge">0</span></h2>
+            <p class="admin-panel__subtitle">Manage cast and crew profiles, update photo URLs, industry tags, and
+              optimize photos to modern WebP.</p>
+          </div>
+
+          <div class="admin-people-toolbar">
+            <input type="search" id="people-search-input" class="admin-input admin-filter-input"
+              placeholder="Search people..." aria-label="Search people database">
+            <select id="people-role-select" class="admin-select" aria-label="Filter by role">
+              <option value="">All Roles</option>
+              <option value="actor">Actors</option>
+              <option value="actress">Actresses</option>
+              <option value="director">Directors</option>
+              <option value="writer">Writers</option>
+              <option value="producer">Producers</option>
+            </select>
+            <select id="people-industry-select" class="admin-select" aria-label="Filter by industry">
+              <option value="">All Industries</option>
+              <option value="Hollywood">Hollywood</option>
+              <option value="Kollywood">Kollywood</option>
+              <option value="Bollywood">Bollywood</option>
+              <option value="Tollywood">Tollywood</option>
+              <option value="Korean">Korean</option>
+              <option value="Sri Lankan">Sri Lankan</option>
+              <option value="Anime / Japanese">Anime / Japanese</option>
+              <option value="European">European</option>
+              <option value="Asian Cinema">Asian Cinema</option>
+            </select>
+            <select id="people-photo-select" class="admin-select" aria-label="Filter by photo status">
+              <option value="">All Photos</option>
+              <option value="missing">Missing Photo Only</option>
+              <option value="has_photo">With Photo Only</option>
+            </select>
+            <select id="people-sort-select" class="admin-select" aria-label="Sort people">
+              <option value="name">Sort: Name (A-Z)</option>
+              <option value="movies">Sort: Most Titles</option>
+              <option value="recent">Sort: Recently Updated</option>
+            </select>
+            <button type="button" id="people-sync-btn" class="btn btn--glass admin-btn-sm"
+              title="Re-sync people from catalog titles">
+              ↻ Re-Sync Database
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="people-table">
+            <thead>
+              <tr>
+                <th>Person</th>
+                <th>Industry</th>
+                <th>Country &amp; Language</th>
+                <th>Cinehub Titles</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="people-table-body">
+              <!-- Populated dynamically by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       PHASE 8: VISUAL WYSIWYG SKELETON MOVIE EDITOR OVERLAY (1:1 MOVIE PAGE REPLICA)
+       ========================================================================= -->
+  <div id="skeleton-editor-overlay" class="skeleton-editor-overlay" hidden aria-label="Visual WYSIWYG Movie Editor">
+    <!-- Sticky Glass Topbar Controls -->
+    <header class="editor-topbar glass-panel">
+      <div class="editor-topbar__left">
+        <span class="editor-topbar__badge" id="editor-mode-badge">✨ NEW TITLE IMPORT</span>
+
+        <!-- Live Auto-Fetch Bar -->
+        <div class="editor-lookup">
+          <input type="text" id="editor-lookup-input" class="admin-input editor-lookup__input"
+            placeholder="IMDb ID (tt15239678) or Movie/Series Title..." autocomplete="off">
+          <button type="button" id="editor-auto-fetch-btn" class="btn btn--primary editor-btn-fetch"
+            title="Fetch live cinema metadata from OMDb/IMDb">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Auto-Fetch</span>
+          </button>
+        </div>
+
+        <!-- Quick Lookup Chips -->
+        <div class="editor-lookup-chips" aria-label="Quick metadata lookup suggestions">
+          <button type="button" class="editor-chip" data-query="tt15239678">Dune 2</button>
+          <button type="button" class="editor-chip" data-query="Oppenheimer">Oppenheimer</button>
+          <button type="button" class="editor-chip" data-query="Blade Runner 2049">Blade Runner 2049</button>
+          <button type="button" class="editor-chip" data-query="Stranger Things">Stranger Things</button>
+        </div>
+      </div>
+
+      <div class="editor-topbar__center">
+        <!-- Content Type Selector -->
+        <div class="editor-control-group">
+          <label for="editor-content-type" class="editor-label">Type</label>
+          <select id="editor-content-type" class="admin-select editor-select">
+            <option value="" disabled selected>Select Type...</option>
+            <option value="movie">Movie</option>
+            <option value="series">TV Series</option>
+          </select>
+        </div>
+
+        <!-- Hero Spotlight Toggle Switch -->
+        <label class="editor-toggle-switch" title="Feature this title on the main hero spotlight banner">
+          <input type="checkbox" id="editor-is-featured" class="toggle-switch-input">
+          <span class="toggle-switch-track"><span class="toggle-switch-thumb"></span></span>
+          <span class="toggle-switch-label">Hero Spotlight</span>
+        </label>
+      </div>
+
+      <div class="editor-topbar__right">
+        <button type="button" id="editor-close-btn" class="btn btn--glass editor-topbar-btn"
+          title="Discard unsaved changes and close">
+          ✕ Cancel
+        </button>
+        <button type="button" id="editor-save-btn" class="btn btn--primary editor-topbar-btn"
+          title="Save title to catalog">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span id="editor-save-btn-text">Publish to Catalog</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1:1 Live Interactive Movie Page Canvas -->
+    <main class="editor-canvas" id="editor-canvas">
+      <!-- 1. CINEMATIC HERO SPOTLIGHT -->
+      <section class="movie-hero" id="editor-hero-section">
+        <!-- Clickable Hero Backdrop Zone -->
+        <div class="movie-hero__backdrop-wrapper editor-interactive-zone" id="editor-backdrop-zone"
+          title="Click anywhere on backdrop to change Hero Backdrop Image URL">
+          <img id="editor-backdrop-img" class="movie-hero__backdrop" src="" alt="Backdrop preview" hidden>
+          <div class="editor-backdrop-hint" id="editor-backdrop-hint">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Click to Set Hero Backdrop Image URL (16:9)</span>
+          </div>
+          <div class="movie-hero__gradient-overlay"></div>
+        </div>
+
+        <div class="movie-hero__container">
+          <!-- Top Bar: Breadcrumb -->
+          <div class="movie-hero__top-bar">
+            <!-- Breadcrumb Preview -->
+            <nav class="movie-breadcrumb" aria-label="Breadcrumb Preview">
+              <span>Home</span>
+              <span class="bc-sep">/</span>
+              <span id="editor-bc-category">Movies</span>
+              <span class="bc-sep">/</span>
+              <span id="editor-bc-title" class="bc-current">Untitled Release</span>
+            </nav>
+          </div>
+
+          <!-- Hero Details + Poster Showcase -->
+          <div class="movie-hero__showcase">
+            <div class="movie-hero__details-col">
+              <!-- Clickable / Editable Badges Row with Dropdowns -->
+              <div class="movie-hero__badge-row">
+                <!-- Spotlight Active Badge (Shown when isFeatured is true) -->
+                <span class="badge badge--primary" id="editor-badge-featured" hidden>★ FEATURED SPOTLIGHT</span>
+
+                <!-- Content Type Dropdown Badge -->
+                <div class="skeleton-dropdown-wrap">
+                  <button type="button" class="badge badge--meta skeleton-dropdown-badge" id="editor-badge-content-type"
+                    title="Click to choose Content Type">
+                    Select Type ▾
+                  </button>
+                  <div class="editor-badge-dropdown" id="dropdown-content-type" hidden>
+                    <button type="button" class="editor-badge-option" data-val="movie">🎬 Movie</button>
+                    <button type="button" class="editor-badge-option" data-val="series">📺 TV Series</button>
+                  </div>
+                </div>
+
+                <!-- Quality Dropdown Badge -->
+                <div class="skeleton-dropdown-wrap">
+                  <button type="button" class="badge badge--quality skeleton-dropdown-badge" id="editor-badge-quality"
+                    title="Click to choose Quality">
+                    Select Quality ▾
+                  </button>
+                  <div class="editor-badge-dropdown" id="dropdown-quality" hidden>
+                    <button type="button" class="editor-badge-option" data-val="4K">4K ULTRA HD</button>
+                    <button type="button" class="editor-badge-option" data-val="1080p">1080p FULL HD</button>
+                    <button type="button" class="editor-badge-option" data-val="720p">720p HD</button>
+                    <button type="button" class="editor-badge-option" data-val="HD">Standard HD</button>
+                    <button type="button" class="editor-badge-option" data-val="SD">SD</button>
+                  </div>
+                </div>
+
+                <!-- Rating Badge (Click to edit) -->
+                <span class="badge badge--rating skeleton-editable" id="editor-badge-rating" data-field="rating"
+                  data-placeholder="★ 8.5" title="Click to edit IMDb Rating">
+                  <span class="editable-val skeleton-ghost-text">★ Rating</span>
+                </span>
+
+                <!-- Year Badge (Click to edit) -->
+                <span class="badge badge--meta skeleton-editable" id="editor-badge-year" data-field="year"
+                  data-placeholder="Year" title="Click to edit Release Year">
+                  <span class="editable-val skeleton-ghost-text">Year</span>
+                </span>
+
+                <!-- Duration Badge (Click to edit) -->
+                <span class="badge badge--meta skeleton-editable" id="editor-badge-duration" data-field="duration"
+                  data-placeholder="Duration" title="Click to edit Duration">
+                  <span class="editable-val skeleton-ghost-text">Duration</span>
+                </span>
+
+                <!-- IMDb ID Badge (Click to edit) -->
+                <span class="badge badge--meta skeleton-editable" id="editor-badge-imdb" data-field="imdbId"
+                  data-placeholder="IMDb ID" title="Click to edit IMDb ID">
+                  <span class="editable-val skeleton-ghost-text">IMDb ID</span>
+                </span>
+              </div>
+
+              <!-- Editable Title -->
+              <h1 class="movie-hero__title skeleton-editable" id="editor-title" data-field="title"
+                data-placeholder="Enter Movie Title Here..." title="Click to edit Title">
+                <span class="editable-val skeleton-ghost-text">Enter Movie Title Here...</span>
+              </h1>
+
+              <!-- Editable Genres Tag List -->
+              <div class="movie-hero__genres" id="editor-genres-list">
+                <!-- Genre tags rendered dynamically with remove & add buttons -->
+              </div>
+
+              <!-- Editable Plot Teaser -->
+              <p class="movie-hero__synopsis-teaser skeleton-editable" id="editor-synopsis-teaser" data-field="synopsis"
+                data-placeholder="Click to edit storyline teaser preview..." title="Click to edit synopsis teaser">
+                <span class="editable-val skeleton-ghost-text">Click to edit storyline teaser preview...</span>
+              </p>
+
+              <!-- Action Buttons -->
+              <div class="movie-hero__actions">
+                <!-- Stream Config Trigger (Watch Now) -->
+                <button type="button" class="btn btn--primary btn--play editor-action-btn" id="editor-config-stream-btn"
+                  title="Configure HLS Video Stream URL, Multi-Servers & Subtitles">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
+                  </svg>
+                  <span id="editor-stream-status-text">⚙️ Configure Video Stream (HLS)</span>
+                </button>
+
+                <!-- Trailer URL Button -->
+                <button type="button" class="btn btn--trailer editor-action-btn" id="editor-config-trailer-btn"
+                  title="Set YouTube or embed trailer URL">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"></rect>
+                    <path d="M10 8.8L15.8 12L10 15.2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"></path>
+                  </svg>
+                  <span id="editor-trailer-status-text">🎬 Set Trailer URL</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right-Side Poster Showcase -->
+            <aside class="movie-hero__poster-aside" aria-label="Movie Poster Showcase">
+              <div class="movie-hero__poster-frame editor-poster-zone" id="editor-poster-zone"
+                title="Click to set Poster Image URL">
+                <img id="editor-poster-img" class="movie-hero__poster-img" src="" alt="Movie Poster Preview" hidden>
+                <div class="editor-poster-placeholder" id="editor-poster-placeholder">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span class="editor-poster-label">Click to Set Poster URL</span>
+                  <span class="editor-poster-ratio">2:3 Aspect Ratio</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MAIN CONTENT BENTO GRID -->
+      <div class="movie-content-container">
+        <div class="movie-bento-grid">
+          <!-- Bento Card 1: Storyline & Synopsis -->
+          <section class="bento-card bento-card--synopsis glass-panel" aria-label="Storyline and Synopsis">
+            <div class="bento-header">
+              <div class="bento-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div class="bento-header__text">
+                <span class="bento-badge">STORYLINE</span>
+                <h2 class="bento-title">Overview &amp; Synopsis</h2>
+              </div>
+            </div>
+            <div class="storyline-text skeleton-editable" id="editor-synopsis-full" data-field="synopsis"
+              data-multiline="true" data-placeholder="Click to enter the full storyline synopsis here..."
+              title="Click to edit full synopsis">
+              <span class="editable-val skeleton-ghost-text">Click to enter the full storyline synopsis here...</span>
+            </div>
+          </section>
+
+          <!-- Bento Card 2: Production Details & Specs -->
+          <section class="bento-card bento-card--specs glass-panel" aria-label="Production and Audio Details">
+            <div class="bento-header">
+              <div class="bento-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div class="bento-header__text">
+                <span class="bento-badge">PRODUCTION</span>
+                <h2 class="bento-title">Specs &amp; Audio</h2>
+              </div>
+            </div>
+            <div class="movie-specs-table">
+              <div class="spec-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                  </svg>
+                  <span class="spec-label">Director</span>
+                </div>
+                <span class="spec-val skeleton-editable" id="editor-director" data-field="director"
+                  data-placeholder="N/A" title="Click to edit director">
+                  <span class="editable-val skeleton-ghost-text">Click to set</span>
+                </span>
+              </div>
+              <div class="spec-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                  </svg>
+                  <span class="spec-label">Country</span>
+                </div>
+                <span class="spec-val skeleton-editable" id="editor-country" data-field="country"
+                  data-placeholder="United States" title="Click to edit country">
+                  <span class="editable-val skeleton-ghost-text">Click to set</span>
+                </span>
+              </div>
+              <div class="spec-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span class="spec-label">Language</span>
+                </div>
+                <span class="spec-val skeleton-editable" id="editor-language" data-field="language"
+                  data-placeholder="English" title="Click to edit language">
+                  <span class="editable-val skeleton-ghost-text">Click to set</span>
+                </span>
+              </div>
+              <div class="spec-item">
+                <div class="spec-item__header">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+                  </svg>
+                  <span class="spec-label">Subtitle Credit</span>
+                </div>
+                <span class="spec-val skeleton-editable" id="editor-subtitle-author" data-field="subtitleAuthor"
+                  data-placeholder="e.g. Subtitles by Cinehub" title="Click to edit subtitle credit">
+                  <span class="editable-val skeleton-ghost-text">Click to set</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bento Card 3: Cast & Starring -->
+          <section class="bento-card bento-card--cast glass-panel" aria-label="Cast and Starring">
+            <div class="bento-header">
+              <div class="bento-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="bento-header__text">
+                <span class="bento-badge">HEADLINERS</span>
+                <h2 class="bento-title">Cast &amp; Starring</h2>
+              </div>
+            </div>
+            <div class="cast-text" id="editor-cast-container">
+              <!-- Rendered cast chips dynamically -->
+            </div>
+          </section>
+        </div>
+
+        <!-- 6-Category Taxonomy & Micro-Tags Panel -->
+        <section class="episode-panel glass-panel" id="editor-taxonomy-panel" aria-label="6-Category Taxonomy">
+          <div class="section-header-row">
+            <h2 class="section-subheading">🏷️ 6-Category Taxonomy &amp; Classification</h2>
+            <button type="button" id="editor-auto-taxonomy-btn" class="btn btn--glass btn--sm"
+              title="Auto-infer Format, Industry, Age Rating, Production Scale &amp; Micro-Tags">✨ Auto-Infer Categories</button>
+          </div>
+          <div class="taxonomy-editor-grid">
+            <div class="taxonomy-field taxonomy-field--wide">
+              <span class="form-label">Official Story Genres (21 Core)</span>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px;">
+                <select id="editor-taxonomy-genre-add" class="admin-select" aria-label="Add Official Story Genre" style="min-width:210px;">
+                  <option value="">+ Add Official Genre...</option>
+                </select>
+                <div id="editor-taxonomy-genres-chips" class="movie-hero__genres"></div>
+              </div>
+            </div>
+            <div class="taxonomy-field">
+              <label for="editor-film-industry" class="form-label">Film Industry &amp; Origin</label>
+              <select id="editor-film-industry" class="admin-select"></select>
+            </div>
+            <div class="taxonomy-field">
+              <label for="editor-audience-rating" class="form-label">Audience Age Rating</label>
+              <select id="editor-audience-rating" class="admin-select"></select>
+            </div>
+            <div class="taxonomy-field taxonomy-field--wide">
+              <span class="form-label">Format &amp; Medium</span>
+              <div id="editor-format-chips" class="taxonomy-chips-wrap"></div>
+            </div>
+            <div class="taxonomy-field taxonomy-field--wide">
+              <span class="form-label">Production Scale &amp; Distribution</span>
+              <div id="editor-scale-chips" class="taxonomy-chips-wrap"></div>
+            </div>
+            <div class="taxonomy-field taxonomy-field--wide">
+              <span class="form-label">Sub-Genres &amp; Micro-Tags</span>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px;">
+                <select id="editor-taxonomy-subgenre-add" class="admin-select" aria-label="Add Sub-Genre or Micro-Tag" style="min-width:210px;">
+                  <option value="">+ Add Sub-Genre / Tag...</option>
+                </select>
+                <div id="editor-subgenres-list" class="movie-hero__genres"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TV Series Season & Episode Panel (Toggled when Content Type is 'series') -->
+        <section class="episode-panel glass-panel" id="editor-episodes-panel" aria-label="Episodes and Seasons" hidden>
+          <div class="section-header-row">
+            <h2 class="section-subheading">📺 TV Series Episodes</h2>
+            <button type="button" id="editor-add-episode-btn" class="btn btn--secondary btn--sm">+ Add Episode</button>
+          </div>
+          <div id="editor-episodes-list" class="editor-repeating-list"></div>
+        </section>
+
+        <!-- Direct Download Links Panel -->
+        <section class="downloads-panel glass-panel" id="editor-downloads-panel" aria-label="Download Options">
+          <div class="section-header-row">
+            <div class="downloads-header-title">
+              <h2 class="section-subheading">💾 High-Speed Direct Downloads</h2>
+              <span class="badge badge--quality">Direct HTTP Links</span>
+            </div>
+            <button type="button" id="editor-add-download-btn" class="btn btn--secondary btn--sm">+ Add Download
+              Link</button>
+          </div>
+          <div id="editor-downloads-list" class="editor-repeating-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Stream Configuration Modal (HLS Stream, Servers, Subtitles) -->
+  <dialog id="editor-stream-modal" class="editor-modal" aria-labelledby="stream-modal-title"
+    aria-modal="true">
+    <div class="editor-modal__content">
+      <div class="editor-modal__header">
+        <div>
+          <h2 id="stream-modal-title" class="editor-modal__title">Configure Video Stream &amp; Sources</h2>
+          <p class="editor-modal__desc">Manage primary HLS stream, alternative mirror servers, and WebVTT closed
+            captions.</p>
+        </div>
+        <button type="button" id="stream-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="editor-modal__body">
+        <!-- Primary Stream -->
+        <div class="form-field">
+          <label for="editor-stream-preset" class="form-label">Primary HLS Stream Preset</label>
+          <select id="editor-stream-preset" class="admin-select">
+            <option value="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8">Mux Big Buck Bunny (1080p HLS)</option>
+            <option value="https://bitdash-a.akamaihd.net/content/sintel/hls/video/sintel.m3u8">Akamai Sintel
+              (Open-source Cinema 4K)</option>
+            <option
+              value="https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8">
+              Tears of Steel (Sci-Fi HLS)</option>
+            <option value="custom">Custom Stream URL...</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8 or MP4) <span
+              class="req">*</span></label>
+          <input type="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8" required>
+        </div>
+
+        <!-- Alternative Multi-Servers Repeater -->
+        <div class="editor-modal__section">
+          <div class="section-header-row">
+            <label class="form-label">Alternative Streaming Servers / Mirrors</label>
+            <button type="button" id="editor-add-server-btn" class="btn btn--glass btn--sm">+ Add Server</button>
+          </div>
+          <div id="editor-servers-list" class="editor-repeating-list"></div>
+        </div>
+
+        <!-- Subtitles Repeater -->
+        <div class="editor-modal__section">
+          <div class="section-header-row">
+            <label class="form-label">WebVTT Subtitle Tracks (.vtt)</label>
+            <button type="button" id="editor-add-sub-btn" class="btn btn--glass btn--sm">+ Add Subtitle Track</button>
+          </div>
+          <div id="editor-subtitles-list" class="editor-repeating-list"></div>
+        </div>
+      </div>
+
+      <div class="editor-modal__actions">
+        <button type="button" id="stream-modal-save" class="btn btn--primary">Done &amp; Apply</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Image / Trailer URL Prompt Modal -->
+  <dialog id="editor-url-modal" class="editor-modal" aria-labelledby="url-modal-title" aria-modal="true">
+    <div class="editor-modal__content editor-modal__content--sm">
+      <div class="editor-modal__header">
+        <h2 id="url-modal-title" class="editor-modal__title">Update URL</h2>
+        <button type="button" id="url-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body">
+        <p id="url-modal-desc" class="editor-modal__desc">Paste an image or video URL below:</p>
+        <div class="form-field">
+          <input type="url" id="editor-url-input" class="admin-input" placeholder="https://..." autocomplete="off">
+        </div>
+        <div id="url-modal-preview" class="url-modal-preview" hidden>
+          <img id="url-modal-preview-img" src="" alt="Live image preview">
+          <button
+            type="button"
+            id="url-modal-flip-btn"
+            class="url-modal-flip-btn"
+            title="Flip image horizontally"
+            aria-label="Flip image horizontally"
+            aria-pressed="false"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M8 7l-5 5 5 5V7z"></path>
+              <path d="M16 7l5 5-5 5V7z"></path>
+            </svg>
+          </button>
+          <span id="url-modal-drag-hint" class="url-modal-drag-hint" hidden>✥ Drag image to reposition</span>
+        </div>
+        <!-- Spotlight Banner / Hero Backdrop Focal Point Position Slider -->
+        <div id="url-modal-focal-section" class="url-modal-focal-section" style="display:none; margin-top:4px;">
+          <label for="editor-backdrop-focal-slider" class="form-label"
+            style="font-size:0.8125rem; font-weight:700; color:var(--text-main); display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span>Backdrop Focal Point / Vertical Position</span>
+            <span id="url-modal-focal-val" style="color:var(--primary-accent); font-weight:700;">20% (Default)</span>
+          </label>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <input type="range" id="editor-backdrop-focal-slider" min="0" max="100" value="20" step="1"
+              class="admin-slider" style="flex:1;">
+          </div>
+        </div>
+        <div id="url-modal-opt-info" class="url-opt-info"
+          style="display:none; margin-top:8px; font-size:0.775rem; color:#38bdf8;"></div>
+      </div>
+      <div class="editor-modal__actions">
+        <button type="button" id="url-modal-optimize-btn" class="btn btn--glass url-modal-opt-btn"
+          title="Download, compress to modern WebP &amp; re-host">⚡ Optimize &amp; Re-host</button>
+        <button type="button" id="url-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="url-modal-save" class="btn btn--primary">Save</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Person Edit Modal (Phase 10: People Manager) -->
+  <dialog id="admin-person-modal" class="editor-modal" aria-labelledby="person-modal-title"
+    aria-modal="true">
+    <div class="editor-modal__content">
+      <div class="editor-modal__header">
+        <h2 id="person-modal-title" class="editor-modal__title">Edit Person Details</h2>
+        <button type="button" id="person-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="editor-modal__body">
+        <!-- Avatar Preview + Optimization Zone -->
+        <div class="person-edit-avatar-zone">
+          <img id="person-edit-avatar-img" class="person-edit-avatar-img" src="" alt="Avatar preview">
+          <div id="person-edit-avatar-fallback" class="person-edit-avatar-fallback" style="display:none;">?</div>
+          <div style="flex:1; min-width:0;">
+            <label for="person-edit-photo-input" class="form-label"
+              style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Profile
+              Photo URL</label>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <input type="url" id="person-edit-photo-input" class="admin-input" placeholder="https://..."
+                style="font-size:0.8125rem;">
+              <button type="button" id="person-edit-optimize-btn" class="btn btn--glass admin-btn-sm"
+                style="white-space:nowrap;" title="Convert to modern WebP &amp; re-host">⚡ Optimize WebP</button>
+            </div>
+            <div id="person-edit-opt-msg" style="display:none; font-size:0.75rem; color:#38bdf8; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="person-edit-name-input" class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="person-edit-name-input" class="admin-input" required>
+        </div>
+
+        <div class="person-edit-grid">
+          <div class="form-field">
+            <label for="person-edit-roles-input" class="form-label">Roles (e.g. Actor, Director)</label>
+            <input type="text" id="person-edit-roles-input" class="admin-input" placeholder="actor, director">
+          </div>
+
+          <div class="form-field">
+            <label for="person-edit-industry-select" class="form-label">Industry</label>
+            <select id="person-edit-industry-select" class="admin-select" style="width:100%;">
+              <option value="Hollywood">Hollywood</option>
+              <option value="Kollywood">Kollywood</option>
+              <option value="Bollywood">Bollywood</option>
+              <option value="Tollywood">Tollywood</option>
+              <option value="Korean">Korean</option>
+              <option value="Sri Lankan">Sri Lankan</option>
+              <option value="Anime / Japanese">Anime / Japanese</option>
+              <option value="European">European</option>
+              <option value="Asian Cinema">Asian Cinema</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="person-edit-country-input" class="form-label">Country</label>
+            <input type="text" id="person-edit-country-input" class="admin-input" placeholder="e.g. United States">
+          </div>
+
+          <div class="form-field">
+            <label for="person-edit-lang-input" class="form-label">Language</label>
+            <input type="text" id="person-edit-lang-input" class="admin-input" placeholder="e.g. English">
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top:12px;">
+          <label for="person-edit-bio-input" class="form-label">Biography / Notes</label>
+          <textarea id="person-edit-bio-input" class="admin-input" rows="3"
+            placeholder="Brief biography or notes..."></textarea>
+        </div>
+      </div>
+
+      <div class="editor-modal__actions">
+        <button type="button" id="person-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="person-modal-save" class="btn btn--primary">Save Person Changes</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Feedback -->
+  <div id="admin-toast" class="admin-toast glass-panel" role="status" aria-live="polite" hidden></div>
+
+  <!-- Edit Footer Item Modal (Supports Sinhala & English Popup Copy + Custom Links) -->
+  <dialog id="footer-item-edit-modal" class="editor-modal" aria-labelledby="footer-item-modal-title" aria-modal="true">
+    <div class="editor-modal__content">
+      <div class="editor-modal__header">
+        <h2 id="footer-item-modal-title" class="editor-modal__title">Edit Footer Item</h2>
+        <button type="button" id="footer-item-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body">
+        <div class="person-edit-grid">
+          <div class="form-field">
+            <label for="footer-item-label-input" class="form-label">Footer Link Label <span class="req">*</span></label>
+            <input type="text" id="footer-item-label-input" class="admin-input" placeholder="e.g. Terms / කොන්දේසි" required>
+          </div>
+          <div class="form-field" id="footer-item-mode-field">
+            <label for="footer-item-mode-select" class="form-label">Click Action Mode</label>
+            <select id="footer-item-mode-select" class="admin-select" style="width:100%;">
+              <option value="modal">Popup Info Modal (Default)</option>
+              <option value="link">Navigate to Custom URL</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" id="footer-item-url-field" style="margin-top:12px;" hidden>
+          <label for="footer-item-url-input" class="form-label">Destination URL</label>
+          <input type="text" id="footer-item-url-input" class="admin-input" placeholder="https://example.com or admin.html">
+        </div>
+
+        <div id="footer-item-modal-fields">
+          <div class="form-field" style="margin-top:12px;">
+            <label for="footer-item-popup-title-input" class="form-label">Popup Modal Title (English or සිංහල)</label>
+            <input type="text" id="footer-item-popup-title-input" class="admin-input" placeholder="e.g. Privacy Policy / පෞද්ගලිකත්ව ප්‍රතිපත්තිය">
+          </div>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="footer-item-popup-body-input" class="form-label">Popup Content Body (Sinhala &amp; English Supported)</label>
+            <textarea id="footer-item-popup-body-input" class="admin-input" rows="7"
+              placeholder="Write details in English or සිංහල here... Separate paragraphs with a blank line."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="editor-modal__actions">
+        <button type="button" id="footer-item-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="footer-item-modal-save" class="btn btn--primary">Apply to Footer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Edit / Create Social & Contact Button Modal (Floating Glassmorphic Popup) -->
+  <dialog id="social-item-edit-modal" class="editor-modal" aria-labelledby="social-item-modal-title" aria-modal="true">
+    <div class="editor-modal__content editor-modal__content--sm">
+      <div class="editor-modal__header">
+        <h2 id="social-item-modal-title" class="editor-modal__title">Configure Social Button</h2>
+        <button type="button" id="social-item-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body">
+        <div class="person-edit-grid">
+          <div class="form-field">
+            <label for="social-item-label-input" class="form-label">Button Label <span class="req">*</span></label>
+            <input type="text" id="social-item-label-input" class="admin-input" maxlength="24" placeholder="e.g. Telegram or Website" required>
+          </div>
+          <div class="form-field" id="social-item-color-field">
+            <label for="social-item-color-input" class="form-label">Brand Color</label>
+            <div class="social-color-row">
+              <input type="color" id="social-item-color-input" class="social-color-picker" value="#fb9202" aria-label="Pick brand accent color">
+              <input type="text" id="social-item-color-hex" class="admin-input social-color-hex" value="#fb9202" maxlength="9" placeholder="#fb9202">
+            </div>
+          </div>
+        </div>
+        <div class="form-field" style="margin-top:12px;">
+          <label for="social-item-url-input" class="form-label" id="social-item-url-label">Destination URL or Email <span class="req">*</span></label>
+          <input type="text" id="social-item-url-input" class="admin-input" placeholder="https://t.me/cinehub or mailto:contact@cinehub.com" required>
+        </div>
+      </div>
+      <div class="editor-modal__actions">
+        <button type="button" id="social-item-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="social-item-modal-save" class="btn btn--primary">Save Button</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Create New Taxonomy Category Modal (Genre / Industry / Sub-Genre) -->
+  <dialog id="taxonomy-create-modal" class="editor-modal" aria-labelledby="taxonomy-create-title" aria-modal="true">
+    <div class="editor-modal__content">
+      <div class="editor-modal__header">
+        <h2 id="taxonomy-create-title" class="editor-modal__title">Create New</h2>
+        <button type="button" id="taxonomy-create-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body">
+        <p id="taxonomy-create-desc" class="editor-modal__desc" style="margin-bottom:10px; font-size:0.825rem; color:var(--text-muted);">
+          Add a new custom entry to save across all site dropdowns.
+        </p>
+        <div class="form-field">
+          <label for="taxonomy-create-input" class="form-label" id="taxonomy-create-label">Name</label>
+          <input type="text" id="taxonomy-create-input" class="admin-input" placeholder="e.g. Anime">
+        </div>
+      </div>
+      <div class="editor-modal__actions">
+        <button type="button" id="taxonomy-create-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="taxonomy-create-save" class="btn btn--primary">Create &amp; Save</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Dialog Modal -->
+  <dialog id="confirm-dialog" class="adblock-dialog glass-dialog" aria-labelledby="confirm-title" aria-modal="true">
+    <div class="adblock-dialog__content">
+      <h2 id="confirm-title" class="adblock-dialog__title">Confirm Action</h2>
+      <p id="confirm-message" class="adblock-dialog__desc">Are you sure?</p>
+      <div class="adblock-dialog__actions admin-dialog-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn--glass">Cancel</button>
+        <button type="button" id="confirm-proceed-btn" class="btn btn--primary">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Security & Devices Modal -->
+  <dialog id="admin-security-modal" class="editor-modal" aria-labelledby="admin-security-title" aria-modal="true">
+    <div class="editor-modal__content admin-security-modal__content">
+      <div class="editor-modal__header">
+        <h2 id="admin-security-title" class="editor-modal__title">🛡️ Security &amp; Trusted Devices</h2>
+        <button type="button" id="security-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body admin-security-body">
+        <!-- 1. Change Password -->
+        <section class="sec-card">
+          <div class="sec-card__head">
+            <h3 class="sec-card__title">Change Admin Password</h3>
+            <span class="sec-card__meta" id="sec-pw-updated-at">Salted scrypt hash</span>
+          </div>
+          <div class="sec-form-grid">
+            <div class="form-field sec-form-grid__full">
+              <label for="sec-current-password" class="form-label">Current Password</label>
+              <input type="password" id="sec-current-password" class="admin-input" autocomplete="current-password"
+                placeholder="Enter current password">
+            </div>
+            <div class="form-field">
+              <label for="sec-new-password" class="form-label">New Password</label>
+              <input type="password" id="sec-new-password" class="admin-input" autocomplete="new-password"
+                placeholder="Minimum 6 characters">
+            </div>
+            <div class="form-field">
+              <label for="sec-confirm-password" class="form-label">Confirm New Password</label>
+              <input type="password" id="sec-confirm-password" class="admin-input" autocomplete="new-password"
+                placeholder="Re-enter new password">
+            </div>
+          </div>
+          <p id="sec-pw-status" class="sec-status-msg" aria-live="polite" hidden></p>
+          <div class="sec-card__actions">
+            <button type="button" id="sec-pw-submit" class="btn btn--primary">Update Password</button>
+          </div>
+        </section>
+
+        <!-- 2. Trusted & Active Devices -->
+        <section class="sec-card">
+          <div class="sec-card__head">
+            <h3 class="sec-card__title">Active &amp; Trusted Devices</h3>
+            <button type="button" id="sec-revoke-others-btn" class="btn btn--glass btn--xs">Sign Out All Other Devices</button>
+          </div>
+          <div id="sec-devices-list" class="sec-devices-list">
+            <p class="sec-empty-note">Loading active sessions...</p>
+          </div>
+        </section>
+
+        <!-- 3. Backup Recovery Codes -->
+        <section class="sec-card">
+          <div class="sec-card__head">
+            <h3 class="sec-card__title">Backup Recovery Codes</h3>
+            <span class="sec-backup-badge" id="sec-backup-count">0 remaining</span>
+          </div>
+          <p class="sec-card__desc">
+            Generate 5 one-time offline recovery codes (<code>XXXX-XXXX-XXXX</code>). Generating new codes immediately
+            invalidates any previous unused codes.
+          </p>
+          <div id="sec-codes-reveal" class="sec-backup-reveal" hidden>
+            <div class="sec-backup-reveal__head">
+              <span>⚠️ Save these codes now — they are hashed and never shown again.</span>
+              <button type="button" id="sec-copy-codes-btn" class="btn btn--glass btn--xs">📋 Copy All</button>
+            </div>
+            <div id="sec-codes-grid" class="sec-codes-grid"></div>
+          </div>
+          <div class="sec-card__actions">
+            <button type="button" id="sec-gen-codes-btn" class="btn btn--glass">🔑 Generate 5 New Recovery Codes</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Forgot Password Dual Recovery Modal (Email OTP + Backup Code) -->
+  <dialog id="forgot-password-modal" class="editor-modal" aria-labelledby="forgot-password-title" aria-modal="true">
+    <div class="editor-modal__content editor-modal__content--sm">
+      <div class="editor-modal__header">
+        <h2 id="forgot-password-title" class="editor-modal__title">🔑 Recover Admin Password</h2>
+        <button type="button" id="forgot-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body">
+        <div class="forgot-tabs" role="tablist" aria-label="Recovery Method">
+          <button type="button" id="forgot-tab-otp" class="forgot-tab-btn is-active" role="tab" aria-selected="true">
+            📧 Email OTP
+          </button>
+          <button type="button" id="forgot-tab-backup" class="forgot-tab-btn" role="tab" aria-selected="false">
+            🗝️ Backup Code
+          </button>
+        </div>
+
+        <!-- Tab 1: Email OTP -->
+        <div id="forgot-panel-otp" class="forgot-panel">
+          <p class="sec-card__desc">
+            Request a 6-digit verification OTP sent to your configured admin email (or server terminal in local dev mode).
+          </p>
+          <div class="forgot-otp-request-row">
+            <button type="button" id="forgot-request-otp-btn" class="btn btn--glass">Send 6-Digit OTP</button>
+          </div>
+          <p id="forgot-otp-status" class="sec-status-msg" aria-live="polite" hidden></p>
+          <div class="sec-form-grid" style="margin-top:12px;">
+            <div class="form-field sec-form-grid__full">
+              <label for="forgot-otp-input" class="form-label">6-Digit OTP Code</label>
+              <input type="text" id="forgot-otp-input" class="admin-input forgot-code-input" maxlength="6"
+                inputmode="numeric" placeholder="000000" autocomplete="one-time-code">
+            </div>
+            <div class="form-field">
+              <label for="forgot-otp-new-pw" class="form-label">New Password</label>
+              <input type="password" id="forgot-otp-new-pw" class="admin-input" autocomplete="new-password"
+                placeholder="Min 6 characters">
+            </div>
+            <div class="form-field">
+              <label for="forgot-otp-confirm-pw" class="form-label">Confirm Password</label>
+              <input type="password" id="forgot-otp-confirm-pw" class="admin-input" autocomplete="new-password"
+                placeholder="Repeat password">
+            </div>
+          </div>
+          <div class="editor-modal__actions" style="padding:14px 0 0; border-top:none;">
+            <button type="button" id="forgot-otp-reset-btn" class="btn btn--primary" style="width:100%; justify-content:center;">
+              Verify OTP &amp; Reset Password
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Backup Recovery Code -->
+        <div id="forgot-panel-backup" class="forgot-panel" hidden>
+          <p class="sec-card__desc">
+            Enter one of your unused <code>XXXX-XXXX-XXXX</code> backup recovery codes to reset your admin password. Each
+            code works only once.
+          </p>
+          <div class="sec-form-grid">
+            <div class="form-field sec-form-grid__full">
+              <label for="forgot-backup-code-input" class="form-label">Backup Recovery Code</label>
+              <input type="text" id="forgot-backup-code-input" class="admin-input forgot-code-input" maxlength="16"
+                placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="forgot-backup-new-pw" class="form-label">New Password</label>
+              <input type="password" id="forgot-backup-new-pw" class="admin-input" autocomplete="new-password"
+                placeholder="Min 6 characters">
+            </div>
+            <div class="form-field">
+              <label for="forgot-backup-confirm-pw" class="form-label">Confirm Password</label>
+              <input type="password" id="forgot-backup-confirm-pw" class="admin-input" autocomplete="new-password"
+                placeholder="Repeat password">
+            </div>
+          </div>
+          <p id="forgot-backup-status" class="sec-status-msg" aria-live="polite" hidden></p>
+          <div class="editor-modal__actions" style="padding:14px 0 0; border-top:none;">
+            <button type="button" id="forgot-backup-reset-btn" class="btn btn--primary" style="width:100%; justify-content:center;">
+              Burn Code &amp; Reset Password
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>

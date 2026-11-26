@@ -1,0 +1,1055 @@
+# Cinehub — Project State & Architectural Blueprint
+
+> **Current Status**: PHASE 10 COMPLETED — Smart Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home People Discovery Ready  
+> **Last Updated**: 2026-11-26    
+> **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
+
+---
+
+## 1. Locked Brand Colors (Extracted from `cinehub Logo.jpeg`)
+
+Direct pixel sampling of `cinehub Logo.jpeg` reveals a rich cinematic orange gradient with the following exact values:
+
+```css
+:root {
+  /* Primary Brand Orange (Exact sampled values) */
+  --primary-accent: #fb9202;
+  --primary-accent-rgb: 251, 146, 2;
+  --primary-accent-hover: #ffa31a;
+  --primary-accent-dark: #f87201;
+  --primary-accent-glow: rgba(251, 146, 2, 0.35);
+
+  /* Cinematic Dark Theme Palette */
+  --bg-main: #0a0d14;
+  --bg-surface: #121622;
+  --bg-card: rgba(18, 22, 34, 0.75);
+  --bg-card-solid: #141926;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-active: rgba(251, 146, 2, 0.5);
+
+  /* Typography */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+
+  /* Glassmorphism Specs (Normal Mode) */
+  --glass-blur: blur(16px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* GPU Optimization: Low Data Mode disables expensive backdrop-filters */
+body.low-data-mode {
+  --glass-blur: none !important;
+  --bg-card: var(--bg-card-solid) !important;
+  --bg-glass: #121622 !important;
+}
+```
+
+---
+
+## 2. The 6 Upgraded Core Rules & Edge-Case Specifications
+
+| # | Rule & Upgrades | Strict Implementation Details |
+|---|---|---|
+| **1** | **Low Data & GPU Optimization** | • **Persistence**: Persist Low/Normal state in `localStorage` (`cinehub_low_data_mode: "true" \| "false"`).<br>• **HLS Bitrate Cap**: When Low Data is active, enforce `hls.js` config `startLevel: 0` and `capLevelToPlayerSize: true` to prevent high bitrate buffer spikes.<br>• **Poster Optimization**: Swap high-res WebP movie covers for ultra-lightweight SVG/low-res placeholders.<br>• **Lazy Loading**: Enforce native `loading="lazy"` on all off-screen poster images.<br>• **GPU Protection**: Toggle `body.low-data-mode` to completely strip `backdrop-filter: blur()` across the DOM, eliminating mobile scroll stutter. |
+| **2** | **Dual-Vector Adblock Detection & Proxying** | • **DOM Bait Check**: Insert hidden test DOM element with class `adsbox pub_300x250 ad-banner` and verify `offsetHeight === 0 \|\| offsetParent === null`.<br>• **Network Probe**: Lightweight `fetch()` probe against simulated ad route catching rejection (`ERR_BLOCKED_BY_CLIENT`).<br>• **Proxy Abstraction**: Abstract all API, video manifest, and telemetry calls through a relative request helper (`/api/v1/...` / `proxyFetch()`) ready for first-party reverse proxying. |
+| **3** | **Smart Typo-Tolerant Search with Debounce** | • Powered by **Fuse.js** (CDN/ESM allowed exception).<br>• **250ms Debounce**: Input listener is debounced by 250ms to prevent CPU thrashing during typing.<br>• Fuzzy matching across `title`, `genres`, and `cast` with a threshold of `0.35`.<br>• Instant glassmorphic search overlay with keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`). |
+| **4** | **Responsive Mobile-First Architecture** | • Mobile-first CSS Grid and Flexbox layouts without UI frameworks.<br>• Fluid breakpoints: Mobile (< 640px), Tablet (640px–1024px), Desktop (> 1024px), Ultrawide (> 1440px).<br>• Touch-friendly horizontal carousels with CSS scroll snap (`scroll-snap-type: x mandatory`). |
+| **5** | **Lightweight Modular Stack & Library Policy** | • **Core**: Strictly Vanilla HTML5, Pure CSS3, and Modular ES6+ JavaScript.<br>• **Frameworks Prohibited**: Zero React, Vue, Angular, jQuery, Tailwind, or Bootstrap.<br>• **Permitted CDN Exceptions**: `hls.js` (for HLS media streaming) and `Fuse.js` (for fuzzy client search). |
+| **6** | **Premium UI/UX & Asset Standards** | • Exact primary accent: `--primary-accent: #fb9202;` and `--primary-accent-rgb: 251, 146, 2;`.<br>• Crisp inline SVG icons for all UI controls (zero icon font overhead).<br>• WebP for media thumbnails and posters.<br>• Glassmorphic controls, glowing orange focus rings, and high contrast accessibility. |
+
+---
+
+## 3. Token & State Management Protocol
+- **Update Frequency**: `project_state.md` is **NOT** reprinted or modified after every conversational turn.
+- **Update Triggers**: Updated ONLY when the user explicitly issues `"Update state"` or when a major development milestone is completed.
+
+---
+
+## 4. Modular Directory Structure
+
+```
+Cinehub Website/
+├── cinehub Logo.jpeg          # Master brand logo reference
+├── project_state.md           # Master architectural blueprint & milestone tracker
+├── index.html                 # [COMPLETED] Semantic, accessible HTML5 layout
+├── movie.html                 # [COMPLETED] Dedicated full-width movie & series streaming page
+├── admin.html                 # [COMPLETED] Protected glassmorphic Admin CMS interface
+├── manifest.json              # [COMPLETED] Progressive Web App manifest
+├── sw.js                      # [COMPLETED] Service Worker with Stale-While-Revalidate & offline shell
+├── Dockerfile                 # [COMPLETED] Production Node 20 + FFmpeg offshore deployment image
+├── docker-compose.yml         # [COMPLETED] Cinehub App + MongoDB 7 + persistent media volume stack
+├── .dockerignore              # [COMPLETED] Docker build ignore specifications
+├── DEPLOYMENT.md              # [COMPLETED] 3-step Docker Compose + Nginx + Certbot offshore VPS setup guide
+├── nginx/
+│   └── cinehub.conf           # [COMPLETED] Offshore VPS reverse proxy, SSL, zero-cache manifests & 24h segment cache
+├── css/
+│   ├── style.css              # [COMPLETED] Master CSS entry point
+│   ├── variables.css          # [COMPLETED] Design tokens, brand colors, typography, theme toggles
+│   ├── layout.css             # [COMPLETED] Header, hero, carousel grids, footer, responsive breakpoints
+│   ├── glassmorphism.css      # [COMPLETED] Glassmorphic panels, cards, skeleton shimmer, low-data fallbacks
+│   ├── player.css             # [COMPLETED] Custom video player controls skin
+│   ├── movie-page.css         # [COMPLETED] Full-width glassmorphic layout, specs grid, download cards & comments
+│   └── admin.css              # [COMPLETED] Glassmorphic Admin CMS layout & skeleton form styles
+├── js/
+│   ├── app.js                 # [COMPLETED] Central application initialization & module coordinator
+│   ├── movie-page.js          # [COMPLETED] Dedicated movie page controller, HLS player, server switcher & community comments
+│   ├── admin.js               # [COMPLETED] Admin CMS CRUD, API key gate, metadata lookup & live preview
+│   ├── data-mode.js           # [COMPLETED] Low Data vs. Normal Data toggle + localStorage + GPU manager
+│   ├── adblock.js             # [COMPLETED] Dual-vector adblock detection & first-party proxy abstraction
+│   ├── search.js              # [COMPLETED] Fuse.js fuzzy search with 250ms debouncer
+│   ├── player.js              # [COMPLETED] HLS.js video player controller & bitrate adapter
+│   └── catalog.js             # [COMPLETED] Live API catalog fetcher + curated cinema fallback dataset
+├── media/                     # Transcoded HLS video directories (gitignored / mounted)
+└── assets/
+    └── icons/                 # SVG icon definitions (or modular inline sprites)
+└── server/
+    ├── package.json           # [COMPLETED] Node.js dependencies & scripts
+    ├── .env.example           # [COMPLETED] Environment variable template
+    ├── .env                   # [COMPLETED] Local environment config (gitignored)
+    ├── server.js              # [COMPLETED] Express entry, static hosting, proxy route & SPA fallback
+    ├── seed.js                # [COMPLETED] MongoDB & JSON catalog seeder from catalog.js
+    ├── scripts/
+    │   └── convert-to-hls.js  # [COMPLETED] FFmpeg multi-bitrate (360p/720p/1080p) HLS transcoder
+    ├── data/
+    │   └── movies.json        # [COMPLETED] Persistent JSON catalog store (fallback & MongoDB mirror)
+    ├── config/
+    │   └── db.js              # [COMPLETED] Mongoose connection with error resilience (no process.exit)
+    ├── models/
+    │   └── Movie.js           # [COMPLETED] Full Mongoose schema with auto-slug generation
+    ├── routes/
+    │   └── movieRoutes.js     # [COMPLETED] Hybrid MongoDB/JSON REST API, bulk wipe/reset & metadata lookup
+    └── middleware/
+        └── auth.js            # [COMPLETED] x-api-key admin protection
+```
+
+---
+
+## 5. Phased Development Roadmap
+
+### Phase 1: Lightweight Frontend Architecture [COMPLETED ✅]
+
+- [x] **Milestone 0: Architecture, Color Extraction & State Lock**
+  - Sampled exact brand orange: `#FB9202` (RGB: `251, 146, 2`) & gradient base `#F87201`.
+  - Refined rules: 250ms search debounce, dual adblock detection, low-data GPU blur disable, HLS low-bitrate lock.
+  - Finalized modular folder structure and token management protocol.
+- [x] **Milestone 1: Base HTML5 Layout & Semantic Mobile-First Shell**
+  - Sticky glass header, search input trigger, Low Data mode toggle switch.
+  - Featured hero showcase, genre pills, horizontal scrolling movie rails, and video modal shell.
+- [x] **Milestone 2: Modular CSS Architecture & Glassmorphism Theme**
+  - Implement `variables.css`, `layout.css`, and `glassmorphism.css`.
+  - Smooth scroll-snap carousels, mobile-first media queries, glowing orange accents.
+  - Low-data GPU optimization rules (`body.low-data-mode`).
+- [x] **Milestone 3: Low Data & GPU Optimization Engine (`data-mode.js`)**
+  - `localStorage` persistence and network auto-detection.
+  - Dynamic switching between high-res WebP and low-data placeholders.
+- [x] **Milestone 4: Debounced Smart Search (`search.js`)**
+  - 250ms debounced Fuse.js integration with mock catalog.
+  - Real-time dropdown overlay with keyboard navigation and highlighting.
+- [x] **Milestone 5: Dual-Vector Adblock Detection & Proxy Layer (`adblock.js`)**
+  - DOM bait element inspection + lightweight network probe.
+  - Relative endpoint proxy wrapper for media and telemetry.
+- [x] **Milestone 6: High-Performance HLS Video Player (`player.js`)**
+  - Custom UI matching Cinehub's dark theme.
+  - HLS.js integration with quality selector and low-data bitrate constraint (`startLevel: 0`).
+- [x] **Milestone 7: Verification & Final Polish**
+  - Cross-device responsive validation (Mobile / Tablet / Desktop).
+  - Performance and Core Web Vitals check.
+
+### Phase 2: Self-Hosted Backend & Dynamic CMS Roadmap
+
+- [x] **Milestone B1: Node.js/Express Server, Static Hosting & First-Party Proxy**
+  - Express server serves frontend statically from project root (same-origin, zero CORS).
+  - `/api/v1/proxy?url=` first-party proxy route implementing Rule 2.
+  - Helmet, compression, rate-limiting, and SPA fallback configured.
+- [x] **Milestone B2: Mongoose Movie Schema, REST API & Database Seeder**
+  - Full Mongoose `Movie` schema with auto-slug, timestamps, and quality enum.
+  - REST CRUD at `/api/v1/movies` with `?genre`, `?section`, `?featured` query filters.
+  - `requireApiKey` middleware protecting POST/PUT/DELETE admin routes.
+  - `seed.js` wired to `MOVIES_CATALOG` from `js/catalog.js` for one-command seeding.
+- [x] **Milestone B3: Dynamic Frontend Fetching, Skeleton Shimmer UI & Offline Fallback**
+  - Replace static HTML catalog cards with `fetch('/api/v1/movies')` → dynamic rendering.
+  - Skeleton shimmer placeholders while data loads; offline fallback to static catalog.
+- [x] **Milestone B4: Protected Admin Panel with Auto-Metadata & CMS UI**
+  - Admin panel (`admin.html`, `css/admin.css`, `js/admin.js`) for adding/editing/deleting movies via protected REST API.
+  - Hybrid MongoDB + `server/data/movies.json` persistence and bulk reset/clear endpoints.
+  - Auto-fetch metadata (poster, synopsis, cast, runtime) via `/api/v1/movies/lookup/:query` with skeleton shimmer loading.
+  - Replaced placeholder dummy movies across `js/catalog.js`, `server/data/movies.json`, and `index.html` with curated real cinema titles.
+
+### Phase 9: Rich Metadata (Dual TMDB + OMDb API), Smart Recommendations & Auto People Database
+
+- [x] **Milestone G1: Backend & Data Layer (Dual TMDB + OMDb API, Extended Metadata Schema & People Database)**
+  - Extended `Movie` schema with `originalTitle`, `releaseDate`, `certification`, `imdbVotes`, `writers[]`, `producers[]`, `keywords[]`, `similarTitles[]`, and structured/mixed `cast[]`.
+  - Dual-API auto-fetch metadata engine combining **TMDB API** (high-res posters/backdrops, trailers, cast photos, keywords, similar movies) and **OMDb API** (IMDb ratings and vote counts) with offline dictionary and public suggestion fallbacks.
+  - Hybrid People data layer (`server/models/Person.js` & `server/data/people.json`) with automatic extraction of actors, directors, writers, and producers whenever titles are created, updated, or seeded.
+  - Public API endpoints: `GET /api/v1/people` (search and list people) and `GET /api/v1/people/:id` (fetch person profile with linked filmography).
+- [ ] **Milestone G2: Frontend Integration (People Search, Filmography Profiles & Smart Recommendations Rail)**
+  - Integration with Smart Search dropdown to surface matching actors and directors alongside movies.
+  - Dedicated People Profile modal or view showing biography, portrait photo, and interactive catalog rail of their works.
+  - "You May Also Like" smart recommendation rail powered by `similarTitles` and matching genres/directors against the catalog.
+
+---
+
+## 6. Progress Log
+- **2026-11-03**: Project initiated. `cinehub Logo.jpeg` analyzed: primary brand color extracted as `#FB9202` (RGB: 251, 146, 2). Rules and edge-case specs locked.
+- **2026-11-04**: **Milestone 1 Completed**. Semantic, accessible [index.html](file:///c:/Users/RaMoVEd/Nimantha_Shyamin/GitHub/Cinehub%20Website/index.html) created with native dialogs, sticky glass header, data-mode toggle, hero spotlight, lazy-loaded movie rails, and adblock bait hooks.
+- **2026-11-04**: **Milestone 2 Completed**. Created 5 modular CSS stylesheets (`variables.css`, `glassmorphism.css`, `layout.css`, `player.css`, `style.css`) with GPU low-data overrides and exact `#fb9202` brand orange.
+- **2026-11-04**: **Milestone 3 Completed**. Implemented `js/catalog.js` and `js/data-mode.js` with `localStorage` persistence, `navigator.connection` auto-detection, low-data image swapping, and GPU blur toggle. Application entry point initialized in `js/app.js`.
+- **2026-11-04**: **Milestone 4 Completed**. Implemented `js/search.js` featuring 250ms debounced fuzzy search using Fuse.js (with linear fallback), Low Data Mode thumbnail swapping, keyboard navigation (ArrowUp/Down/Enter/Escape), click-outside closing, and `cinehub:playmovie` event dispatching. Integrated into `js/app.js`.
+- **2026-11-04**: **Milestone 5 Completed**. Implemented `js/adblock.js` combining DOM bait element inspection and network probing with offline guard, non-intrusive modal advisory (`#adblock-modal`), and first-party proxy abstraction (`proxyUrl`, `proxyFetch`). Integrated into `js/app.js` with a 1000ms delay to protect Core Web Vitals.
+- **2026-11-04**: **Milestone 6 Completed**. Implemented `js/player.js` with HLS.js adaptive streaming, Low Data bitrate capping (`startLevel: 0`), Apple native HLS fallback, custom glassmorphic controls, live quality selector, and zero-buffering cleanup on modal close. Wires Hero and catalog card play triggers in `js/app.js`.
+- **2026-11-04**: **Milestone 7 Completed**. End-to-end audit passed: 100% selector consistency between markup, CSS tokens, and JavaScript modules, zero-framework lightweight execution verified, and production deployment validated. Status set to `PROJECT COMPLETED — Production Ready`.
+- **2026-11-04**: **CSS Layout Bugs Fixed**. Patched mobile header overflow (`flex-wrap: wrap`, `overflow-x: hidden`), left-edge carousel clipping (`padding-inline: 1rem`), and search focus rectangle bleed.
+- **2026-11-11**: **Phase 2 Initiated**. Architecture upgraded to Full-Stack Modular Vanilla JS + Node.js/Express + MongoDB (Mongoose). **Milestones B1 & B2 Completed**. All 9 `server/` files created: `package.json`, `.env`, `.env.example`, `server.js`, `config/db.js`, `models/Movie.js`, `middleware/auth.js`, `routes/movieRoutes.js`, `seed.js`. REST API live at `/api/v1/movies`. Current target: Milestone B3 (Dynamic Frontend & Skeleton UI).
+- **2026-11-11**: **Milestone B3 Completed**. Built zero-CLS `.skeleton-card` / `.skeleton-shimmer` components with Rule 1 GPU animation suppression in low-data mode. Replaced hardcoded catalog markup in `index.html` with dynamic skeleton placeholders on `#trending-rail` and `#action-rail`. Implemented resilient `fetchMoviesCatalog()` and `getActiveCatalog()` with 3500ms timeout, `proxyFetch()` integration, and offline fallback to `MOVIES_CATALOG`. Wired dynamic Hero Spotlight population, DOM card construction, live genre filtering, and real-time Fuse.js search collection sync via `cinehub:catalogloaded`. Status set to `Phase 2 — Milestone B4 (Protected Admin Panel & Auto-Metadata CMS)`.
+- **2026-11-11**: **Milestone B4 Completed**. Upgraded `server/routes/movieRoutes.js` with hybrid MongoDB + `server/data/movies.json` persistence, bulk clear/reset routes, and `/api/v1/movies/lookup/:query` auto-metadata fetcher (supporting OMDb key, built-in real cinema dictionary, and public IMDb/iTunes lookup fallback). Replaced dummy placeholder movies with 10 real blockbusters (`Dune: Part Two`, `Oppenheimer`, `Spider-Man: Across the Spider-Verse`, `Blade Runner 2049`, `Interstellar`, `John Wick: Chapter 4`, `The Batman`, `Mad Max: Fury Road`, `Inception`, `Top Gun: Maverick`) with verified posters and HTTP 200 HLS streams. Created `admin.html`, `css/admin.css`, and `js/admin.js` featuring the API key gate, skeleton-shimmer metadata fetcher, live card preview, Set-as-Hero toggle, and full CRUD table; linked via "Admin CMS" in `index.html`. Status set to `PHASE 2 COMPLETED — Full-Stack CMS & Self-Hosted Ready`.
+- **2026-11-18**: **Milestones C1 & C2 Completed**. Enhanced `Movie.js` schema with `servers[]` and `subtitles[]`. Upgraded `#player-modal` with multi-server switcher, WebVTT subtitle track rendering, and CC toggle. Added rich movie metadata panel (rating, duration, quality, synopsis, cast, genres, and related movie rail). Built 5s-interval Continue Watching progress engine with resume prompts and orange progress bars on cards. Built My Watchlist engine with localStorage persistence and reactive carousel rails. Added repeating-row CRUD controls to `admin.html` / `js/admin.js`.
+- **2026-11-18**: **Milestones C3 & C4 Completed**. Fixed auto-seed loop in `movieRoutes.js` (seeding executes strictly once if `movies.json` is missing or on explicit `/reset`). Built `server/scripts/convert-to-hls.js` generating multi-bitrate HLS streams (360p/720p/1080p) with master playlist generation. Created self-hosted production `Dockerfile` (Node 20 Alpine + FFmpeg) and `docker-compose.yml` with MongoDB 7 and persistent volume mounting. Implemented PWA offline shell (`manifest.json`, `sw.js` with Stale-While-Revalidate for shell and Network-First for API), linked in `index.html` with dynamic native app install prompt handling in `js/app.js`. Status set to `PHASE 3 COMPLETED — Full-Stack Self-Hosted Streaming Platform & PWA Ready`.
+- **2026-11-21**: **Phase 6 / Milestone F1 & F2 Architecture**. Extended movie schema with director, country, language, downloads, public comments API, and created initial `movie.html` dedicated streaming page.
+- **2026-11-22**: **Milestone F2 Redesign & Data Loading Patched**. Fixed movie data resolution in `js/catalog.js` (exported `fetchCatalog` alias, updated `normalizeMovie()` to preserve all 13 extended fields) and `js/movie-page.js` (direct single-movie API lookup fallback + ID/slug/title matching). Completely redesigned `movie.html` and `css/movie-page.css` into a full-screen cinematic experience matching the Home Page Hero Spotlight with edge-to-edge backdrop image, smooth dark gradient overlay, and no empty black video box on initial load. Implemented Play-on-Demand video player activating only when user clicks "Watch Now" (or Episode/Trailer), complete with top-bar "✕ Close Player" return action, Continue Watching progress resume, HLS adaptive streaming, server switcher, and Pro keyboard shortcuts. Styled Comments form inputs with dark glassmorphic aesthetic and `#fb9202` focus glow.
+- **2026-11-23**: **Phase 7 Completed — Persistent Floating Player, Zero-Reload Soft Navigation & Movie Page UI Polish**.
+  - Built persistent, non-blocking floating video player (`#cinehub-floating-player`) supporting compact corner mini-mode (PiP), expanded theatre mode, and native fullscreen.
+  - Implemented automatic HLS bitrate quality capping in mini-mode to save bandwidth, lifting the cap in expanded/fullscreen while strictly respecting Rule 1 Low Data Mode.
+  - Implemented touch & gesture controls: double-tap left/right (-10s / +10s seek), swipe scrub, double-tap center play/pause with visual ripple and OSD feedback.
+  - Built Pro keyboard shortcuts (`Space`, `Arrows`, `M`, `F`, `P`/`E`, `Esc`) with onscreen feedback badges.
+  - Developed Zero-Reload SPA router (`navigateToMovie`, `navigateToHome`, `handlePopState`) with URL synchronization (`movie.html?id=[id]`) and browser history support, maintaining video playback across views.
+  - Fixed Movie Page left-spacing bug: aligned `.movie-hero__container` with `var(--gutter-sm)` / `max-width: 1440px` (zero left indentation, 100% 1:1 match with header and Home catalog rails).
+  - Restyled all lower panels (Storyline, Specs, Cast, Episodes, Downloads, Related, Comments) to match Cinehub dark glassmorphic aesthetic (`#0a0d14` / `#121622` surfaces, `#fb9202` focus glow).
+- **2026-11-23**: **Movie Details Page Futuristic Glassmorphic UI Overhaul**.
+  - Upgraded lower content sections below the Hero into a modern 3-part responsive **Bento Grid** layout (`.movie-bento-grid`), breaking up previous flat stacked boxes on desktop and collapsing smoothly on mobile.
+  - Implemented ambient background depth glows (blurred `#fb9202` orange and deep cinematic blue radial orbs) giving glassmorphic panels translucent depth, with full Rule 1 GPU deactivation in Low Data Mode.
+  - Redesigned Production Details into compact high-tech metadata tiles (`.spec-item`) with icons, director/country/language indicators, and hover elevation.
+  - Upgraded Cast & Starring into interactive glass pills (`.cast-chip`) with circular initial avatar badges and vibrant hover glows.
+  - Enhanced Community Discussion with rounded glass inputs, crisp `#fb9202` focus glow rings, and styled comment cards.
+  - Guaranteed automatic section hiding for standalone movies with no episodes (`#episode-selector[hidden] { display: none !important; }`) and titles with no download links (`#download-section[hidden] { display: none !important; }`).
+- **2026-11-23**: **Phase 8: Visual WYSIWYG Skeleton Movie Editor**.
+  - Streamlined Admin CMS dashboard: eliminated bulky legacy forms and live preview box from the primary dashboard view, keeping header, 4-card platform telemetry strip, and catalog management uncluttered.
+  - Implemented prominent primary action `+ Import to Movie Catalog` (`#import-movie-btn`) and wired row `Edit` buttons directly to the Visual Skeleton Editor.
+  - Built 1:1 full-screen visual replica overlay (`#skeleton-editor-overlay`) of the Cinehub Movie Details Page with interactive skeleton ghost placeholders for unfilled fields.
+  - Implemented direct click-to-edit inline inputs on all textual and numeric fields (Title, Year, Rating, Duration, Director, Country, Language, Subtitle Author, Teaser & Full Synopsis).
+  - Added interactive Backdrop & Poster image URL popover modals with instant live image preview and 2:3 / 16:9 aspect ratio placeholders.
+  - Created interactive Stream Configuration modal (`#editor-stream-modal`) managing primary HLS stream URLs, presets, multi-server repeater, and WebVTT subtitle tracks.
+  - Built sticky glassmorphic editor topbar with live OMDb/IMDb Auto-Fetch (`#editor-lookup-input`), quick chips (Dune 2, Oppenheimer, etc.), Content Type, Section, and Hero Spotlight toggles, and Publish to Catalog validation.
+  - **Phase 8 Quality & Interaction Hardening**:
+    - **Strict Blank State on New Import**: Replaced all dummy mock values in `getDefaultMoviePayload()` with 100% empty state; completely reset lookup inputs, badges, and repeating lists so prior edits never carry over.
+    - **Interactive Dropdown Badges**: Added click-to-open glassmorphic dropdowns for Quality, Content Type, and Catalog Section badges with `Select ... ▾` ghost badges when unselected.
+    - **Hero Spotlight Toggle Fix**: Upgraded Hero Spotlight control into a high-visibility animated glass toggle switch and wired two-way synchronization to `#editor-badge-featured` on the hero canvas and catalog payload.
+    - **Modal Viewport Centering**: Centered all editor dialogs (`#editor-stream-modal`, `#editor-url-modal`, `#confirm-dialog`) dead-center with `position: fixed !important; top: 50%; left: 50%; transform: translate(-50%, -50%)`, custom glass elevation, and `100vw × 100vh` dark glass backdrop (`::backdrop`).
+    - **Ghost Placeholder Blur Restoration**: Created `getValSpan()` DOM recovery helper and updated inline commit/cancel handlers so clicking outside without entering text immediately restores ghost placeholder labels instead of getting stuck as an empty input.
+    - **Backdrop Zone Unification**: Removed duplicate small `#editor-backdrop-btn` pill button; wired `#editor-backdrop-hint` and `#editor-backdrop-zone` with `pointer-events: none` on the gradient overlay, allowing direct click-to-set and click-to-change backdrop modals.
+    - **Publish Validation & Red Field Highlighting**: Implemented strict validation for Title, Poster URL, Stream URL, Content Type, Quality, and Section. Missing fields trigger `.is-invalid-field` (bright red `#ef4444` border and pulse animation), smooth-scrolls to the first missing field, and displays a prominent high-contrast error toast (`z-index: 100005`). Cleaned new document payloads (`delete payload._id`) to prevent cast failures.
+- **2026-11-23**: **Floating Player Close Button & Navigation Lifecycle Fixes**.
+  - **Immediate UI Hiding on Close**: Refactored `closeFloatingPlayer()` to set `root.hidden = true; root.style.display = 'none'; root.classList.add('is-hidden')` *before* attempting video/audio pauses and HLS teardown, eliminating silent exceptions from preventing the player container from closing.
+  - **Global Capture Click Delegate**: Added a capture-phase click listener (`document.addEventListener('click', ..., true)`) on `#floating-close-btn` and `.floating-btn--close`, ensuring clicks on child SVG icons or parent containers never swallow the close trigger.
+  - **Auto-Close on Movie Switch**: Updated SPA router `navigateToMovie()` so navigating to a different movie automatically closes any previously playing stream from another title rather than persisting over the new movie's hero.
+  - **Auto-Dock to Corner PiP on Home**: Updated `navigateToHome()` so returning to the Home page auto-minimizes any active stream to the compact bottom-right PiP corner (`.is-minimized`), keeping the Home hero carousel and rails completely unblocked.
+  - **Escape Key Shortcut**: Bound `Escape` key directly to `closeFloatingPlayer()` for instant keyboard dismissal.
+  - **Service Worker Cache Invalidation**: Bumped Service Worker cache version to `cinehub-v1.4.0` in `sw.js` to immediately purge stale cached scripts in Brave and Chrome browsers.
+    - **Backdrop Trigger & Overlay Clipping Fix**: Positioned `#editor-backdrop-btn` cleanly inside the visible hero top bar, fixed `.movie-hero__backdrop-wrapper` absolute positioning override, and enforced `body.editor-open` to completely hide background table rows and prevent bleed-through during scroll.
+    - **Delete Confirmation Modal Centering**: Fixed `#confirm-dialog` with dead-center viewport positioning (`top: 50%; left: 50%; transform: translate(-50%, -50%)`), custom card elevation, and a full-viewport `100vw × 100vh` dark glass backdrop.
+- **2026-11-24**: **Visual Editor Backdrop Clickability, Import Icon Cleanup, Hero Spotlight Controls & Empty Field DOM Hiding**.
+  - **Center Hero Backdrop Box Clickability**: Resolved stacking context conflict in `.movie-hero__backdrop-wrapper` by applying `z-index: auto !important`, elevating `.editor-backdrop-hint` to `z-index: 10 !important; pointer-events: auto !important; cursor: pointer !important;`, and isolating `.editor-canvas .movie-hero__container` pointer-events. Clicking directly on the centered "Click to Set Hero Backdrop Image URL (16:9)" box now reliably triggers the image URL modal.
+  - **Duplicate `+` Icon Removal**: Removed duplicate inline `+` from the text label inside `#import-movie-btn` in `admin.html`, leaving a single clean SVG plus icon.
+  - **Hero Spotlight Controls Fixed**: Replaced static `<picture><source>` tags in `index.html` and `movie.html` with dynamic `<img>` elements to allow programmatic backdrop switching. Bypassed internal API endpoints (`/api/v1/movies` & `/api/v1/admin`) in `js/adblock.js` `proxyUrl()` to prevent internal requests from routing through `/api/v1/proxy`. Fixed `fetchMoviesCatalog()` with `cache: 'no-cache'`, and updated `setupHeroCarousel()` to support single-featured titles cleanly without carousel navigation interference.
+  - **Strict Hiding of Unpopulated Optional Fields**:
+    - **Hero Banner**: Hides quality, IMDb rating, release year, duration, and synopsis when missing, empty, or unrated ('NR'/'N/A'/'0').
+    - **Movie Cards & Related Rails**: Dynamically omits quality badge and metadata items (year, rating, duration) instead of rendering fallback placeholders; omits meta row entirely if empty.
+    - **Search Results Dropdown**: Dynamically builds meta parts (`year`, `rating`, `genre`), omitting missing items and completely omitting the meta element if no items exist.
+    - **Movie Details Bento Grid**: Completely hides synopsis teaser, storyline Bento card, individual spec tiles (director, country, language, subtitle author), specs card, and cast chips card when fields are unpopulated or 'N/A'.
+- **2026-11-24**: **Phase 9 / Milestone G1 Completed — Dual TMDB + OMDb API, Extended Metadata Schema & People Database**.
+  - **Extended Movie Schema**: Upgraded `server/models/Movie.js` and `normalizePayload()` with backward-compatible support for `originalTitle`, `releaseDate`, `certification`, `imdbVotes`, `writers[]`, `producers[]`, `keywords[]`, `similarTitles[]`, and mixed `cast[]` supporting structured entries `{ name, character, profileUrl }` while preserving plain strings.
+  - **Dual-API Auto-Fetch Engine**: Created `server/services/metadataService.js` supporting concurrent calls to TMDB API (posters, backdrops, YouTube trailers, cast with photos, keywords, recommendations) and OMDb API (IMDb rating and vote count), falling back gracefully to the built-in cinema dictionary and public iTunes/IMDb search. Updated `.env.example` with documentation for `TMDB_API_KEY` and `OMDB_API_KEY`.
+  - **Auto People Database**: Created `server/models/Person.js`, `server/services/peopleService.js`, and `server/routes/peopleRoutes.js` supporting hybrid MongoDB + `server/data/people.json` persistence. Automatically extracts and indexes cast members, directors, writers, and producers on movie creation, update, and reset, maintaining their roles, photos, and linked Cinehub catalog filmography.
+  - **Public People Endpoints**: Exposed `GET /api/v1/people` (name search and role filtering) and `GET /api/v1/people/:id` (fetch person by ID or slug with filmography titles).
+  - **Frontend Normalizer & Cast Rendering**: Updated `normalizeMovie()` in `js/catalog.js` to preserve all Phase 9 fields, and updated `js/app.js` and `js/movie-page.js` to render cast chips seamlessly for both structured objects (with initial avatars or profile photos) and legacy plain strings.
+
+
+---
+
+## Phase 3 — Advanced Streaming UX & Self-Hosted Media
+
+| Milestone | Description | Status |
+|-----------|-------------|--------|
+| C1 | Rich Movie Details View, Multi-Server Switcher & Subtitles | [x] DONE |
+| C2 | Continue Watching Progress & Watchlist Engine | [x] DONE |
+| C3 | FFmpeg HLS Pipeline & Offline Docker Deployment | [x] DONE |
+| C4 | PWA Offline Mode, Push Notifications & App Install | [x] DONE |
+
+### C1 Deliverables (2026-11-18)
+- `server/models/Movie.js` — added `servers[]` and `subtitles[]` optional fields
+- `server/routes/movieRoutes.js` — auto-seed on empty boot (both MongoDB and JSON paths)
+- `index.html` — Server Switcher bar, Rich Info Panel (synopsis/cast/genres/rating/quality), CC button, Continue Watching + Watchlist section rails
+- `js/player.js` — Server switcher pills, subtitle <track> injection, CC toggle, rich info panel population, related movies rail, Continue Watching (5s interval save to localStorage), Watchlist toggle, resume toast
+- `admin.html` / `js/admin.js` — Servers & Subtitles repeating-row CRUD fields
+- `css/player.css` — server switcher, info panel, genre tags, related movies rail, resume toast styles
+- `css/layout.css` — repeating-row admin styles, movie-card__progress-bar
+
+### C2 Deliverables (2026-11-18)
+- `localStorage('cinehub_watch_progress')` — save {movieId, currentTime, duration, updatedAt} every 5s
+- Resume prompt at open if `currentTime > 10s` and `< 95%`
+- Orange progress bar on Continue Watching cards
+- `localStorage('cinehub_watchlist')` — heart/+ in player modal, dispatches `cinehub:watchlistchange`
+- `js/app.js` — `renderContinueWatchingRail()` and `renderWatchlistRail()` re-render on events
+
+### C3 Deliverables (2026-11-18)
+- `server/scripts/convert-to-hls.js` — FFmpeg multi-bitrate HLS transcoder CLI (360p Low Data, 720p HD, 1080p FHD + master.m3u8 generation)
+- `Dockerfile` — Node 20 Alpine with native FFmpeg and production optimization
+- `docker-compose.yml` — One-command deployment stack (`cinehub-app` on 5000 + `cinehub-mongo` with persistent `./media` and MongoDB volume)
+- `.dockerignore` — Production build cleanliness
+
+### C4 Deliverables (2026-11-18)
+- `manifest.json` — Web App Manifest configured for standalone mode, `#fb9202` theme color, and high-res icon set
+- `sw.js` — Service worker with Stale-While-Revalidate caching for static shell and Network-First for API
+- `index.html` & `js/app.js` — Registered service worker and wired dynamic native PWA installation prompt button
+- `server/routes/movieRoutes.js` — Fixed auto-seed loop: seeding executes strictly once if `movies.json` does not exist or on explicit `POST /reset`
+
+---
+
+### Phase 4: Production Security, TV Series & Full Overlay Player
+
+| Milestone | Feature | Status |
+|-----------|---------|--------|
+| D1 | Admin Login Gate (Glassmorphic overlay, `POST /api/v1/admin/verify`, sessionStorage lock) | [x] DONE |
+| D2 | TV Series/Episodes schema + Episode selector grid + View counter (`POST /:id/view`) | [x] DONE |
+| CSS | Header dead-center vertical alignment fix | [x] DONE |
+| CSS | Player modal → centered overlay (`min(96vw,1280px)` × `94dvh`, `border-radius: 16px`) | [x] DONE |
+
+---
+
+### Phase 5: Production Hardening & Offshore Deployment [COMPLETED ✅]
+
+| Milestone | Feature | Status |
+|-----------|---------|--------|
+| E1 | Lightweight Admin Analytics Strip (`GET /api/v1/movies/stats/summary`, 4-card glass telemetry strip) | [x] DONE |
+| E2 | Multi-Featured Hero Carousel (7s auto-advance, low-data pause) & Player Pro Keyboard Shortcuts (Arrows, M, F, OSD) | [x] DONE |
+| E3 | Offshore Nginx Reverse Proxy Config (`nginx/cinehub.conf`) & 3-Step VPS Guide (`DEPLOYMENT.md`) | [x] DONE |
+
+**Files created / modified in Phase 5:**
+- `server/routes/movieRoutes.js` — `GET /stats/summary` telemetry endpoint
+- `admin.html` — 4-card glassmorphic telemetry strip
+- `css/admin.css` — `.admin-analytics-strip`, `.analytics-card` styles
+- `js/admin.js` — `loadAnalytics()` dynamic telemetry updater
+- `index.html` — `#hero-carousel-nav`, `#hero-dots`, `#player-osd`
+- `css/layout.css` — `.hero__carousel-nav`, `.hero-nav-btn`, `.hero-dots` styles
+- `css/player.css` — `.player-osd` visual badge styles
+- `js/app.js` — `setupHeroCarousel()` with dots, prev/next, 7s rotation & Low Data mode respect
+- `js/player.js` — Pro keyboard shortcuts (`ArrowLeft/Right`, `ArrowUp/Down`, `KeyM`, `KeyF`) + `showPlayerOsd()`
+- `nginx/cinehub.conf` — Offshore VPS reverse proxy configuration
+- `DEPLOYMENT.md` — 3-step Docker + Nginx + Certbot offshore VPS deployment guide
+
+---
+
+### Phase 6: Dedicated Movie Page Architecture & Community Features
+
+| Milestone | Feature | Status |
+|-----------|---------|--------|
+| F1 | Extended Movie Data (Director, Country, Language, Subtitle Credit, Trailer, Downloads), Public Comments API & Admin CMS Repeater | [x] DONE |
+| F2 | Dedicated Movie Page (`movie.html`) & Full Feature Re-attachment | [x] DONE |
+
+**Files created / modified in Milestone F1:**
+- `server/models/Movie.js` — Extended schema with `director`, `country`, `language`, `subtitleAuthor`, `trailerUrl`, `downloads[]`, `comments[]`
+- `server/routes/movieRoutes.js` — `normalizePayload`, `POST /:id/comments` (public), `GET /:id/comments` (public), OMDb/fallback metadata enrichment
+- `admin.html` — Extended inputs (Director, Country, Language, Subtitle Credit, Trailer) + Streaming Servers, Subtitles, and Download Links repeaters
+- `css/admin.css` — `.form-grid--3`, `.repeating-list`, `.repeating-row`, `.remove-row-btn` styling
+- `js/admin.js` — `buildDownloadsUI()`, `addDownloadRow()`, `collectDownloads()`, auto-fetch metadata population & edit/reset wiring
+
+**Files created / modified in Milestone F2:**
+- `movie.html` — Full-screen cinematic layout matching Home Page Hero Spotlight, edge-to-edge backdrop, play-on-demand player (no empty black box on load), dark glassmorphic specs, downloads, related rail & comments
+- `css/movie-page.css` — Modern dark glassmorphic styling, full-screen hero backdrop overlay, play-on-demand player transition, styled dark inputs (`.form-input`) with `#fb9202` focus glow
+- `js/movie-page.js` — Deep-link URL & API fallback lookup (MongoDB ObjectIds, slugs, titles), play-on-demand activation, HLS streaming, multi-server switcher, trailer embed, episode selector, public comments form & submission, Pro keyboard shortcuts + OSD
+- `js/catalog.js` — Exported `fetchCatalog` alias, updated `normalizeMovie()` to preserve all extended metadata (director, country, language, subtitleAuthor, downloads, comments, servers, subtitles, etc.)
+- `js/app.js` — Updated `initMovieTriggers()` & `cinehub:playmovie` event dispatch to navigate to `movie.html?id=[id]`
+- `js/search.js` — Updated `selectMovie()` to navigate to `movie.html?id=[id]`
+- `sw.js` — Cached `movie.html`, `css/movie-page.css`, and `js/movie-page.js` for offline mode
+- `server/server.js` — Registered `['/movie', '/movie/:id', '/watch/:id']` routes serving `movie.html`
+
+---
+
+### Phase 7: Persistent Floating Player, Zero-Reload Soft Navigation & Movie Page UI Polish [COMPLETED ✅]
+
+| Milestone | Feature | Status |
+|-----------|---------|--------|
+| G1 | Persistent, Non-Blocking Floating Video Player (Mini PiP, Theatre & Fullscreen modes, gesture seeking, HLS capping) | [x] DONE |
+| G2 | Zero-Reload Soft Navigation SPA Router (Home & Movie View switching, state push/pop, 0ms cache) | [x] DONE |
+| G3 | Full-Width Cinematic Movie Page Polish (Gutter alignment, dark glassmorphism, responsive specs & comments) | [x] DONE |
+
+**Files created / modified in Phase 7:**
+- `index.html` & `movie.html` — Dual view architecture (`#view-home` & `#view-movie`), unified floating player root (`#cinehub-floating-player`)
+- `css/player.css` — Floating player styles (`.is-minimized`, `.is-expanded`, `:fullscreen`), gesture indicators, volume & controls
+- `css/movie-page.css` — Removed left indentation bug, aligned with `var(--gutter-sm)`, styled specs, episodes, downloads, comments
+- `css/style.css` — Form input border fixes
+- `js/player.js` — Persistent floating player controller, touch gestures (double-tap seek, scrub), keyboard shortcuts, HLS bitrate capping
+- `js/app.js` — Zero-Reload SPA router (`navigateToMovie`, `navigateToHome`), in-memory movie cache, dual view lifecycle
+- `js/search.js` — Soft navigation dispatch on search result selection
+- `sw.js` — Bumped cache version to v1.2.0; fixed CSS specificity bug where `.floating-player { display: flex; }` was overriding HTML `[hidden]` attribute and preventing close button from hiding the player container.
+
+---
+
+### Phase 8: Visual WYSIWYG Skeleton Movie Editor [COMPLETED ✅]
+
+| Milestone | Feature | Status |
+|---|---|---|
+| H1 | Streamlined Admin Dashboard (Removed legacy forms, added `+ Import to Movie Catalog` trigger) | [x] DONE |
+| H2 | Full-Screen 1:1 Interactive Skeleton Movie Page Replica (Click-to-edit inline text, ghost placeholders, bento grid) | [x] DONE |
+| H3 | Media Modals (Backdrop/Poster URL live preview, HLS Stream & Multi-Server/Subtitles configuration) | [x] DONE |
+| H4 | Compact Sticky Topbar (Live OMDb/IMDb auto-fetch, quick try chips, Content Type/Section toggles, Publish validation) | [x] DONE |
+
+**Files created / modified in Phase 8:**
+- `admin.html` — Linked `css/movie-page.css`, removed bulky form & card preview, added `+ Import to Movie Catalog` button, inserted `#skeleton-editor-overlay`, `#editor-stream-modal`, and `#editor-url-modal`
+- `css/admin.css` — Added styles for `.admin-btn-import`, `.skeleton-editor-overlay`, `.editor-topbar`, `.skeleton-editable`, `.skeleton-ghost-text`, `.skeleton-inline-input`, `.editor-poster-zone`, `.editor-backdrop-hint`, `.editor-tag-chip`, `.editor-modal`
+- `js/admin.js` — Visual WYSIWYG Skeleton Editor controller, click-to-edit inline editing, URL and Stream modals, Auto-Fetch live binding, and Publish/Save catalog dispatch
+- `project_state.md` — Updated blueprint and roadmap
+
+---
+
+### Phase 9: Rich Metadata (Dual TMDB + OMDb API), Smart Recommendations & Auto People Database [COMPLETED ✅]
+
+| Milestone | Feature | Status |
+|---|---|---|
+| G1 | Backend & Data Layer (Dual TMDB + OMDb API, Extended Metadata Schema & People Database) | [x] DONE |
+| G2 | Frontend Integration (People Search, Filmography Profiles & Smart Recommendations Rail) | [x] DONE |
+
+**Files created / modified in Milestone G1:**
+- `server/models/Movie.js` — Added extended metadata fields (`originalTitle`, `releaseDate`, `certification`, `imdbVotes`, `writers`, `producers`, `keywords`, `similarTitles`) and mixed `cast` support
+- `server/models/Person.js` — Created People data model with roles, profileUrl, and linked catalog filmography
+- `server/services/peopleService.js` — Hybrid People service (MongoDB + `people.json`), auto-extraction of cast/directors/writers/producers, search, and profile lookup
+- `server/services/metadataService.js` — Dual-API engine integrating TMDB v3 (posters, backdrops, trailers, cast photos, keywords, similar movies) and OMDb (IMDb ratings and votes)
+- `server/routes/peopleRoutes.js` — Public endpoints `GET /api/v1/people` and `GET /api/v1/people/:id`, plus admin sync trigger
+- `server/routes/movieRoutes.js` — Wired dual-API lookup to `/lookup/:query`, updated `normalizePayload()`, hooked people auto-extraction to movie creation/updates/reset
+- `server/server.js` — Mounted `/api/v1/people` route
+- `server/.env.example` — Documented `TMDB_API_KEY` and `OMDB_API_KEY`
+- `js/catalog.js` — Added Phase 9 extended fields to `normalizeMovie()`
+- `project_state.md` — Updated roadmap and progress log
+
+**Files created / modified in Milestone G2:**
+- `server/services/metadataService.js` — Added `fetchTvMazeMetadata()` for public keyless TV series enrichment; improved TMDB TV parsing for country, creators, runtime, and trailers
+- `server/routes/movieRoutes.js` — Connected TVMaze fallback for TV series (e.g. "Arrow"), added curated TV series entries to `METADATA_DICTIONARY`, and fixed cast array object-stringification in `normalizePayload()`
+- `server/services/peopleService.js` — Hardened against `[object Object]` name pollution and cleaned legacy records
+- `index.html` & `movie.html` — Added Certification and IMDb Vote badges, Original Title container, Writers/Producers/Release Date specs items, and dedicated `<div id="view-person" class="spa-view" hidden>`
+- `js/admin.js` — Full field mapping in `doAutoFetch()` (backdropUrl, trailerUrl, originalTitle, releaseDate, certification, imdbVotes, writers, producers, keywords, similarTitles, contentType), and fixed `renderEditorCast()` to properly display name, character, photo and deletion without `[object Object]`
+- `js/app.js` & `js/movie-page.js` — Rendered rich metadata (certification, vote counts, original titles, writers, producers, release dates), clickable cast chips with photos & character names, Smart Hybrid Recommendations engine (`getSmartRecommendations()`), and dedicated Person Profile view router (`navigateToPerson()`)
+- `js/search.js` — Upgraded Smart Search with concurrent People search API queries, rendering distinct People and Movie sections in the dropdown with photo, role, and zero-reload navigation
+- `css/movie-page.css` & `css/layout.css` — Styled Person Profile Hero, filmography grid, cast chips, and search people dropdown items with low-data mode support
+
+
+
+
+
+---
+
+### Phase 10: Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home Page People Discovery [COMPLETED ✅]
+
+| Milestone | Feature | Status |
+|---|---|---|
+| J1 | TV Series Search & Live Indexing Fix (Dynamic `getActiveCatalog()` sync & object-safe Fuse tokenization) | [x] DONE |
+| J2 | Cast Photo Resolution & Fallback Resilience (Clean TVMaze CDN URLs & graceful inline avatar fallbacks) | [x] DONE |
+| J3 | Admin CMS People Manager & Field Editor (Role, Country, Language, Industry tags & live metadata editing) | [x] DONE |
+| J4 | Admin WebP Image Optimizer & Re-hoster (Sharp WebP compression with Cloudflare R2 + local `/uploads/` fallback) | [x] DONE |
+| J5 | Home Page People Discovery Rail & Full People Directory SPA View (Zero-reload Soft Navigation) | [x] DONE |
+
+**Files created / modified in Phase 10:**
+- `server/services/imageService.js` — Built WebP compression pipeline with `sharp`, category-aware sizing (`person`, `poster`, `backdrop`), Cloudflare R2 upload via `@aws-sdk/client-s3`, and local `server/uploads/` fallback
+- `server/routes/imageRoutes.js` — Created protected admin endpoint `POST /api/v1/images/optimize-rehost` with automatic database updating across people and movies
+- `server/server.js` — Mounted `imageRoutes` and static `/uploads` serving
+- `server/.env.example` — Documented Cloudflare R2 environment variables (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_DOMAIN`)
+- `server/models/Person.js` & `server/services/peopleService.js` — Added `country`, `language`, `industry`, `bio` fields, automated industry inference, enhanced search/filtering, and `updatePerson()`
+- `server/routes/peopleRoutes.js` — Added `PUT /api/v1/people/:id` admin update route and multi-field query parameters
+- `server/routes/movieRoutes.js` & `server/data/movies.json` — Fixed Arrow, Game of Thrones, Interstellar, and Top Gun with verified high-res actor photos
+- `js/search.js` — Fixed search race condition by reading `getActiveCatalog()` dynamically, updated `FUSE_OPTIONS` keys, and prevented `c.toLowerCase()` TypeError on object cast items
+- `js/app.js` & `js/movie-page.js` — Rendered `onerror` avatar fallbacks for cast chips and person profiles, built `initPeopleDiscoveryRail()`, `navigateToPeopleDirectory()`, and soft navigation state routing
+- `admin.html`, `js/admin.js` & `css/admin.css` — Added Admin Navigation Tabs Bar, People Manager section with filtering/sorting, `#admin-person-modal` editor, and WebP optimizer buttons for people and movie media
+- `index.html` & `movie.html` — Added "Find Your Favorite Person" home rail and `#view-people-directory` SPA view
+- `css/layout.css` — Styled People discovery cards, horizontal carousel, directory header, controls, and responsive grid
+
+---
+
+### Phase 10 Post-Verification: YouTube Trailer Playback, Specs & Audio Text Wrapping & GPU Compositor Scroll Fix [COMPLETED ✅]
+
+| Fix | Component | Status |
+|---|---|---|
+| 1 | YouTube Trailer Playback & Controls Bar Toggling (Fix "refused to connect" embed URLs and hide custom HLS bar) | [x] DONE |
+| 2 | Specs & Audio Bento Card Text Wrapping (Prevent text overflow on long writers/directors/producers lists) | [x] DONE |
+| 3 | GPU Compositor Scroll Rasterization Glitch Elimination (`transform: translateZ(0)`, `contain: paint`, opaque base) | [x] DONE |
+
+**Files created / modified in this update:**
+- `js/player.js` — Added `extractYouTubeId()` (handles all YouTube URL variants & raw IDs) and `getYouTubeEmbedUrl()`. In `playTrailer()`, activates `.is-trailer`, sets `allow` permissions on iframe, and hides `.floating-player__controls`. In `playMovieStream()` and `closeFloatingPlayer()`, cleanly restores the custom HLS control bar and removes `.is-trailer`. Added trailer guard in `setupKeyboardShortcuts()`.
+- `css/player.css` — Added `.floating-player.is-trailer .floating-player__controls { display: none !important; }` and hid stream badge/server picker during trailer playback.
+- `js/movie-page.js` — Upgraded `setupTrailer()` with robust YouTube embed extraction and permissions.
+- `css/movie-page.css` — Updated `.movie-specs-table`, `.spec-item`, `.spec-val`, and `.clickable-person` with `min-width: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-word;` and responsive mobile grid. Applied `transform: translateZ(0); -webkit-transform: translateZ(0); backface-visibility: hidden; contain: paint;` to `.bento-card`, `.episode-panel`, `.downloads-panel`, `.related-panel`, `.comments-panel`, `.person-hero-card`, and `.person-filmography-section`.
+- `css/glassmorphism.css` — Added hardware layer promotion (`transform: translateZ(0); contain: paint; backface-visibility: hidden;`) to `.glass-panel` and low-data mode resets.
+- `index.html` & `movie.html` — Added standard `allow` permissions to `#floating-trailer-iframe`.
+- `server/data/movies.json` — Populated verified official YouTube trailer URLs for all 13 titles.
+- `server/services/metadataService.js` & `server/routes/movieRoutes.js` — Removed un-embeddable YouTube search query fallback URLs.
+- `project_state.md` — Updated progress log and architectural blueprint.
+
+---
+
+### Phase 10 Post-Verification Part 2: Person Filmography Year Grouping, Home People Discovery Rail & Data Saver Image Quality [COMPLETED ✅]
+
+| Fix | Component | Status |
+|---|---|---|
+| 1 | Person Profile Filmography Card Sizing & Chronological Year Grouping (Compact grid + newest year section headers) | [x] DONE |
+| 2 | Home Page "Find Your Favorite Person" Rail & Explore All People Navigation (Filter pills + carousel + offline fallback) | [x] DONE |
+| 3 | Unified Data Saver Image Quality Logic (High-res widescreen 1200px backdrops when OFF, compressed low-res when ON) | [x] DONE |
+| 4 | Catalog High-Resolution Widescreen Backdrop Coverage (Populated 1200px backdrops for all 10 core titles in `MOVIES_CATALOG`) | [x] DONE |
+
+**Files created / modified in this update:**
+- `css/movie-page.css` — Styled `.filmography-years-container`, `.filmography-year-group`, `.filmography-year-header`, `.filmography-year-pill`, and `.movies-grid` (compact responsive grid matching Home Page 2:3 card dimensions and eliminating full-width stretched card glitches).
+- `js/app.js` — Grouped `matchedMovies` by Release Year (descending) with clean pill headers in `navigateToPerson()`. Added `getFallbackPeople()` catalog extractor so "Find Your Favorite Person" and People Directory display immediately even if the backend is offline. Aligned hero spotlight backdrops with `data-src-normal` and `data-src-low` and wired real-time `cinehub:datamodechange` backdrop updates.
+- `js/movie-page.js` — Added chronological year grouping to `navigateToPerson()`, synchronized `setupHero()` with consistent `data-src-normal`/`data-src-low` backdrop quality logic, and listened to data mode change events.
+- `js/catalog.js` — Populated high-resolution widescreen 1200px `backdropUrl`s for Spider-Man, Blade Runner 2049, Interstellar, John Wick 4, The Batman, Mad Max: Fury Road, Inception, and Top Gun: Maverick.
+- `movie.html` — Added the missing `#people-discovery-section` into `#view-home` so returning to Home from `movie.html` displays the people discovery rail identically to `index.html`.
+- `project_state.md` — Updated Section 6 progress log and maintained `Last Updated: 2026-11-24`.
+
+---
+
+### Phase 10 Post-Verification Part 3: People Discovery Polish, Modern Horizontal Scrolling, Data Saver Image Resolution, Navbar/Breadcrumbs & Draggable Floating Mini-Player [COMPLETED ✅]
+
+| Upgrade | Component | Status |
+|---|---|---|
+| 1 | People Discovery Polish & Alignment (Resized "Explore All People" button to 34px pill, aligned left/right padding with 1rem gutters, and resolved card hover clipping) | [x] DONE |
+| 2 | Modern Horizontal Scrolling Everywhere (Native scrollbars cleanly stripped across all rails; added click-and-drag scrolling with threshold and silky edge-hover auto-scrolling) | [x] DONE |
+| 3 | Data Saver Image Resolution & Ratio Consistency (Preserved 16:9 for backdrops and 2:3 for posters; dynamic swapping via `data-src-normal`/`data-src-low` across all cards, zero zooming or stretching) | [x] DONE |
+| 4 | Top Navbar, Breadcrumbs & Brand Logo (Navbar updated to `Films`, `TV Series`, `People`; interactive breadcrumb links for category and title; logo click resets filters and scrolls smoothly to top) | [x] DONE |
+| 5 | Draggable Floating Mini-Player (Pointer-events dragging clamped within viewport boundaries `[8px, max]`; preserves 100% clickability on all internal buttons/controls; smooth theatre/mini reset) | [x] DONE |
+
+**Files created / modified in this update:**
+- `index.html` & `movie.html` — Updated Top Navbar to `Films` (`#nav-films-btn`), `TV Series` (`#nav-series-btn`), `People` (`#nav-people-btn`); brand logo to `#header-brand-logo` linking to `index.html`; `#explore-all-people-btn` with `.btn--sm.explore-people-btn`; and converted breadcrumb category and title spans into interactive `<a>` links.
+- `css/layout.css` — Styled `.btn--sm`, `.explore-people-btn`, and `#explore-all-people-btn` with 34px height and glassmorphic pill radius; added `padding: 6px 1rem 14px 1rem` to `.people-filter-pills` and `.people-carousel` with top/bottom buffers to prevent card hover clipping; globally stripped horizontal scrollbars with `scrollbar-width: none !important` and `::-webkit-scrollbar { display: none !important }`; styled `.is-rail-dragging`.
+- `css/movie-page.css` — Stripped scrollbars on `.related-rail-scroll` and `.season-tabs`; added smooth horizontal scrolling and breadcrumb hover styles.
+- `css/player.css` — Added `touch-action: none; cursor: grab;` on `.floating-player.is-minimized` and header; added `.is-dragging` styles with `cursor: grabbing !important; transition: none !important;`.
+- `js/catalog.js` — Added exported `getLowResBackdrop(url)` (generates 600px 16:9 backdrops without swapping to portrait) and `getLowResPoster(normalUrl, lowUrl)` (generates 180px 2:3 posters); integrated both into `normalizeMovie()`.
+- `js/player.js` — Implemented pointer-event free dragging in `setupDraggableMiniPlayer(root)` clamped within screen boundaries; non-drag primary control click passthrough; inline style cleanup on theatre expansion and player close; synchronized with `cinehub:datamodechange`.
+- `js/app.js` — Wired `Films`, `TV Series`, and `People` navbar filters; wired CINEHUB brand logo reset and scroll-to-top; wired interactive breadcrumb clicks; added `data-src-normal` and `data-src-low` attributes to all cards in `buildMovieCard`; updated hero backdrop low-data mode to use `getLowResBackdrop`; implemented reusable `enableModernRailScrolling(rail)` with drag threshold and edge-hover loop across all rails.
+- `js/movie-page.js` — Synchronized `renderMovieDetails` and `renderRelatedMovies` with `getLowResBackdrop` and `getLowResPoster`; wired top navbar links, brand logo, and breadcrumb navigation; enabled modern rail scrolling on all rails.
+- `project_state.md` — Logged Part 3 upgrades in Section 6 and updated documentation.
+
+---
+
+### Phase 10 Post-Verification Part 4: Home Low-Data Resolution, People Card Hover, Jerky Rail Fix, Admin People Photo Management, Spotlight Focal Slider, Search Cleanups & Orphan Purge [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix Home Page Low-Data Mode Image Resolution (Downscaled 150px/180px WebP for cards and 600px 16:9 for backdrops, preserved aspect ratios, instant dynamic swapping via `applyDataModeToImages` without reload) | [x] DONE |
+| 2 | Restore People Card Hover Effect Without Clipping (Restored `translateY(-8px) scale(1.02)` and box shadow lift; fixed stray CSS closing brace; added `padding-block: 16px 24px; padding-inline: 1rem;` buffer) | [x] DONE |
+| 3 | Fix Jerky Movie Card Scrolling & Missing Edge-Hover Auto-Scroll (Removed `scroll-snap-type: x mandatory` and `scroll-snap-align: start`; enabled smooth click-and-drag and edge-hover scrolling across all movie/series rails matching People rail) | [x] DONE |
+| 4 | Admin Panel — Edit/Replace Any Person's Profile Picture (Added photo status filter dropdown `All Photos`, `Missing Photo Only`, `With Photo Only`; added `⚠ Missing Photo` tag; quick `📷 Photo` edit button; live avatar preview & WebP optimization) | [x] DONE |
+| 5 | Manual Spotlight Banner Focal Point / Image Position Control (Added vertical position slider `0%` to `100%` and preset buttons in Hero Backdrop URL modal; saved `backdropPosition` in DB and applied to Spotlight Banner & Movie Details Hero) | [x] DONE |
+| 6 | Remove Duplicate Close (`×`) Button in Search Bar (Disabled browser native `::-webkit-search-cancel-button` so only the custom glass SVG clear button renders) | [x] DONE |
+| 7 | Analyze & Fix Orphaned Database Records on Movie Deletion (Implemented `removeMovieFromPeople` and `cleanupOrphanedPeople`; automatically purges people with 0 remaining titles on movie deletion; swept and purged 5 stale orphaned records including Arthur C. Clarke) | [x] DONE |
+| 8 | Fix Search Results Hidden Behind Spotlight Banner When Data Saver is OFF (Scoped `.glass-panel { contain: paint; }` to exclude `.header` and `.search-dropdown`, preventing paint clipping and fixing z-index stacking context over Spotlight banner) | [x] DONE |
+
+**Files created / modified in this update:**
+- `css/layout.css` — Removed duplicate search cancel button (`::-webkit-search-cancel-button { display: none !important; }`); set `.header { z-index: 1000; contain: none !important; }` and `.search-dropdown { z-index: 99999 !important; }`; removed jerky snap from `.movie-carousel` and `.movie-card`; fixed `.person-discovery-card` syntax error and added `padding-block: 16px 24px` buffer.
+- `css/glassmorphism.css` — Scoped `.glass-panel:not(.header):not(.search-dropdown) { contain: paint; }` so dropdown overflows aren't clipped by GPU layer boundary when Data Saver is OFF.
+- `css/admin.css` — Added styles for `.badge-missing-photo`, `.admin-btn-xs`, `.admin-slider`, and `.url-modal-focal-section`.
+- `admin.html` — Added `#people-photo-select` dropdown in People Manager toolbar; added `#url-modal-focal-section` with focal slider and preset buttons to Hero Backdrop URL modal.
+- `js/catalog.js` — Enhanced `getLowResBackdrop` and `getLowResPoster` to downscale TVMaze, IMDb, and TMDB URLs to genuine lightweight variants; added `backdropPosition: raw.backdropPosition || 'center 20%'`.
+- `index.html` & `movie.html` — Added `data-src-normal` and `data-src-low` attributes to initial `#hero-backdrop-img` markup.
+- `js/app.js` — Synchronized `enableModernRailScrolling` to use viewport client coordinates (`e.clientX`) and `scrollBehavior = 'auto'` during drag/hover; applied `movie.backdropPosition` to Spotlight Banner; invoked `applyDataModeToImages(document)` on initial load.
+- `js/movie-page.js` — Applied `movie.backdropPosition` to hero backdrop; aligned `enableModernRailScrolling` with drag threshold and auto-scroller.
+- `js/admin.js` — Added focal point slider & presets to backdrop URL modal; applied `currentEditingMovie.backdropPosition` to visual editor backdrop preview and save payload; added photo filter query to `loadPeople()`; rendered `⚠ Missing Photo` badges and `📷 Photo` quick action button in `renderPeopleTable()`.
+- `server/models/Movie.js` — Added `backdropPosition: { type: String, default: 'center 20%' }`.
+- `server/services/peopleService.js` — Added `photo` filter support and raised query limit to 1000 in `searchPeople`; implemented `removeMovieFromPeople(movieIdOrSlug)` and `cleanupOrphanedPeople()`.
+- `server/routes/peopleRoutes.js` — Handled `photo` query param in `GET /api/v1/people`.
+- `server/routes/movieRoutes.js` — Integrated `removeMovieFromPeople` on movie deletion and `cleanupOrphanedPeople` on catalog clear.
+- `server/server.js` — Ran `cleanupOrphanedPeople()` on server boot.
+- `server/data/movies.json` — Updated low-res poster URLs to lightweight variants and added default `backdropPosition: "center 20%"`.
+- `server/data/people.json` — Purged 5 stale orphaned records (including Arthur C. Clarke) and stripped references to non-existent movies.
+- `project_state.md` — Logged Part 4 progress and verified all 8 requirements.
+
+---
+
+### Phase 10 Post-Verification Part 5: Header/Footer Brand Refresh, Navbar Filter Reset & Viewport Vertical Edge-Hover Auto-Scroll [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Header Logo Refresh & Top Navbar Filter Reset (Logo navigates to Home from other views, clears `Films`/`TV Series` filter when active, and triggers `window.location.reload()` when already on the unfiltered Home Page; clicking empty space on top navbar bar clears active `Films`/`TV Series` filter without interfering with Search, Data Saver, or nav links) | [x] DONE |
+| 2 | Clickable Footer `CINEHUB` Logo + Name (Converted `.footer__logo` across [index.html](file:///c:/Users/RaMoVEd/Nimantha_Shyamin/GitHub/Cinehub%20Website/index.html) and [movie.html](file:///c:/Users/RaMoVEd/Nimantha_Shyamin/GitHub/Cinehub%20Website/movie.html) into accessible anchor `#footer-brand-logo` with pointer cursor and hover styling, sharing identical navigation/filter-reset/refresh behavior) | [x] DONE |
+| 3 | Vertical Edge-Hover Auto-Scroll for Whole Website (Implemented `enableVerticalEdgeAutoScroll()` in [app.js](file:///c:/Users/RaMoVEd/Nimantha_Shyamin/GitHub/Cinehub%20Website/js/app.js) and [movie-page.js](file:///c:/Users/RaMoVEd/Nimantha_Shyamin/GitHub/Cinehub%20Website/js/movie-page.js) for top 56px / bottom 64px viewport zones with RAF instant scrolling and smart UX safeguards for interactive elements, open modals, search dropdown, floating video player, dragging, and pointer exit) | [x] DONE |
+
+**Files created / modified in this update:**
+- `index.html` & `movie.html` — Converted `.footer__logo` into clickable `<a href="index.html" class="footer__logo" id="footer-brand-logo" aria-label="Cinehub Home">`.
+- `css/layout.css` — Styled `.footer__logo` with `cursor: pointer`, `align-self: flex-start`, `width: fit-content`, `text-decoration: none`, and hover scale/accent feedback.
+- `js/app.js` — Added `activeContentType`, `isHomeViewActive()`, `isContentFiltered()`, `handleBrandNavigation()`, header bar empty-space filter reset on `#main-header`, `enableVerticalEdgeAutoScroll()` with full UX safeguards, and `?type=` query parameter handling; aligned `applyContentTypeFilter('all')` Action rail restoration.
+- `js/movie-page.js` — Wired `#footer-brand-logo, .footer__logo`, updated `Films`/`TV Series` fallback links with `?type=`, and added vertical edge-hover auto-scrolling.
+- `project_state.md` — Logged Part 5 upgrades in Section 6 and updated `Last Updated` to `2026-11-25`.
+
+---
+
+### Phase 10 Post-Verification Part 6: Admin Backdrop Drag-Reposition & Persistence, Lightweight Glass Modals, Admin History State & Navbar Watchlist Popup [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Spotlight Banner Position Persistence + Drag-to-Reposition (`Save` Button) (Added `backdropPosition` to `normalizePayload` & `buildCuratedSeedDocs` in `movieRoutes.js`; renamed `Set URL` to `Save` in `admin.html`; added direct pointer/touch drag-to-reposition inside Hero Backdrop preview + immediate PUT persistence when editing existing catalog entries) | [x] DONE |
+| 2 | Cleaner Admin Popup Modals (No Heavy Blackout & Click-Outside Close) (Updated `::backdrop` across `#editor-url-modal`, `#editor-stream-modal`, `#admin-person-modal`, and `#confirm-dialog` to lightweight translucent blur; added drag-safe `bindDialogBackdropClose` click-outside dismissal + Escape cancel reverting unsaved backdrop focal edits) | [x] DONE |
+| 3 | Fix Admin Editor Browser Back & Refresh Navigation (Added `pushState`/`replaceState` `?edit=` & `?tab=` routing, `popstate` closing Visual Editor cleanly back to Dashboard, `restoreAdminRouteFromUrl()` on refresh, `/admin` Express route in `server.js`, and SW bypass for admin routes in `sw.js`) | [x] DONE |
+| 4 | Navbar Watchlist Heart Icon & Popup (Added `#nav-watchlist-btn` with badge count next to Data Saver in `index.html` & `movie.html`; styled glassmorphic `#watchlist-popover` in `layout.css` & `glassmorphism.css`; wired soft-navigation item open, remove button with `stopPropagation`, and outside-click close in `app.js`) | [x] DONE |
+
+**Files created / modified in this update:**
+- `server/routes/movieRoutes.js` — Added `backdropPosition` preservation to `normalizePayload()` and `buildCuratedSeedDocs()` so saved positions persist across reloads in both MongoDB and JSON store.
+- `server/server.js` — Added direct `/admin` and `/admin/` routes serving `admin.html` before SPA `*` fallback.
+- `sw.js` — Bumped `CACHE_VERSION` to `cinehub-v1.5.0` and bypassed Admin CMS paths in service worker fetch interception.
+- `admin.html` — Renamed `#url-modal-save` to `Save`, added `#url-modal-drag-hint` inside `#url-modal-preview`, and refined focal slider to `step="1"`.
+- `css/admin.css` — Lightened modal `::backdrop` opacity/blur for glassmorphic floating feel without heavy blackout; styled `.url-modal-preview.is-backdrop-preview` and `.url-modal-drag-hint`.
+- `js/admin.js` — Implemented mouse/touch drag-to-reposition in `openUrlModal()`, instant backdrop persistence on existing titles, `bindDialogBackdropClose()` across all modals, and `?edit=` / `?tab=` history state + `popstate` + refresh restoration.
+- `index.html` & `movie.html` — Added `#watchlist-nav-wrap`, `#nav-watchlist-btn`, `#nav-watchlist-badge`, and `#watchlist-popover` next to Data Saver toggle.
+- `css/glassmorphism.css` & `css/layout.css` — Excluded `.watchlist-popover` from `contain: paint;` and styled navbar heart button, badge, and glassmorphic watchlist popover.
+- `js/app.js` — Implemented `renderWatchlistNavbar()`, `initWatchlistNavbar()`, `findWatchlistMovie()`, reactive `cinehub:watchlistchange` syncing, and vertical edge-scroll safeguard exclusions for the watchlist popup.
+- `project_state.md` — Logged Part 6 upgrades in Section 6 with `Last Updated: 2026-11-25`.
+
+---
+
+### Phase 10 Post-Verification Part 7: Modal Ghost Box Fix, Backdrop Horizontal Flip, Persistence Verification & YouTube Error 153 Fix [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix Ghosting Box Behind Hero Backdrop Modal (Removed conflicting `.glass-dialog` class and `640px` vs `460px` width mismatch between `<dialog id="editor-url-modal">` and `.editor-modal__content--sm`; cleared `<dialog>` backdrop-filter/box-shadow overrides in `css/admin.css` & `admin.html`) | [x] DONE |
+| 2 | Hero Backdrop Modal Polish & Horizontal Flip (Removed 5 vertical preset buttons; sized `#url-modal-optimize-btn` (`Optimize & Re-host`) to single line aligned with `Cancel` and `Save`; added top-right `#url-modal-flip-btn` inside preview saving `backdropFlip` state and rendering `scaleX(-1)` across Visual Editor, Spotlight Banner & Movie Hero) | [x] DONE |
+| 3 | Backdrop Position & Flip Persistence Verified End-to-End (Added `backdropFlip` to `Movie.js`, `movieRoutes.js`, `catalog.js`, and `admin.js`; restarted live Express server to load updated `normalizePayload()` and `MovieSchema`; verified `PUT` + `GET` round-trip persistence) | [x] DONE |
+| 4 | Fix YouTube Trailer Error 153 (Configured Helmet `referrerPolicy: { policy: 'strict-origin-when-cross-origin' }` in `server.js`, added `referrerpolicy="strict-origin-when-cross-origin"` to `#floating-trailer-iframe`, and simplified embed URL in `player.js` & `movie-page.js`) | [x] DONE |
+
+**Files created / modified in this update:**
+- `server/models/Movie.js` — Added `backdropFlip: { type: Boolean, default: false }` field to `MovieSchema`.
+- `server/routes/movieRoutes.js` — Preserved `backdropFlip` alongside `backdropPosition` in `normalizePayload()` and `buildCuratedSeedDocs()`.
+- `server/server.js` — Configured Helmet with `referrerPolicy: { policy: 'strict-origin-when-cross-origin' }` and `crossOriginEmbedderPolicy: false` so YouTube embeds receive the required `Referer`.
+- `admin.html` — Removed `.glass-dialog` overhang classes, removed vertical preset buttons, added `#url-modal-flip-btn` in preview top-right corner, and added `.url-modal-opt-btn`.
+- `css/admin.css` — Removed `<dialog>` outer shadow/blur and matched `#editor-url-modal` (`500px`) to `.editor-modal__content--sm` to eliminate the ghost box; styled `.url-modal-flip-btn` and single-row `.url-modal-opt-btn`.
+- `js/admin.js` — Wired `#url-modal-flip-btn` mirror toggle with Cancel revert, immediate PUT persistence for `{ backdropUrl, backdropPosition, backdropFlip }`, and removed preset button handlers.
+- `js/catalog.js`, `js/app.js` & `js/movie-page.js` — Added `backdropFlip` normalization and `scaleX(-1)` transform rendering on Spotlight Banner & Movie Details Hero; updated trailer embed URL.
+- `index.html`, `movie.html` & `js/player.js` — Added `referrerpolicy="strict-origin-when-cross-origin"` to `#floating-trailer-iframe` and clean `https://www.youtube.com/embed/...` URL generation to resolve YouTube Error 153.
+- `project_state.md` — Logged Part 7 fixes in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 8: Compact Modal Overflow Fix, Global Hidden Scrollbars, Admin Edge Auto-Scroll & Horizontal Drag Inertia Physics [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix Unnecessary Scrollbars Inside Small Modals (Adjusted `.editor-modal__content`, `.editor-modal__content--sm`, `.editor-modal__body`, and preview sizing in `css/admin.css` & `admin.html` so compact popups like Hero Backdrop URL fit cleanly without unnecessary vertical scrollbars) | [x] DONE |
+| 2 | Hide Native Scrollbars Globally Across ALL Pages (Added universal `scrollbar-width: none !important`, `-ms-overflow-style: none !important`, and `::-webkit-scrollbar { width: 0; height: 0; display: none; }` rules in `css/style.css` across Home, Movie Details, People Directory, Admin CMS, Visual Editor, and modals while keeping wheel/trackpad/touch scrolling intact) | [x] DONE |
+| 3 | Enable Vertical Edge-Hover Auto-Scroll Everywhere Including Admin CMS (Added `enableAdminVerticalEdgeAutoScroll()` in `js/admin.js` handling both window scrolling on Admin Dashboard / People Manager and `#skeleton-editor-overlay` scrolling inside Visual Editor, with full interactive/login/modal/drag UX safeguards) | [x] DONE |
+| 4 | Add Smooth Momentum / Inertia Physics to PC Horizontal Drag-Scrolling (Upgraded `enableModernRailScrolling()` in `js/app.js` and `js/movie-page.js` with velocity sampling, exponential friction glide via `requestAnimationFrame`, boundary clamping, window `mouseup` capture, and wheel/mousedown interruption) | [x] DONE |
+
+**Files created / modified in this update:**
+- `css/style.css` — Hidden native scrollbars globally across `html`, `body`, and all scrollable elements across every page while preserving full scroll behavior.
+- `css/admin.css` & `admin.html` — Removed tight body height caps on compact modals (`.editor-modal__content--sm`) and tightened preview/focal spacing so small popups render cleanly without scrollbars.
+- `js/admin.js` — Implemented `enableAdminVerticalEdgeAutoScroll()` covering Dashboard, People Manager, and `#skeleton-editor-overlay` Visual Editor with interactive, modal, login, and drag safeguards.
+- `js/app.js` & `js/movie-page.js` — Added velocity tracking and frame-rate-independent momentum/inertia glide physics to `enableModernRailScrolling()` across all horizontal rails.
+- `project_state.md` — Logged Part 8 upgrades in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 9: 2x Edge-Hover Auto-Scroll Zones & 6-Category Movie Taxonomy Filter System [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Double (2x) Edge-Hover Auto-Scroll Zones Globally (Expanded vertical top/bottom trigger zones to `112px`/`128px` across `js/app.js`, `js/movie-page.js`, and `js/admin.js`, and doubled horizontal left/right rail trigger zones to `Math.min(160, rect.width * 0.3)` while keeping interactive/popover/modal safeguards intact) | [x] DONE |
+| 2 | 6-Category Movie Taxonomy Engine & Auto-Backfill (Created shared `js/taxonomy.js` defining the 21 Official Story Genres, Format & Medium, Film Industry & Origin, Audience Age Rating, Production Scale & Distribution, and Sub-Genres & Micro-Tags; extended `Movie.js`, `metadataService.js`, `movieRoutes.js`, `catalog.js`, and `server.js` startup `backfillCatalogTaxonomy()`) | [x] DONE |
+| 3 | Compact Glassmorphic Multi-Filter Popover (Home + Admin) & Editor Taxonomy Controls (Added sleek `Filters` toggle button with active count badge and 6-dropdown popover inside `index.html`, `movie.html`, and `admin.html`, plus `editor-taxonomy-panel` with `✨ Auto-Infer Categories` in Admin Visual Editor) | [x] DONE |
+
+**Files created / modified in this update:**
+- `js/taxonomy.js` — Created shared ES module housing all 6 taxonomy category lists, rule-based `inferMovieTaxonomy()` classifier, and `matchesTaxonomyFilters()` matcher for both Node backend and browser frontend.
+- `server/models/Movie.js`, `server/services/metadataService.js`, `server/routes/movieRoutes.js` & `server/server.js` — Added `formatMedium`, `filmIndustry`, `audienceRating`, `productionScale`, and `subGenres` schema fields, auto-fetch inference, payload preservation, and startup catalog taxonomy backfill.
+- `js/catalog.js` — Applied `inferMovieTaxonomy(..., { preserveManual: true })` inside `normalizeMovie()` for offline/fallback parity.
+- `index.html`, `movie.html` & `admin.html` — Added compact `#home-filters-wrap` / `#admin-filters-wrap` toggle buttons, badge counters, and `#home-filters-popover` / `#admin-filters-popover` 6-category menus, plus `#editor-taxonomy-panel` in Admin Visual Editor.
+- `css/glassmorphism.css`, `css/layout.css` & `css/admin.css` — Excluded `.filters-popover` from `contain: paint`, styled `.filters-toggle-btn`, `.filters-badge`, `.filters-popover`, and `.taxonomy-editor-grid` / `.taxonomy-chip-btn`.
+- `js/app.js`, `js/movie-page.js` & `js/admin.js` — Doubled vertical/horizontal edge-hover auto-scroll zones and wired Home & Admin 6-category filter popovers plus Visual Editor manual/auto taxonomy controls.
+- `project_state.md` — Logged Part 9 upgrades in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 10: Home Watchlist Rail Removal, People Manager `escapeHtml` Fix & Futuristic Glass Inputs / Selects [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Remove Redundant "My Watchlist" Rail from Home Page (Removed `#watchlist-section` & `#watchlist-rail` from `index.html` & `movie.html` and cleaned up `renderWatchlistRail()` references in `js/app.js`, keeping the top navbar Watchlist Heart (`♥`) popup and "Add to Watchlist" state intact) | [x] DONE |
+| 2 | Fix Admin People Manager Load Failure (`escapeHtml is not defined`) (Implemented `escapeHtml()` helper in `js/admin.js` DOM helpers so `renderPeopleTable()` safely renders person names, roles, industries, countries, languages, and linked titles without errors) | [x] DONE |
+| 3 | Futuristic Dark Glassmorphic Inputs & Custom Dropdown Selects Globally (Created shared `js/glass-select.js` enhancer transparently replacing native OS `<select>` popups across Home filters, People Directory, Admin Catalog/People/Editor/Modals, and Floating Player with pill/rounded dark glass triggers & orange-accented `.glass-select__menu` popovers; upgraded `.directory-search-input`, `.admin-filter-input`, `.admin-input`, and `.admin-textarea` with rounded dark glass styling and `#fb9202` focus glow in `css/glassmorphism.css`, `css/layout.css`, and `css/admin.css`) | [x] DONE |
+
+**Files created / modified in this update:**
+- `js/glass-select.js` — Created pure ES6 module wrapping `<select>` controls into synchronized, accessible dark glassmorphic dropdowns with top-layer dialog awareness, `MutationObserver` option sync, and programmatic `.value` setter preservation.
+- `index.html` & `movie.html` — Removed the redundant `#watchlist-section` ("My Watchlist") Home Page rail while preserving the navbar Watchlist Heart popup.
+- `css/glassmorphism.css`, `css/layout.css` & `css/admin.css` — Unified futuristic dark glass search/form inputs (`border-radius: 14px` / pill search bars) with `#fb9202` focus glow and styled `.glass-select__trigger`, `.glass-select__menu`, and `.glass-select__option` (including Low-Data fallback).
+- `js/app.js`, `js/movie-page.js` & `js/admin.js` — Removed `renderWatchlistRail()`, added `escapeHtml()` in `js/admin.js`, wired `enhanceAllGlassSelects()`, updated popover click-outside guards, and excluded `.glass-select__menu` from vertical edge-hover scroll triggers.
+- `project_state.md` — Logged Part 10 upgrades in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 11: Comment Validation, Clickable IMDb Explorer Popup, Filters Repositioning & Hybrid Trending Engine [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Community Discussion Form Validation (Name & Email) (Created shared `js/validation.js` rejecting digits `0-9` / non-name chars in Name and validating non-empty Email addresses; enforced across both `POST /api/v1/movies/:id/comments` in `server/routes/movieRoutes.js` and client forms in `js/app.js` & `js/movie-page.js` with red `.is-invalid` borders and inline error alerts) | [x] DONE |
+| 2 | Consistent `★ IMDB X.X` Badges & Clickable IMDb Rating Explorer Popup (Standardized Home Spotlight and Movie Details badges to clickable `★ IMDB X.X` buttons opening `#imdb-explorer-modal` with live rating slider, `≥ Min` / `= Exact` toggle, quick presets, compact 6-category Filters panel, and Soft Navigation movie cards) | [x] DONE |
+| 3 | Reposition Home Page `Filters` Button (Moved `#home-filters-wrap` to the left side of `All Genres` inside `<nav class="genre-rail">` in `index.html` & `movie.html` and anchored `#home-filters-popover` `left: 0` cleanly in `css/layout.css`) | [x] DONE |
+| 4 | Automatic Hybrid Trending Engine (Replaced manual `SECTION` dropdown in `admin.html` & `js/admin.js`; added `lastViewedAt` / `tmdbId` fields in `Movie.js`, cached TMDB `/trending/all/week` sync + audience play/recency hybrid scoring in `server/routes/movieRoutes.js`, and dynamic trending + genre-driven `Action & Thrillers` rail population in `js/app.js`) | [x] DONE |
+
+**Files created / modified in this update:**
+- `js/validation.js` — Shared ES6+ comment validator (`validateCommentFields`) used by frontend forms and backend Express routes.
+- `server/models/Movie.js` & `server/routes/movieRoutes.js` — Added `lastViewedAt` / `tmdbId`, 30-min cached TMDB `/trending/all/week` hybrid trending scorer (`enrichWithHybridTrending`), `lastViewedAt` tracking in `/:id/view`, and server-side validation in `/:id/comments`.
+- `admin.html` & `js/admin.js` — Removed manual `Section` dropdowns and required Section check; updated catalog table column to show `Type & Plays` (+ live TMDB trending badge).
+- `index.html` & `movie.html` — Standardized `★ IMDB X.X` interactive badges, moved `#home-filters-wrap` left of `All Genres`, added inline form error elements, and added `#imdb-explorer-modal`.
+- `css/layout.css` & `css/movie-page.css` — Left-anchored home filter popover, styled clickable rating badges & IMDb Rating Explorer glass dialog, and added red `.is-invalid` / `.form-error` validation styles.
+- `js/catalog.js`, `js/app.js`, `js/movie-page.js` & `sw.js` — Wired Hybrid Trending + genre-based Action/Thriller rails, IMDb Rating Explorer modal, inline comment validation, and updated SW cache (`cinehub-v1.7.0`).
+- `project_state.md` — Logged Part 11 upgrades in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 12: Sinhala/Email Comment Validation Fixes, IMDb Explorer Dropdown Anchoring, Site-Wide Brand Orange Theme, Play/Trailer Icon Upgrades & Global Rounded Corners [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix Sinhala/Unicode Name & Strict Email Comment Validation (Added Unicode combining marks `\p{M}` support in `js/validation.js` so Sinhala/Tamil/Hindi vowel signs validate cleanly while rejecting digits `0-9` and symbols; strengthened `EMAIL_RE` domain/TLD validation and added `onblur` checks in `js/app.js` & `js/movie-page.js`) | [x] DONE |
+| 2 | Fix IMDb Rating Explorer 6-Category Filter Dropdowns (Updated `positionMenu()` in `js/glass-select.js` with `fixedOrigin` compensation for transformed/`backdrop-filter` `<dialog>` containing blocks, changed `overflow: visible` on `.imdb-explorer-modal` in `css/layout.css`, and replaced `<label class="filter-field">` wrappers with `<div class="filter-field">` across `index.html`, `movie.html`, and `admin.html`) | [x] DONE |
+| 3 | Site-Wide Brand Orange (`#fb9202`) Outline, Double-Ring Active Glow & Hover Highlight (Applied subtle `#fb9202` outlines, Data-Saver-style double orange rings on active/focused states, and `#fb9202` hover highlights across `css/glassmorphism.css`, `css/layout.css`, `css/movie-page.css`, and `css/admin.css`) | [x] DONE |
+| 4 | YouTube-Style Trailer Icons, Rounded-Corner Play Triangles & Smooth Global Radii (Replaced sharp play triangles with rounded-corner play SVG paths across Hero, Movie Hero, Floating Player, and Movie Cards; upgraded `Watch Trailer` & Admin trailer buttons to clean YouTube-style rounded-rect play icons; softened `--radius-*` tokens in `css/variables.css`) | [x] DONE |
+
+**Files modified in this update:**
+- `js/validation.js`, `js/app.js` & `js/movie-page.js` — Enabled Unicode combining marks (`\p{M}`) for Sinhala/multilingual names, strengthened domain/TLD email validation + `onblur` error feedback, and switched card play icons to smooth rounded triangles.
+- `js/glass-select.js`, `index.html`, `movie.html` & `admin.html` — Compensated `<dialog>` fixed positioning origin in `positionMenu()`, switched `<label class="filter-field">` to `<div class="filter-field">`, and updated Watch Now / Watch Trailer SVGs.
+- `css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/movie-page.css`, `css/admin.css` & `sw.js` — Applied subtle brand orange outlines, double-ring active/focus glow, `#fb9202` hover lifts, smooth rounded radii, `overflow: visible` on `.imdb-explorer-modal`, and bumped SW cache to `cinehub-v1.8.0`.
+- `project_state.md` — Logged Part 12 upgrades in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 13: Underscore/Strict-ASCII Email Validation, Fixed-Height IMDb Explorer Modal, Single-Ring Active Highlights & Red YouTube / Rounded Play Icons [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Community Discussion Name Underscores & Pure-ASCII Email Fix (Added `_` to `VALID_NAME_RE` alongside Sinhala/Unicode `\p{L}\p{M}\u200C\u200D`; switched `#comment-email` from `type="email"` to `type="text" inputmode="email"` in `index.html` & `movie.html` to prevent Chrome Punycode auto-encoding and rejected non-ASCII/`xn--` domains cleanly in `js/validation.js`) | [x] DONE |
+| 2 | Stabilize IMDb Rating Explorer Modal Height & Slider Position (Assigned fixed height `min(680px, 86vh)` to `.imdb-explorer-modal`, locked header/controls/meta bar with `flex-shrink: 0`, and set scrollable `.imdb-explorer__body` to `flex: 1 1 auto; min-height: 0;` in `css/layout.css` so slider dragging never resizes or shifts controls) | [x] DONE |
+| 3 | Remove All Double Outlines & Use Clean Orange Active Highlights (Eliminated all double-ring `box-shadow` declarations across `css/glassmorphism.css`, `css/layout.css`, `css/movie-page.css`, and `css/admin.css`—including fixing an unclosed duplicate rule block on `.genre-pill.active`—and standardized active pills/tabs/buttons to clean `#fb9202` solid/glow highlights) | [x] DONE |
+| 4 | Genuinely Rounded `Watch Now` Play Triangle & YouTube Red Trailer Icon (Replaced sharp play vectors with stroke-rounded `<path d="M8 5.6L17.6 12L8 18.4Z" stroke-width="3" stroke-linejoin="round">` across Watch Now buttons, Floating Player, and card hover buttons; colored the YouTube badge SVG `#FF0000` inside all Watch Trailer buttons and bumped `sw.js` to `cinehub-v1.9.0`) | [x] DONE |
+
+**Files modified in this update:**
+- `js/validation.js` — Added underscore (`_`) support to `VALID_NAME_RE` and explicit non-ASCII + Punycode (`xn--`) email domain rejection.
+- `index.html`, `movie.html`, `admin.html` & `js/app.js` — Switched `#comment-email` to `type="text" inputmode="email"`, upgraded Watch Now / card / floating player triangles to genuinely stroke-rounded play paths, and styled Watch Trailer YouTube icons in `#FF0000`.
+- `css/glassmorphism.css`, `css/layout.css`, `css/movie-page.css` & `css/admin.css` — Removed all double-ring outlines in favor of clean orange active highlights and locked `.imdb-explorer-modal` height (`min(680px, 86vh)`).
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.9.0` and logged Part 13 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 14: Spacing & Padding Polish, Unified Orange Filter Pills, Rounded Bézier Play Triangles, Admin Genre Add Fix & Cast Portrait Cards [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | UI Padding & Spacing Fixes (Removed `48px` `.genre-rail__container` desktop inline padding in `css/layout.css` so `Filters` and `All Genres` align cleanly with a tight `10px` gap; added `padding: 14px 12px 20px` + `margin-inline: -12px` to `.related-rail-scroll` in `css/movie-page.css` so hovered cards inside "You May Also Like" never clip) | [x] DONE |
+| 2 | Unify Orange Hover & Active Theme Across ALL Filter Pills (Styled `.people-pill` in `css/layout.css` and `.season-tab` in `css/movie-page.css` with consistent `#fb9202` outline, lift, hover highlight, and active brand orange gradient matching `.genre-pill`) | [x] DONE |
+| 3 | Genuine Cubic-Bézier Rounded `Watch Now` Play Triangle (Replaced stroke-rounded triangle with genuine filled rounded-corner cubic-Bézier `<path>` across `index.html`, `movie.html`, `admin.html`, and `js/app.js` card hover buttons) | [x] DONE |
+| 4 | Fix `+ Add Official Genre...` Dropdown in Admin Visual Editor (Synchronized `selectEl.value` + `selectedIndex` + microtask re-sync in `js/glass-select.js`, added visible removable genre chips `#editor-taxonomy-genres-chips` directly inside the Taxonomy panel in `admin.html` & `js/admin.js`, and added toast confirmation on add) | [x] DONE |
+| 5 | Redesign Cast & Starring to Rounded-Square Portrait Cards (Replaced inline cast pills with a horizontal scrollable `.cast-carousel` of rounded-square `.cast-portrait-card` portrait tiles showing photo/fallback, bold Actor Name, and muted Character Name below in `js/app.js`, `js/movie-page.js`, and `css/movie-page.css`, supporting hover glow, Soft Navigation, and horizontal drag-momentum + edge-hover scrolling) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` & `css/movie-page.css` — Fixed `.genre-rail` & `.related-rail-scroll` spacing, unified `.people-pill` / `.season-tab` orange hover/active styling, and styled `.cast-carousel` + `.cast-portrait-card` rounded-square portrait cards.
+- `index.html`, `movie.html` & `admin.html` — Updated Watch Now / Floating Player / Stream button SVGs to cubic-Bézier rounded play paths and added `#editor-taxonomy-genres-chips` inside `#editor-taxonomy-panel`.
+- `js/glass-select.js`, `js/admin.js`, `js/app.js` & `js/movie-page.js` — Fixed custom select reset/sync race, displayed synced official story genre chips in Admin Taxonomy panel, upgraded `createSvgIcon()` play triangle, and rendered clickable Cast Portrait Cards with horizontal drag-inertia + edge-hover scroll.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.10.0` and logged Part 14 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 15: Genre Clipping & GPU Scroll Fix, Hero Inline Synopsis Toggle, Fixed/Deduped Cast Cards & Person WebP Slug Fix [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Genre Pill Glow Clipping, Smoother Play SVG & Duplicate CSS Cleanup (Added `padding: 8px 6px 10px; margin-block: -6px;` to `.genre-rail__container` in `css/layout.css`; replaced `Watch Now` & player triangles with generous rounded cubic-Bézier `<path>` across `index.html`, `movie.html`, `admin.html`, and `js/app.js`; removed leftover `.cast-chip*` rules from `css/movie-page.css`) | [x] DONE |
+| 2 | Eliminated Returning GPU Scroll Ghosting Box (Locked `.bento-card`, `.episode-panel`, `.downloads-panel`, `.related-panel`, `.comments-panel`, `.cast-carousel`, `.cast-portrait-card`, and `.related-rail-scroll` onto opaque dark base fallbacks with stable `translateZ(0)` / `backface-visibility: hidden` layers and removed full-panel hover `translateY` + negative scroll-margin overhangs in `css/movie-page.css`) | [x] DONE |
+| 3 | Hero Synopsis Inline `See more...` / `See less` Toggle & Bento Removal (Removed redundant `#bento-synopsis-card` from `index.html` & `movie.html`, spanned `#bento-specs-card` full width, and implemented interactive inline `See more...` / `See less` synopsis expansion inside `#movie-synopsis-teaser` in `js/app.js` & `js/movie-page.js`) | [x] DONE |
+| 4 | Uniform Fixed Cast Portrait Width (`140px`) & Actor Deduplication (Locked `.cast-portrait-card` to `flex: 0 0 140px; width: 140px;` with `118px × 118px` photos and 2-line character clamping; added shared `dedupeCastEntries()` in `js/catalog.js` merging duplicate actors with combined `' / '` roles) | [x] DONE |
+| 5 | Fixed Person WebP Optimization `Cast to ObjectId failed` (Guarded `_id` vs `slug` query with `mongoose.Types.ObjectId.isValid(targetId)` inside `/api/v1/images/optimize-rehost` in `server/routes/imageRoutes.js` and synced optimized `profileUrl` across MongoDB `Movie` cast arrays & `movies.json`) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/imageRoutes.js` — Fixed `Person` and `Movie` `findOneAndUpdate` slug/ObjectId branching (`ObjectId.isValid`) and synced optimized WebP portraits into MongoDB `Movie.cast`.
+- `js/catalog.js`, `js/app.js` & `js/movie-page.js` — Added shared `dedupeCastEntries()` combining repeated actor characters, added interactive `See more...` / `See less` Hero synopsis toggle, and updated card play triangles.
+- `index.html`, `movie.html` & `admin.html` — Removed `#bento-synopsis-card` on details pages and upgraded Watch Now / Floating Player SVGs to generously rounded play paths.
+- `css/layout.css` & `css/movie-page.css` — Fixed `.genre-rail__container` pill glow clipping, removed leftover `.cast-chip*` duplicates, stabilized full-width glass panels & rails against GPU scroll ghosting, styled `.synopsis-toggle-btn`, and fixed `.cast-portrait-card` to uniform `140px` width.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.11.0` and logged Part 15 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 16: Color-Coded WebP Status Pills, Complete Person Profile Card, Searchable Country Flags & Stylized Flame "Trending" Lockup [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Color-Coded WebP Status Buttons (`isWebpOptimizedUrl` + `syncWebpButtonStatus` in `js/admin.js` & `css/admin.css`: green `.is-webp-done` pill when already `.webp` / `/uploads/` / R2-hosted vs red `.is-webp-pending` pill when unoptimized across People Manager rows, Edit Person modal, and Backdrop/Poster URL modal, updating live on URL input & post-optimization) | [x] DONE |
+| 2 | Full Person Profile Hero Details (`index.html`, `movie.html`, `css/movie-page.css`, `js/app.js`, `js/movie-page.js`: rendered `#person-meta-grid` with Industry, Country, Language pills and `#person-bio` callout inside `.person-hero-card` in the dark glassmorphic + `#fb9202` theme, automatically hiding empty fields) | [x] DONE |
+| 3 | Searchable Country Dropdown & Lightweight Emoji Flags (`js/countries.js`, `css/glassmorphism.css`, `js/admin.js`, `js/app.js`, `js/movie-page.js`: built zero-image Unicode flag converter `getCountryFlag()` / `formatCountryWithFlags()` plus shared searchable glassmorphic multi-country picker `attachSearchableCountryPicker()` & `openFloatingCountryPicker()` replacing plain Country inputs in Edit Person modal & Visual Editor Specs, and added flags across Movie Specs, Person Profile, and People Manager) | [x] DONE |
+| 4 | Stylized Flame & Script "Trending" Heading (`index.html`, `movie.html`, `css/layout.css`: replaced Home Page `"Trending Now"` and Related `"Trending Cinema"` text with a layered glossy crimson-orange flame SVG + dark-adapted gradient script `.trending-lockup` typography with zero white background) | [x] DONE |
+
+**Files modified in this update:**
+- `js/countries.js` — Created shared country dataset, Unicode regional indicator emoji flag helpers, and reusable searchable glassmorphic multi-country picker (`attachSearchableCountryPicker`, `openFloatingCountryPicker`).
+- `js/admin.js` & `css/admin.css` — Added green/red WebP optimization status pill states (`.is-webp-done`, `.is-webp-pending`) across People Manager rows and Image/Person modals, wired searchable Country pickers into Edit Person & Visual Editor Specs, and added emoji flags to People Manager.
+- `index.html`, `movie.html`, `css/layout.css`, `css/glassmorphism.css` & `css/movie-page.css` — Added `#person-meta-grid` and `#person-bio` to `.person-hero-card`, styled `.country-picker*` & `.person-meta-*`, and replaced `"Trending Now"` / `"Trending Cinema"` with the stylized red flame + script `.trending-lockup`.
+- `js/app.js` & `js/movie-page.js` — Rendered populated Person Industry/Country/Language/Bio fields cleanly and formatted Movie Specs & Person countries with emoji flags via `formatCountryWithFlags()`.
+- `sw.js` & `project_state.md` — Cached `/js/countries.js`, bumped SW cache to `cinehub-v1.12.0`, and logged Part 16 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 17: Prominent Leftmost IMDb CTA, Lazy 4-Row "All" Section & Admin Home Page Visual Skeleton Builder [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Prominent Clickable `★ IMDB` Button on Far Left (`index.html`, `movie.html`, `css/layout.css`: moved `#hero-badge-rating` before `FEATURED SPOTLIGHT` and `#movie-rating` to the first badge slot on Details pages; upgraded `.badge--imdb-cta` with larger typography, orange border glow, amber gradient, and interactive hover lift) | [x] DONE |
+| 2 | Replace "Action & Thrillers" with 4-Row Lazy "All" Section (`index.html`, `movie.html`, `js/homepage-defaults.js`, `js/app.js`, `js/catalog.js`, `css/layout.css`: replaced static `#action` rail with `#home-rows-root` and an `"All"` section rendering up to 4 unlabeled stacked horizontal sub-rows for the 4 most recently updated genres or admin-picked genres; upgraded `renderRail()` to render initial batch of 6–8 cards and lazily append remaining cards on horizontal scroll) | [x] DONE |
+| 3 | Admin CMS — New "Home Page" Visual Skeleton Builder & Backend Persistence (`server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/server.js`, `admin.html`, `css/admin.css`, `js/admin.js`: added `Home Page` tab left of `Movie Catalog`, persisted config via `GET/PUT /api/v1/homepage-config` backed by MongoDB + `server/data/homepage-config.json`, built drag-and-drop & searchable `+ Add` pill editors for Home Genres and People Discovery filters plus draggable skeleton row stack with `×` removal, `"All"` 4-genre multi-select checkbox dropdown, and searchable `+ Add a Row` picker synced live to `js/app.js`) | [x] DONE |
+
+**Files modified in this update:**
+- `js/homepage-defaults.js` — Added shared default Home Page configuration (`DEFAULT_GENRE_PILLS`, `DEFAULT_PEOPLE_PILLS`, `PEOPLE_FILTER_PRESETS`, `BUILTIN_HOME_ROWS`), `normalizeHomePageConfig()`, and `resolveAllRowGenres()` fallback for the 4 most recently updated genres.
+- `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js` & `server/server.js` — Added MongoDB schema and `GET/PUT /api/v1/homepage-config` REST endpoints with automatic JSON fallback persistence (`server/data/homepage-config.json`).
+- `admin.html`, `css/admin.css` & `js/admin.js` — Added the `Home Page` CMS tab (`#tab-homepage-btn`) left of `Movie Catalog` with Areas A (Genre Pills), B (People Filter Pills), and C (Rows Skeleton Stack), drag-and-drop reordering, searchable add/multi-select checkbox popovers, and live save persistence.
+- `index.html`, `movie.html`, `css/layout.css`, `js/catalog.js` & `js/app.js` — Moved `#hero-badge-rating` / `#movie-rating` to far left with `.badge--imdb-cta` glow styling, replaced `#action` with dynamic `#home-rows-root` + 4 unlabeled `"All"` sub-rows, added data-saving horizontal scroll lazy batching in `renderRail()`, and wired Home Page config hydration.
+- `sw.js` & `project_state.md` — Cached `/js/homepage-defaults.js`, bumped SW cache to `cinehub-v1.13.0`, and logged Part 17 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 18: Deduplicated 1–4 Row "All" Horizontal Grid & 1:1 Home Page Visual Skeleton Replica [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Unified Zero-Duplicate "All" Catalog Grid (1–4 Auto-Rows + Horizontal Scroll) (`js/homepage-defaults.js`, `css/layout.css`, `js/app.js`: replaced separate per-genre rows with unified `getUniqueSortedAllCatalog()` deduplicated newest-first feed inside `.all-catalog-grid-rail`, filling Row 1 across the viewport before wrapping into Rows 2–4 and extending horizontally with drag-momentum, edge-hover scroll, and lazy horizontal batching; removed old 4-genre tick dropdown from `All` row) | [x] DONE |
+| 2 | 1:1 Home Page Visual Skeleton Builder Overhaul (`admin.html`, `css/admin.css`, `js/admin.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`: rebuilt Admin `Home Page` tab top-to-bottom as a faithful Home wireframe with Hero Spotlight skeleton + visibility toggle at top, draggable Genre Pills bar directly beneath, draggable Home Rows stack below, and editable People Discovery Filter Pills embedded directly inside the `Find Your Favorite Person` skeleton row above its circular person skeletons) | [x] DONE |
+
+**Files modified in this update:**
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js` & `server/routes/homepageRoutes.js` — Added `showHero` / `showGenreBar` visibility flags and `getUniqueSortedAllCatalog()` deduplication + newest-first sort helper.
+- `css/layout.css` & `js/app.js` — Implemented `.all-catalog-grid-rail` (`#all-catalog-rail`) with `computeAllGridCols()`, `positionAllGridCards()`, 1–4 auto-expanding row wrapping, lazy horizontal scroll appending, and dynamic Hero/Genre visibility toggles.
+- `admin.html`, `css/admin.css` & `js/admin.js` — Rebuilt `#section-homepage` into the 1:1 top-to-bottom Visual Home Skeleton Replica (`.hp-canvas-frame`, `.hp-hero-skeleton`, `.hp-genre-rail-skeleton`, `.hp-rows-stack`, inline `#hp-people-pills-list` inside the People row, and `#hp-add-row-btn`).
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.14.0` and logged Part 18 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 19: Honest IMDb Metadata Lookup, Prominent `★ IMDB` CTA, Interactive Hero Spotlight Elements & Persistent `+ Create New` Taxonomy [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix IMDb ID Lookup & Remove Hardcoded Defaults (`server/services/metadataService.js`, `server/routes/movieRoutes.js`, `js/admin.js`: added TMDB v3/v4 auth support + expanded country/language maps, stripped fake `United States` / `English` / `2h 00m` / `8.0` / `PG-13` defaults from public IMDb suggestion & TVMaze fallbacks so missing fields remain empty, and wired `limitedFallback` warning toasts in Admin Editor when `TMDB_API_KEY`/`OMDB_API_KEY` are absent) | [x] DONE |
+| 2 | Larger Unmistakable `★ IMDB` Clickable Button (`index.html`, `movie.html`, `css/layout.css`: enlarged star SVG and `.badge--imdb-cta` button with `9px 20px` padding, `0.92rem` bold typography, crisp `2px` orange border, subtle glow, and solid orange hover fill/scale lift on Home Hero & Movie Details) | [x] DONE |
+| 3 | Draggable & Removable Hero Spotlight Elements (`js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `admin.html`, `css/admin.css`, `js/admin.js`, `js/app.js`: added `heroElements` persistence for `★ IMDB`, `FEATURED SPOTLIGHT`, `Quality`, `Year`, `Runtime`, `Title`, `Synopsis`, `Watch Now`, and `More Info` with drag-and-drop reordering, `×` removal, one-click restore strip in Admin, and live ordering/visibility sync via `applyHeroElementsConfig()`) | [x] DONE |
+| 4 | Dynamic `+ Create New` Option for 3 Core Taxonomy Categories (`server/models/TaxonomyConfig.js`, `server/routes/taxonomyRoutes.js`, `server/server.js`, `js/taxonomy.js`, `admin.html`, `css/admin.css`, `js/admin.js`, `js/app.js`: persisted custom Genres, Film Industries, and Sub-Genres in MongoDB + `server/data/taxonomy-config.json` via `GET/POST /api/v1/taxonomy`, surfaced `+ Create New` at the top of dropdowns/popovers strictly for Official Story Genres, Film Industry & Origin, and Sub-Genres & Micro-Tags, and merged them automatically site-wide across Visual Editor, Home Page Builder, People Manager, and Public Filters) | [x] DONE |
+
+**Files modified in this update:**
+- `server/services/metadataService.js`, `server/routes/movieRoutes.js`, `server/models/TaxonomyConfig.js`, `server/routes/taxonomyRoutes.js` & `server/server.js` — Hardened IMDb ID TMDB/OMDb lookup, removed fake fallback defaults, added `limitedFallback` status metadata, and mounted `GET/POST /api/v1/taxonomy`.
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js` & `server/routes/homepageRoutes.js` — Added `DEFAULT_HERO_ELEMENTS` and `heroElements` schema/route persistence.
+- `js/taxonomy.js`, `js/app.js`, `index.html`, `movie.html` & `css/layout.css` — Enlarged far-left `.badge--imdb-cta`, added `applyHeroElementsConfig()` on public Home Hero, and hydrated persisted custom taxonomy into public dropdowns.
+- `admin.html`, `css/admin.css` & `js/admin.js` — Added interactive draggable/removable Hero Spotlight elements + restore strip inside the 1:1 Home Builder, `+ Create New` modal & triggers for Genre/Industry/Sub-Genre dropdowns, and auto-fetch warning toast handling.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.15.0` and logged Part 19 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 20: Single-Row Hero Builder Badges & Compact Sibling Hero Badges [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Keep `Runtime` on Same Row Next to `Year` in Admin Visual Builder (`css/admin.css`: widened `.hp-hero-skeleton__body` to `max-width: 100%` and set `.hp-hero-skeleton__badges` to `flex-wrap: nowrap; overflow-x: auto;` with `white-space: nowrap; flex-shrink: 0;` on `.hp-skel-pill` so all 5 hero badge pills sit on one row) | [x] DONE |
+| 2 | Restore Compact Sibling Hero Badges Beside Large `★ IMDB` (`css/layout.css`: added `align-items: center;` to `.hero__badge-row` so sibling badges do not stretch vertically to match `.badge--imdb-cta`, keeping only the `★ IMDB` button visibly larger and prominent) | [x] DONE |
+
+**Files modified in this update:**
+- `css/admin.css` — Widened `.hp-hero-skeleton__body` and set single-row `.hp-hero-skeleton__badges` layout.
+- `css/layout.css` — Added `align-items: center;` to `.hero__badge-row` so sibling badges stay compact next to `.badge--imdb-cta`.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.16.0` and logged Part 20 in Section 6 (`Last Updated: 2026-11-25`).
+
+---
+
+### Phase 10 Post-Verification Part 21: IMDb Explorer Edge-Hover Scroll, Navbar Language Hover Cards, Editable Navbar/Footer + Sinhala Modal Editor, Mobile Admin Scroll Fix & Phone UI Builder [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | IMDb Rating Explorer Horizontal Edge-Hover Auto-Scroll (`css/layout.css`, `js/app.js`: converted `#imdb-explorer-results` into a 2-row horizontal grid strip `.imdb-explorer__grid` and wired `enableModernRailScrolling()` for left/right edge-hover auto-scroll, pointer drag, and momentum) | [x] DONE |
+| 2 | Desktop Language Picker Hover Cards on `Films`, `TV Series` & `People` (`index.html`, `movie.html`, `css/layout.css`, `js/taxonomy.js`, `js/homepage-defaults.js`, `js/app.js`: added frosted `.nav-lang-card` hover menus dynamically populated with languages from `AVAILABLE_NAV_LANGUAGES` + live catalog, synchronized `homeFilters.language` & `#home-filter-language` / `#dir-language-select`, preserved normal clicks, and added Admin per-link `hoverEnabled` toggles) | [x] DONE |
+| 3 | Editable Admin Top Navbar & Bottom Bar Skeleton + Removed Exposed Key Input (`admin.html`, `css/admin.css`, `js/admin.js`, `js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`: removed `.admin-key-box` `#admin-api-key` from header gate; added Top Navbar horizontal drag-and-drop + restore strip + Language Hover ON/OFF toggles, and Bottom Bar Footer drag-and-drop, visibility toggle, inline rename, and `+ Add Footer Item` inside `Home Page` tab) | [x] DONE |
+| 4 | Dynamic Footer Info Popup Modal & Sinhala UTF-8 Content Editor (`index.html`, `movie.html`, `admin.html`, `css/layout.css`, `js/app.js`, `js/admin.js`: built `#footer-info-modal` and `#footer-item-edit-modal` supporting Sinhala & English UTF-8 titles, popup content paragraphs, or custom external URLs persisted via `/api/v1/homepage-config`) | [x] DONE |
+| 5 | Mobile Admin Horizontal Scrolling Fix (`css/admin.css`: scoped strictly under `@media (max-width: 768px)` to relax `contain: paint`, allow horizontal scroll across `.admin-panel`, `.admin-tabs-bar`, `.admin-catalog-toolbar`, `.admin-table-wrap`, `.hp-canvas-frame`, and `.skeleton-editor-overlay` without touching desktop CSS) | [x] DONE |
+| 6 | New Admin `📱 Phone UI` Tab (`admin.html`, `css/admin.css`, `css/layout.css`, `js/homepage-defaults.js`, `js/admin.js`, `js/app.js`: added 390px dark glass phone-frame builder with `Home Page Mobile` and `Movie / Details Mobile` switcher, draggable/toggleable `mobileLayout` elements & rows, synced cleanly via `matchMedia('(max-width: 639px)')` `applyMobileLayout()`) | [x] DONE |
+
+**Files modified in this update:**
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js` & `server/routes/homepageRoutes.js` — Extended `homepage-config` schema and normalizer with `showFooter`, `navbarElements`, `footerLinks` (UTF-8 Sinhala/English popup content), and `mobileLayout`.
+- `js/taxonomy.js` — Added `language` matching in `matchesTaxonomyFilters()`.
+- `index.html`, `movie.html`, `css/layout.css` & `js/app.js` — Added IMDb Explorer horizontal edge-hover scrolling, desktop Language Hover Cards (`Films`/`TV Series`/`People`), `#footer-info-modal`, live Navbar & Footer config rendering, People Directory `#dir-language-select`, and responsive `applyMobileLayout()`.
+- `admin.html`, `css/admin.css` & `js/admin.js` — Removed `#admin-api-key` header box, added Top Navbar & Bottom Bar Footer skeletons + `#footer-item-edit-modal`, fixed `@media (max-width: 768px)` Admin overflow clipping, and built `#tab-phoneui-btn` (`📱 Phone UI`) with 390px phone frame builder.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.17.0` and logged Part 21 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 22: Glassmorphic Uncropped IMDb Explorer, Compact Navbar Spacing, 1:1 Phone UI Skeleton & Fine-Grained Offset Dragging [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | IMDb Rating Explorer Glassmorphism + Uncropped 2-Row Fit (`css/layout.css`: updated `.imdb-explorer-modal` to translucent dark glass with `backdrop-filter: blur(26px) saturate(165%)`, crisp `26px` rounded corners, Low Data Mode blur disablement, `overflow: hidden`, `max-height: min(820px, 92vh)`, and proportional `clamp(114px, 12.2vw, 134px)` columns so both rows fit completely without bottom or side clipping) | [x] DONE |
+| 2 | Restored Original Compact Top Navbar Spacing (`css/layout.css`: switched `.header__container` at `@media (min-width: 640px)` from `justify-content: space-between` to `flex-start` with `margin-inline: auto` on `.header__search` and compact `gap: 12px 16px` so Logo, Search, Data Saver, Watchlist, Films, TV Series & People sit tightly without awkward wide gaps while keeping language hover cards working) | [x] DONE |
+| 3 | True 1:1 Mobile UI Skeleton in Admin `Phone UI` Tab (`admin.html`, `css/admin.css`, `js/homepage-defaults.js`, `js/admin.js`: rebuilt `#phoneui-canvas` inside the 390px phone bezel as a faithful 1:1 replica of Mobile Home Page—2-row sticky header, gradient hero banner + badges/CTA, genre filter rail, 2-col All grid / Trending / People rows, footer—and Movie Details Page with interactive `movieHeroElements` + Bento/Cast/Episodes/Downloads/Related/Comments previews) | [x] DONE |
+| 4 | Fine-Grained Micro-Position Dragging + Slot Reordering (`js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `js/admin.js`, `js/app.js`: replaced native HTML5 drag with pointer-based `wireArrayDragReorder()` supporting both deliberate sibling slot swapping and fine pixel offsets `(offsetX, offsetY)` with live `.hp-offset-hud` badge and `↺` reset pill, persisted across `navbarElements`, `heroElements`, `genrePillOffsets`, `rows`, `footerLinks`, and `mobileLayout`, applied live via CSS `translate`) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` — Restyled `.imdb-explorer-modal` with glassmorphism, rounded `26px` frame, Low Data Mode overrides, and uncropped 2-row card sizing; restored compact `@media (min-width: 640px)` navbar spacing.
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js` & `server/routes/homepageRoutes.js` — Added clamped `(offsetX, offsetY)` micro-position persistence (`navbarElements`, `heroElements`, `genrePillOffsets`, `rows`, `footerLinks`, and `mobileLayout` including `movieHeroElements`).
+- `js/app.js` — Added `applyElementOffset()` (using CSS `translate`) across Navbar, Hero, Genre Pills, Rows, Footer, and `applyMobileLayout()` (`applyMovieHeroElementsConfig()`).
+- `admin.html`, `css/admin.css` & `js/admin.js` — Implemented pointer-driven fine-offset + slot dragging (`wireArrayDragReorder`, `.hp-offset-hud`, `appendOffsetResetControl()`) and rebuilt the 1:1 `Phone UI` Home/Movie skeleton (`renderPhoneUiEditor()`).
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.18.0` and logged Part 22 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 23: Right-Aligned Plain-Text Language Cards, Admin Hover Language Editor, True 1:1 Navbar/Footer Skeletons & Axis-Locked Horizontal Drag [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Right-Aligned Plain-Text Glassmorphic Language Cards + Admin Language Manager (`css/layout.css`, `js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `js/app.js`, `admin.html`, `js/admin.js`: anchored `.nav-lang-card` cleanly with `right: 0` and viewport-aware left-flip so `People` never clips off-screen; styled 3-column plain-text grid inside a single rounded glassmorphic card with Low Data Mode fallback; added Admin `Hover Languages` add/remove control persisted via `navLanguages` in `homepage-config`) | [x] DONE |
+| 2 | True 1:1 Home Page Top Navbar & Footer Visual Skeletons (`admin.html`, `css/admin.css`, `js/admin.js`: rendered Top Navbar skeleton as a single horizontal line mirroring logo-left, flexible search-center, and compact right actions/links; rendered Bottom Bar skeleton as a split 1:1 footer replica with logo + tagline left and single horizontal inline links + copyright right) | [x] DONE |
+| 3 | Strictly Horizontal Axis-Locked Element Dragging (`js/homepage-defaults.js`, `js/admin.js`: updated `wireArrayDragReorder()` with `axis: 'x'` lock on horizontal bars—Top Navbar, Hero badges/actions, Genre pills, People pills, Footer links, and Phone UI headers—and `axis: 'y'` on vertical stacks so elements slide/swap smoothly without 2D vertical drift) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` & `js/app.js` — Updated `.nav-lang-card` positioning (`right: 0` + `alignCard()` edge detection), 3-column plain-text grid, Low Data Mode rule, and live `config.navLanguages` hydration.
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js` & `server/routes/homepageRoutes.js` — Added `navLanguages` schema persistence and enforced `offsetY = 0` on horizontal bars.
+- `admin.html`, `css/admin.css` & `js/admin.js` — Built single-line 1:1 Top Navbar & split Footer skeletons, `Hover Languages` add/remove editor, and axis-locked `wireArrayDragReorder()`.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.19.0` and logged Part 23 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 24: Searchable Language Picker, Phone UI Removal, Unclipped Footer Builder, Centered Glassmorphic Footer Modals & Full Desktop Scrollable Admin + Rate Limit Relaxation [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Searchable Dropdown for `Hover Languages` (`admin.html`, `css/admin.css`, `js/admin.js`: replaced plain text `#hp-add-lang-input` with `#hp-add-lang-btn` wired to `openHpSearchPopover()` with `allowCustom: true`, common world/Indian/Asian languages list + catalog languages + dynamic `+ Add Custom` query entry) | [x] DONE |
+| 2 | Removed `Phone UI` Tab & Mobile Builder (`admin.html`, `css/admin.css`, `js/admin.js`, `js/app.js`, `css/layout.css`: removed `#tab-phoneui-btn`, `#section-phoneui`, `.phoneui-*`/`.pui-*` styles, `renderPhoneUiEditor()`, `initPhoneUiBuilder()`, and `applyMobileLayout()`) | [x] DONE |
+| 3 | Fixed Left-Side Clipping in `4. BOTTOM BAR (FOOTER)` Skeleton (`css/admin.css`: replaced negative-overflowing `justify-content: flex-end; overflow-x: auto;` on `.hp-footer-strip` with `flex-wrap: wrap; overflow: visible;` and `overflow-x: auto;` on `.hp-footer-replica` so `Terms`, `Privacy`, `Proxy Telemetry`, `FAQ`, and `Admin CMS` render cleanly without clipping) | [x] DONE |
+| 4 | Centered Glassmorphic Orange-Accent Footer Info Modals (`index.html`, `movie.html`, `css/layout.css`: styled `.footer-info-dialog` with `margin: auto`, `border-radius: 26px`, translucent frosted dark glass + Low Data Mode fallback, dimmed blur `::backdrop`, orange `★` icon badge, and subtle orange glow matching IMDb Explorer) | [x] DONE |
+| 5 | Full Desktop Admin UI on Mobile (2D Scrollable) & Relaxed Admin Rate Limit (`css/admin.css`, `server/server.js`: enforced `min-width: 1180px` + `overflow: auto !important;` across `html:has(body.admin-page)` / `body.admin-page`, removed `@media (max-width: 768px)`/`600px` compaction rules so mobile phones pan X & Y cleanly over the full PC layout; raised `apiLimiter` to `max: 1000` and skipped rate limiting for authenticated Admin key & config/taxonomy/verify endpoints) | [x] DONE |
+
+**Files modified in this update:**
+- `server/server.js` — Raised `apiLimiter` cap to `1000` and exempted authenticated Admin requests and `/api/v1/homepage-config`, `/api/v1/taxonomy`, and `/api/v1/admin/` from `429` throttling.
+- `index.html`, `movie.html`, `css/layout.css` & `js/app.js` — Added centered orange-accent glassmorphic styling on `#footer-info-modal` (`.footer-info-dialog`) and removed `applyMobileLayout()` mobile-override hooks.
+- `admin.html`, `css/admin.css` & `js/admin.js` — Upgraded `#hp-add-lang-btn` to searchable dropdown (`allowCustom: true`), fixed `.hp-footer-strip` left clipping, removed `Phone UI` tab/builder, and enforced 2D-scrollable full desktop Admin layout across all viewports.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.20.0` and logged Part 24 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 25: Mobile Admin Editor Scroll Fix, Mobile Bottom Floating Search Bar, Liquid-Glass Player UI & Dual-Mode Independent Drag Memory [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Mobile Admin Editor Toolbar Scroll Fix (`css/admin.css`: enabled `overflow: auto !important` on `.skeleton-editor-overlay` and set `min-width: 1180px` on `.editor-topbar`, `.editor-hero-preview`, `.editor-content-container`, and `.editor-canvas-shell` without horizontal `left: 0` pinning so right-side controls `Cancel`, `Save Draft`, and `Publish to Catalog` scroll cleanly into view on mobile) | [x] DONE |
+| 2 | Mobile Bottom Search Bar + Upward Results Dropdown (`css/layout.css`: moved frosted `.header.glass-header` blur onto `::before` under `@media (max-width: 639px)` so `#search-wrapper` anchors cleanly as a `position: fixed` frosted bottom pill, styled `.search-dropdown` to open upwards within bounds above the bar, and padded `.footer` without affecting desktop) | [x] DONE |
+| 3 | Liquid-Glass Floating Video Player Redesign (`index.html`, `movie.html`, `css/player.css`, `js/player.js`: restyled `.floating-player` with rounded translucent liquid-glass surface + Low Data Mode blur disablement, added centered translucent Play/Pause overlay `#floating-center-play-btn`, orange progress fill bar, PiP Mini-Player toggle SVG, and Watchlist Heart toggle `#floating-watchlist-btn` wired to `toggleWatchlist()`) | [x] DONE |
+| 4 | Draggable Large & Mini Players with Independent Position Memory (`css/player.css`, `js/player.js`: defaulted Mini Player to bottom-right and Large Player centered near bottom of viewport; implemented `setupDraggableFloatingPlayer()` with separate `localStorage` persistence keys `cinehub_player_pos_mini` and `cinehub_player_pos_large` restored & clamped cleanly on mode toggle, reopen, and resize) | [x] DONE |
+
+**Files modified in this update:**
+- `css/admin.css` — Enabled 2D horizontal/vertical scroll across `.skeleton-editor-overlay` and `.editor-topbar` (`min-width: 1180px`).
+- `css/layout.css` — Added `@media (max-width: 639px)` fixed bottom floating search bar + upward `.search-dropdown` with `.header::before` blur isolation.
+- `index.html`, `movie.html`, `css/player.css` & `js/player.js` — Built liquid-glass floating player UI (`#floating-center-play-btn`, `#floating-watchlist-btn`, PiP toggle icon, `--seek-pct` bar) and dual-mode draggable coordinate persistence (`MINI_POS_KEY` / `LARGE_POS_KEY`).
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.21.0` and logged Part 25 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 26: Mobile Visual Editor 2D Scroll Fix, Keyboard-Aware Slim Bottom Search, Liquid-Glass Player Overlay & Pro Touch/Fullscreen Controls [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Admin Visual Editor Mobile 2D Scroll Fix (`css/admin.css`: set `.skeleton-editor-overlay` to `display: block !important; inset: 0; width: 100% !important; overflow: auto !important; touch-action: pan-x pan-y`, forced `min-width: 1200px; width: max(100%, 1320px)` on `.editor-topbar` & `.editor-canvas` with `flex-shrink: 0` on topbar sections and 2-column `.movie-hero__showcase`, eliminating right-edge clipping of `TYPE`, `Hero Spotlight`, `Cancel`, and `Publish to Catalog` on mobile) | [x] DONE |
+| 2 | Mobile Bottom Search Bar + `visualViewport` Slim Typing Mode (`css/layout.css`, `js/search.js`, `js/app.js`: stripped `transform`/`backdrop-filter`/`backface-visibility` off `<header class="header glass-panel">` under `@media (max-width: 768px)` onto `::before` so `position: fixed` binds cleanly to viewport rather than overlapping the header; anchored `#search-wrapper` to `bottom` up to `768px` while keeping desktop `>= 769px` untouched; added `window.visualViewport` resize/scroll listeners + `.is-mobile-typing` compact typing bar above virtual keyboard) | [x] DONE |
+| 3 | Video Player True Glassmorphism Overlay, Icon Sync, Fullscreen ↔ Mini-Player Flow & Idle Hide (`index.html`, `movie.html`, `css/player.css`, `js/player.js`: removed opaque top/bottom black bars via full-bleed `.floating-player__viewport` with translucent floating glass header/control capsules; synced `#floating-play-btn` & `#floating-center-play-btn`; wired `wasFullscreenBeforeMini` return-to-fullscreen flow; added `2500ms` fullscreen idle auto-hide `.is-idle-hidden` with cursor hiding) | [x] DONE |
+| 4 | Smooth Keyboard Seek, Landscape Lock, Brightness/Volume Swipes, Double-Tap Seek, `2x` Hold, Speed Select & Screen Lock (`index.html`, `movie.html`, `css/player.css`, `js/player.js`: updated `ArrowLeft`/`ArrowRight` to `5s` single press + smooth rAF continuous hold scrub; locked `screen.orientation` to `landscape` on mobile fullscreen and unlocked on exit; implemented left-half brightness dimmer swipe + `Auto` mode past `0%`, right-half volume swipe, `±10s` double-tap ripple, stationary `2x ⏩` hold boost, `#floating-speed-select`, and fullscreen `#floating-lock-btn`/`#floating-unlock-btn`) | [x] DONE |
+
+**Files modified in this update:**
+- `css/admin.css` — Fixed `.skeleton-editor-overlay`, `.editor-topbar`, `.editor-canvas`, and `.editor-canvas .movie-hero__showcase` for unclipped desktop-width 2D scrolling on mobile phones.
+- `css/layout.css`, `js/search.js` & `js/app.js` — Fixed `.header.glass-panel` containing-block bug up to `768px`, moved inline desktop search breakpoint to `769px+`, and added `visualViewport` keyboard-aware `.is-mobile-typing` slim mode.
+- `index.html`, `movie.html`, `css/player.css` & `js/player.js` — Overhauled player to 100%-bleed full-frame video with floating glass overlays, synced play icons, Fullscreen ↔ Mini-Player return flow, `2.5s` fullscreen idle hide, mobile landscape lock, brightness/volume swipes, double-tap `±10s`, `2x` hold boost, `#floating-speed-select`, smooth continuous arrow seeking, and `#floating-lock-btn`.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.22.0` and logged Part 26 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 27: IMDb Explorer Mobile Grid, Admin Editor Unclipped Scroll, Mobile Gesture Shield & Fullscreen Persistence Upgrades [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | IMDb Rating Explorer Mobile Layout (`css/layout.css`, `js/app.js`: enabled 2 stacked horizontal-scroll rows on `<= 768px` when 3+ matches exist, 1 compact row via `data-single-row` when `<= 2`, and `height: fit-content; max-height: 90dvh` to eliminate empty bottom blank space) | [x] DONE |
+| 2 | Admin Visual Editor Right-Edge Unclipped Mobile Scroll (`css/admin.css`: removed sticky `left: 0` pinning on `.editor-topbar` and widened `.editor-topbar`/`.editor-canvas` to `min-width: max(100%, 1480px)` with right padding so mobile users scroll cleanly past `Publish to Catalog`) | [x] DONE |
+| 3 | Mobile 2x Long-Press Context Menu Fix (`index.html`, `movie.html`, `css/player.css`, `js/player.js`: added transparent `.floating-player__gesture-layer` over `<video>` with `pointer-events: none` on `<video>`, `-webkit-touch-callout: none; user-select: none; touch-action: none`, and `contextmenu` suppression) | [x] DONE |
+| 4 | Mobile Mini-Player Disable (`css/player.css`, `js/player.js`, `js/app.js`: hid `#floating-mode-btn` at `<= 768px` and coerced `minimized` requests to `expanded` on mobile/phone viewports) | [x] DONE |
+| 5 | Fullscreen Dropdowns, Hover Auto-Hide Fix & Locked Video Box (`js/glass-select.js`, `css/player.css`, `js/player.js`: mounted player `.glass-select__menu` inside `#cinehub-floating-player` opening cleanly upwards; attached `mousemove`/`pointermove` to outer `#cinehub-floating-player` and paused auto-hide over header, controls, or open menus; locked `<video>` at `position: absolute; inset: 0; width: 100%; height: 100%`) | [x] DONE |
+| 6 | Live Resolution Badge & Low Data Auto ABR (`js/player.js`: removed hardcoded `360p (Data Saver)`/`360p (Mini)` text; added `updateLiveResolutionBadge()` driven by `Hls.Events.LEVEL_SWITCHED`, `loadedmetadata`, and `<video>` `resize` displaying `Auto • XXXp` / `Low Data • Auto (XXXp)` while keeping ABR enabled with `<= 480p` max-level cap) | [x] DONE |
+| 7 | Keyboard Shortcuts & Mouse Double-Click 2x Toggle (`js/player.js`: added `Space`/`K`, `F`, `M`, `ArrowLeft`/`ArrowRight`, `J`/`L`, `ArrowUp`/`ArrowDown` `±5%`, `C`, `I`, `0`–`9`, `<`/`>`, and mouse `dblclick` 2x toggle back/forth with `1x` without fullscreen toggle) | [x] DONE |
+| 8 | Bulletproof Persistent Player Across SPA Navigation, Back/Forward & Reload (`js/app.js`, `js/search.js`, `js/player.js`: removed `closeFloatingPlayer()` from `navigateToMovie()`, added global same-origin SPA link interception & `?type`/`?lang` `popstate` sync, and continuously persisted/restored `cinehub_active_player_state` on `pagehide`/`beforeunload`/reload clearing `isOpen` only on explicit Close `×`) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css`, `css/admin.css`, `css/player.css` — Fixed IMDb Explorer mobile height/2-row grid, unclipped Admin editor right scroll, transparent gesture overlay lock, mobile `#floating-mode-btn` hide, and upward fullscreen dropdown styling.
+- `index.html`, `movie.html` — Added `#floating-gesture-layer` over `#floating-video` and `0.75x` option in `#floating-speed-select`.
+- `js/glass-select.js`, `js/player.js`, `js/app.js`, `js/search.js` — Mounted player dropdowns inside `#cinehub-floating-player`, built live ABR resolution badge + hover-paused idle timer + `contextmenu` prevention + full keyboard/mouse double-click shortcuts + zero-reload navigation preservation & `localStorage` F5 auto-restore.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.23.0` and logged Part 27 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 28: Play/Pause SVG Sync Fix, Low Data ABR Lock, Orange-Themed Footer Sub-Cards & Space-Aware Social Bar [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Play/Pause SVG Icon Sync, Low Data Auto-ABR Lock & Live Resolution Everywhere (`css/style.css`, `css/player.css`, `js/player.js`: added global `[hidden] { display: none !important; }` rule so `svg { display: block; }` no longer overrides `<svg hidden>` on pause bars; updated `syncPlayIcons()` with explicit `display` + `timeupdate` self-healing; locked `#floating-quality-select` to Auto ABR under Low Data Mode and updated both `#floating-stream-badge` and `#floating-quality-select` dynamically via `LEVEL_SWITCHED` / `video.videoHeight`) | [x] DONE |
+| 2 | Orange-Themed Dark Glass Footer Info Sub-Cards (`css/layout.css`, `js/app.js`: structured `.footer-info-card` blocks inside `openFooterInfoModal()` with orange `●` headings/bullets, subtle left border accent, and full English & Sinhala UTF-8 support for `Terms`, `Privacy`, `Proxy Telemetry`, `FAQ`, and custom modals) | [x] DONE |
+| 3 | Brand-Themed Social & Email Buttons Bar + Space-Aware Admin Builder (`js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `css/layout.css`, `js/app.js`, `css/admin.css`, `js/admin.js`: mounted right-aligned brand-themed elongated capsule pills on PC and circular icon buttons on `<= 768px` opposite `Continue Watching` with fallback below Genre Pills; added horizontal drag-reorder, link/email edit, `+ Add Social` picker, and live `syncHpSocialCapacity()` `X/Y fit` capacity limiter persisted in `homepage-config`) | [x] DONE |
+
+**Files modified in this update:**
+- `css/style.css`, `css/player.css`, `js/player.js` — Fixed `[hidden]` SVG override causing stuck Play triangles, added Low Data Mode strict ABR lock, and synced live resolution labels across both player badge & quality selector.
+- `css/layout.css`, `js/app.js` — Styled `.footer-info-card` orange-accent content sections and rendered responsive `#home-social-bar` opposite `Continue Watching` (or below `#genres` fallback).
+- `js/homepage-defaults.js`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `css/admin.css`, `js/admin.js` — Added `SOCIAL_PLATFORMS` / `socialLinks` persistence, 1:1 Admin Social Editor opposite `Continue Watching`, URL/email editing, drag reordering, and live horizontal capacity enforcement.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.24.0` and logged Part 28 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 29: HLS Quality Deduplication, Up-to-6 Desktop Social Capacity, Mobile Hero/Genre Placement, Glass Social Modal & Admin CMS Footer Link Lock [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Deduplicated HLS Video Quality Dropdown Resolutions (`js/player.js`: grouped `hls.levels` by unique resolution `height` keeping highest bitrate variant per height and sorting low-to-high so duplicate `1080p`/`720p` options never repeat) | [x] DONE |
+| 2 | Social Bar Desktop ~6 Capacity & Mobile Placement Below Hero (`css/layout.css`, `js/app.js`, `css/admin.css`, `js/admin.js`: fixed `syncHpSocialCapacity()` to measure full `.hp-row-skeleton__header` row width and recalculate on `Home Page` tab activation allowing up to `6` compact buttons cleanly; moved mobile `#home-social-bar` into `#home-social-mobile-slot` directly below Hero `Watch Now` / `More Info` and above `Filters` / Genre Pills at `<= 768px`) | [x] DONE |
+| 3 | Fixed `+ Add Social` After Delete, Added `+ Add Custom` & Floating Glass Modal (`admin.html`, `css/admin.css`, `js/homepage-defaults.js`, `js/admin.js`, `js/app.js`: added `#social-item-edit-modal` with label, URL/`mailto:`, and brand color picker removing all native `window.prompt()` calls; added explicit `+ Add Custom` option + `allowCustom` search creation and prevented drag capture from eating button clicks) | [x] DONE |
+| 4 | Restricted Built-in `Admin CMS` Footer Item to URL Link Only (`js/admin.js`, `js/homepage-defaults.js`, `admin.html`: hid & disabled `Popup Info Modal` option for `id === 'admin'`, auto-restored `mode: 'link'` / `admin.html`, and kept popup modals strictly for info footer links) | [x] DONE |
+
+**Files modified in this update:**
+- `js/player.js` — Deduplicated HLS resolution `<select>` options by unique `height` keeping highest bitrate variant.
+- `css/layout.css` & `js/app.js` — Compacted desktop `.social-pill` sizing and mounted `#home-social-mobile-slot` between Hero buttons and `#genres` on mobile `<= 768px`.
+- `admin.html`, `css/admin.css`, `js/homepage-defaults.js` & `js/admin.js` — Added `#social-item-edit-modal`, `+ Add Custom` platform picker flow, `syncHpSocialCapacity()` full-header measurement (up to 6 fit), `custom` social schema persistence, and `Admin CMS` URL-only footer guard.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.25.0` and logged Part 29 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 30: Catalog `RELEASE YEAR` Filter & Eager Admin `People Manager` Tab Count Badge [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | `RELEASE YEAR` Catalog & Admin Filter Dropdown (`index.html`, `admin.html`, `js/taxonomy.js`, `js/app.js`, `js/admin.js`: added `#home-filter-year` directly beside `Language` inside `.filters-popover__grid` and `#admin-filter-year` in Admin catalog filters; populated unique catalog release years sorted newest-to-oldest (`2026`, `2025`, ...), wired `releaseYear` matching into `matchesTaxonomyFilters()`, and cleared cleanly via `Clear Filters` / `resetHomeView()`) | [x] DONE |
+| 2 | Eager `People Manager` Tab Badge Sync on Initial Load & Refresh (`server/routes/movieRoutes.js`, `js/admin.js`: added `totalPeople` count to `GET /api/v1/movies/stats/summary` for MongoDB + JSON store and updated `loadAnalytics()` + `syncPeopleTabCount()` fallback so `#people-tab-count` renders the true count immediately on initial load/refresh and stays synced across edits/deletes) | [x] DONE |
+
+**Files modified in this update:**
+- `js/taxonomy.js`, `index.html`, `js/app.js`, `admin.html` & `js/admin.js` — Added `RELEASE YEAR` dropdown (`All Years`), sorted unique year population, live `matchesTaxonomyFilters` filtering, and clear reset across Public and Admin Catalog Filters.
+- `server/routes/movieRoutes.js` & `js/admin.js` — Returned `totalPeople` in `GET /api/v1/movies/stats/summary` and populated `#people-tab-count` eagerly in `loadAnalytics()` with `/api/v1/people` fallback.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.26.0` and logged Part 30 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 31: Database-Backed Cookie Admin Auth, Trusted Devices, Security Manager & Dual Password Recovery [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Salted `scrypt` DB/JSON Admin Credential & Session Backend (`server/models/AdminAuth.js`, `server/services/authService.js`, `server/middleware/auth.js`, `server/server.js`: replaced static plaintext key checks with salted `crypto.scryptSync` + `timingSafeEqual`, SHA-256 `tokenHash` session storage in MongoDB with `server/data/admin-auth.json` fallback, startup password seeding from `ADMIN_DEFAULT_PASSWORD`/`ADMIN_API_KEY`, and strict `401` backend enforcement via `requireAdminAuth`) | [x] DONE |
+| 2 | `HttpOnly` Cookie Auth, 90-Day "Trust This Device" Auto-Login & Lockout (`server/routes/authRoutes.js`, `admin.html`, `js/admin.js`, `css/admin.css`: implemented `/api/v1/auth/session`, `/login`, `/logout`, removed `DEFAULT_DEV_KEY` & `x-api-key` completely from client JS, added show/hide password toggle, checked-by-default `"Trust this device (90 days)"`, and real session revocation on `Lock`) | [x] DONE |
+| 3 | Centered Admin `Security` Modal (`admin.html`, `js/admin.js`, `css/admin.css`, `server/routes/authRoutes.js`: added top-bar `🛡️ Security` button beside `🔒 Lock`, Change Password with auto revocation of other sessions, Trusted/Active Devices viewer with individual Revoke & `Sign Out All Other Devices`, and 5 one-time `XXXX-XXXX-XXXX` Backup Recovery Codes generator with Copy All) | [x] DONE |
+| 4 | Dual "Forgot Password" Recovery (`Email OTP` via `nodemailer` + Terminal Dev Fallback & `Backup Recovery Code`) + Env Hygiene (`server/package.json`, `.gitignore`, `.env.example`, `server/.env.example`: rate-limited 6-digit 10-minute OTP + 5-attempt lockout + one-time backup code reset) | [x] DONE |
+
+**Files modified / added in this update:**
+- `server/models/AdminAuth.js`, `server/services/authService.js`, `server/routes/authRoutes.js`, `server/middleware/auth.js`, `server/server.js`, `server/package.json` — Database/JSON-backed `scrypt` auth, `HttpOnly` sessions, device tracking, Nodemailer OTP + backup codes, and strict `requireAdminAuth` enforcement.
+- `admin.html`, `css/admin.css`, `js/admin.js` — Removed hardcoded client keys, added `HttpOnly` cookie session gate, `"Trust this device (90 days)"`, `🛡️ Security` modal, and Dual `Forgot Password?` modal.
+- `.gitignore`, `.env.example`, `server/.env.example` — Added environment templates and secret exclusions (`server/.env`, `server/data/admin-auth.json`).
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.27.0` and logged Part 31 in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 32: Pre-Publish `.gitignore` Hardening & Repository Secret Audit [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Comprehensive `.gitignore` Hardening (`.gitignore`, `server/.gitignore`, `server/uploads/.gitkeep`: ignored `.env`, `server/.env`, `*.env`, `*.env.local`, `.env.*`, `*.pem`, `*.key`, `**/admin-auth.json`, session/OTP stores, `node_modules/`, `dist/`, `build/`, `.cache/`, `server/uploads/*`, `media/`, `*.log`, `.DS_Store`, `Thumbs.db`, `desktop.ini`, and `.vscode/*` while explicitly preserving `!.env.example`, `!server/.env.example`, `!server/uploads/.gitkeep`, `!.vscode/extensions.json`, and non-sensitive seed/catalog JSON templates) | [x] DONE |
+| 2 | Legacy Secret Cleanup & Full-Repo Audit (`docker-compose.yml`, `DEPLOYMENT.md`: replaced legacy hardcoded `ADMIN_API_KEY=cinehub_secret_admin_key_2026` with parameterized `${ADMIN_DEFAULT_PASSWORD:-change_this_strong_admin_password}`, verified `.env.example` / `server/.env.example` use placeholders only, scanned all non-ignored source/JSON files for plaintext secrets, and untracked cached `.env`, `node_modules/`, and `uploads/*.webp` from the Git index) | [x] DONE |
+
+**Files modified / added in this update:**
+- `.gitignore`, `server/.gitignore`, `server/uploads/.gitkeep` — Full secret, auth-store, dependency, upload, and OS/IDE artifact ignore coverage.
+- `docker-compose.yml` & `DEPLOYMENT.md` — Replaced hardcoded legacy key reference with `ADMIN_DEFAULT_PASSWORD` placeholder guidance.
+- `project_state.md` — Logged Part 32 pre-publish audit in Section 6 (`Last Updated: 2026-11-26`).
+

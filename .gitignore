@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+server/.env
+**/.env
+*.env
+*.env.local
+.env.*
+*.pem
+*.key
+!.env.example
+!server/.env.example
+
+# Sensitive Auth, Sessions & OTP Stores
+**/admin-auth.json
+server/data/admin-auth.json
+*session*.json
+*otp*.json
+**/credentials*.json
+
+# Dependencies & Builds
+node_modules/
+server/node_modules/
+dist/
+build/
+.cache/
+
+# User Uploads & Runtime Media
+server/uploads/*
+!server/uploads/.gitkeep
+media/
+
+# Logs, OS & Local IDE Artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json

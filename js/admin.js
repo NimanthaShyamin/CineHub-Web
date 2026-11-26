@@ -1,0 +1,5540 @@
+/**
+ * Cinehub Protected Admin CMS Controller
+ * Pure Vanilla ES6+ — Rules 1-6 Compliant
+ */
+
+import {
+  OFFICIAL_GENRES,
+  FORMAT_MEDIUMS,
+  FILM_INDUSTRIES,
+  AUDIENCE_RATINGS,
+  PRODUCTION_SCALES,
+  COMMON_MICRO_TAGS,
+  inferMovieTaxonomy,
+  matchesTaxonomyFilters,
+  mergeCustomTaxonomy
+} from './taxonomy.js';
+import { enhanceAllGlassSelects } from './glass-select.js';
+import {
+  formatCountryWithFlags,
+  attachSearchableCountryPicker,
+  openFloatingCountryPicker
+} from './countries.js';
+import {
+  cloneDefaultHomePageConfig,
+  normalizeHomePageConfig,
+  PEOPLE_FILTER_PRESETS,
+  BUILTIN_HOME_ROWS,
+  DEFAULT_HERO_ELEMENTS,
+  DEFAULT_NAVBAR_ELEMENTS,
+  DEFAULT_FOOTER_LINKS,
+  AVAILABLE_NAV_LANGUAGES,
+  SOCIAL_PLATFORMS,
+  DEFAULT_SOCIAL_LINKS,
+  buildSocialPlatformSvg
+} from './homepage-defaults.js';
+
+function isWebpOptimizedUrl(url) {
+  const clean = String(url || '').trim();
+  if (!clean) return false;
+  const withoutQuery = clean.split(/[?#]/)[0].toLowerCase();
+  if (withoutQuery.endsWith('.webp')) return true;
+  if (clean.startsWith('/uploads/') || withoutQuery.includes('/uploads/')) return true;
+  if (withoutQuery.includes('.r2.dev/') || withoutQuery.includes('r2.cloudflarestorage.com/')) return true;
+  return false;
+}
+
+function syncWebpButtonStatus(
+  btn,
+  url,
+  {
+    doneText = '✓ WebP Optimized',
+    pendingText = '⚡ Optimize & Re-host',
+    doneTitle = 'Image is already optimized as WebP',
+    pendingTitle = 'Not yet optimized as WebP — click to optimize',
+  } = {}
+) {
+  if (!btn) return;
+  const done = isWebpOptimizedUrl(url);
+  btn.classList.toggle('is-webp-done', done);
+  btn.classList.toggle('is-webp-pending', !done);
+  btn.textContent = done ? doneText : pendingText;
+  btn.title = done ? doneTitle : pendingTitle;
+  btn.dataset.webpStatus = done ? 'done' : 'pending';
+}
+
+let isAdminAuthenticated = false;
+
+// Multi-port / Live Server fallback: if page is loaded outside port 5000, point API calls to localhost:5000
+const API_BASE = (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '5000'))
+  ? 'http://localhost:5000'
+  : '';
+
+let catalogMovies = [];
+let editingId = null;
+const adminFilters = {
+  genre: 'all',
+  formatMedium: '',
+  filmIndustry: '',
+  audienceRating: '',
+  productionScale: '',
+  subGenre: '',
+  releaseYear: ''
+};
+
+// ─── DOM Helpers ─────────────────────────────────────────────────────────────
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(message, isError = false) {
+  const toast = $('admin-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.toggle('is-error', isError);
+  toast.hidden = false;
+
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3600);
+}
+
+// ─── D1: Database-Backed HttpOnly Cookie Auth & Security Gate ────────────────
+function setInlineStatus(el, msg, tone = 'error') {
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.hidden = true;
+    el.classList.remove('is-error', 'is-success');
+    return;
+  }
+  el.textContent = msg;
+  el.hidden = false;
+  el.classList.toggle('is-error', tone === 'error');
+  el.classList.toggle('is-success', tone === 'success');
+}
+
+function showLoginOverlay(noticeMsg = '', tone = 'error') {
+  const overlay = $('admin-login-overlay');
+  const secBtn = $('admin-security-btn');
+  const lockBtn = $('admin-lock-btn');
+  const errorMsg = $('login-error-msg');
+
+  if (overlay) {
+    overlay.classList.remove('is-hidden');
+    overlay.hidden = false;
+  }
+  if (secBtn) secBtn.hidden = true;
+  if (lockBtn) lockBtn.hidden = true;
+
+  if (errorMsg) {
+    if (noticeMsg) {
+      errorMsg.textContent = noticeMsg;
+      errorMsg.classList.toggle('is-success', tone === 'success');
+      errorMsg.hidden = false;
+    } else {
+      errorMsg.textContent = '';
+      errorMsg.classList.remove('is-success');
+      errorMsg.hidden = true;
+    }
+  }
+
+  const pwInput = $('login-password-input');
+  if (pwInput) pwInput.focus();
+}
+
+function hideLoginOverlay() {
+  const overlay = $('admin-login-overlay');
+  const secBtn = $('admin-security-btn');
+  const lockBtn = $('admin-lock-btn');
+  const errorMsg = $('login-error-msg');
+
+  if (overlay) {
+    overlay.classList.add('is-hidden');
+    overlay.hidden = true;
+  }
+  if (secBtn) secBtn.hidden = false;
+  if (lockBtn) lockBtn.hidden = false;
+  if (errorMsg) {
+    errorMsg.textContent = '';
+    errorMsg.classList.remove('is-success');
+    errorMsg.hidden = true;
+  }
+}
+
+async function loadProtectedAdminData() {
+  await loadAnalytics();
+  if (!restoreAdminRouteFromUrl._done) {
+    restoreAdminRouteFromUrl();
+  }
+}
+
+function handleUnauthorizedSession(msg = 'Session expired or revoked. Please sign in again.') {
+  isAdminAuthenticated = false;
+  $('admin-security-modal')?.close();
+  showLoginOverlay(msg, 'error');
+}
+
+function formatSessionTimestamp(iso) {
+  if (!iso) return 'Just now';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'Recently';
+  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+async function initLoginGate() {
+  const pwInput = $('login-password-input');
+  const pwToggleBtn = $('login-password-toggle');
+  const trustCheckbox = $('login-trust-checkbox');
+  const submitBtn = $('login-submit-btn');
+  const errorMsg = $('login-error-msg');
+
+  // Show/hide password toggle
+  pwToggleBtn?.addEventListener('click', () => {
+    if (!pwInput) return;
+    const isSecret = pwInput.type === 'password';
+    pwInput.type = isSecret ? 'text' : 'password';
+    pwToggleBtn.textContent = isSecret ? '🙈' : '👁️';
+    pwToggleBtn.setAttribute('aria-label', isSecret ? 'Hide password' : 'Show password');
+  });
+
+  // Check active cookie session immediately (auto-login on trusted devices)
+  showLoginOverlay();
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/auth/session`, { credentials: 'include' });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.authenticated) {
+      isAdminAuthenticated = true;
+      hideLoginOverlay();
+      await loadProtectedAdminData();
+    }
+  } catch {
+    // Keep login overlay visible if backend unreachable
+  }
+
+  async function attemptLogin() {
+    const password = pwInput?.value || '';
+    const trustDevice = Boolean(trustCheckbox?.checked);
+    if (!password) {
+      showLoginOverlay('Please enter your admin password.', 'error');
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in…';
+    }
+    if (errorMsg) {
+      errorMsg.hidden = true;
+      errorMsg.classList.remove('is-success');
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/auth/login`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, trustDevice }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        isAdminAuthenticated = true;
+        if (pwInput) pwInput.value = '';
+        hideLoginOverlay();
+        await loadProtectedAdminData();
+        showToast(trustDevice ? 'Dashboard unlocked (device trusted 90 days).' : 'Dashboard unlocked (24h session).');
+      } else {
+        showLoginOverlay(json.error || 'Incorrect admin password.', 'error');
+        if (pwInput) {
+          pwInput.value = '';
+          pwInput.focus();
+        }
+      }
+    } catch (netErr) {
+      showLoginOverlay(`Cannot reach backend server (${netErr.message}).`, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🔓 Sign In';
+      }
+    }
+  }
+
+  submitBtn?.addEventListener('click', attemptLogin);
+  pwInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      attemptLogin();
+    }
+  });
+
+  // Lock / Sign Out button (revokes server session & clears HttpOnly cookie)
+  $('admin-lock-btn')?.addEventListener('click', async () => {
+    try {
+      await fetch(`${API_BASE}/api/v1/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch {}
+    isAdminAuthenticated = false;
+    $('admin-security-modal')?.close();
+    showLoginOverlay('Dashboard locked. Sign in to continue.', 'success');
+    if (pwInput) pwInput.value = '';
+  });
+
+  initSecurityModal();
+  initForgotPasswordModal();
+}
+
+function renderSecurityDevices(summary) {
+  const listEl = $('sec-devices-list');
+  const countEl = $('sec-backup-count');
+  const updatedEl = $('sec-pw-updated-at');
+
+  if (countEl) {
+    const n = Number(summary?.remainingBackupCodesCount || 0);
+    countEl.textContent = `${n} remaining`;
+  }
+  if (updatedEl && summary?.passwordUpdatedAt) {
+    updatedEl.textContent = `Updated ${formatSessionTimestamp(summary.passwordUpdatedAt)}`;
+  }
+
+  if (!listEl) return;
+  const sessions = Array.isArray(summary?.sessions) ? summary.sessions : [];
+  const currentId = summary?.currentSessionId || '';
+
+  if (sessions.length === 0) {
+    listEl.innerHTML = '<p class="sec-empty-note">No active sessions recorded.</p>';
+    return;
+  }
+
+  listEl.innerHTML = '';
+  sessions.forEach((sess) => {
+    const isCurrent = sess.id === currentId;
+    const card = document.createElement('div');
+    card.className = 'sec-device-card';
+
+    const info = document.createElement('div');
+    info.className = 'sec-device-info';
+
+    const nameRow = document.createElement('div');
+    nameRow.className = 'sec-device-name';
+    nameRow.textContent = `${sess.browser || 'Browser'} on ${sess.os || 'Device'}`;
+
+    if (isCurrent) {
+      const curBadge = document.createElement('span');
+      curBadge.className = 'sec-device-badge--current';
+      curBadge.textContent = 'Current Device';
+      nameRow.appendChild(curBadge);
+    }
+    if (sess.trusted) {
+      const trustBadge = document.createElement('span');
+      trustBadge.className = 'sec-device-badge--trust';
+      trustBadge.textContent = '90d Trusted';
+      nameRow.appendChild(trustBadge);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'sec-device-meta';
+    meta.textContent = `IP ${sess.ip || 'unknown'} • Last active ${formatSessionTimestamp(sess.lastUsedAt || sess.createdAt)}`;
+
+    info.append(nameRow, meta);
+
+    const revokeBtn = document.createElement('button');
+    revokeBtn.type = 'button';
+    revokeBtn.className = 'btn btn--glass btn--xs';
+    revokeBtn.textContent = isCurrent ? 'Sign Out' : 'Revoke';
+    revokeBtn.addEventListener('click', async () => {
+      revokeBtn.disabled = true;
+      try {
+        const res = await adminFetch(`/api/v1/auth/sessions/${encodeURIComponent(sess.id)}`, { method: 'DELETE' });
+        if (res.revokedCurrent) {
+          handleUnauthorizedSession('Current session signed out.');
+          return;
+        }
+        showToast('Device session revoked.');
+        await refreshSecurityModal();
+      } catch (err) {
+        showToast(err.message, true);
+        revokeBtn.disabled = false;
+      }
+    });
+
+    card.append(info, revokeBtn);
+    listEl.appendChild(card);
+  });
+}
+
+async function refreshSecurityModal() {
+  const listEl = $('sec-devices-list');
+  if (listEl) listEl.innerHTML = '<p class="sec-empty-note">Loading active sessions...</p>';
+  try {
+    const json = await adminFetch('/api/v1/auth/security');
+    renderSecurityDevices(json.data || {});
+  } catch (err) {
+    if (listEl) listEl.innerHTML = `<p class="sec-empty-note" style="color:#fca5a5;">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function initSecurityModal() {
+  const modal = $('admin-security-modal');
+  const openBtn = $('admin-security-btn');
+  const closeBtn = $('security-modal-close');
+  const pwSubmitBtn = $('sec-pw-submit');
+  const pwStatusEl = $('sec-pw-status');
+  const revokeOthersBtn = $('sec-revoke-others-btn');
+  const genCodesBtn = $('sec-gen-codes-btn');
+  const copyCodesBtn = $('sec-copy-codes-btn');
+  let lastGeneratedCodes = [];
+
+  openBtn?.addEventListener('click', async () => {
+    setInlineStatus(pwStatusEl, '');
+    const reveal = $('sec-codes-reveal');
+    if (reveal) reveal.hidden = true;
+    lastGeneratedCodes = [];
+    if (modal && !modal.open) modal.showModal();
+    await refreshSecurityModal();
+  });
+
+  closeBtn?.addEventListener('click', () => modal?.close());
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  pwSubmitBtn?.addEventListener('click', async () => {
+    const currentPassword = $('sec-current-password')?.value || '';
+    const newPassword = $('sec-new-password')?.value || '';
+    const confirmPassword = $('sec-confirm-password')?.value || '';
+    setInlineStatus(pwStatusEl, '');
+
+    if (!currentPassword || !newPassword) {
+      setInlineStatus(pwStatusEl, 'Please fill in current and new password.', 'error');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setInlineStatus(pwStatusEl, 'New password and confirmation do not match.', 'error');
+      return;
+    }
+
+    pwSubmitBtn.disabled = true;
+    pwSubmitBtn.textContent = 'Updating…';
+    try {
+      const json = await adminFetch('/api/v1/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+      });
+      if ($('sec-current-password')) $('sec-current-password').value = '';
+      if ($('sec-new-password')) $('sec-new-password').value = '';
+      if ($('sec-confirm-password')) $('sec-confirm-password').value = '';
+      setInlineStatus(pwStatusEl, json.message || 'Password updated.', 'success');
+      showToast('Admin password updated.');
+      await refreshSecurityModal();
+    } catch (err) {
+      setInlineStatus(pwStatusEl, err.message, 'error');
+    } finally {
+      pwSubmitBtn.disabled = false;
+      pwSubmitBtn.textContent = 'Update Password';
+    }
+  });
+
+  revokeOthersBtn?.addEventListener('click', async () => {
+    revokeOthersBtn.disabled = true;
+    try {
+      const json = await adminFetch('/api/v1/auth/sessions/revoke-others', { method: 'POST' });
+      showToast(`Signed out ${json.revokedCount || 0} other device(s).`);
+      await refreshSecurityModal();
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      revokeOthersBtn.disabled = false;
+    }
+  });
+
+  genCodesBtn?.addEventListener('click', async () => {
+    genCodesBtn.disabled = true;
+    genCodesBtn.textContent = 'Generating…';
+    try {
+      const json = await adminFetch('/api/v1/auth/backup-codes/generate', { method: 'POST' });
+      const codes = Array.isArray(json.codes) ? json.codes : [];
+      lastGeneratedCodes = codes;
+      const grid = $('sec-codes-grid');
+      const reveal = $('sec-codes-reveal');
+      const badge = $('sec-backup-count');
+      if (grid) {
+        grid.innerHTML = '';
+        codes.forEach((code) => {
+          const pill = document.createElement('div');
+          pill.className = 'sec-code-pill';
+          pill.textContent = code;
+          grid.appendChild(pill);
+        });
+      }
+      if (reveal) reveal.hidden = false;
+      if (badge) badge.textContent = `${json.remainingBackupCodesCount || codes.length} remaining`;
+      showToast('Generated 5 new backup recovery codes.');
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      genCodesBtn.disabled = false;
+      genCodesBtn.textContent = '🔑 Generate 5 New Recovery Codes';
+    }
+  });
+
+  copyCodesBtn?.addEventListener('click', async () => {
+    if (!lastGeneratedCodes.length) return;
+    try {
+      await navigator.clipboard.writeText(lastGeneratedCodes.join('\n'));
+      copyCodesBtn.textContent = '✓ Copied';
+      setTimeout(() => { copyCodesBtn.textContent = '📋 Copy All'; }, 1600);
+    } catch {
+      showToast('Select the codes manually to copy.', true);
+    }
+  });
+}
+
+function initForgotPasswordModal() {
+  const modal = $('forgot-password-modal');
+  const openBtn = $('login-forgot-btn');
+  const closeBtn = $('forgot-modal-close');
+  const tabOtp = $('forgot-tab-otp');
+  const tabBackup = $('forgot-tab-backup');
+  const panelOtp = $('forgot-panel-otp');
+  const panelBackup = $('forgot-panel-backup');
+
+  function switchTab(mode) {
+    const isOtp = mode === 'otp';
+    tabOtp?.classList.toggle('is-active', isOtp);
+    tabBackup?.classList.toggle('is-active', !isOtp);
+    tabOtp?.setAttribute('aria-selected', String(isOtp));
+    tabBackup?.setAttribute('aria-selected', String(!isOtp));
+    if (panelOtp) panelOtp.hidden = !isOtp;
+    if (panelBackup) panelBackup.hidden = isOtp;
+  }
+
+  tabOtp?.addEventListener('click', () => switchTab('otp'));
+  tabBackup?.addEventListener('click', () => switchTab('backup'));
+
+  openBtn?.addEventListener('click', () => {
+    setInlineStatus($('forgot-otp-status'), '');
+    setInlineStatus($('forgot-backup-status'), '');
+    switchTab('otp');
+    if (modal && !modal.open) modal.showModal();
+  });
+
+  closeBtn?.addEventListener('click', () => modal?.close());
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  // Tab 1: Request OTP
+  const reqOtpBtn = $('forgot-request-otp-btn');
+  const otpStatusEl = $('forgot-otp-status');
+  reqOtpBtn?.addEventListener('click', async () => {
+    reqOtpBtn.disabled = true;
+    reqOtpBtn.textContent = 'Sending OTP…';
+    setInlineStatus(otpStatusEl, '');
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/auth/forgot/request-otp`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        setInlineStatus(otpStatusEl, json.message || 'OTP dispatched. Check your email or server terminal.', 'success');
+      } else {
+        setInlineStatus(otpStatusEl, json.error || 'Failed to send OTP.', 'error');
+      }
+    } catch (err) {
+      setInlineStatus(otpStatusEl, `Connection error: ${err.message}`, 'error');
+    } finally {
+      reqOtpBtn.disabled = false;
+      reqOtpBtn.textContent = 'Send 6-Digit OTP';
+    }
+  });
+
+  // Tab 1: Verify OTP & Reset
+  const otpResetBtn = $('forgot-otp-reset-btn');
+  otpResetBtn?.addEventListener('click', async () => {
+    const otp = ($('forgot-otp-input')?.value || '').trim();
+    const newPassword = $('forgot-otp-new-pw')?.value || '';
+    const confirmPassword = $('forgot-otp-confirm-pw')?.value || '';
+    setInlineStatus(otpStatusEl, '');
+
+    if (!otp || !newPassword) {
+      setInlineStatus(otpStatusEl, 'Enter the 6-digit OTP and your new password.', 'error');
+      return;
+    }
+
+    otpResetBtn.disabled = true;
+    otpResetBtn.textContent = 'Resetting…';
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/auth/forgot/reset-otp`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ otp, newPassword, confirmPassword }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        if ($('forgot-otp-input')) $('forgot-otp-input').value = '';
+        if ($('forgot-otp-new-pw')) $('forgot-otp-new-pw').value = '';
+        if ($('forgot-otp-confirm-pw')) $('forgot-otp-confirm-pw').value = '';
+        modal?.close();
+        showLoginOverlay(json.message || 'Password reset complete. Sign in with your new password.', 'success');
+      } else {
+        setInlineStatus(otpStatusEl, json.error || 'OTP verification failed.', 'error');
+      }
+    } catch (err) {
+      setInlineStatus(otpStatusEl, `Connection error: ${err.message}`, 'error');
+    } finally {
+      otpResetBtn.disabled = false;
+      otpResetBtn.textContent = 'Verify OTP & Reset Password';
+    }
+  });
+
+  // Tab 2: Backup Recovery Code Reset
+  const backupResetBtn = $('forgot-backup-reset-btn');
+  const backupStatusEl = $('forgot-backup-status');
+  backupResetBtn?.addEventListener('click', async () => {
+    const code = ($('forgot-backup-code-input')?.value || '').trim();
+    const newPassword = $('forgot-backup-new-pw')?.value || '';
+    const confirmPassword = $('forgot-backup-confirm-pw')?.value || '';
+    setInlineStatus(backupStatusEl, '');
+
+    if (!code || !newPassword) {
+      setInlineStatus(backupStatusEl, 'Enter your recovery code and new password.', 'error');
+      return;
+    }
+
+    backupResetBtn.disabled = true;
+    backupResetBtn.textContent = 'Resetting…';
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/auth/forgot/reset-backup`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, newPassword, confirmPassword }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        if ($('forgot-backup-code-input')) $('forgot-backup-code-input').value = '';
+        if ($('forgot-backup-new-pw')) $('forgot-backup-new-pw').value = '';
+        if ($('forgot-backup-confirm-pw')) $('forgot-backup-confirm-pw').value = '';
+        modal?.close();
+        showLoginOverlay(json.message || 'Password reset using recovery code. Sign in below.', 'success');
+      } else {
+        setInlineStatus(backupStatusEl, json.error || 'Invalid backup recovery code.', 'error');
+      }
+    } catch (err) {
+      setInlineStatus(backupStatusEl, `Connection error: ${err.message}`, 'error');
+    } finally {
+      backupResetBtn.disabled = false;
+      backupResetBtn.textContent = 'Burn Code & Reset Password';
+    }
+  });
+}
+
+function setStorageStatus(state, label) {
+  const dot = $('status-dot');
+  const text = $('storage-status-text');
+  if (!dot || !text) return;
+
+  dot.className = 'status-dot';
+  if (state === 'mongodb') dot.classList.add('is-online');
+  else if (state === 'json') dot.classList.add('is-json');
+  else dot.classList.add('is-offline');
+
+  text.textContent = label;
+}
+
+// ─── Reusable Backdrop Click-Outside-to-Close Helper (Safe against drag-out) ──
+function bindDialogBackdropClose(dialog, onDismiss = null) {
+  if (!dialog || dialog._backdropCloseBound) return;
+  dialog._backdropCloseBound = true;
+  let pointerDownOnBackdrop = false;
+
+  dialog.addEventListener('pointerdown', (e) => {
+    pointerDownOnBackdrop = e.target === dialog;
+  });
+
+  dialog.addEventListener('click', (e) => {
+    const shouldClose = pointerDownOnBackdrop && e.target === dialog;
+    pointerDownOnBackdrop = false;
+    if (shouldClose) {
+      if (onDismiss) onDismiss();
+      else dialog.close();
+    }
+  });
+}
+
+// ─── Confirm Dialog Modal (no native window.confirm) ─────────────────────────
+function confirmAction(title, message) {
+  return new Promise((resolve) => {
+    const dialog = $('confirm-dialog');
+    const proceedBtn = $('confirm-proceed-btn');
+    const cancelBtn = $('confirm-cancel-btn');
+
+    if (!dialog || typeof dialog.showModal !== 'function') {
+      resolve(window.confirm(message));
+      return;
+    }
+
+    $('confirm-title').textContent = title;
+    $('confirm-message').textContent = message;
+    dialog.showModal();
+
+    let pointerDownOnBackdrop = false;
+
+    const cleanup = (result) => {
+      if (dialog.open) dialog.close();
+      proceedBtn.removeEventListener('click', onConfirm);
+      cancelBtn.removeEventListener('click', onCancel);
+      dialog.removeEventListener('cancel', onCancel);
+      dialog.removeEventListener('pointerdown', onPointerDown);
+      dialog.removeEventListener('click', onBackdropClick);
+      resolve(result);
+    };
+
+    const onConfirm = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    const onPointerDown = (e) => {
+      pointerDownOnBackdrop = e.target === dialog;
+    };
+    const onBackdropClick = (e) => {
+      const shouldCancel = pointerDownOnBackdrop && e.target === dialog;
+      pointerDownOnBackdrop = false;
+      if (shouldCancel) cleanup(false);
+    };
+
+    proceedBtn.addEventListener('click', onConfirm);
+    cancelBtn.addEventListener('click', onCancel);
+    dialog.addEventListener('cancel', onCancel);
+    dialog.addEventListener('pointerdown', onPointerDown);
+    dialog.addEventListener('click', onBackdropClick);
+  });
+}
+
+// =============================================================================
+// PHASE 8: 1:1 VISUAL WYSIWYG SKELETON MOVIE EDITOR CONTROLLER
+// =============================================================================
+
+let currentEditingMovie = null;
+let editorPushedHistory = false;
+
+function getDefaultMoviePayload() {
+  return {
+    _id: null,
+    title: '',
+    imdbId: '',
+    year: null,
+    rating: '',
+    duration: '',
+    quality: '',
+    section: '',
+    isFeatured: false,
+    genres: [],
+    formatMedium: [],
+    filmIndustry: '',
+    audienceRating: '',
+    productionScale: [],
+    subGenres: [],
+    cast: [],
+    posterNormal: '',
+    posterLow: '',
+    backdropUrl: '',
+    backdropPosition: 'center 20%',
+    backdropFlip: false,
+    hlsUrl: '',
+    synopsis: '',
+    director: '',
+    country: '',
+    language: '',
+    subtitleAuthor: '',
+    trailerUrl: '',
+    originalTitle: '',
+    releaseDate: '',
+    certification: '',
+    imdbVotes: '',
+    writers: [],
+    producers: [],
+    keywords: [],
+    similarTitles: [],
+    servers: [],
+    subtitles: [],
+    downloads: [],
+    contentType: '',
+    episodes: [],
+  };
+}
+
+// ─── Close all open badge dropdown menus ─────────────────────────────────────
+function closeAllBadgeDropdowns() {
+  ['dropdown-content-type', 'dropdown-quality'].forEach((id) => {
+    const el = $(id);
+    if (el) el.hidden = true;
+  });
+}
+
+// ─── Open & Close Visual Editor Overlay ──────────────────────────────────────
+function openVisualEditor(movie = null, fromPopState = false) {
+  const overlay = $('skeleton-editor-overlay');
+  if (!overlay) return;
+
+  closeAllBadgeDropdowns();
+
+  if (movie) {
+    currentEditingMovie = JSON.parse(JSON.stringify(movie));
+    editingId = movie._id || movie.slug || null;
+    if (!currentEditingMovie.backdropPosition) {
+      currentEditingMovie.backdropPosition = 'center 20%';
+    }
+    currentEditingMovie.backdropFlip = Boolean(currentEditingMovie.backdropFlip);
+  } else {
+    currentEditingMovie = getDefaultMoviePayload();
+    editingId = null;
+
+    // Reset topbar DOM controls to pristine empty state
+    if ($('editor-lookup-input')) $('editor-lookup-input').value = '';
+    if ($('editor-content-type')) $('editor-content-type').value = '';
+    if ($('editor-is-featured')) $('editor-is-featured').checked = false;
+  }
+
+  // Ensure arrays
+  if (!Array.isArray(currentEditingMovie.genres)) {
+    currentEditingMovie.genres = typeof currentEditingMovie.genres === 'string'
+      ? currentEditingMovie.genres.split(',').map((g) => g.trim()).filter(Boolean)
+      : [];
+  }
+  if (!Array.isArray(currentEditingMovie.cast)) {
+    currentEditingMovie.cast = typeof currentEditingMovie.cast === 'string'
+      ? currentEditingMovie.cast.split(',').map((c) => c.trim()).filter(Boolean)
+      : [];
+  }
+  if (!Array.isArray(currentEditingMovie.servers)) currentEditingMovie.servers = [];
+  if (!Array.isArray(currentEditingMovie.subtitles)) currentEditingMovie.subtitles = [];
+  if (!Array.isArray(currentEditingMovie.downloads)) currentEditingMovie.downloads = [];
+  if (!Array.isArray(currentEditingMovie.episodes)) currentEditingMovie.episodes = [];
+  if (!Array.isArray(currentEditingMovie.formatMedium)) currentEditingMovie.formatMedium = [];
+  if (!Array.isArray(currentEditingMovie.productionScale)) currentEditingMovie.productionScale = [];
+  if (!Array.isArray(currentEditingMovie.subGenres)) currentEditingMovie.subGenres = [];
+
+  if (movie) {
+    const inferred = inferMovieTaxonomy(currentEditingMovie, { preserveManual: true });
+    if (!currentEditingMovie.formatMedium.length) currentEditingMovie.formatMedium = inferred.formatMedium;
+    if (!currentEditingMovie.filmIndustry) currentEditingMovie.filmIndustry = inferred.filmIndustry;
+    if (!currentEditingMovie.audienceRating) currentEditingMovie.audienceRating = inferred.audienceRating;
+    if (!currentEditingMovie.productionScale.length) currentEditingMovie.productionScale = inferred.productionScale;
+    if (!currentEditingMovie.subGenres.length) currentEditingMovie.subGenres = inferred.subGenres;
+  }
+
+  if (!fromPopState) {
+    const editParam = editingId || 'new';
+    const nextUrl = `admin.html?edit=${encodeURIComponent(editParam)}`;
+    const curParams = new URLSearchParams(window.location.search);
+    if (!curParams.has('edit')) {
+      history.pushState({ adminView: 'editor', editId: editParam }, '', nextUrl);
+      editorPushedHistory = true;
+    } else {
+      history.replaceState({ adminView: 'editor', editId: editParam }, '', nextUrl);
+    }
+  }
+
+  // Add class to body to completely hide background table and admin header
+  document.body.classList.add('editor-open');
+  document.body.style.overflow = 'hidden';
+
+  renderVisualEditorCanvas();
+  overlay.hidden = false;
+  overlay.scrollTop = 0;
+}
+
+function closeVisualEditor(syncHistory = true) {
+  const overlay = $('skeleton-editor-overlay');
+  if (overlay) overlay.hidden = true;
+
+  closeAllBadgeDropdowns();
+  document.body.classList.remove('editor-open');
+  document.body.style.overflow = '';
+
+  currentEditingMovie = null;
+  editingId = null;
+
+  if (syncHistory && new URLSearchParams(window.location.search).has('edit')) {
+    if (editorPushedHistory) {
+      editorPushedHistory = false;
+      history.back();
+    } else {
+      history.replaceState({ adminView: 'dashboard' }, '', 'admin.html');
+    }
+  }
+}
+
+// ─── Render 1:1 Movie Canvas Elements from State ─────────────────────────────
+function getValSpan(el) {
+  if (!el) return null;
+  let valSpan = el.querySelector('.editable-val');
+  if (!valSpan) {
+    el.innerHTML = '';
+    valSpan = document.createElement('span');
+    valSpan.className = 'editable-val';
+    el.appendChild(valSpan);
+  }
+  return valSpan;
+}
+
+function renderVisualEditorCanvas() {
+  if (!currentEditingMovie) return;
+
+  const m = currentEditingMovie;
+  const isEditing = Boolean(editingId);
+
+  // Topbar Mode & Save Button
+  const modeBadge = $('editor-mode-badge');
+  if (modeBadge) {
+    modeBadge.textContent = isEditing
+      ? `✏️ EDITING: ${m.title || 'Untitled'}`
+      : '✨ NEW TITLE IMPORT';
+  }
+  const saveBtnText = $('editor-save-btn-text');
+  if (saveBtnText) {
+    saveBtnText.textContent = isEditing ? 'Save Changes' : 'Publish to Catalog';
+  }
+
+  // Sync Topbar Selects
+  if ($('editor-content-type')) $('editor-content-type').value = m.contentType || '';
+  if ($('editor-is-featured')) $('editor-is-featured').checked = Boolean(m.isFeatured);
+
+  // Breadcrumb
+  if ($('editor-bc-category')) {
+    $('editor-bc-category').textContent = m.contentType === 'series'
+      ? 'TV Series'
+      : (m.contentType === 'movie' ? 'Movies' : 'Titles');
+  }
+  if ($('editor-bc-title')) {
+    $('editor-bc-title').textContent = m.title && m.title.trim() ? m.title : 'Untitled Release';
+  }
+
+  // Hero Backdrop Zone
+  const backdropImg = $('editor-backdrop-img');
+  const backdropHint = $('editor-backdrop-hint');
+
+  if (backdropImg) {
+    if (m.backdropUrl && m.backdropUrl.trim()) {
+      backdropImg.src = m.backdropUrl;
+      backdropImg.style.objectPosition = m.backdropPosition || 'center 20%';
+      backdropImg.style.transform = m.backdropFlip ? 'scaleX(-1)' : '';
+      backdropImg.hidden = false;
+      if (backdropHint) {
+        backdropHint.hidden = false;
+        backdropHint.classList.add('has-backdrop');
+        backdropHint.innerHTML = '<span class="backdrop-hint__icon">🖼️</span><span>Click Backdrop to Change Image (16:9)</span>';
+      }
+    } else {
+      backdropImg.removeAttribute('src');
+      backdropImg.hidden = true;
+      if (backdropHint) {
+        backdropHint.hidden = false;
+        backdropHint.classList.remove('has-backdrop');
+        backdropHint.innerHTML = '<span class="backdrop-hint__icon">🖼️</span><span>Click to Set Hero Backdrop Image URL (16:9)</span><span class="backdrop-hint__sub">High quality landscape backdrop for cinematic header</span>';
+      }
+    }
+  }
+
+  // Poster Zone
+  const posterImg = $('editor-poster-img');
+  const posterPlaceholder = $('editor-poster-placeholder');
+  if (posterImg && posterPlaceholder) {
+    if (m.posterNormal && m.posterNormal.trim()) {
+      posterImg.src = m.posterNormal;
+      posterImg.hidden = false;
+      posterPlaceholder.hidden = true;
+    } else {
+      posterImg.removeAttribute('src');
+      posterImg.hidden = true;
+      posterPlaceholder.hidden = false;
+    }
+  }
+
+  // Spotlight Active Badge
+  const featBadge = $('editor-badge-featured');
+  if (featBadge) {
+    featBadge.hidden = !Boolean(m.isFeatured);
+  }
+
+  // Badges with Dropdowns
+  const contentTypeBadge = $('editor-badge-content-type');
+  if (contentTypeBadge) {
+    if (m.contentType === 'series') {
+      contentTypeBadge.textContent = '📺 TV SERIES ▾';
+      contentTypeBadge.classList.remove('skeleton-ghost-badge');
+    } else if (m.contentType === 'movie') {
+      contentTypeBadge.textContent = '🎬 MOVIE ▾';
+      contentTypeBadge.classList.remove('skeleton-ghost-badge');
+    } else {
+      contentTypeBadge.textContent = 'Select Type ▾';
+      contentTypeBadge.classList.add('skeleton-ghost-badge');
+    }
+  }
+
+  const qualityBadge = $('editor-badge-quality');
+  if (qualityBadge) {
+    if (m.quality && m.quality.trim()) {
+      qualityBadge.textContent = `${m.quality} ULTRA HD ▾`;
+      qualityBadge.classList.remove('skeleton-ghost-badge');
+    } else {
+      qualityBadge.textContent = 'Select Quality ▾';
+      qualityBadge.classList.add('skeleton-ghost-badge');
+    }
+  }
+
+  // Rating Badge
+  const ratingEl = $('editor-badge-rating');
+  if (ratingEl) {
+    const valSpan = getValSpan(ratingEl);
+    if (valSpan) {
+      if (m.rating && String(m.rating).trim()) {
+        valSpan.textContent = `★ ${m.rating}`;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = '★ Rating';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Year Badge
+  const yearEl = $('editor-badge-year');
+  if (yearEl) {
+    const valSpan = getValSpan(yearEl);
+    if (valSpan) {
+      if (m.year) {
+        valSpan.textContent = String(m.year);
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'Year';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Duration Badge
+  const durEl = $('editor-badge-duration');
+  if (durEl) {
+    const valSpan = getValSpan(durEl);
+    if (valSpan) {
+      if (m.duration && m.duration.trim()) {
+        valSpan.textContent = m.duration;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'Duration';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // IMDb ID Badge
+  const imdbEl = $('editor-badge-imdb');
+  if (imdbEl) {
+    const valSpan = getValSpan(imdbEl);
+    if (valSpan) {
+      if (m.imdbId && m.imdbId.trim()) {
+        valSpan.textContent = `IMDb: ${m.imdbId}`;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'IMDb ID';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Title
+  const titleEl = $('editor-title');
+  if (titleEl) {
+    const valSpan = getValSpan(titleEl);
+    if (valSpan) {
+      if (m.title && m.title.trim()) {
+        valSpan.textContent = m.title;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'Enter Movie Title Here...';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Genres Tag List
+  renderEditorGenres();
+
+  // Synopsis Teaser
+  const teaserEl = $('editor-synopsis-teaser');
+  if (teaserEl) {
+    const valSpan = getValSpan(teaserEl);
+    if (valSpan) {
+      if (m.synopsis && m.synopsis.trim()) {
+        valSpan.textContent = m.synopsis.length > 180 ? `${m.synopsis.slice(0, 180)}...` : m.synopsis;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'Click to edit storyline teaser preview...';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Action Buttons Status
+  const streamStatusText = $('editor-stream-status-text');
+  if (streamStatusText) {
+    streamStatusText.textContent = m.hlsUrl && m.hlsUrl.trim()
+      ? '▶ Stream Ready (Click to edit)'
+      : '⚙️ Configure Video Stream (Required)';
+  }
+  const trailerStatusText = $('editor-trailer-status-text');
+  if (trailerStatusText) {
+    trailerStatusText.textContent = m.trailerUrl && m.trailerUrl.trim()
+      ? '🎬 Trailer Configured'
+      : '🎬 Set Trailer URL (Optional)';
+  }
+
+  // Bento Card 1: Full Synopsis
+  const synopsisFullEl = $('editor-synopsis-full');
+  if (synopsisFullEl) {
+    const valSpan = getValSpan(synopsisFullEl);
+    if (valSpan) {
+      if (m.synopsis && m.synopsis.trim()) {
+        valSpan.textContent = m.synopsis;
+        valSpan.classList.remove('skeleton-ghost-text');
+      } else {
+        valSpan.textContent = 'Click to enter the full storyline synopsis here...';
+        valSpan.classList.add('skeleton-ghost-text');
+      }
+    }
+  }
+
+  // Bento Card 2: Production Specs
+  const updateSpec = (id, val, placeholder) => {
+    const el = $(id);
+    if (!el) return;
+    const valSpan = getValSpan(el);
+    if (!valSpan) return;
+    if (val && String(val).trim()) {
+      valSpan.textContent = val;
+      valSpan.classList.remove('skeleton-ghost-text');
+    } else {
+      valSpan.textContent = placeholder;
+      valSpan.classList.add('skeleton-ghost-text');
+    }
+  };
+
+  updateSpec('editor-director', m.director, 'Click to set director');
+  updateSpec('editor-country', formatCountryWithFlags(m.country) || m.country, 'Click to set country');
+  updateSpec('editor-language', m.language, 'Click to set language');
+  updateSpec('editor-subtitle-author', m.subtitleAuthor, 'Click to set subtitle author');
+
+  // Bento Card 3: Cast Chips
+  renderEditorCast();
+
+  // 6-Category Taxonomy Panel
+  renderEditorTaxonomyPanel();
+
+  // TV Episodes Panel
+  const episodesPanel = $('editor-episodes-panel');
+  if (episodesPanel) {
+    episodesPanel.hidden = m.contentType !== 'series';
+    renderEditorEpisodes();
+  }
+
+  // Downloads Panel
+  renderEditorDownloads();
+}
+
+// ─── Dynamic Taxonomy Persistence (+ Create New for Genres / Industry / Sub-Genres) ──
+const PEOPLE_LEGACY_INDUSTRIES = [
+  'Sri Lankan',
+  'Korean',
+  'Anime / Japanese',
+  'European',
+  'Asian Cinema',
+];
+
+function getCombinedIndustriesList() {
+  const seen = new Set();
+  const out = [];
+  [...FILM_INDUSTRIES, ...PEOPLE_LEGACY_INDUSTRIES].forEach((ind) => {
+    const clean = String(ind || '').trim();
+    if (!clean) return;
+    if (!seen.has(clean.toLowerCase())) {
+      seen.add(clean.toLowerCase());
+      out.push(clean);
+    }
+  });
+  return out;
+}
+
+function populateIndustrySelectOptions(selectEl, defaultLabel = 'Auto / Unset', allowCreateNew = false, createLabel = '+ Create New Industry...') {
+  if (!selectEl) return;
+  const prev = selectEl.value;
+  selectEl.innerHTML = '';
+
+  const defOpt = document.createElement('option');
+  defOpt.value = '';
+  defOpt.textContent = defaultLabel;
+  selectEl.appendChild(defOpt);
+
+  if (allowCreateNew) {
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = createLabel;
+    selectEl.appendChild(createOpt);
+  }
+
+  getCombinedIndustriesList().forEach((ind) => {
+    const opt = document.createElement('option');
+    opt.value = ind;
+    opt.textContent = ind;
+    selectEl.appendChild(opt);
+  });
+
+  if (prev && prev !== '__create_new__' && Array.from(selectEl.options).some((o) => o.value === prev)) {
+    selectEl.value = prev;
+  } else {
+    selectEl.selectedIndex = 0;
+  }
+}
+
+function refreshAllTaxonomyDropdowns() {
+  populateAdminFilterSelects(catalogMovies);
+
+  // Person Manager & Edit Person Industry Dropdowns
+  const pplIndSelect = $('people-industry-select');
+  if (pplIndSelect) {
+    populateIndustrySelectOptions(pplIndSelect, 'All Industries', false);
+  }
+  const personEditInd = $('person-edit-industry-select');
+  if (personEditInd) {
+    const curVal = currentEditingPerson?.industry || personEditInd.value || 'Hollywood';
+    personEditInd.innerHTML = '';
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = '+ Create New Industry...';
+    personEditInd.appendChild(createOpt);
+    getCombinedIndustriesList().forEach((ind) => {
+      const opt = document.createElement('option');
+      opt.value = ind;
+      opt.textContent = ind;
+      personEditInd.appendChild(opt);
+    });
+    if (Array.from(personEditInd.options).some((o) => o.value === curVal)) {
+      personEditInd.value = curVal;
+    } else {
+      personEditInd.selectedIndex = 1;
+    }
+  }
+
+  if (currentEditingMovie) {
+    renderEditorTaxonomyPanel();
+  }
+  renderHpGenrePillsEditor();
+}
+
+function promptCreateTaxonomyValue(category) {
+  const modal = $('taxonomy-create-modal');
+  const titleEl = $('taxonomy-create-title');
+  const descEl = $('taxonomy-create-desc');
+  const labelEl = $('taxonomy-create-label');
+  const input = $('taxonomy-create-input');
+  const saveBtn = $('taxonomy-create-save');
+  const cancelBtn = $('taxonomy-create-cancel');
+  const closeBtn = $('taxonomy-create-close');
+
+  const metaMap = {
+    genre: {
+      title: 'Create New Official Story Genre',
+      desc: 'New genres are saved globally and immediately appear in all Genre dropdowns & Home Page builders.',
+      label: 'Genre Name',
+      placeholder: 'e.g. Anime',
+    },
+    industry: {
+      title: 'Create New Film Industry & Origin',
+      desc: 'New industries are saved globally across Visual Editor, People Manager, and public filters.',
+      label: 'Industry Name',
+      placeholder: 'e.g. Tollywood Classic',
+    },
+    subGenre: {
+      title: 'Create New Sub-Genre / Micro-Tag',
+      desc: 'New sub-genres are saved globally across Visual Editor and public filter popovers.',
+      label: 'Sub-Genre / Tag Name',
+      placeholder: 'e.g. Mind-Bending',
+    },
+  };
+  const cfg = metaMap[category];
+  if (!cfg || !modal) return Promise.resolve(null);
+
+  if (titleEl) titleEl.textContent = cfg.title;
+  if (descEl) descEl.textContent = cfg.desc;
+  if (labelEl) labelEl.textContent = cfg.label;
+  if (input) {
+    input.value = '';
+    input.placeholder = cfg.placeholder;
+  }
+
+  return new Promise((resolve) => {
+    let pointerDownOnBackdrop = false;
+
+    const cleanup = (result) => {
+      if (modal.open) modal.close();
+      saveBtn?.removeEventListener('click', onSave);
+      cancelBtn?.removeEventListener('click', onCancel);
+      closeBtn?.removeEventListener('click', onCancel);
+      modal.removeEventListener('cancel', onCancel);
+      modal.removeEventListener('pointerdown', onPointerDown);
+      modal.removeEventListener('click', onBackdropClick);
+      input?.removeEventListener('keydown', onKeyDown);
+      resolve(result);
+    };
+
+    const onCancel = () => cleanup(null);
+    const onPointerDown = (e) => { pointerDownOnBackdrop = e.target === modal; };
+    const onBackdropClick = (e) => {
+      const shouldClose = pointerDownOnBackdrop && e.target === modal;
+      pointerDownOnBackdrop = false;
+      if (shouldClose) cleanup(null);
+    };
+
+    const onSave = async () => {
+      const val = input?.value.trim() || '';
+      if (!val) {
+        showToast('Please enter a name.', true);
+        input?.focus();
+        return;
+      }
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+      }
+      try {
+        const res = await adminFetch('/api/v1/taxonomy', {
+          method: 'POST',
+          body: JSON.stringify({ category, value: val }),
+        });
+        if (res?.data) {
+          mergeCustomTaxonomy(res.data);
+        } else {
+          const singlePayload = category === 'genre'
+            ? { customGenres: [val] }
+            : category === 'industry'
+              ? { customIndustries: [val] }
+              : { customSubGenres: [val] };
+          mergeCustomTaxonomy(singlePayload);
+        }
+        refreshAllTaxonomyDropdowns();
+        showToast(`Created & saved "${val}"!`);
+        cleanup(val);
+      } catch (err) {
+        showToast(`Failed to create ${category}: ${err.message}`, true);
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Create & Save';
+        }
+      }
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        onSave();
+      }
+    };
+
+    saveBtn?.addEventListener('click', onSave);
+    cancelBtn?.addEventListener('click', onCancel);
+    closeBtn?.addEventListener('click', onCancel);
+    modal.addEventListener('cancel', onCancel);
+    modal.addEventListener('pointerdown', onPointerDown);
+    modal.addEventListener('click', onBackdropClick);
+    input?.addEventListener('keydown', onKeyDown);
+
+    modal.showModal();
+    requestAnimationFrame(() => input?.focus());
+  });
+}
+
+async function loadCustomTaxonomyAdmin() {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/taxonomy`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.data) {
+        mergeCustomTaxonomy(json.data);
+      }
+    }
+  } catch {}
+  refreshAllTaxonomyDropdowns();
+}
+
+// ─── 6-Category Taxonomy Panel Component ────────────────────────────────────
+function renderEditorTaxonomyPanel() {
+  if (!currentEditingMovie) return;
+
+  const genreAddSelect = $('editor-taxonomy-genre-add');
+  if (genreAddSelect) {
+    const currentGenres = new Set((currentEditingMovie.genres || []).map((g) => g.toLowerCase()));
+    genreAddSelect.innerHTML = '';
+    const phOpt = document.createElement('option');
+    phOpt.value = '';
+    phOpt.textContent = '+ Add Official Genre...';
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = '+ Create New Genre...';
+    genreAddSelect.append(phOpt, createOpt);
+
+    OFFICIAL_GENRES.forEach((g) => {
+      if (currentGenres.has(g.toLowerCase())) return;
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g;
+      genreAddSelect.appendChild(opt);
+    });
+    genreAddSelect.selectedIndex = 0;
+    genreAddSelect.value = '';
+  }
+
+  const taxGenreChips = $('editor-taxonomy-genres-chips');
+  if (taxGenreChips) {
+    taxGenreChips.innerHTML = '';
+    const genres = Array.isArray(currentEditingMovie.genres) ? currentEditingMovie.genres : [];
+    genres.forEach((genre, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'editor-tag-chip';
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = genre;
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.className = 'editor-tag-remove';
+      rmBtn.title = `Remove ${genre}`;
+      rmBtn.textContent = '✕';
+      rmBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentEditingMovie.genres.splice(idx, 1);
+        renderEditorGenres();
+        renderEditorTaxonomyPanel();
+      });
+      chip.append(labelSpan, rmBtn);
+      taxGenreChips.appendChild(chip);
+    });
+  }
+
+  const industrySelect = $('editor-film-industry');
+  if (industrySelect) {
+    industrySelect.innerHTML = '';
+    const phOpt = document.createElement('option');
+    phOpt.value = '';
+    phOpt.textContent = 'Auto / Unset';
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = '+ Create New Industry...';
+    industrySelect.append(phOpt, createOpt);
+
+    FILM_INDUSTRIES.forEach((ind) => {
+      const opt = document.createElement('option');
+      opt.value = ind;
+      opt.textContent = ind;
+      industrySelect.appendChild(opt);
+    });
+    industrySelect.value = currentEditingMovie.filmIndustry || '';
+  }
+
+  const ratingSelect = $('editor-audience-rating');
+  if (ratingSelect) {
+    ratingSelect.innerHTML = '<option value="">Auto / Unset</option>';
+    AUDIENCE_RATINGS.forEach((rat) => {
+      const opt = document.createElement('option');
+      opt.value = rat;
+      opt.textContent = rat;
+      ratingSelect.appendChild(opt);
+    });
+    ratingSelect.value = currentEditingMovie.audienceRating || '';
+  }
+
+  const renderToggleChips = (containerId, options, field) => {
+    const wrap = $(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const active = new Set(Array.isArray(currentEditingMovie[field]) ? currentEditingMovie[field] : []);
+    options.forEach((label) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isOn = active.has(label);
+      btn.className = `taxonomy-chip-btn${isOn ? ' is-active' : ''}`;
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', String(isOn));
+      btn.addEventListener('click', () => {
+        const list = Array.isArray(currentEditingMovie[field]) ? currentEditingMovie[field] : [];
+        const idx = list.indexOf(label);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(label);
+        currentEditingMovie[field] = list;
+        renderEditorTaxonomyPanel();
+      });
+      wrap.appendChild(btn);
+    });
+  };
+
+  renderToggleChips('editor-format-chips', FORMAT_MEDIUMS, 'formatMedium');
+  renderToggleChips('editor-scale-chips', PRODUCTION_SCALES, 'productionScale');
+
+  const subAddSelect = $('editor-taxonomy-subgenre-add');
+  if (subAddSelect) {
+    const currentSubs = new Set((currentEditingMovie.subGenres || []).map((s) => s.toLowerCase()));
+    const subSet = new Set(COMMON_MICRO_TAGS);
+    (catalogMovies || []).forEach((m) => (m.subGenres || []).forEach((s) => { if (s) subSet.add(s); }));
+    subAddSelect.innerHTML = '';
+    const phOpt = document.createElement('option');
+    phOpt.value = '';
+    phOpt.textContent = '+ Add Sub-Genre / Tag...';
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = '+ Create New Sub-Genre...';
+    subAddSelect.append(phOpt, createOpt);
+
+    Array.from(subSet).sort().forEach((tag) => {
+      if (currentSubs.has(tag.toLowerCase())) return;
+      const opt = document.createElement('option');
+      opt.value = tag;
+      opt.textContent = tag;
+      subAddSelect.appendChild(opt);
+    });
+    subAddSelect.selectedIndex = 0;
+    subAddSelect.value = '';
+  }
+
+  const subWrap = $('editor-subgenres-list');
+  if (subWrap) {
+    subWrap.innerHTML = '';
+    const tags = Array.isArray(currentEditingMovie.subGenres) ? currentEditingMovie.subGenres : [];
+    tags.forEach((tag, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'editor-tag-chip';
+      const span = document.createElement('span');
+      span.textContent = tag;
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'editor-tag-remove';
+      removeBtn.title = `Remove ${tag}`;
+      removeBtn.textContent = '✕';
+      removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentEditingMovie.subGenres.splice(idx, 1);
+        renderEditorTaxonomyPanel();
+      });
+      chip.append(span, removeBtn);
+      subWrap.appendChild(chip);
+    });
+  }
+}
+
+function initAdminTaxonomyControls() {
+  $('editor-taxonomy-genre-add')?.addEventListener('change', async (e) => {
+    const val = (e.target.value || '').trim();
+    if (!val || !currentEditingMovie) return;
+    let targetVal = val;
+    if (val === '__create_new__') {
+      e.target.selectedIndex = 0;
+      e.target.value = '';
+      const created = await promptCreateTaxonomyValue('genre');
+      if (!created || !currentEditingMovie) return;
+      targetVal = created;
+    }
+    if (!Array.isArray(currentEditingMovie.genres)) currentEditingMovie.genres = [];
+    if (!currentEditingMovie.genres.some((g) => g.toLowerCase() === targetVal.toLowerCase())) {
+      currentEditingMovie.genres.push(targetVal);
+    }
+    renderEditorGenres();
+    renderEditorTaxonomyPanel();
+    if (val !== '__create_new__') showToast(`Added genre "${targetVal}"`);
+  });
+
+  $('editor-film-industry')?.addEventListener('change', async (e) => {
+    if (!currentEditingMovie) return;
+    const val = (e.target.value || '').trim();
+    if (val === '__create_new__') {
+      e.target.value = currentEditingMovie.filmIndustry || '';
+      const created = await promptCreateTaxonomyValue('industry');
+      if (created && currentEditingMovie) {
+        currentEditingMovie.filmIndustry = created;
+        renderEditorTaxonomyPanel();
+      }
+      return;
+    }
+    currentEditingMovie.filmIndustry = val;
+  });
+
+  $('editor-taxonomy-subgenre-add')?.addEventListener('change', async (e) => {
+    const val = (e.target.value || '').trim();
+    if (!val || !currentEditingMovie) return;
+    let targetVal = val;
+    if (val === '__create_new__') {
+      e.target.selectedIndex = 0;
+      e.target.value = '';
+      const created = await promptCreateTaxonomyValue('subGenre');
+      if (!created || !currentEditingMovie) return;
+      targetVal = created;
+    }
+    if (!Array.isArray(currentEditingMovie.subGenres)) currentEditingMovie.subGenres = [];
+    if (!currentEditingMovie.subGenres.some((s) => s.toLowerCase() === targetVal.toLowerCase())) {
+      currentEditingMovie.subGenres.push(targetVal);
+    }
+    renderEditorTaxonomyPanel();
+    if (val !== '__create_new__') showToast(`Added tag "${targetVal}"`);
+  });
+
+  $('editor-audience-rating')?.addEventListener('change', (e) => {
+    if (currentEditingMovie) currentEditingMovie.audienceRating = e.target.value || '';
+  });
+
+  $('person-edit-industry-select')?.addEventListener('change', async (e) => {
+    if (e.target.value !== '__create_new__') return;
+    e.target.value = currentEditingPerson?.industry || 'Hollywood';
+    const created = await promptCreateTaxonomyValue('industry');
+    if (created) {
+      e.target.value = created;
+    }
+  });
+
+  $('editor-auto-taxonomy-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    const inferred = inferMovieTaxonomy(currentEditingMovie, { preserveManual: false });
+    if (inferred.genres.length) {
+      currentEditingMovie.genres = inferred.genres;
+    }
+    currentEditingMovie.formatMedium = inferred.formatMedium;
+    currentEditingMovie.filmIndustry = inferred.filmIndustry;
+    currentEditingMovie.audienceRating = inferred.audienceRating;
+    currentEditingMovie.productionScale = inferred.productionScale;
+    currentEditingMovie.subGenres = inferred.subGenres;
+    renderVisualEditorCanvas();
+    showToast('✨ Auto-inferred all 6 taxonomy categories!');
+  });
+}
+
+// ─── Genres Tag List Component ──────────────────────────────────────────────
+function renderEditorGenres() {
+  const container = $('editor-genres-list');
+  if (!container || !currentEditingMovie) return;
+  container.innerHTML = '';
+
+  const genres = currentEditingMovie.genres || [];
+  genres.forEach((genre, idx) => {
+    const chip = document.createElement('span');
+    chip.className = 'editor-tag-chip';
+    chip.innerHTML = `<span>${genre}</span><button type="button" class="editor-tag-remove" title="Remove ${genre}">✕</button>`;
+    chip.querySelector('.editor-tag-remove').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentEditingMovie.genres.splice(idx, 1);
+      renderEditorGenres();
+      renderEditorTaxonomyPanel();
+    });
+    container.appendChild(chip);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'editor-add-tag-btn';
+  addBtn.textContent = '+ Add Genre';
+  addBtn.addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'admin-input editor-tag-chip';
+    input.placeholder = 'e.g. Thriller';
+    input.style.width = '100px';
+
+    const commit = () => {
+      const val = input.value.trim();
+      if (val && !currentEditingMovie.genres.includes(val)) {
+        currentEditingMovie.genres.push(val);
+      }
+      renderEditorGenres();
+    };
+
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commit();
+      }
+    });
+
+    container.replaceChild(input, addBtn);
+    input.focus();
+  });
+
+  container.appendChild(addBtn);
+}
+
+// ─── Cast Chips Component ───────────────────────────────────────────────────
+function renderEditorCast() {
+  const container = $('editor-cast-container');
+  if (!container || !currentEditingMovie) return;
+  container.innerHTML = '';
+
+  const cast = currentEditingMovie.cast || [];
+  cast.forEach((actor, idx) => {
+    const chip = document.createElement('span');
+    chip.className = 'editor-tag-chip';
+
+    const name = typeof actor === 'object' && actor !== null ? (actor.name || '') : String(actor || '');
+    if (!name || name === '[object Object]') return;
+    const char = typeof actor === 'object' && actor !== null && actor.character ? ` (${actor.character})` : '';
+    const photo = typeof actor === 'object' && actor !== null && actor.profileUrl
+      ? `<img src="${actor.profileUrl}" alt="${name}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;margin-right:6px;vertical-align:middle;">`
+      : '';
+
+    chip.innerHTML = `${photo}<span>${name}${char}</span><button type="button" class="editor-tag-remove" title="Remove ${name}">✕</button>`;
+    chip.querySelector('.editor-tag-remove').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentEditingMovie.cast.splice(idx, 1);
+      renderEditorCast();
+    });
+    container.appendChild(chip);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'editor-add-tag-btn';
+  addBtn.textContent = '+ Add Cast Member';
+  addBtn.addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'admin-input editor-tag-chip';
+    input.placeholder = 'e.g. Cillian Murphy';
+    input.style.width = '140px';
+
+    const commit = () => {
+      const val = input.value.trim();
+      if (val) {
+        const exists = currentEditingMovie.cast.some((c) => {
+          const cName = typeof c === 'object' && c !== null ? c.name : c;
+          return String(cName).toLowerCase() === val.toLowerCase();
+        });
+        if (!exists) {
+          currentEditingMovie.cast.push({ name: val, character: '', profileUrl: '' });
+        }
+      }
+      renderEditorCast();
+    };
+
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commit();
+      }
+    });
+
+    container.replaceChild(input, addBtn);
+    input.focus();
+  });
+
+  container.appendChild(addBtn);
+}
+
+// ─── TV Episodes Component ──────────────────────────────────────────────────
+function renderEditorEpisodes() {
+  const list = $('editor-episodes-list');
+  if (!list || !currentEditingMovie) return;
+  list.innerHTML = '';
+
+  const episodes = currentEditingMovie.episodes || [];
+  episodes.forEach((ep, idx) => {
+    const row = document.createElement('div');
+    row.className = 'editor-repeating-row';
+    row.innerHTML = `
+      <input type="number" class="admin-input ep-season" placeholder="S#" min="1" value="${ep.season || 1}" style="width:60px">
+      <input type="number" class="admin-input ep-episode" placeholder="E#" min="1" value="${ep.episode || 1}" style="width:60px">
+      <input type="text" class="admin-input ep-title" placeholder="Episode Title" value="${ep.title || ''}" style="flex:1">
+      <input type="text" class="admin-input ep-url" placeholder="Episode .m3u8 Stream URL" value="${ep.hlsUrl || ''}" style="flex:2">
+      <button type="button" class="btn btn--danger btn--sm remove-ep-btn" title="Remove episode">✕</button>
+    `;
+
+    row.querySelector('.ep-season').addEventListener('input', (e) => { ep.season = Number(e.target.value) || 1; });
+    row.querySelector('.ep-episode').addEventListener('input', (e) => { ep.episode = Number(e.target.value) || 1; });
+    row.querySelector('.ep-title').addEventListener('input', (e) => { ep.title = e.target.value.trim(); });
+    row.querySelector('.ep-url').addEventListener('input', (e) => { ep.hlsUrl = e.target.value.trim(); });
+    row.querySelector('.remove-ep-btn').addEventListener('click', () => {
+      currentEditingMovie.episodes.splice(idx, 1);
+      renderEditorEpisodes();
+    });
+
+    list.appendChild(row);
+  });
+  enhanceAllGlassSelects(list);
+}
+
+// ─── Downloads Component ────────────────────────────────────────────────────
+function renderEditorDownloads() {
+  const list = $('editor-downloads-list');
+  if (!list || !currentEditingMovie) return;
+  list.innerHTML = '';
+
+  const downloads = currentEditingMovie.downloads || [];
+  downloads.forEach((dl, idx) => {
+    const row = document.createElement('div');
+    row.className = 'editor-repeating-row';
+    row.innerHTML = `
+      <input type="text" class="admin-input dl-quality" placeholder="Quality (e.g. 1080p BluRay)" value="${dl.quality || ''}" style="width:140px">
+      <input type="text" class="admin-input dl-size" placeholder="Size (e.g. 2.4 GB)" value="${dl.size || ''}" style="width:110px">
+      <input type="text" class="admin-input dl-url" placeholder="Download URL (https://...)" value="${dl.url || ''}" style="flex:1">
+      <button type="button" class="btn btn--danger btn--sm remove-dl-btn" title="Remove link">✕</button>
+    `;
+
+    row.querySelector('.dl-quality').addEventListener('input', (e) => { dl.quality = e.target.value.trim(); });
+    row.querySelector('.dl-size').addEventListener('input', (e) => { dl.size = e.target.value.trim(); });
+    row.querySelector('.dl-url').addEventListener('input', (e) => { dl.url = e.target.value.trim(); });
+    row.querySelector('.remove-dl-btn').addEventListener('click', () => {
+      currentEditingMovie.downloads.splice(idx, 1);
+      renderEditorDownloads();
+    });
+
+    list.appendChild(row);
+  });
+  enhanceAllGlassSelects(list);
+}
+
+// ─── Badge Dropdowns Controller ─────────────────────────────────────────────
+function initBadgeDropdowns() {
+  // Content Type Dropdown
+  $('editor-badge-content-type')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dropdown = $('dropdown-content-type');
+    if (!dropdown) return;
+    const isShown = !dropdown.hidden;
+    closeAllBadgeDropdowns();
+    dropdown.hidden = isShown;
+  });
+
+  document.querySelectorAll('#dropdown-content-type .editor-badge-option').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const val = btn.dataset.val;
+      if (currentEditingMovie) {
+        currentEditingMovie.contentType = val;
+        $('editor-badge-content-type')?.classList.remove('is-invalid-field');
+        if ($('editor-content-type')) $('editor-content-type').value = val;
+        renderVisualEditorCanvas();
+      }
+      closeAllBadgeDropdowns();
+    });
+  });
+
+  // Quality Dropdown
+  $('editor-badge-quality')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dropdown = $('dropdown-quality');
+    if (!dropdown) return;
+    const isShown = !dropdown.hidden;
+    closeAllBadgeDropdowns();
+    dropdown.hidden = isShown;
+  });
+
+  document.querySelectorAll('#dropdown-quality .editor-badge-option').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const val = btn.dataset.val;
+      if (currentEditingMovie) {
+        currentEditingMovie.quality = val;
+        $('editor-badge-quality')?.classList.remove('is-invalid-field');
+        renderVisualEditorCanvas();
+      }
+      closeAllBadgeDropdowns();
+    });
+  });
+
+  // Close dropdowns on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.skeleton-dropdown-wrap')) {
+      closeAllBadgeDropdowns();
+    }
+  });
+}
+
+// ─── Click-to-Edit Controller for Inline Text Fields ─────────────────────────
+function initInlineEditing() {
+  document.addEventListener('click', (e) => {
+    const editable = e.target.closest('.skeleton-editable');
+    if (!editable || !currentEditingMovie) return;
+    if (editable.classList.contains('is-editing')) return;
+
+    const field = editable.dataset.field;
+    if (!field) return;
+
+    if (field === 'country') {
+      e.preventDefault();
+      e.stopPropagation();
+      openFloatingCountryPicker(editable, currentEditingMovie.country || '', {
+        multi: true,
+        onChange: (valStr) => {
+          currentEditingMovie.country = valStr;
+          const span = getValSpan(editable);
+          const display = formatCountryWithFlags(valStr) || valStr;
+          if (span) {
+            if (display && display.trim()) {
+              span.textContent = display;
+              span.classList.remove('skeleton-ghost-text');
+            } else {
+              span.textContent = 'Click to set country';
+              span.classList.add('skeleton-ghost-text');
+            }
+          }
+        },
+        onCommit: () => {
+          renderVisualEditorCanvas();
+        },
+      });
+      return;
+    }
+
+    const isMultiline = editable.dataset.multiline === 'true';
+    const currentVal = currentEditingMovie[field] || '';
+
+    editable.classList.add('is-editing');
+    editable.classList.remove('is-invalid-field');
+    const input = isMultiline ? document.createElement('textarea') : document.createElement('input');
+    input.className = 'skeleton-inline-input';
+    if (!isMultiline) input.type = field === 'year' ? 'number' : 'text';
+    input.value = currentVal;
+
+    editable.innerHTML = '';
+    editable.appendChild(input);
+    input.focus();
+    if (typeof input.select === 'function') input.select();
+
+    const commit = () => {
+      let val = input.value.trim();
+      if (field === 'year') {
+        val = val ? Number(val) : null;
+      }
+      currentEditingMovie[field] = val;
+      editable.classList.remove('is-editing');
+      editable.classList.remove('is-invalid-field');
+      editable.innerHTML = '';
+      const span = document.createElement('span');
+      span.className = 'editable-val';
+      editable.appendChild(span);
+      renderVisualEditorCanvas();
+    };
+
+    input.addEventListener('blur', commit, { once: true });
+    input.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' && (!isMultiline || ev.ctrlKey)) {
+        ev.preventDefault();
+        input.blur();
+      } else if (ev.key === 'Escape') {
+        editable.classList.remove('is-editing');
+        editable.classList.remove('is-invalid-field');
+        editable.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'editable-val';
+        editable.appendChild(span);
+        renderVisualEditorCanvas();
+      }
+    });
+  });
+}
+
+// ─── Image & Media URL Modal Controller ──────────────────────────────────────
+let activeUrlCallback = null;
+let activeUrlDismissCallback = null;
+
+function openUrlModal(title, description, initialUrl, onSave, isBackdrop = false) {
+  const dialog = $('editor-url-modal');
+  if (!dialog) return;
+
+  $('url-modal-title').textContent = title;
+  $('url-modal-desc').textContent = description;
+  const input = $('editor-url-input');
+  input.value = initialUrl || '';
+
+  const previewBox = $('url-modal-preview');
+  const previewImg = $('url-modal-preview-img');
+  const flipBtn = $('url-modal-flip-btn');
+  const dragHint = $('url-modal-drag-hint');
+  const focalSection = $('url-modal-focal-section');
+  const focalSlider = $('editor-backdrop-focal-slider');
+  const focalVal = $('url-modal-focal-val');
+  const optBtn = $('url-modal-optimize-btn');
+  const optInfo = $('url-modal-opt-info');
+  const isImageModal = isBackdrop || !String(title || '').toLowerCase().includes('trailer');
+
+  if (optBtn) {
+    optBtn.hidden = !isImageModal;
+  }
+  if (optInfo) {
+    optInfo.style.display = 'none';
+  }
+
+  if (focalSection) {
+    focalSection.style.display = isBackdrop ? 'block' : 'none';
+  }
+  if (previewBox) {
+    previewBox.classList.toggle('is-backdrop-preview', Boolean(isBackdrop));
+  }
+  if (flipBtn) {
+    flipBtn.hidden = !isBackdrop;
+  }
+  if (dragHint) {
+    dragHint.hidden = !isBackdrop;
+  }
+
+  const initialBackdropPos = (isBackdrop && currentEditingMovie?.backdropPosition)
+    ? currentEditingMovie.backdropPosition
+    : 'center 20%';
+  const initialBackdropFlip = isBackdrop ? Boolean(currentEditingMovie?.backdropFlip) : false;
+
+  // Parse vertical position (e.g. "center 20%" or "center 50%" or "20%")
+  let currentPosPercent = 20;
+  if (isBackdrop) {
+    const match = String(initialBackdropPos).match(/(\d+(?:\.\d+)?)%/);
+    if (match) currentPosPercent = Math.max(0, Math.min(100, Math.round(parseFloat(match[1]))));
+  }
+
+  if (focalSlider) focalSlider.value = currentPosPercent;
+  if (focalVal) {
+    focalVal.textContent = currentPosPercent === 20 ? '20% (Default)' : `${currentPosPercent}%`;
+  }
+
+  const applyFlipPreview = (flipped) => {
+    const nextFlipped = Boolean(flipped);
+    if (flipBtn) {
+      flipBtn.classList.toggle('is-active', nextFlipped);
+      flipBtn.setAttribute('aria-pressed', nextFlipped ? 'true' : 'false');
+    }
+    if (previewImg) {
+      previewImg.style.transform = (isBackdrop && nextFlipped) ? 'scaleX(-1)' : '';
+    }
+    if (isBackdrop) {
+      const editorBackdrop = $('editor-backdrop-img');
+      if (editorBackdrop) editorBackdrop.style.transform = nextFlipped ? 'scaleX(-1)' : '';
+      if (currentEditingMovie) currentEditingMovie.backdropFlip = nextFlipped;
+    }
+  };
+
+  applyFlipPreview(initialBackdropFlip);
+
+  if (flipBtn) {
+    flipBtn.onpointerdown = (e) => e.stopPropagation();
+    flipBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const currentlyFlipped = flipBtn.getAttribute('aria-pressed') === 'true';
+      applyFlipPreview(!currentlyFlipped);
+    };
+  }
+
+  const updateFocalPreview = (rawVal) => {
+    const val = Math.max(0, Math.min(100, Math.round(Number(rawVal) || 0)));
+    const pos = `center ${val}%`;
+    if (focalSlider) focalSlider.value = val;
+    if (focalVal) focalVal.textContent = val === 20 ? '20% (Default)' : `${val}%`;
+    if (previewImg) previewImg.style.objectPosition = pos;
+    const editorBackdrop = $('editor-backdrop-img');
+    if (editorBackdrop) editorBackdrop.style.objectPosition = pos;
+    if (currentEditingMovie) currentEditingMovie.backdropPosition = pos;
+  };
+
+  if (focalSlider) {
+    focalSlider.oninput = (e) => {
+      updateFocalPreview(e.target.value);
+    };
+  }
+
+  // Direct mouse & touch drag-to-reposition inside Hero Backdrop preview
+  if (previewBox) {
+    let isDraggingFocal = false;
+    let dragStartY = 0;
+    let dragStartPercent = currentPosPercent;
+
+    previewBox.onpointerdown = (e) => {
+      if (!isBackdrop || e.button > 0 || (e.target instanceof Element && e.target.closest('#url-modal-flip-btn'))) return;
+      isDraggingFocal = true;
+      dragStartY = e.clientY;
+      dragStartPercent = parseInt(focalSlider?.value ?? currentPosPercent, 10) || 0;
+      previewBox.classList.add('is-dragging');
+      if (typeof previewBox.setPointerCapture === 'function') {
+        try { previewBox.setPointerCapture(e.pointerId); } catch {}
+      }
+      e.preventDefault();
+    };
+
+    previewBox.onpointermove = (e) => {
+      if (!isDraggingFocal || !isBackdrop) return;
+      const deltaY = e.clientY - dragStartY;
+      const boxHeight = previewBox.clientHeight || 168;
+      // Dragging image DOWN reveals top (lower %), dragging UP reveals bottom (higher %)
+      const nextPercent = dragStartPercent - (deltaY / boxHeight) * 100;
+      updateFocalPreview(nextPercent);
+    };
+
+    const endFocalDrag = (e) => {
+      if (!isDraggingFocal) return;
+      isDraggingFocal = false;
+      previewBox.classList.remove('is-dragging');
+      if (e && typeof previewBox.releasePointerCapture === 'function') {
+        try { previewBox.releasePointerCapture(e.pointerId); } catch {}
+      }
+    };
+
+    previewBox.onpointerup = endFocalDrag;
+    previewBox.onpointercancel = endFocalDrag;
+  }
+
+  const updatePreview = () => {
+    const url = input.value.trim();
+    if (isImageModal && optBtn) {
+      syncWebpButtonStatus(optBtn, url, {
+        doneText: '✓ WebP Optimized',
+        pendingText: '⚡ Optimize & Re-host',
+      });
+    }
+    if (url && (url.startsWith('http') || url.startsWith('data:') || url.startsWith('/'))) {
+      previewImg.src = url;
+      if (isBackdrop) {
+        previewImg.style.objectPosition = `center ${focalSlider ? focalSlider.value : 20}%`;
+        previewImg.style.transform = (flipBtn?.getAttribute('aria-pressed') === 'true') ? 'scaleX(-1)' : '';
+      } else {
+        previewImg.style.objectPosition = 'center center';
+        previewImg.style.transform = '';
+      }
+      previewBox.hidden = false;
+    } else {
+      previewBox.hidden = true;
+    }
+  };
+
+  updatePreview();
+  input.oninput = updatePreview;
+  activeUrlCallback = onSave;
+  activeUrlDismissCallback = () => {
+    if (isBackdrop && currentEditingMovie) {
+      currentEditingMovie.backdropPosition = initialBackdropPos;
+      currentEditingMovie.backdropFlip = initialBackdropFlip;
+      const editorBackdrop = $('editor-backdrop-img');
+      if (editorBackdrop) {
+        editorBackdrop.style.objectPosition = initialBackdropPos;
+        editorBackdrop.style.transform = initialBackdropFlip ? 'scaleX(-1)' : '';
+      }
+    }
+  };
+
+  dialog.showModal();
+}
+
+function initUrlModal() {
+  const dialog = $('editor-url-modal');
+  if (!dialog) return;
+
+  const dismissUrlModal = () => {
+    if (activeUrlDismissCallback) {
+      activeUrlDismissCallback();
+      activeUrlDismissCallback = null;
+    }
+    if (dialog.open) dialog.close();
+  };
+
+  $('url-modal-close')?.addEventListener('click', dismissUrlModal);
+  $('url-modal-cancel')?.addEventListener('click', dismissUrlModal);
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    dismissUrlModal();
+  });
+  bindDialogBackdropClose(dialog, dismissUrlModal);
+
+  $('url-modal-save')?.addEventListener('click', () => {
+    const url = $('editor-url-input')?.value.trim() || '';
+    const focalSlider = $('editor-backdrop-focal-slider');
+    const focalPos = focalSlider ? `center ${focalSlider.value}%` : 'center 20%';
+    const isFlipped = $('url-modal-flip-btn')?.getAttribute('aria-pressed') === 'true';
+    activeUrlDismissCallback = null;
+    if (activeUrlCallback) activeUrlCallback(url, focalPos, isFlipped);
+    dialog.close();
+  });
+
+  // Phase 10: Optimize to WebP & Re-host Action
+  $('url-modal-optimize-btn')?.addEventListener('click', async () => {
+    const input = $('editor-url-input');
+    const url = input?.value.trim();
+    if (!url) {
+      showToast('Please enter an image URL to optimize.', true);
+      return;
+    }
+    const btn = $('url-modal-optimize-btn');
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Optimizing...';
+    const optInfo = $('url-modal-opt-info');
+    if (optInfo) optInfo.style.display = 'none';
+
+    try {
+      const modalTitle = $('url-modal-title')?.textContent || '';
+      let type = 'general';
+      if (modalTitle.toLowerCase().includes('backdrop')) type = 'backdrop';
+      else if (modalTitle.toLowerCase().includes('poster')) type = 'poster';
+      else if (modalTitle.toLowerCase().includes('person') || modalTitle.toLowerCase().includes('cast')) type = 'person';
+
+      const res = await adminFetch('/api/v1/images/optimize-rehost', {
+        method: 'POST',
+        body: JSON.stringify({ url, type }),
+      });
+
+      if (res.optimizedUrl) {
+        input.value = res.optimizedUrl;
+        const previewImg = $('url-modal-preview-img');
+        if (previewImg) previewImg.src = res.optimizedUrl;
+        const previewBox = $('url-modal-preview');
+        if (previewBox) previewBox.hidden = false;
+        if (optInfo) {
+          optInfo.textContent = `⚡ Optimized to WebP! Saved ${res.savingsPercent}% (${Math.round((res.sizeBytes || 0)/1024)} KB on ${res.storage.toUpperCase()})`;
+          optInfo.style.display = 'block';
+        }
+        showToast(`Image optimized to WebP (${res.savingsPercent}% smaller)!`);
+      }
+    } catch (err) {
+      showToast(`Optimization failed: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+      syncWebpButtonStatus(btn, input?.value.trim() || '', {
+        doneText: '✓ WebP Optimized',
+        pendingText: '⚡ Optimize & Re-host',
+      });
+    }
+  });
+
+  const handleBackdropModal = () => {
+    if (!currentEditingMovie) return;
+    $('editor-backdrop-zone')?.classList.remove('is-invalid-field');
+    $('editor-backdrop-hint')?.classList.remove('is-invalid-field');
+    openUrlModal(
+      'Set Hero Backdrop Image URL',
+      'Paste a 16:9 backdrop URL or drag inside the preview below to set the Spotlight focal position:',
+      currentEditingMovie.backdropUrl,
+      async (url, focalPos, isFlipped) => {
+        currentEditingMovie.backdropUrl = url;
+        if (focalPos) currentEditingMovie.backdropPosition = focalPos;
+        currentEditingMovie.backdropFlip = Boolean(isFlipped);
+        renderVisualEditorCanvas();
+
+        // Persist immediately if editing an existing catalog item so refresh keeps it
+        if (editingId) {
+          try {
+            const res = await adminFetch(`/api/v1/movies/${encodeURIComponent(editingId)}`, {
+              method: 'PUT',
+              body: JSON.stringify({
+                backdropUrl: url,
+                backdropPosition: currentEditingMovie.backdropPosition || 'center 20%',
+                backdropFlip: Boolean(currentEditingMovie.backdropFlip),
+              }),
+            });
+            if (res?.data) {
+              const idx = catalogMovies.findIndex((m) => m._id === res.data._id || m.slug === res.data.slug);
+              if (idx !== -1) catalogMovies[idx] = res.data;
+            }
+            showToast('Hero backdrop settings saved!');
+          } catch (err) {
+            showToast(`Preview updated (Publish to save: ${err.message})`, true);
+          }
+        }
+      },
+      true
+    );
+  };
+
+  // Wire Hero Backdrop Zone and Hint
+  $('editor-backdrop-zone')?.addEventListener('click', handleBackdropModal);
+  $('editor-backdrop-hint')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    handleBackdropModal();
+  });
+  $('editor-backdrop-img')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    handleBackdropModal();
+  });
+
+  // Wire Poster Zone
+  $('editor-poster-zone')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    $('editor-poster-zone')?.classList.remove('is-invalid-field');
+    openUrlModal(
+      'Set Movie Poster URL',
+      'Paste a standard 2:3 vertical movie poster URL (e.g. IMDb or CDN):',
+      currentEditingMovie.posterNormal,
+      (url) => {
+        currentEditingMovie.posterNormal = url;
+        if (!currentEditingMovie.posterLow) currentEditingMovie.posterLow = url;
+        $('editor-poster-zone')?.classList.remove('is-invalid-field');
+        renderVisualEditorCanvas();
+      }
+    );
+  });
+
+  // Wire Trailer Button
+  $('editor-config-trailer-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    openUrlModal(
+      'Set Official Trailer Video URL',
+      'Paste a YouTube or video embed trailer URL:',
+      currentEditingMovie.trailerUrl,
+      (url) => {
+        currentEditingMovie.trailerUrl = url;
+        renderVisualEditorCanvas();
+      }
+    );
+  });
+}
+
+// ─── Stream & Multi-Server Modal Controller ──────────────────────────────────
+function initStreamModal() {
+  const dialog = $('editor-stream-modal');
+  if (!dialog) return;
+
+  $('editor-config-stream-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
+
+    const streamUrlInput = $('editor-stream-url');
+    const presetSelect = $('editor-stream-preset');
+    if (streamUrlInput) streamUrlInput.value = currentEditingMovie.hlsUrl || '';
+
+    if (presetSelect) {
+      const match = [...presetSelect.options].find((opt) => opt.value === currentEditingMovie.hlsUrl);
+      presetSelect.value = match ? currentEditingMovie.hlsUrl : 'custom';
+    }
+
+    renderModalServers();
+    renderModalSubtitles();
+    dialog.showModal();
+  });
+
+  $('stream-modal-close')?.addEventListener('click', () => dialog.close());
+  bindDialogBackdropClose(dialog, () => dialog.close());
+
+  $('editor-stream-preset')?.addEventListener('change', (e) => {
+    if (e.target.value !== 'custom' && $('editor-stream-url')) {
+      $('editor-stream-url').value = e.target.value;
+    }
+  });
+
+  // Servers repeater inside modal
+  $('editor-add-server-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    currentEditingMovie.servers.push({ name: `Server ${currentEditingMovie.servers.length + 1}`, url: '', type: 'hls' });
+    renderModalServers();
+  });
+
+  // Subtitles repeater inside modal
+  $('editor-add-sub-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    currentEditingMovie.subtitles.push({ lang: 'en', label: 'English', url: '' });
+    renderModalSubtitles();
+  });
+
+  $('stream-modal-save')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    const url = $('editor-stream-url')?.value.trim();
+    if (!url) {
+      showToast('Please provide a stream URL.', true);
+      return;
+    }
+    currentEditingMovie.hlsUrl = url;
+    $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
+    dialog.close();
+    renderVisualEditorCanvas();
+    showToast('Video stream configuration updated.');
+  });
+}
+
+function renderModalServers() {
+  const list = $('editor-servers-list');
+  if (!list || !currentEditingMovie) return;
+  list.innerHTML = '';
+
+  currentEditingMovie.servers.forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'editor-repeating-row';
+    row.innerHTML = `
+      <input type="text" class="admin-input s-name" placeholder="Name" value="${s.name || ''}" style="width:120px">
+      <input type="text" class="admin-input s-url" placeholder=".m3u8 or embed URL" value="${s.url || ''}" style="flex:1">
+      <select class="admin-select s-type" style="width:90px">
+        <option value="hls"${(s.type || 'hls') === 'hls' ? ' selected' : ''}>HLS</option>
+        <option value="embed"${s.type === 'embed' ? ' selected' : ''}>Embed</option>
+      </select>
+      <button type="button" class="btn btn--danger btn--sm remove-s-btn">✕</button>
+    `;
+
+    row.querySelector('.s-name').addEventListener('input', (e) => { s.name = e.target.value.trim(); });
+    row.querySelector('.s-url').addEventListener('input', (e) => { s.url = e.target.value.trim(); });
+    row.querySelector('.s-type').addEventListener('change', (e) => { s.type = e.target.value; });
+    row.querySelector('.remove-s-btn').addEventListener('click', () => {
+      currentEditingMovie.servers.splice(idx, 1);
+      renderModalServers();
+    });
+
+    list.appendChild(row);
+  });
+  enhanceAllGlassSelects(list);
+}
+
+function renderModalSubtitles() {
+  const list = $('editor-subtitles-list');
+  if (!list || !currentEditingMovie) return;
+  list.innerHTML = '';
+
+  currentEditingMovie.subtitles.forEach((sub, idx) => {
+    const row = document.createElement('div');
+    row.className = 'editor-repeating-row';
+    row.innerHTML = `
+      <input type="text" class="admin-input sub-lang" placeholder="Lang" value="${sub.lang || 'en'}" style="width:70px">
+      <input type="text" class="admin-input sub-label" placeholder="Label" value="${sub.label || 'English'}" style="width:110px">
+      <input type="text" class="admin-input sub-url" placeholder="WebVTT (.vtt) URL" value="${sub.url || ''}" style="flex:1">
+      <button type="button" class="btn btn--danger btn--sm remove-sub-btn">✕</button>
+    `;
+
+    row.querySelector('.sub-lang').addEventListener('input', (e) => { sub.lang = e.target.value.trim(); });
+    row.querySelector('.sub-label').addEventListener('input', (e) => { sub.label = e.target.value.trim(); });
+    row.querySelector('.sub-url').addEventListener('input', (e) => { sub.url = e.target.value.trim(); });
+    row.querySelector('.remove-sub-btn').addEventListener('click', () => {
+      currentEditingMovie.subtitles.splice(idx, 1);
+      renderModalSubtitles();
+    });
+
+    list.appendChild(row);
+  });
+  enhanceAllGlassSelects(list);
+}
+
+// ─── Visual Editor Topbar & Metadata Auto-Fetch Controller ───────────────────
+function initVisualEditorTopbar() {
+  // Close / Cancel
+  $('editor-close-btn')?.addEventListener('click', () => closeVisualEditor(true));
+
+  // Topbar Selects
+  $('editor-content-type')?.addEventListener('change', (e) => {
+    if (!currentEditingMovie) return;
+    currentEditingMovie.contentType = e.target.value;
+    renderVisualEditorCanvas();
+  });
+
+  // Hero Spotlight Toggle Switch
+  $('editor-is-featured')?.addEventListener('change', (e) => {
+    if (!currentEditingMovie) return;
+    currentEditingMovie.isFeatured = Boolean(e.target.checked);
+    renderVisualEditorCanvas();
+  });
+
+  // Add TV Series Episode
+  $('editor-add-episode-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    const nextEpNum = (currentEditingMovie.episodes?.length || 0) + 1;
+    currentEditingMovie.episodes.push({
+      season: 1,
+      episode: nextEpNum,
+      title: `Episode ${nextEpNum}`,
+      hlsUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+    });
+    renderEditorEpisodes();
+  });
+
+  // Add Download Link
+  $('editor-add-download-btn')?.addEventListener('click', () => {
+    if (!currentEditingMovie) return;
+    currentEditingMovie.downloads.push({
+      quality: '1080p BluRay',
+      size: '2.4 GB',
+      url: 'https://cinehub.stream/downloads/sample.mkv',
+    });
+    renderEditorDownloads();
+  });
+
+  // Auto-Fetch Handler
+  const doAutoFetch = async (query) => {
+    if (!query) {
+      showToast('Enter IMDb ID (tt...) or movie title first.', true);
+      return;
+    }
+
+    const fetchBtn = $('editor-auto-fetch-btn');
+    if (fetchBtn) fetchBtn.disabled = true;
+
+    try {
+      showToast(`Fetching metadata for "${query}"...`);
+      const res = await fetch(`${API_BASE}/api/v1/movies/lookup/${encodeURIComponent(query)}`);
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `Lookup failed (${res.status})`);
+
+      const meta = json.data;
+      const lookupMeta = json.meta || {};
+      if (!currentEditingMovie) currentEditingMovie = getDefaultMoviePayload();
+
+      const keepOrClear = (incoming, prev) => (incoming && String(incoming).trim())
+        ? String(incoming).trim()
+        : (editingId ? (prev || '') : '');
+
+      currentEditingMovie.title = meta.title || currentEditingMovie.title;
+      currentEditingMovie.imdbId = meta.imdbId || currentEditingMovie.imdbId;
+      currentEditingMovie.year = meta.year ? Number(meta.year) : (editingId ? currentEditingMovie.year : null);
+      currentEditingMovie.rating = keepOrClear(meta.rating, currentEditingMovie.rating);
+      currentEditingMovie.duration = keepOrClear(meta.duration, currentEditingMovie.duration);
+      currentEditingMovie.synopsis = keepOrClear(meta.synopsis, currentEditingMovie.synopsis);
+      currentEditingMovie.director = keepOrClear(meta.director, currentEditingMovie.director);
+      currentEditingMovie.country = keepOrClear(meta.country, currentEditingMovie.country);
+      currentEditingMovie.language = keepOrClear(meta.language, currentEditingMovie.language);
+      currentEditingMovie.originalTitle = meta.originalTitle || currentEditingMovie.originalTitle;
+      currentEditingMovie.releaseDate = meta.releaseDate || currentEditingMovie.releaseDate;
+      currentEditingMovie.certification = keepOrClear(meta.certification, currentEditingMovie.certification);
+      currentEditingMovie.imdbVotes = keepOrClear(meta.imdbVotes, currentEditingMovie.imdbVotes);
+      if (meta.trailerUrl) currentEditingMovie.trailerUrl = meta.trailerUrl;
+      if (meta.backdropUrl) currentEditingMovie.backdropUrl = meta.backdropUrl;
+      if (meta.posterNormal) {
+        currentEditingMovie.posterNormal = meta.posterNormal;
+        currentEditingMovie.posterLow = meta.posterLow || meta.posterNormal;
+      }
+      if (Array.isArray(meta.genres) && meta.genres.length) {
+        currentEditingMovie.genres = meta.genres;
+      }
+      if (Array.isArray(meta.cast) && meta.cast.length) {
+        currentEditingMovie.cast = meta.cast;
+      }
+      if (Array.isArray(meta.writers) && meta.writers.length) {
+        currentEditingMovie.writers = meta.writers;
+      }
+      if (Array.isArray(meta.producers) && meta.producers.length) {
+        currentEditingMovie.producers = meta.producers;
+      }
+      if (Array.isArray(meta.keywords) && meta.keywords.length) {
+        currentEditingMovie.keywords = meta.keywords;
+      }
+      if (Array.isArray(meta.similarTitles) && meta.similarTitles.length) {
+        currentEditingMovie.similarTitles = meta.similarTitles;
+      }
+      if (Array.isArray(meta.formatMedium) && meta.formatMedium.length) {
+        currentEditingMovie.formatMedium = meta.formatMedium;
+      }
+      if (meta.filmIndustry) {
+        currentEditingMovie.filmIndustry = meta.filmIndustry;
+      }
+      if (meta.audienceRating) {
+        currentEditingMovie.audienceRating = meta.audienceRating;
+      }
+      if (Array.isArray(meta.productionScale) && meta.productionScale.length) {
+        currentEditingMovie.productionScale = meta.productionScale;
+      }
+      if (Array.isArray(meta.subGenres) && meta.subGenres.length) {
+        currentEditingMovie.subGenres = meta.subGenres;
+      }
+
+      // If quality or section or content type not set, infer sensible defaults
+      if (!currentEditingMovie.quality) currentEditingMovie.quality = '4K';
+      if (!currentEditingMovie.section) currentEditingMovie.section = 'trending';
+      if (meta.contentType) {
+        currentEditingMovie.contentType = meta.contentType;
+      } else if (!currentEditingMovie.contentType) {
+        currentEditingMovie.contentType = (meta.type === 'series') ? 'series' : 'movie';
+      }
+
+      renderVisualEditorCanvas();
+      if (lookupMeta.limitedFallback || lookupMeta.warning) {
+        showToast(lookupMeta.warning || 'Limited data fetched — add TMDB_API_KEY / OMDB_API_KEY in .env for full metadata', true);
+      } else {
+        showToast(`✨ Auto-populated "${meta.title}" live!`);
+      }
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      if (fetchBtn) fetchBtn.disabled = false;
+    }
+  };
+
+  $('editor-auto-fetch-btn')?.addEventListener('click', () => {
+    const q = $('editor-lookup-input')?.value.trim();
+    doAutoFetch(q);
+  });
+
+  $('editor-lookup-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doAutoFetch(e.target.value.trim());
+    }
+  });
+
+  document.querySelectorAll('.editor-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.query;
+      if ($('editor-lookup-input')) $('editor-lookup-input').value = q;
+      doAutoFetch(q);
+    });
+  });
+
+  // Save / Publish to Catalog
+  $('editor-save-btn')?.addEventListener('click', async () => {
+    if (!currentEditingMovie) return;
+
+    // Remove any previous invalid field indicators
+    document.querySelectorAll('.is-invalid-field').forEach((el) => {
+      el.classList.remove('is-invalid-field');
+    });
+
+    const title = (currentEditingMovie.title || '').trim();
+    const hlsUrl = (currentEditingMovie.hlsUrl || '').trim();
+    const posterNormal = (currentEditingMovie.posterNormal || '').trim();
+    const contentType = (currentEditingMovie.contentType || '').trim();
+    const quality = (currentEditingMovie.quality || '').trim();
+    const section = (currentEditingMovie.section || 'trending').trim();
+
+    const missingFields = [];
+    let firstInvalidEl = null;
+
+    if (!title) {
+      missingFields.push('Title');
+      const el = $('editor-title');
+      if (el) {
+        el.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    }
+
+    if (!posterNormal) {
+      missingFields.push('Poster URL');
+      const el = $('editor-poster-zone');
+      if (el) {
+        el.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    }
+
+    if (!hlsUrl) {
+      missingFields.push('Video Stream URL');
+      const el = $('editor-config-stream-btn');
+      if (el) {
+        el.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    }
+
+    if (!contentType) {
+      missingFields.push('Content Type');
+      const el = $('editor-badge-content-type');
+      if (el) {
+        el.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    }
+
+    if (!quality) {
+      missingFields.push('Quality');
+      const el = $('editor-badge-quality');
+      if (el) {
+        el.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    }
+
+    if (missingFields.length > 0) {
+      showToast(`Please fill required fields: ${missingFields.join(', ')}`, true);
+      if (firstInvalidEl) {
+        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    const payload = {
+      ...currentEditingMovie,
+      title,
+      hlsUrl,
+      posterNormal,
+      contentType,
+      quality,
+      section,
+      isFeatured: Boolean(currentEditingMovie.isFeatured),
+    };
+
+    // Strip _id when creating new entry so backend creates a clean ID
+    if (!editingId) {
+      delete payload._id;
+    }
+
+    try {
+      if (editingId) {
+        await adminFetch(`/api/v1/movies/${encodeURIComponent(editingId)}`, {
+          method: 'PUT',
+          body: JSON.stringify(payload),
+        });
+        showToast(`Updated "${title}" in catalog`);
+      } else {
+        await adminFetch('/api/v1/movies', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        showToast(`Published "${title}" to catalog!`);
+      }
+
+      closeVisualEditor();
+      await loadCatalog();
+      await loadAnalytics();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+}
+
+// ─── Protected API Request Helper ────────────────────────────────────────────
+async function adminFetch(url, options = {}) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(options.headers || {}),
+  };
+
+  const endpoint = url.startsWith('http') ? url : `${API_BASE}${url}`;
+  const res = await fetch(endpoint, { ...options, headers, credentials: 'include' });
+  const json = await res.json().catch(() => ({}));
+
+  if (res.status === 401) {
+    handleUnauthorizedSession(json.error || 'Authentication required. Please sign in.');
+    throw new Error(json.error || 'Unauthorized');
+  }
+
+  if (!res.ok) {
+    throw new Error(json.error || `Request failed (${res.status})`);
+  }
+  return json;
+}
+
+// ─── Catalog Load & Table Rendering ──────────────────────────────────────────
+function buildActionBtn(label, className, onClick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `row-btn ${className}`;
+  btn.textContent = label;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
+function countActiveAdminFilters() {
+  let count = 0;
+  if (adminFilters.genre && adminFilters.genre !== 'all') count++;
+  if (adminFilters.formatMedium) count++;
+  if (adminFilters.filmIndustry) count++;
+  if (adminFilters.audienceRating) count++;
+  if (adminFilters.productionScale) count++;
+  if (adminFilters.subGenre) count++;
+  if (adminFilters.releaseYear) count++;
+  return count;
+}
+
+function updateAdminFiltersUI() {
+  const count = countActiveAdminFilters();
+  const badge = $('admin-filters-badge');
+  const btn = $('admin-filters-btn');
+  if (badge) {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+  btn?.classList.toggle('has-active', count > 0);
+}
+
+function populateAdminFilterSelect(selectEl, defaultLabel, defaultValue, values, createLabel = '') {
+  if (!selectEl) return;
+  const prev = selectEl.value;
+  selectEl.innerHTML = '';
+  const def = document.createElement('option');
+  def.value = defaultValue;
+  def.textContent = defaultLabel;
+  selectEl.appendChild(def);
+  if (createLabel) {
+    const createOpt = document.createElement('option');
+    createOpt.value = '__create_new__';
+    createOpt.textContent = createLabel;
+    selectEl.appendChild(createOpt);
+  }
+  values.forEach((v) => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = v;
+    selectEl.appendChild(opt);
+  });
+  if (prev && prev !== '__create_new__' && Array.from(selectEl.options).some((o) => o.value === prev)) {
+    selectEl.value = prev;
+  }
+}
+
+function populateAdminFilterSelects(movies = catalogMovies) {
+  const subSet = new Set(COMMON_MICRO_TAGS);
+  (movies || []).forEach((m) => (m.subGenres || []).forEach((s) => { if (s) subSet.add(s); }));
+  populateAdminFilterSelect($('admin-filter-genre'), 'All Genres', 'all', OFFICIAL_GENRES, '+ Create New Genre...');
+  populateAdminFilterSelect($('admin-filter-format'), 'All Formats', '', FORMAT_MEDIUMS);
+  populateAdminFilterSelect($('admin-filter-industry'), 'All Industries', '', FILM_INDUSTRIES, '+ Create New Industry...');
+  populateAdminFilterSelect($('admin-filter-rating'), 'All Ratings', '', AUDIENCE_RATINGS);
+  populateAdminFilterSelect($('admin-filter-scale'), 'All Scales', '', PRODUCTION_SCALES);
+  populateAdminFilterSelect($('admin-filter-subgenre'), 'All Sub-Genres', '', Array.from(subSet).sort(), '+ Create New Sub-Genre...');
+  const allYears = Array.from(
+    new Set(
+      (movies || [])
+        .map((m) => parseInt(m?.year, 10))
+        .filter((y) => Number.isFinite(y) && y >= 1888 && y <= 2100)
+    )
+  )
+    .sort((a, b) => b - a)
+    .map(String);
+  populateAdminFilterSelect($('admin-filter-year'), 'All Years', '', allYears);
+  updateAdminFiltersUI();
+}
+
+function closeAdminFiltersPopover() {
+  const popover = $('admin-filters-popover');
+  const btn = $('admin-filters-btn');
+  if (popover) popover.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function initAdminFiltersPopover() {
+  const btn = $('admin-filters-btn');
+  const popover = $('admin-filters-popover');
+  if (!btn || !popover || btn.dataset.filtersInit) return;
+  btn.dataset.filtersInit = '1';
+
+  populateAdminFilterSelects();
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const willOpen = popover.hidden;
+    popover.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  const bindings = [
+    ['admin-filter-genre', 'genre'],
+    ['admin-filter-format', 'formatMedium'],
+    ['admin-filter-industry', 'filmIndustry'],
+    ['admin-filter-rating', 'audienceRating'],
+    ['admin-filter-scale', 'productionScale'],
+    ['admin-filter-subgenre', 'subGenre'],
+    ['admin-filter-year', 'releaseYear']
+  ];
+
+  bindings.forEach(([id, key]) => {
+    $(id)?.addEventListener('change', async (e) => {
+      if (e.target.value === '__create_new__') {
+        const prevVal = adminFilters[key] || (key === 'genre' ? 'all' : '');
+        e.target.value = prevVal;
+        const catMap = { genre: 'genre', filmIndustry: 'industry', subGenre: 'subGenre' };
+        const cat = catMap[key];
+        if (cat) {
+          const created = await promptCreateTaxonomyValue(cat);
+          if (created) {
+            adminFilters[key] = created;
+            updateAdminFiltersUI();
+            renderCatalogTable();
+          }
+        }
+        return;
+      }
+      adminFilters[key] = e.target.value || (key === 'genre' ? 'all' : '');
+      updateAdminFiltersUI();
+      renderCatalogTable();
+    });
+  });
+
+  $('admin-filters-clear-btn')?.addEventListener('click', () => {
+    adminFilters.genre = 'all';
+    adminFilters.formatMedium = '';
+    adminFilters.filmIndustry = '';
+    adminFilters.audienceRating = '';
+    adminFilters.productionScale = '';
+    adminFilters.subGenre = '';
+    adminFilters.releaseYear = '';
+    if ($('admin-filter-genre')) $('admin-filter-genre').value = 'all';
+    ['admin-filter-format', 'admin-filter-industry', 'admin-filter-rating', 'admin-filter-scale', 'admin-filter-subgenre', 'admin-filter-year']
+      .forEach((id) => { if ($(id)) $(id).value = ''; });
+    updateAdminFiltersUI();
+    renderCatalogTable();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (popover.hidden) return;
+    if (!e.target.closest('#admin-filters-wrap') && !e.target.closest('.glass-select__menu')) {
+      closeAdminFiltersPopover();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !popover.hidden) {
+      closeAdminFiltersPopover();
+    }
+  });
+}
+
+function renderCatalogTable() {
+  const tbody = $('catalog-table-body');
+  const countBadge = $('catalog-count-badge');
+  const filterQuery = ($('table-filter-input')?.value || '').trim().toLowerCase();
+
+  const filtered = catalogMovies.filter((m) => {
+    if (!matchesTaxonomyFilters(m, adminFilters)) return false;
+    if (!filterQuery) return true;
+    return (
+      (m.title || '').toLowerCase().includes(filterQuery) ||
+      (m.imdbId || '').toLowerCase().includes(filterQuery) ||
+      (m.filmIndustry || '').toLowerCase().includes(filterQuery) ||
+      (m.genres || []).some((g) => g.toLowerCase().includes(filterQuery)) ||
+      (m.subGenres || []).some((s) => s.toLowerCase().includes(filterQuery))
+    );
+  });
+
+  if (countBadge) {
+    const isFiltering = Boolean(filterQuery) || countActiveAdminFilters() > 0;
+    countBadge.textContent = isFiltering
+      ? `${filtered.length}/${catalogMovies.length}`
+      : String(catalogMovies.length);
+  }
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  if (!filtered.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 5;
+    td.className = 'table-empty-cell';
+    td.textContent = catalogMovies.length
+      ? 'No matching movies found for your filter.'
+      : 'Catalog is empty. Click "+ Import to Movie Catalog" above to add releases.';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  filtered.forEach((movie) => {
+    const tr = document.createElement('tr');
+    const id = movie._id || movie.slug;
+
+    // Movie cell
+    const movieTd = document.createElement('td');
+    const cellWrap = document.createElement('div');
+    cellWrap.className = 'table-movie-cell';
+
+    const img = document.createElement('img');
+    img.className = 'table-thumb';
+    img.src = movie.posterLow || movie.posterNormal || '';
+    img.alt = `${movie.title} poster`;
+    img.loading = 'lazy';
+
+    const textWrap = document.createElement('div');
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'table-movie-title';
+    titleDiv.textContent = movie.title;
+
+    if (movie.isFeatured) {
+      const heroTag = document.createElement('span');
+      heroTag.className = 'pill-tag pill-tag--hero';
+      heroTag.textContent = 'HERO';
+      titleDiv.appendChild(heroTag);
+    }
+
+    const subDiv = document.createElement('div');
+    subDiv.className = 'table-movie-sub';
+    subDiv.textContent = [movie.year, movie.duration, movie.imdbId].filter(Boolean).join(' • ');
+
+    textWrap.append(titleDiv, subDiv);
+    cellWrap.append(img, textWrap);
+    movieTd.appendChild(cellWrap);
+
+    // Type & Plays cell
+    const secTd = document.createElement('td');
+    const secTag = document.createElement('span');
+    secTag.className = 'pill-tag';
+    const typeText = movie.contentType === 'series' ? 'TV SERIES' : 'MOVIE';
+    const playsText = `${Number(movie.views || 0)} plays`;
+    secTag.textContent = movie.isTmdbTrending
+      ? `${typeText} • ${playsText} • 🔥 #${movie.tmdbTrendingRank}`
+      : `${typeText} • ${playsText}`;
+    secTd.appendChild(secTag);
+
+    // Quality cell
+    const qualTd = document.createElement('td');
+    const qualTag = document.createElement('span');
+    qualTag.className = 'pill-tag';
+    qualTag.textContent = movie.quality || 'HD';
+    qualTd.appendChild(qualTag);
+
+    // Rating cell
+    const rateTd = document.createElement('td');
+    rateTd.textContent = `★ ${movie.rating || 'NR'}`;
+
+    // Actions cell
+    const actTd = document.createElement('td');
+    actTd.className = 'col-actions';
+    const actWrap = document.createElement('div');
+    actWrap.className = 'table-actions';
+
+    const heroBtn = buildActionBtn(
+      movie.isFeatured ? 'Hero Active' : 'Set as Hero',
+      `row-btn--hero ${movie.isFeatured ? 'is-active' : ''}`,
+      () => setMovieAsHero(id, movie.title)
+    );
+    heroBtn.disabled = Boolean(movie.isFeatured);
+
+    // Open Visual WYSIWYG Skeleton Editor on Edit click
+    const editBtn = buildActionBtn('Edit', '', () => openVisualEditor(movie));
+    const delBtn = buildActionBtn('Delete', 'row-btn--delete', () => deleteMovie(id, movie.title));
+
+    actWrap.append(heroBtn, editBtn, delBtn);
+    actTd.appendChild(actWrap);
+
+    tr.append(movieTd, secTd, qualTd, rateTd, actTd);
+    fragment.appendChild(tr);
+  });
+
+  tbody.appendChild(fragment);
+}
+
+async function loadCatalog() {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/movies`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const json = await res.json();
+    catalogMovies = Array.isArray(json.data) ? json.data : [];
+
+    const storageEngine = json.storage || (res.headers.get('x-storage-engine') || 'unknown');
+    if (storageEngine.includes('mongo')) {
+      setStorageStatus('mongodb', `MongoDB (${catalogMovies.length} movies)`);
+    } else {
+      setStorageStatus('json', `JSON Store (${catalogMovies.length} movies)`);
+    }
+
+    populateAdminFilterSelects(catalogMovies);
+    renderCatalogTable();
+    if (isAdminAuthenticated) {
+      loadAnalytics();
+      if (!restoreAdminRouteFromUrl._done) {
+        restoreAdminRouteFromUrl();
+      }
+    }
+  } catch (err) {
+    setStorageStatus('offline', 'API Offline');
+    showToast(`Could not load catalog: ${err.message}`, true);
+  }
+}
+
+function restoreAdminRouteFromUrl() {
+  restoreAdminRouteFromUrl._done = true;
+  const params = new URLSearchParams(window.location.search);
+  const editId = params.get('edit');
+  const tab = params.get('tab');
+
+  if (editId === 'new') {
+    openVisualEditor(null, true);
+    return;
+  }
+  if (editId) {
+    const matched = catalogMovies.find((m) => m._id === editId || m.slug === editId);
+    if (matched) {
+      openVisualEditor(matched, true);
+      return;
+    }
+  }
+  if (tab === 'people') {
+    $('tab-people-btn')?.click();
+  }
+}
+
+async function syncPeopleTabCount() {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/people?limit=1000`);
+    if (!res.ok) return;
+    const json = await res.json();
+    const count = Number.isFinite(json?.count)
+      ? json.count
+      : (Array.isArray(json?.data) ? json.data.length : 0);
+    const tabBadge = $('people-tab-count');
+    const secBadge = $('people-count-badge');
+    if (tabBadge) tabBadge.textContent = String(count);
+    if (secBadge) secBadge.textContent = String(count);
+  } catch {}
+}
+
+// ─── E1: Platform Telemetry Analytics ───────────────────────────────────────
+async function loadAnalytics() {
+  if (!isAdminAuthenticated) return;
+  try {
+    const res = await adminFetch('/api/v1/movies/stats/summary');
+    if (!res) return;
+    const elTotal = $('stat-total-titles');
+    const elSplit = $('stat-content-split');
+    const elViews = $('stat-total-views');
+    const elTop   = $('stat-top-title');
+
+    if (elTotal) elTotal.textContent = String(res.totalTitles || 0);
+    if (elSplit) elSplit.textContent = `${res.moviesCount || 0}M / ${res.seriesCount || 0}S`;
+    if (elViews) elViews.textContent = Number(res.totalViews || 0).toLocaleString();
+    if (elTop) elTop.textContent = res.topTitle || 'N/A';
+
+    if (Number.isFinite(res.totalPeople)) {
+      const tabBadge = $('people-tab-count');
+      const secBadge = $('people-count-badge');
+      if (tabBadge) tabBadge.textContent = String(res.totalPeople);
+      if (secBadge) secBadge.textContent = String(res.totalPeople);
+    } else {
+      syncPeopleTabCount();
+    }
+  } catch (err) {
+    console.debug('[Admin] Analytics fetch deferred:', err.message);
+    syncPeopleTabCount();
+  }
+}
+
+// ─── Direct Catalog Actions ──────────────────────────────────────────────────
+async function setMovieAsHero(id, title) {
+  try {
+    await adminFetch(`/api/v1/movies/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ isFeatured: true }),
+    });
+    showToast(`"${title}" is now featured in Hero Spotlight`);
+    await loadCatalog();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function deleteMovie(id, title) {
+  const confirmed = await confirmAction('Delete Movie', `Remove "${title}" from the Cinehub catalog?`);
+  if (!confirmed) return;
+
+  try {
+    await adminFetch(`/api/v1/movies/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    showToast(`Deleted "${title}"`);
+    await loadCatalog();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function clearAllMovies() {
+  const confirmed = await confirmAction(
+    'Clear All Movies',
+    'This will remove every movie currently in the database / JSON store so you can add from scratch. Continue?'
+  );
+  if (!confirmed) return;
+
+  try {
+    await adminFetch('/api/v1/movies', { method: 'DELETE' });
+    showToast('All movies cleared.');
+    await loadCatalog();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function restoreCuratedCatalog() {
+  const confirmed = await confirmAction(
+    'Reset to Real Blockbusters',
+    'Replace current catalog entries with the 10 curated real cinema blockbusters?'
+  );
+  if (!confirmed) return;
+
+  try {
+    const res = await adminFetch('/api/v1/movies/reset', { method: 'POST' });
+    showToast(`Restored ${res.count} curated movies.`);
+    await loadCatalog();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+// ─── PHASE 10: Home Page Visual Skeleton Builder + People Manager ───────────
+let adminPeopleList = [];
+let currentEditingPerson = null;
+let hpConfig = cloneDefaultHomePageConfig();
+let hpHasUnsaved = false;
+let activeHpPopover = null;
+let hpPopoverGlobalsBound = false;
+
+function closeHpPopover() {
+  if (!activeHpPopover) return;
+  const inst = activeHpPopover;
+  activeHpPopover = null;
+  inst.menu.remove();
+}
+
+function bindHpPopoverGlobals() {
+  if (hpPopoverGlobalsBound) return;
+  hpPopoverGlobalsBound = true;
+  document.addEventListener('pointerdown', (e) => {
+    if (!activeHpPopover) return;
+    const t = e.target;
+    if (t instanceof Element && (activeHpPopover.menu.contains(t) || activeHpPopover.anchor?.contains(t))) {
+      return;
+    }
+    closeHpPopover();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeHpPopover) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeHpPopover();
+    }
+  });
+  window.addEventListener('resize', closeHpPopover, { passive: true });
+}
+
+function openHpSearchPopover(
+  anchorEl,
+  {
+    searchPlaceholder = 'Search...',
+    items = [],
+    multi = false,
+    selectedSet = new Set(),
+    maxSelect = Infinity,
+    onSelect = null,
+    onToggle = null,
+    allowCustom = false,
+    onCreateCustom = null,
+    emptyText = 'No options found',
+  } = {}
+) {
+  if (!anchorEl) return;
+  bindHpPopoverGlobals();
+  if (activeHpPopover && activeHpPopover.anchor === anchorEl) {
+    closeHpPopover();
+    return;
+  }
+  closeHpPopover();
+
+  const menu = document.createElement('div');
+  menu.className = 'country-picker__menu glass-select__menu glass-dropdown';
+  menu.setAttribute('role', 'dialog');
+
+  const searchWrap = document.createElement('div');
+  searchWrap.className = 'country-picker__search-wrap';
+  const searchInput = document.createElement('input');
+  searchInput.type = 'search';
+  searchInput.className = 'country-picker__search';
+  searchInput.placeholder = searchPlaceholder;
+  searchWrap.appendChild(searchInput);
+
+  const listEl = document.createElement('div');
+  listEl.className = 'country-picker__list';
+
+  menu.append(searchWrap, listEl);
+
+  if (multi) {
+    const footer = document.createElement('div');
+    footer.className = 'country-picker__footer';
+    const countSpan = document.createElement('span');
+    countSpan.className = 'country-picker__empty';
+    countSpan.style.padding = '0 4px';
+    countSpan.textContent = `${selectedSet.size} / ${maxSelect} selected`;
+    const doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'country-picker__footer-btn country-picker__done';
+    doneBtn.textContent = 'Done';
+    doneBtn.addEventListener('click', closeHpPopover);
+    footer.append(countSpan, doneBtn);
+    menu.appendChild(footer);
+    menu._countSpan = countSpan;
+  }
+
+  const renderOptions = (query = '') => {
+    listEl.innerHTML = '';
+    const trimmed = String(query || '').trim();
+    const q = trimmed.toLowerCase();
+    const filtered = items.filter((item) =>
+      !q ||
+      String(item.label).toLowerCase().includes(q) ||
+      String(item.category || '').toLowerCase().includes(q)
+    );
+
+    if (allowCustom && trimmed && !items.some((item) => String(item.label).toLowerCase() === q)) {
+      const customBtn = document.createElement('button');
+      customBtn.type = 'button';
+      customBtn.className = 'glass-select__option country-picker__option';
+      const left = document.createElement('span');
+      left.className = 'country-picker__option-text';
+      left.textContent = `+ Add "${trimmed}"`;
+      const cat = document.createElement('span');
+      cat.className = 'hp-option-cat';
+      cat.textContent = 'Custom';
+      customBtn.append(left, cat);
+      customBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (onCreateCustom) onCreateCustom(trimmed);
+        closeHpPopover();
+      });
+      listEl.appendChild(customBtn);
+    }
+
+    if (!filtered.length && !(allowCustom && trimmed)) {
+      const empty = document.createElement('div');
+      empty.className = 'country-picker__empty';
+      empty.textContent = emptyText;
+      listEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((item) => {
+      const isChecked = selectedSet.has(String(item.value).toLowerCase());
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `glass-select__option country-picker__option${isChecked ? ' is-selected' : ''}`;
+
+      const left = document.createElement('span');
+      left.className = 'country-picker__option-text';
+      if (multi) {
+        const box = document.createElement('span');
+        box.className = `hp-checkbox-box${isChecked ? ' is-checked' : ''}`;
+        box.textContent = isChecked ? '✓' : '';
+        left.appendChild(box);
+      }
+      const txt = document.createElement('span');
+      txt.textContent = item.label;
+      left.appendChild(txt);
+      btn.appendChild(left);
+
+      if (item.category) {
+        const cat = document.createElement('span');
+        cat.className = 'hp-option-cat';
+        cat.textContent = item.category;
+        btn.appendChild(cat);
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (multi) {
+          const ok = onToggle ? onToggle(item, selectedSet) : true;
+          if (ok !== false) {
+            if (menu._countSpan) menu._countSpan.textContent = `${selectedSet.size} / ${maxSelect} selected`;
+            renderOptions(searchInput.value);
+          }
+          searchInput.focus();
+        } else {
+          if (onSelect) onSelect(item);
+          closeHpPopover();
+        }
+      });
+      listEl.appendChild(btn);
+    });
+  };
+
+  searchInput.addEventListener('input', () => renderOptions(searchInput.value));
+  document.body.appendChild(menu);
+  renderOptions('');
+
+  const rect = anchorEl.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+  const menuW = Math.min(Math.max(rect.width, 250), Math.min(340, vw - 16));
+  menu.style.minWidth = `${menuW}px`;
+  menu.style.maxWidth = `${menuW}px`;
+  menu.style.zIndex = '2147483647';
+  const maxH = 300;
+  const spaceBelow = vh - rect.bottom - 10;
+  const openUpward = spaceBelow < 210 && rect.top > spaceBelow;
+  listEl.style.maxHeight = '200px';
+  const renderedH = Math.min(menu.offsetHeight || maxH, maxH);
+  menu.style.top = `${Math.round(openUpward ? Math.max(8, rect.top - renderedH - 6) : Math.min(vh - renderedH - 8, rect.bottom + 6))}px`;
+  menu.style.left = `${Math.round(Math.min(Math.max(8, rect.left), Math.max(8, vw - menuW - 8)))}px`;
+
+  activeHpPopover = { anchor: anchorEl, menu };
+  requestAnimationFrame(() => searchInput.focus());
+}
+
+function getAllAvailableGenresList() {
+  const seen = new Set();
+  const list = [];
+  const push = (g) => {
+    const clean = String(g || '').trim();
+    if (!clean || clean.toLowerCase() === 'all genres') return;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      list.push(clean);
+    }
+  };
+  OFFICIAL_GENRES.forEach(push);
+  (catalogMovies || []).forEach((m) => (m.genres || []).forEach(push));
+  COMMON_MICRO_TAGS.forEach(push);
+  return list.sort((a, b) => a.localeCompare(b));
+}
+
+function markHpDirty(dirty = true) {
+  hpHasUnsaved = dirty;
+  const saveBtn = $('hp-save-btn');
+  if (saveBtn) {
+    saveBtn.textContent = dirty ? '● Save Home Page Layout' : 'Save Home Page Layout';
+  }
+}
+
+function appendOffsetResetControl(containerEl, offsetObj, onReset) {
+  const ox = Number(offsetObj?.offsetX) || 0;
+  const oy = Number(offsetObj?.offsetY) || 0;
+  if (ox !== 0 || oy !== 0) {
+    containerEl.style.translate = `${Math.round(ox)}px ${Math.round(oy)}px`;
+    const rstBtn = document.createElement('button');
+    rstBtn.type = 'button';
+    rstBtn.className = 'hp-offset-reset-btn';
+    rstBtn.textContent = '↺';
+    rstBtn.title = `Reset fine position (${ox > 0 ? '+' : ''}${ox}px, ${oy > 0 ? '+' : ''}${oy}px)`;
+    rstBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      onReset();
+    });
+    containerEl.appendChild(rstBtn);
+  } else {
+    containerEl.style.translate = '';
+  }
+}
+
+function wireArrayDragReorder(el, index, listRef, onReorder, opts = {}) {
+  el.draggable = false;
+  el.dataset.dragIdx = String(index);
+
+  const axis = opts.axis || 'both'; // 'x' | 'y' | 'both'
+  const bounds = opts.bounds || { x: 140, y: axis === 'x' ? 0 : 50 };
+  const isItemObj = (entry) => entry && typeof entry === 'object';
+  const getOffset = opts.getOffset || (() => {
+    const entry = listRef[index];
+    return isItemObj(entry) ? { offsetX: Number(entry.offsetX) || 0, offsetY: Number(entry.offsetY) || 0 } : { offsetX: 0, offsetY: 0 };
+  });
+  const setOffset = opts.setOffset || ((ox, oy) => {
+    const entry = listRef[index];
+    if (isItemObj(entry)) {
+      entry.offsetX = ox;
+      entry.offsetY = oy;
+    }
+  });
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (e.target instanceof Element && e.target.closest('button, input, select, textarea, a')) return;
+
+    const container = el.parentElement;
+    if (!container) return;
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const initial = getOffset();
+    let hasMoved = false;
+    let swapTargetIdx = null;
+    let hud = null;
+
+    const siblingRects = Array.from(container.children)
+      .filter((child) => child instanceof HTMLElement && child.dataset.dragIdx !== undefined)
+      .map((child) => ({
+        idx: parseInt(child.dataset.dragIdx, 10),
+        node: child,
+        rect: child.getBoundingClientRect(),
+      }))
+      .filter((s) => !Number.isNaN(s.idx) && s.idx !== index);
+
+    const ensureHud = () => {
+      if (hud) return hud;
+      hud = document.createElement('div');
+      hud.className = 'hp-offset-hud';
+      document.body.appendChild(hud);
+      return hud;
+    };
+
+    const computeNextOffsets = (ev) => {
+      const dx = axis === 'y' ? 0 : ev.clientX - startX;
+      const dy = axis === 'x' ? 0 : ev.clientY - startY;
+      const nextOx = axis === 'y' ? 0 : Math.max(-bounds.x, Math.min(bounds.x, Math.round(initial.offsetX + dx)));
+      const nextOy = axis === 'x' ? 0 : Math.max(-bounds.y, Math.min(bounds.y, Math.round(initial.offsetY + dy)));
+      return { dx, dy, nextOx, nextOy };
+    };
+
+    const onMove = (ev) => {
+      const rawDx = ev.clientX - startX;
+      const rawDy = ev.clientY - startY;
+      const primaryDist = axis === 'x' ? Math.abs(rawDx) : axis === 'y' ? Math.abs(rawDy) : Math.hypot(rawDx, rawDy);
+      if (!hasMoved && primaryDist < 4) return;
+      hasMoved = true;
+
+      el.classList.add('is-precision-dragging');
+
+      // Detect sibling slot swap along the locked axis unless Alt is held for pure micro-nudge
+      let nextSwap = null;
+      if (!ev.altKey && opts.allowReorder !== false) {
+        for (const s of siblingRects) {
+          const padX = Math.min(18, s.rect.width * 0.28);
+          const padY = Math.min(12, s.rect.height * 0.25);
+          const matchX = ev.clientX >= s.rect.left + padX && ev.clientX <= s.rect.right - padX;
+          const matchY = ev.clientY >= s.rect.top + padY && ev.clientY <= s.rect.bottom - padY;
+          if (axis === 'x' ? matchX : axis === 'y' ? matchY : (matchX && matchY)) {
+            nextSwap = s.idx;
+            break;
+          }
+        }
+      }
+
+      swapTargetIdx = nextSwap;
+      siblingRects.forEach((s) => s.node.classList.toggle('is-drag-over', s.idx === swapTargetIdx));
+
+      const { nextOx, nextOy } = computeNextOffsets(ev);
+      el.style.translate = `${nextOx}px ${nextOy}px`;
+
+      const h = ensureHud();
+      h.style.left = `${Math.round(ev.clientX + 14)}px`;
+      h.style.top = `${Math.round(ev.clientY - 26)}px`;
+      if (swapTargetIdx !== null) {
+        h.textContent = `⇄ Swap to Slot #${swapTargetIdx + 1}`;
+      } else if (axis === 'x') {
+        h.textContent = `Slide X: ${nextOx >= 0 ? '+' : ''}${nextOx}px`;
+      } else if (axis === 'y') {
+        h.textContent = `Slide Y: ${nextOy >= 0 ? '+' : ''}${nextOy}px`;
+      } else {
+        h.textContent = `X: ${nextOx >= 0 ? '+' : ''}${nextOx}px • Y: ${nextOy >= 0 ? '+' : ''}${nextOy}px`;
+      }
+    };
+
+    const cleanup = (ev) => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', cleanup);
+      window.removeEventListener('pointercancel', cleanup);
+      el.classList.remove('is-precision-dragging');
+      siblingRects.forEach((s) => s.node.classList.remove('is-drag-over'));
+      if (hud) {
+        hud.remove();
+        hud = null;
+      }
+
+      if (!hasMoved) return;
+
+      const stopClick = (clk) => {
+        clk.preventDefault();
+        clk.stopPropagation();
+        window.removeEventListener('click', stopClick, true);
+      };
+      window.addEventListener('click', stopClick, true);
+      setTimeout(() => window.removeEventListener('click', stopClick, true), 80);
+
+      if (swapTargetIdx !== null && swapTargetIdx !== index && swapTargetIdx >= 0 && swapTargetIdx < listRef.length) {
+        const [moved] = listRef.splice(index, 1);
+        if (isItemObj(moved)) {
+          moved.offsetX = 0;
+          moved.offsetY = 0;
+        }
+        listRef.splice(swapTargetIdx, 0, moved);
+        markHpDirty(true);
+        onReorder();
+        return;
+      }
+
+      const { nextOx, nextOy } = computeNextOffsets(ev);
+      setOffset(nextOx, nextOy);
+      markHpDirty(true);
+      onReorder();
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', cleanup);
+    window.addEventListener('pointercancel', cleanup);
+  });
+}
+
+function renderHpGenrePillsEditor() {
+  const wrap = $('hp-genre-pills-list');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  if (!hpConfig.genrePillOffsets || typeof hpConfig.genrePillOffsets !== 'object') {
+    hpConfig.genrePillOffsets = {};
+  }
+
+  hpConfig.genrePills.forEach((genreLabel, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'hp-pill-chip';
+
+    const grip = document.createElement('span');
+    grip.className = 'hp-drag-grip';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.textContent = '⋮⋮';
+
+    const label = document.createElement('span');
+    label.textContent = genreLabel;
+
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'hp-pill-remove';
+    rm.textContent = '✕';
+    rm.title = `Remove ${genreLabel}`;
+    rm.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hpConfig.genrePills.splice(idx, 1);
+      delete hpConfig.genrePillOffsets[genreLabel];
+      markHpDirty(true);
+      renderHpGenrePillsEditor();
+    });
+
+    chip.append(grip, label, rm);
+    appendOffsetResetControl(chip, hpConfig.genrePillOffsets[genreLabel], () => {
+      delete hpConfig.genrePillOffsets[genreLabel];
+      markHpDirty(true);
+      renderHpGenrePillsEditor();
+    });
+    wireArrayDragReorder(chip, idx, hpConfig.genrePills, renderHpGenrePillsEditor, {
+      axis: 'x',
+      getOffset: () => hpConfig.genrePillOffsets[genreLabel] || { offsetX: 0, offsetY: 0 },
+      setOffset: (ox) => {
+        if (ox === 0) delete hpConfig.genrePillOffsets[genreLabel];
+        else hpConfig.genrePillOffsets[genreLabel] = { offsetX: ox, offsetY: 0 };
+      },
+      bounds: { x: 100, y: 0 },
+    });
+    wrap.appendChild(chip);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'hp-add-pill-btn';
+  addBtn.textContent = '+ Add Genre';
+  addBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const existing = new Set(hpConfig.genrePills.map((g) => g.toLowerCase()));
+    const choices = [
+      { label: '+ Create New Genre...', value: '__create_new_genre__', category: 'New' },
+    ];
+    if (!existing.has('all genres')) {
+      choices.push({ label: 'All Genres', value: 'All Genres', category: 'Default' });
+    }
+    getAllAvailableGenresList().forEach((g) => {
+      if (!existing.has(g.toLowerCase())) {
+        choices.push({ label: g, value: g, category: OFFICIAL_GENRES.includes(g) ? 'Genre' : 'Tag' });
+      }
+    });
+    openHpSearchPopover(addBtn, {
+      searchPlaceholder: 'Search genre...',
+      items: choices,
+      emptyText: 'All genres already added',
+      onSelect: async (item) => {
+        if (item.value === '__create_new_genre__') {
+          const created = await promptCreateTaxonomyValue('genre');
+          if (created && !hpConfig.genrePills.some((x) => x.toLowerCase() === created.toLowerCase())) {
+            hpConfig.genrePills.push(created);
+            markHpDirty(true);
+            renderHpGenrePillsEditor();
+          }
+          return;
+        }
+        hpConfig.genrePills.push(item.value);
+        markHpDirty(true);
+        renderHpGenrePillsEditor();
+      },
+    });
+  });
+  wrap.appendChild(addBtn);
+}
+
+function renderHpPeoplePillsEditor() {
+  const wrap = $('hp-people-pills-list');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  hpConfig.peoplePills.forEach((pill, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'hp-pill-chip';
+
+    const grip = document.createElement('span');
+    grip.className = 'hp-drag-grip';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.textContent = '⋮⋮';
+
+    const label = document.createElement('span');
+    label.textContent = pill.label;
+
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'hp-pill-remove';
+    rm.textContent = '✕';
+    rm.title = `Remove ${pill.label}`;
+    rm.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hpConfig.peoplePills.splice(idx, 1);
+      markHpDirty(true);
+      renderHpPeoplePillsEditor();
+    });
+
+    chip.append(grip, label, rm);
+    wireArrayDragReorder(chip, idx, hpConfig.peoplePills, renderHpPeoplePillsEditor, { axis: 'x', bounds: { x: 90, y: 0 } });
+    wrap.appendChild(chip);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'hp-add-pill-btn';
+  addBtn.textContent = '+ Add Filter';
+  addBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const existing = new Set(hpConfig.peoplePills.map((p) => p.filter.toLowerCase()));
+    const choices = PEOPLE_FILTER_PRESETS
+      .filter((p) => !existing.has(p.filter.toLowerCase()))
+      .map((p) => ({ label: p.label, value: p.filter, category: p.category }));
+
+    openHpSearchPopover(addBtn, {
+      searchPlaceholder: 'Search role or industry...',
+      items: choices,
+      emptyText: 'All people filters already added',
+      onSelect: (item) => {
+        hpConfig.peoplePills.push({ label: item.label, filter: item.value });
+        markHpDirty(true);
+        renderHpPeoplePillsEditor();
+      },
+    });
+  });
+  wrap.appendChild(addBtn);
+}
+
+function createSkeletonPreviewStrip(row) {
+  const strip = document.createElement('div');
+  strip.className = 'hp-row-preview-strip';
+
+  if (row.type === 'all' || row.key === 'all') {
+    const gridSkel = document.createElement('div');
+    gridSkel.className = 'hp-skel-all-grid';
+    for (let r = 0; r < 2; r++) {
+      const bar = document.createElement('div');
+      bar.className = 'hp-skel-all-grid-row';
+      for (let c = 0; c < 10; c++) {
+        const mc = document.createElement('div');
+        mc.className = 'hp-skel-card skeleton-shimmer';
+        bar.appendChild(mc);
+      }
+      gridSkel.appendChild(bar);
+    }
+    strip.appendChild(gridSkel);
+    return strip;
+  }
+
+  if (row.key === 'people') {
+    for (let i = 0; i < 8; i++) {
+      const p = document.createElement('div');
+      p.className = 'hp-skel-person';
+      p.innerHTML = '<div class="hp-skel-person-avatar skeleton-shimmer"></div><div class="hp-skel-person-line skeleton-shimmer"></div>';
+      strip.appendChild(p);
+    }
+    return strip;
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const card = document.createElement('div');
+    card.className = 'hp-skel-card skeleton-shimmer';
+    strip.appendChild(card);
+  }
+  return strip;
+}
+
+let activeSocialModalContext = null;
+
+function openSocialItemEditModal(item, { title = 'Configure Social Button', onSave = null } = {}) {
+  const modal = $('social-item-edit-modal');
+  if (!modal) return;
+
+  const titleEl = $('social-item-modal-title');
+  const labelInput = $('social-item-label-input');
+  const urlInput = $('social-item-url-input');
+  const urlLabel = $('social-item-url-label');
+  const colorPicker = $('social-item-color-input');
+  const colorHex = $('social-item-color-hex');
+
+  const pid = String(item?.platform || item?.id || 'custom').toLowerCase();
+  const isEmail = pid === 'email';
+  const initialColor = /^#[0-9a-f]{3,8}$/i.test(String(item?.color || '')) ? item.color : '#fb9202';
+
+  activeSocialModalContext = { item, onSave };
+  if (titleEl) titleEl.textContent = title;
+  if (labelInput) labelInput.value = item?.label || '';
+  if (urlLabel) {
+    urlLabel.innerHTML = isEmail
+      ? 'Destination Email Address <span class="req">*</span>'
+      : 'Destination URL or Email <span class="req">*</span>';
+  }
+  if (urlInput) {
+    urlInput.value = isEmail ? String(item?.url || '').replace(/^mailto:/i, '') : String(item?.url || '');
+    urlInput.placeholder = isEmail ? 'contact@cinehub.com' : 'https://... or mailto:contact@cinehub.com';
+  }
+  if (colorPicker) colorPicker.value = initialColor.length === 7 ? initialColor : '#fb9202';
+  if (colorHex) colorHex.value = initialColor.toUpperCase();
+
+  if (!modal.dataset.bound) {
+    modal.dataset.bound = '1';
+    const close = () => modal.close();
+    $('social-item-modal-close')?.addEventListener('click', close);
+    $('social-item-modal-cancel')?.addEventListener('click', close);
+
+    colorPicker?.addEventListener('input', () => {
+      if (colorHex) colorHex.value = colorPicker.value.toUpperCase();
+    });
+    colorHex?.addEventListener('input', () => {
+      const val = colorHex.value.trim();
+      if (/^#[0-9a-f]{6}$/i.test(val) && colorPicker) {
+        colorPicker.value = val;
+      }
+    });
+
+    $('social-item-modal-save')?.addEventListener('click', () => {
+      if (!activeSocialModalContext) return;
+      const lbl = (labelInput?.value || '').trim().slice(0, 24);
+      let nextUrl = (urlInput?.value || '').trim();
+      if (!lbl || !nextUrl) {
+        showToast('Both button label and URL/email are required.', true);
+        return;
+      }
+      const ctxPid = String(activeSocialModalContext.item?.platform || '').toLowerCase();
+      if ((ctxPid === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextUrl)) && !nextUrl.startsWith('mailto:')) {
+        nextUrl = `mailto:${nextUrl}`;
+      }
+      const rawHex = (colorHex?.value || colorPicker?.value || '#fb9202').trim();
+      const safeHex = /^#[0-9a-f]{3,8}$/i.test(rawHex) ? rawHex : '#fb9202';
+
+      const cb = activeSocialModalContext.onSave;
+      modal.close();
+      if (cb) cb({ label: lbl, url: nextUrl, color: safeHex });
+    });
+  }
+
+  if (!modal.open && typeof modal.showModal === 'function') {
+    modal.showModal();
+  }
+}
+
+function syncHpSocialCapacity(slotEl, leftEl, addBtn, capBadge) {
+  if (!slotEl) return;
+  const headerRow = slotEl.closest('.hp-row-skeleton__header') || slotEl.closest('.hp-social-standalone') || slotEl.parentElement;
+  const rawTotalW = headerRow?.clientWidth || 0;
+  const totalWidth = rawTotalW > 180 ? rawTotalW : Math.min(1160, Math.max(960, (window.innerWidth || 1280) - 96));
+  const rawLeftW = leftEl ? leftEl.getBoundingClientRect().width : 0;
+  const leftWidth = rawLeftW > 0 ? (rawLeftW + 18) : (leftEl ? 275 : 0);
+  const reserveRight = 138; // room for capacity badge + "+ Add Social" + row remove X
+  const availWidth = Math.max(160, totalWidth - leftWidth - reserveRight);
+
+  const listEl = slotEl.querySelector('.hp-social-pills-list');
+  const chips = listEl ? Array.from(listEl.children) : [];
+  let usedWidth = 0;
+  chips.forEach((chip, idx) => {
+    const w = chip.getBoundingClientRect().width;
+    usedWidth += (w > 0 ? w : 102) + (idx > 0 ? 7 : 0);
+  });
+
+  const currentCount = Array.isArray(hpConfig.socialLinks) ? hpConfig.socialLinks.length : 0;
+  const avgExtraPillWidth = 102; // compact elongated brand pill + edit/remove controls + gap
+  const remaining = Math.max(0, availWidth - usedWidth);
+  const extraFit = Math.floor(remaining / avgExtraPillWidth);
+  const maxFitCount = Math.min(6, Math.max(currentCount, currentCount + extraFit));
+  const atCapacity = currentCount >= maxFitCount;
+
+  if (capBadge) {
+    capBadge.textContent = `${currentCount}/${maxFitCount} fit`;
+    capBadge.classList.toggle('is-full', atCapacity);
+    capBadge.title = atCapacity
+      ? `Slot capacity reached (${currentCount} of ${maxFitCount} fit cleanly without wrapping)`
+      : `Dynamic horizontal capacity: ${currentCount} used, up to ${maxFitCount} fit on this row`;
+  }
+
+  if (addBtn) {
+    addBtn.disabled = atCapacity;
+    addBtn.title = atCapacity
+      ? `Row width full (${currentCount}/${maxFitCount} fit) — remove a button to add another`
+      : 'Add preset or custom Social / Email contact button';
+  }
+}
+
+function buildHpSocialEditorSlot(leftEl = null) {
+  if (!Array.isArray(hpConfig.socialLinks)) {
+    hpConfig.socialLinks = DEFAULT_SOCIAL_LINKS.map((s) => ({ ...s }));
+  }
+
+  const slot = document.createElement('div');
+  slot.className = 'hp-social-editor-slot';
+  slot.id = 'hp-social-editor-slot';
+
+  const listWrap = document.createElement('div');
+  listWrap.className = 'hp-social-pills-list';
+  const platMap = new Map(SOCIAL_PLATFORMS.map((p) => [p.id, p]));
+
+  hpConfig.socialLinks.forEach((item, idx) => {
+    const pid = String(item.platform || item.id || 'custom').toLowerCase();
+    const def = platMap.get(pid);
+    const labelText = item.label || def?.label || 'Link';
+    const brandColor = item.color || def?.color || '#fb9202';
+
+    const chip = document.createElement('div');
+    chip.className = 'hp-social-chip';
+    chip.style.setProperty('--brand-color', brandColor);
+    chip.title = `${labelText}: ${item.url || def?.placeholder || ''}`;
+    chip.innerHTML = `${buildSocialPlatformSvg(pid, 13)}<span></span>`;
+    const lblSpan = chip.querySelector('span');
+    if (lblSpan) lblSpan.textContent = labelText;
+
+    const editLinkBtn = document.createElement('button');
+    editLinkBtn.type = 'button';
+    editLinkBtn.className = 'hp-social-chip__edit';
+    editLinkBtn.textContent = '✎';
+    editLinkBtn.title = pid === 'email' ? 'Edit Email Address' : `Edit ${labelText} Link`;
+    editLinkBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    editLinkBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openSocialItemEditModal(
+        { ...item, platform: pid, label: labelText, color: brandColor },
+        {
+          title: `Edit ${labelText} Button`,
+          onSave: ({ label, url, color }) => {
+            item.label = label;
+            item.url = url;
+            item.color = color;
+            markHpDirty(true);
+            renderHpRowsEditor();
+          },
+        }
+      );
+    });
+
+    const rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.className = 'hp-social-chip__rm';
+    rmBtn.textContent = '✕';
+    rmBtn.title = `Remove ${labelText}`;
+    rmBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    rmBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      hpConfig.socialLinks.splice(idx, 1);
+      markHpDirty(true);
+      renderHpRowsEditor();
+    });
+
+    chip.append(editLinkBtn, rmBtn);
+    wireArrayDragReorder(chip, idx, hpConfig.socialLinks, renderHpRowsEditor, { axis: 'x', bounds: { x: 80, y: 0 } });
+    listWrap.appendChild(chip);
+  });
+
+  const capBadge = document.createElement('span');
+  capBadge.className = 'hp-social-capacity';
+  capBadge.id = 'hp-social-capacity-badge';
+  capBadge.textContent = '0/6 fit';
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'hp-add-social-btn';
+  addBtn.id = 'hp-add-social-btn';
+  addBtn.textContent = '+ Add Social';
+  addBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+  addBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (addBtn.disabled) return;
+    const usedIds = new Set((hpConfig.socialLinks || []).map((s) => String(s.platform || s.id).toLowerCase()));
+    const choices = [
+      ...SOCIAL_PLATFORMS
+        .filter((p) => !usedIds.has(p.id))
+        .map((p) => ({
+          label: p.label,
+          value: p.id,
+          category: p.id === 'email' ? 'Contact' : 'Social',
+          platformDef: p,
+        })),
+      {
+        label: '+ Add Custom',
+        value: '__add_custom_social__',
+        category: 'Custom',
+      },
+    ];
+
+    const openCustomCreateModal = (initialLabel = '') => {
+      openSocialItemEditModal(
+        {
+          platform: 'custom',
+          label: initialLabel,
+          url: '',
+          color: '#fb9202',
+        },
+        {
+          title: 'Add Custom Social / Contact Button',
+          onSave: ({ label, url, color }) => {
+            const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'link';
+            hpConfig.socialLinks.push({
+              id: `custom-${slug}-${Date.now()}`,
+              platform: 'custom',
+              label,
+              url,
+              color,
+            });
+            markHpDirty(true);
+            renderHpRowsEditor();
+          },
+        }
+      );
+    };
+
+    openHpSearchPopover(addBtn, {
+      searchPlaceholder: 'Search platform or type custom...',
+      items: choices,
+      allowCustom: true,
+      onCreateCustom: (customLabel) => openCustomCreateModal(customLabel),
+      emptyText: 'No matching platforms',
+      onSelect: (picked) => {
+        if (picked.value === '__add_custom_social__') {
+          openCustomCreateModal('');
+          return;
+        }
+        const def = picked.platformDef;
+        if (!def) return;
+        const defaultUrl = def.id === 'email' ? `mailto:${def.placeholder}` : def.placeholder;
+        openSocialItemEditModal(
+          {
+            platform: def.id,
+            label: def.label,
+            url: defaultUrl,
+            color: def.color,
+          },
+          {
+            title: `Add ${def.label} Button`,
+            onSave: ({ label, url, color }) => {
+              hpConfig.socialLinks.push({
+                id: def.id,
+                platform: def.id,
+                label,
+                url,
+                color,
+              });
+              markHpDirty(true);
+              renderHpRowsEditor();
+            },
+          }
+        );
+      },
+    });
+  });
+
+  slot.append(listWrap, capBadge, addBtn);
+  requestAnimationFrame(() => syncHpSocialCapacity(slot, leftEl, addBtn, capBadge));
+  if (!window._hpSocialResizeBound) {
+    window._hpSocialResizeBound = true;
+    window.addEventListener('resize', () => {
+      const activeSlot = $('hp-social-editor-slot');
+      if (activeSlot) {
+        const cwLeft = activeSlot.closest('.hp-row-skeleton__header')?.querySelector('.hp-row-skeleton__left') || null;
+        syncHpSocialCapacity(activeSlot, cwLeft, $('hp-add-social-btn'), $('hp-social-capacity-badge'));
+      }
+    }, { passive: true });
+  }
+  return slot;
+}
+
+function renderHpRowsEditor() {
+  const stack = $('hp-rows-stack');
+  if (!stack) return;
+  stack.innerHTML = '';
+
+  const badge = $('hp-rows-count-badge');
+  if (badge) {
+    badge.textContent = `${hpConfig.rows.length} ${hpConfig.rows.length === 1 ? 'Row' : 'Rows'}`;
+  }
+
+  const hasCwRow = hpConfig.rows.some(
+    (r) => String(r.type || 'builtin').toLowerCase() === 'builtin' && String(r.key || r.value || '').toLowerCase() === 'continue-watching'
+  );
+  if (!hasCwRow) {
+    const standalone = document.createElement('div');
+    standalone.className = 'hp-social-standalone';
+    standalone.appendChild(buildHpSocialEditorSlot(null));
+    stack.appendChild(standalone);
+  }
+
+  hpConfig.rows.forEach((row, idx) => {
+    const card = document.createElement('div');
+    card.className = 'hp-row-skeleton';
+
+    const header = document.createElement('div');
+    header.className = 'hp-row-skeleton__header';
+
+    const left = document.createElement('div');
+    left.className = 'hp-row-skeleton__left';
+
+    const grip = document.createElement('span');
+    grip.className = 'hp-drag-grip';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.textContent = '⋮⋮';
+    left.appendChild(grip);
+
+    if (row.key === 'trending') {
+      const lockup = document.createElement('div');
+      lockup.className = 'trending-lockup trending-lockup--compact';
+      lockup.innerHTML = `
+        <svg class="trending-lockup__flame" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="trending-flame-admin" x1="18" y1="2" x2="18" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff5e3a" />
+              <stop offset="50%" stop-color="#eb121b" />
+              <stop offset="100%" stop-color="#9e0008" />
+            </linearGradient>
+            <linearGradient id="trending-core-admin" x1="18" y1="16" x2="18" y2="39" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff9138" />
+              <stop offset="100%" stop-color="#f22916" />
+            </linearGradient>
+          </defs>
+          <path d="M22.2 2.2C20.5 7.4 15.6 10.6 12.2 15.8C8.6 21.4 8.8 27.6 11.4 31.8C8.7 30 6.8 26.5 6.8 22C6.8 18.8 7.8 15.8 9.2 13.8C4.4 17 2 22.4 2 27.4C2 35.4 8.9 40.4 17.8 40.4C26.7 40.4 33.6 35.1 33.6 26.8C33.6 21.2 31 16 26.6 12.8C27.5 16.5 26.8 19.6 24.4 21.6C25.2 15.5 24 8.6 22.2 2.2Z" fill="url(#trending-flame-admin)" />
+          <path d="M18.8 17.2C17.2 20.6 14 23.2 14 27.6C14 31.8 16.8 35.2 20.8 36.2C17.2 37.8 12.8 35.6 12.2 30.8C11.6 26.4 14.8 22.1 18.8 17.2Z" fill="url(#trending-core-admin)" />
+        </svg>
+        <span class="trending-lockup__text">Trending</span>
+      `;
+      left.appendChild(lockup);
+    } else {
+      const titleEl = document.createElement('h4');
+      titleEl.className = 'hp-row-title';
+      titleEl.textContent = row.title || row.value;
+      left.appendChild(titleEl);
+    }
+
+    const typeBadge = document.createElement('span');
+    typeBadge.className = 'hp-row-badge';
+    if (row.type === 'all' || row.key === 'all') typeBadge.textContent = '1–4 Auto Rows • Zero Duplicates';
+    else if (row.type === 'genre') typeBadge.textContent = 'Genre Row';
+    else if (row.type === 'industry') typeBadge.textContent = 'Industry Row';
+    else typeBadge.textContent = 'Built-in';
+    left.appendChild(typeBadge);
+
+    const right = document.createElement('div');
+    right.className = 'hp-row-skeleton__right';
+
+    if (row.key === 'people') {
+      const exploreSkel = document.createElement('span');
+      exploreSkel.className = 'hp-row-badge';
+      exploreSkel.textContent = 'Explore All People →';
+      right.appendChild(exploreSkel);
+    } else if (row.key === 'continue-watching') {
+      right.appendChild(buildHpSocialEditorSlot(left));
+    }
+
+    const rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.className = 'hp-row-remove-btn';
+    rmBtn.textContent = '✕';
+    rmBtn.title = `Remove ${row.title} row`;
+    rmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hpConfig.rows.splice(idx, 1);
+      markHpDirty(true);
+      renderHpRowsEditor();
+    });
+    right.appendChild(rmBtn);
+
+    header.append(left, right);
+    card.appendChild(header);
+
+    // Inline People Discovery Filter Pills directly inside "Find Your Favorite Person" skeleton row
+    if (row.key === 'people') {
+      const inlinePillsWrap = document.createElement('div');
+      inlinePillsWrap.className = 'hp-pills-editor hp-people-pills-inline';
+      inlinePillsWrap.id = 'hp-people-pills-list';
+      inlinePillsWrap.setAttribute('aria-label', 'Editable People Discovery Pills');
+      card.appendChild(inlinePillsWrap);
+    }
+
+    card.appendChild(createSkeletonPreviewStrip(row));
+    appendOffsetResetControl(card, row, () => {
+      row.offsetX = 0;
+      row.offsetY = 0;
+      markHpDirty(true);
+      renderHpRowsEditor();
+    });
+    wireArrayDragReorder(card, idx, hpConfig.rows, renderHpRowsEditor, { axis: 'y', bounds: { x: 0, y: 40 } });
+    stack.appendChild(card);
+  });
+
+  // Render inline People Discovery Pills if People row is present in the stack
+  renderHpPeoplePillsEditor();
+}
+
+function renderHpVisibilityControls() {
+  const showHero = hpConfig.showHero !== false;
+  const heroBox = $('hp-hero-skeleton');
+  const heroToggle = $('hp-hero-toggle-btn');
+  if (heroBox) heroBox.classList.toggle('is-hidden-section', !showHero);
+  if (heroToggle) {
+    heroToggle.classList.toggle('is-on', showHero);
+    heroToggle.setAttribute('aria-pressed', String(showHero));
+    heroToggle.textContent = showHero ? '👁 Hero Visible' : '🚫 Hero Hidden';
+  }
+
+  const showGenre = hpConfig.showGenreBar !== false;
+  const genreBox = $('hp-genre-rail-skeleton');
+  const genreToggle = $('hp-genre-toggle-btn');
+  if (genreBox) genreBox.classList.toggle('is-hidden-section', !showGenre);
+  if (genreToggle) {
+    genreToggle.classList.toggle('is-on', showGenre);
+    genreToggle.setAttribute('aria-pressed', String(showGenre));
+    genreToggle.textContent = showGenre ? '👁 Visible' : '🚫 Hidden';
+  }
+
+  const showFooter = hpConfig.showFooter !== false;
+  const footerBox = $('hp-footer-skeleton');
+  const footerToggle = $('hp-footer-toggle-btn');
+  if (footerBox) footerBox.classList.toggle('is-hidden-section', !showFooter);
+  if (footerToggle) {
+    footerToggle.classList.toggle('is-on', showFooter);
+    footerToggle.setAttribute('aria-pressed', String(showFooter));
+    footerToggle.textContent = showFooter ? '👁 Footer Visible' : '🚫 Footer Hidden';
+  }
+}
+
+function renderHpHeroElementsEditor() {
+  const body = $('hp-hero-elements-body');
+  const hiddenStrip = $('hp-hero-hidden-strip');
+  if (!body) return;
+  body.innerHTML = '';
+
+  const list = Array.isArray(hpConfig.heroElements) && hpConfig.heroElements.length
+    ? hpConfig.heroElements
+    : (hpConfig.heroElements = DEFAULT_HERO_ELEMENTS.map((el) => ({ ...el })));
+
+  const badgesRow = document.createElement('div');
+  badgesRow.className = 'hp-hero-skeleton__badges';
+  const actionsRow = document.createElement('div');
+  actionsRow.className = 'hp-hero-skeleton__actions';
+
+  const blockEntries = [];
+  let badgeContainerAdded = false;
+  let actionsContainerAdded = false;
+
+  list.forEach((item, idx) => {
+    if (String(item.id || '').toLowerCase() === 'admin' && item.mode !== 'link') {
+      item.mode = 'link';
+      item.url = item.url || 'admin.html';
+    }
+    if (item.visible === false) return;
+
+    const el = document.createElement('div');
+    const rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.className = 'hp-hero-elem__rm';
+    rmBtn.textContent = '✕';
+    rmBtn.title = `Hide ${item.label} from Hero Spotlight`;
+    rmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.visible = false;
+      markHpDirty(true);
+      renderHpHeroElementsEditor();
+    });
+
+    const grip = document.createElement('span');
+    grip.className = 'hp-drag-grip';
+    grip.textContent = '⋮⋮';
+    grip.setAttribute('aria-hidden', 'true');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'hp-hero-elem__label';
+    labelSpan.textContent = item.label;
+
+    if (item.group === 'badge') {
+      const modClass = item.id === 'imdb'
+        ? 'hp-skel-pill--imdb'
+        : item.id === 'featured'
+          ? 'hp-skel-pill--primary'
+          : '';
+      el.className = `hp-hero-elem hp-skel-pill ${modClass}`.trim();
+      el.append(grip, labelSpan, rmBtn);
+      appendOffsetResetControl(el, item, () => {
+        item.offsetX = 0;
+        item.offsetY = 0;
+        markHpDirty(true);
+        renderHpHeroElementsEditor();
+      });
+      wireArrayDragReorder(el, idx, hpConfig.heroElements, renderHpHeroElementsEditor, { axis: 'x', bounds: { x: 140, y: 0 } });
+      badgesRow.appendChild(el);
+      if (!badgeContainerAdded) {
+        badgeContainerAdded = true;
+        blockEntries.push(badgesRow);
+      }
+    } else if (item.group === 'action') {
+      const modClass = item.id === 'watch' ? 'hp-hero-elem--watch' : '';
+      el.className = `hp-hero-elem hp-hero-elem--action ${modClass}`.trim();
+      el.append(grip, labelSpan, rmBtn);
+      appendOffsetResetControl(el, item, () => {
+        item.offsetX = 0;
+        item.offsetY = 0;
+        markHpDirty(true);
+        renderHpHeroElementsEditor();
+      });
+      wireArrayDragReorder(el, idx, hpConfig.heroElements, renderHpHeroElementsEditor, { axis: 'x', bounds: { x: 140, y: 0 } });
+      actionsRow.appendChild(el);
+      if (!actionsContainerAdded) {
+        actionsContainerAdded = true;
+        blockEntries.push(actionsRow);
+      }
+    } else {
+      const modClass = item.id === 'title' ? 'hp-hero-elem--title' : 'hp-hero-elem--synopsis';
+      el.className = `hp-hero-elem hp-hero-elem--block ${modClass}`;
+      el.append(grip, labelSpan, rmBtn);
+      appendOffsetResetControl(el, item, () => {
+        item.offsetX = 0;
+        item.offsetY = 0;
+        markHpDirty(true);
+        renderHpHeroElementsEditor();
+      });
+      wireArrayDragReorder(el, idx, hpConfig.heroElements, renderHpHeroElementsEditor, { axis: 'y', bounds: { x: 0, y: 50 } });
+      blockEntries.push(el);
+    }
+  });
+
+  blockEntries.forEach((node) => body.appendChild(node));
+
+  if (hiddenStrip) {
+    const hiddenItems = list.filter((item) => item.visible === false);
+    hiddenStrip.innerHTML = '';
+    if (hiddenItems.length) {
+      hiddenStrip.hidden = false;
+      const lbl = document.createElement('span');
+      lbl.className = 'hp-hero-hidden-label';
+      lbl.textContent = 'Hidden Hero Elements (click to restore):';
+      hiddenStrip.appendChild(lbl);
+      hiddenItems.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hp-hero-restore-btn';
+        btn.textContent = `+ Restore ${item.label}`;
+        btn.addEventListener('click', () => {
+          item.visible = true;
+          markHpDirty(true);
+          renderHpHeroElementsEditor();
+        });
+        hiddenStrip.appendChild(btn);
+      });
+    } else {
+      hiddenStrip.hidden = true;
+    }
+  }
+}
+
+function renderHpNavLanguagesEditor() {
+  const wrap = $('hp-nav-languages-list');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  if (!Array.isArray(hpConfig.navLanguages)) {
+    hpConfig.navLanguages = [...AVAILABLE_NAV_LANGUAGES];
+  }
+
+  hpConfig.navLanguages.forEach((lang, idx) => {
+    const tag = document.createElement('span');
+    tag.className = 'hp-lang-tag';
+    const txt = document.createElement('span');
+    txt.textContent = lang;
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'hp-pill-remove';
+    rm.textContent = '✕';
+    rm.title = `Remove ${lang} from hover cards`;
+    rm.addEventListener('click', () => {
+      hpConfig.navLanguages.splice(idx, 1);
+      markHpDirty(true);
+      renderHpNavLanguagesEditor();
+    });
+    tag.append(txt, rm);
+    wrap.appendChild(tag);
+  });
+}
+
+function renderHpNavbarEditor() {
+  const wrap = $('hp-navbar-list');
+  const hiddenStrip = $('hp-navbar-hidden-strip');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  const list = Array.isArray(hpConfig.navbarElements) && hpConfig.navbarElements.length
+    ? hpConfig.navbarElements
+    : (hpConfig.navbarElements = DEFAULT_NAVBAR_ELEMENTS.map((el) => ({ ...el })));
+
+  const displayMap = {
+    logo:      '▶ CINEHUB',
+    search:    '🔍 Search movies, directors, actors...',
+    datamode:  '⚡ Low Data',
+    watchlist: '♡',
+    films:     'Films',
+    series:    'TV Series',
+    people:    'People',
+  };
+
+  list.forEach((item, idx) => {
+    if (String(item.id || '').toLowerCase() === 'admin' && item.mode !== 'link') {
+      item.mode = 'link';
+      item.url = item.url || 'admin.html';
+    }
+    if (item.visible === false) return;
+
+    const chip = document.createElement('div');
+    const modClass = item.id === 'logo'
+      ? 'hp-nav-chip--logo'
+      : item.id === 'search'
+        ? 'hp-nav-chip--search'
+        : item.kind === 'link'
+          ? 'hp-nav-chip--link'
+          : '';
+    chip.className = `hp-nav-chip ${modClass}`.trim();
+
+    const lbl = document.createElement('span');
+    lbl.textContent = displayMap[item.id] || item.label;
+    chip.appendChild(lbl);
+
+    if (item.kind === 'link') {
+      const hoverBtn = document.createElement('button');
+      hoverBtn.type = 'button';
+      const hoverOn = item.hoverEnabled !== false;
+      hoverBtn.className = `hp-nav-hover-toggle${hoverOn ? ' is-on' : ''}`;
+      hoverBtn.textContent = '🌐';
+      hoverBtn.title = `Language Hover Card: ${hoverOn ? 'ON' : 'OFF'} (click to toggle)`;
+      hoverBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        item.hoverEnabled = !(item.hoverEnabled !== false);
+        markHpDirty(true);
+        renderHpNavbarEditor();
+      });
+      chip.appendChild(hoverBtn);
+    }
+
+    const rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.className = 'hp-pill-remove';
+    rmBtn.textContent = '✕';
+    rmBtn.title = `Hide ${item.label} from Top Navbar`;
+    rmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.visible = false;
+      markHpDirty(true);
+      renderHpNavbarEditor();
+    });
+    chip.appendChild(rmBtn);
+    appendOffsetResetControl(chip, item, () => {
+      item.offsetX = 0;
+      item.offsetY = 0;
+      markHpDirty(true);
+      renderHpNavbarEditor();
+    });
+
+    wireArrayDragReorder(chip, idx, hpConfig.navbarElements, renderHpNavbarEditor, { axis: 'x', bounds: { x: 120, y: 0 } });
+    wrap.appendChild(chip);
+  });
+
+  if (hiddenStrip) {
+    const hiddenItems = list.filter((el) => el.visible === false);
+    hiddenStrip.innerHTML = '';
+    if (hiddenItems.length) {
+      hiddenStrip.hidden = false;
+      const lbl = document.createElement('span');
+      lbl.className = 'hp-hero-hidden-label';
+      lbl.textContent = 'Hidden Navbar Items (click to restore):';
+      hiddenStrip.appendChild(lbl);
+      hiddenItems.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hp-hero-restore-btn';
+        btn.textContent = `+ Restore ${item.label}`;
+        btn.addEventListener('click', () => {
+          item.visible = true;
+          markHpDirty(true);
+          renderHpNavbarEditor();
+        });
+        hiddenStrip.appendChild(btn);
+      });
+    } else {
+      hiddenStrip.hidden = true;
+    }
+  }
+
+  renderHpNavLanguagesEditor();
+}
+
+let activeFooterEditContext = null;
+
+function openFooterItemEditModal(item, onSaved) {
+  const modal = $('footer-item-edit-modal');
+  if (!modal || !item) return;
+
+  const isAdminItem = String(item.id || '').toLowerCase() === 'admin';
+  activeFooterEditContext = { item, onSaved };
+  $('footer-item-label-input').value = item.label || '';
+  const modeField = $('footer-item-mode-field');
+  const modeSelect = $('footer-item-mode-select');
+  const modalOpt = modeSelect.querySelector('option[value="modal"]');
+  if (modalOpt) {
+    modalOpt.hidden = isAdminItem;
+    modalOpt.disabled = isAdminItem;
+  }
+  if (isAdminItem) {
+    item.mode = 'link';
+    modeSelect.value = 'link';
+    modeSelect.disabled = true;
+    if (modeField) modeField.hidden = true;
+  } else {
+    modeSelect.disabled = false;
+    if (modeField) modeField.hidden = false;
+    modeSelect.value = item.mode === 'link' ? 'link' : 'modal';
+  }
+  modeSelect._glassSync?.();
+  $('footer-item-url-input').value = item.url || (isAdminItem ? 'admin.html' : '');
+  $('footer-item-popup-title-input').value = item.modalTitle || item.label || '';
+  $('footer-item-popup-body-input').value = item.modalContent || '';
+
+  const syncModeFields = () => {
+    const isLink = isAdminItem || modeSelect.value === 'link';
+    if ($('footer-item-url-field')) $('footer-item-url-field').hidden = !isLink;
+    if ($('footer-item-modal-fields')) $('footer-item-modal-fields').hidden = isLink;
+  };
+  syncModeFields();
+
+  if (!modal.dataset.bound) {
+    modal.dataset.bound = '1';
+    modeSelect.addEventListener('change', syncModeFields);
+    const close = () => modal.close();
+    $('footer-item-modal-close')?.addEventListener('click', close);
+    $('footer-item-modal-cancel')?.addEventListener('click', close);
+    $('footer-item-modal-save')?.addEventListener('click', () => {
+      if (!activeFooterEditContext) return;
+      const { item: target, onSaved: cb } = activeFooterEditContext;
+      const targetIsAdmin = String(target.id || '').toLowerCase() === 'admin';
+      const nextLabel = ($('footer-item-label-input')?.value || '').trim();
+      if (!nextLabel) {
+        showToast('Footer link label is required.', true);
+        return;
+      }
+      target.label = nextLabel;
+      target.mode = targetIsAdmin ? 'link' : (modeSelect.value === 'link' ? 'link' : 'modal');
+      target.url = ($('footer-item-url-input')?.value || '').trim() || (targetIsAdmin ? 'admin.html' : `#${target.id}`);
+      target.modalTitle = targetIsAdmin ? '' : (($('footer-item-popup-title-input')?.value || '').trim() || nextLabel);
+      target.modalContent = targetIsAdmin ? '' : ($('footer-item-popup-body-input')?.value || '');
+      markHpDirty(true);
+      modal.close();
+      if (cb) cb();
+    });
+  }
+
+  if (!modal.open && typeof modal.showModal === 'function') {
+    modal.showModal();
+  }
+}
+
+function renderHpFooterEditor() {
+  const wrap = $('hp-footer-links-list');
+  const hiddenStrip = $('hp-footer-hidden-strip');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  const list = Array.isArray(hpConfig.footerLinks) && hpConfig.footerLinks.length
+    ? hpConfig.footerLinks
+    : (hpConfig.footerLinks = DEFAULT_FOOTER_LINKS.map((f) => ({ ...f })));
+
+  list.forEach((item, idx) => {
+    if (String(item.id || '').toLowerCase() === 'admin' && item.mode !== 'link') {
+      item.mode = 'link';
+      item.url = item.url || 'admin.html';
+    }
+    if (item.visible === false) return;
+
+    const chip = document.createElement('div');
+    chip.className = 'hp-footer-chip';
+
+    const grip = document.createElement('span');
+    grip.className = 'hp-drag-grip';
+    grip.textContent = '⋮⋮';
+    grip.setAttribute('aria-hidden', 'true');
+
+    // Inline rename input (supports Sinhala + English UTF-8 directly in place)
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'hp-footer-inline-input';
+    nameInput.value = item.label || '';
+    nameInput.title = 'Inline rename footer item';
+    nameInput.setAttribute('aria-label', `Rename ${item.label}`);
+    nameInput.addEventListener('input', () => {
+      item.label = nameInput.value.trim() || item.label;
+      markHpDirty(true);
+    });
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'hp-footer-edit-btn';
+    editBtn.textContent = item.mode === 'link' ? '🔗 URL' : '📝 Modal';
+    editBtn.title = 'Edit popup modal content (Sinhala/English) or link URL';
+    editBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openFooterItemEditModal(item, renderHpFooterEditor);
+    });
+
+    const hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.className = 'hp-footer-edit-btn';
+    hideBtn.textContent = '👁';
+    hideBtn.title = `Hide ${item.label}`;
+    hideBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.visible = false;
+      markHpDirty(true);
+      renderHpFooterEditor();
+    });
+
+    const rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.className = 'hp-pill-remove';
+    rmBtn.textContent = '✕';
+    rmBtn.title = `Delete ${item.label}`;
+    rmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hpConfig.footerLinks.splice(idx, 1);
+      markHpDirty(true);
+      renderHpFooterEditor();
+    });
+
+    chip.append(grip, nameInput, editBtn, hideBtn, rmBtn);
+    appendOffsetResetControl(chip, item, () => {
+      item.offsetX = 0;
+      item.offsetY = 0;
+      markHpDirty(true);
+      renderHpFooterEditor();
+    });
+    wireArrayDragReorder(chip, idx, hpConfig.footerLinks, renderHpFooterEditor, { axis: 'x', bounds: { x: 100, y: 0 } });
+    wrap.appendChild(chip);
+  });
+
+  if (hiddenStrip) {
+    const hiddenItems = list.filter((f) => f.visible === false);
+    hiddenStrip.innerHTML = '';
+    if (hiddenItems.length) {
+      hiddenStrip.hidden = false;
+      const lbl = document.createElement('span');
+      lbl.className = 'hp-hero-hidden-label';
+      lbl.textContent = 'Hidden Footer Links (click to restore):';
+      hiddenStrip.appendChild(lbl);
+      hiddenItems.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hp-hero-restore-btn';
+        btn.textContent = `+ Restore ${item.label}`;
+        btn.addEventListener('click', () => {
+          item.visible = true;
+          markHpDirty(true);
+          renderHpFooterEditor();
+        });
+        hiddenStrip.appendChild(btn);
+      });
+    } else {
+      hiddenStrip.hidden = true;
+    }
+  }
+}
+
+function renderHpBuilderAll() {
+  renderHpVisibilityControls();
+  renderHpNavbarEditor();
+  renderHpHeroElementsEditor();
+  renderHpGenrePillsEditor();
+  renderHpRowsEditor();
+  renderHpFooterEditor();
+}
+
+async function loadHomePageConfigAdmin() {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/homepage-config`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.data) {
+        hpConfig = normalizeHomePageConfig(json.data);
+      }
+    }
+  } catch {}
+  markHpDirty(false);
+  renderHpBuilderAll();
+}
+
+function initHomePageBuilder() {
+  const addRowBtn = $('hp-add-row-btn');
+  const saveBtn = $('hp-save-btn');
+  const resetBtn = $('hp-reset-btn');
+  const heroToggle = $('hp-hero-toggle-btn');
+  const genreToggle = $('hp-genre-toggle-btn');
+  const footerToggle = $('hp-footer-toggle-btn');
+  const footerAddBtn = $('hp-footer-add-btn');
+  const manageSpotlightsBtn = $('hp-hero-manage-btn');
+
+  heroToggle?.addEventListener('click', () => {
+    hpConfig.showHero = !(hpConfig.showHero !== false);
+    markHpDirty(true);
+    renderHpVisibilityControls();
+  });
+
+  genreToggle?.addEventListener('click', () => {
+    hpConfig.showGenreBar = !(hpConfig.showGenreBar !== false);
+    markHpDirty(true);
+    renderHpVisibilityControls();
+  });
+
+  footerToggle?.addEventListener('click', () => {
+    hpConfig.showFooter = !(hpConfig.showFooter !== false);
+    markHpDirty(true);
+    renderHpVisibilityControls();
+  });
+
+  const COMMON_LANGUAGES = [
+    ...AVAILABLE_NAV_LANGUAGES,
+    'French',
+    'Spanish',
+    'Chinese',
+    'Thai',
+    'German',
+    'Italian',
+    'Arabic',
+    'Indonesian',
+    'Turkish',
+    'Portuguese',
+    'Russian',
+    'Punjabi',
+    'Marathi',
+    'Bengali',
+  ];
+
+  const getLanguageChoices = () => {
+    const existing = new Set((hpConfig.navLanguages || []).map((l) => l.toLowerCase()));
+    const pool = new Set(COMMON_LANGUAGES);
+    (catalogMovies || []).forEach((m) => {
+      String(m?.language || '').split(',').forEach((part) => {
+        const clean = part.trim();
+        if (clean && clean.toUpperCase() !== 'N/A') pool.add(clean);
+      });
+    });
+    return Array.from(pool)
+      .filter((lang) => !existing.has(lang.toLowerCase()))
+      .map((lang) => ({
+        label: lang,
+        value: lang,
+        category: AVAILABLE_NAV_LANGUAGES.includes(lang) ? 'Popular' : 'Language',
+      }));
+  };
+
+  const addLangValue = (rawVal) => {
+    const clean = String(rawVal || '').trim();
+    if (!clean) return;
+    if (!Array.isArray(hpConfig.navLanguages)) hpConfig.navLanguages = [...AVAILABLE_NAV_LANGUAGES];
+    if (!hpConfig.navLanguages.some((l) => l.toLowerCase() === clean.toLowerCase())) {
+      hpConfig.navLanguages.push(clean);
+      markHpDirty(true);
+      renderHpNavLanguagesEditor();
+    }
+  };
+
+  const addLangBtn = $('hp-add-lang-btn');
+  addLangBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openHpSearchPopover(addLangBtn, {
+      searchPlaceholder: 'Search or type a language...',
+      items: getLanguageChoices(),
+      emptyText: 'Type a custom language to add it',
+      allowCustom: true,
+      onSelect: (item) => addLangValue(item.value),
+      onCreateCustom: (customText) => addLangValue(customText),
+    });
+  });
+
+  footerAddBtn?.addEventListener('click', () => {
+    const newItem = {
+      id: `custom-${Date.now()}`,
+      label: 'New Link',
+      mode: 'modal',
+      url: '#info',
+      visible: true,
+      modalTitle: 'New Information',
+      modalContent: '',
+    };
+    hpConfig.footerLinks.push(newItem);
+    markHpDirty(true);
+    renderHpFooterEditor();
+    openFooterItemEditModal(newItem, renderHpFooterEditor);
+  });
+
+  manageSpotlightsBtn?.addEventListener('click', () => {
+    $('tab-movies-btn')?.click();
+  });
+
+  addRowBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const existingKeys = new Set(
+      hpConfig.rows.map((r) => `${r.type}:${String(r.value || r.key).toLowerCase()}`)
+    );
+
+    const choices = [
+      { label: '+ Create New Genre...', value: '__create_new_genre__', category: 'New Genre' },
+      { label: '+ Create New Industry...', value: '__create_new_industry__', category: 'New Industry' },
+    ];
+    BUILTIN_HOME_ROWS.forEach((b) => {
+      if (!existingKeys.has(`${b.type}:${b.key.toLowerCase()}`)) {
+        choices.push({
+          label: b.key === 'trending' ? '🔥 Trending' : b.title,
+          value: `builtin:${b.key}`,
+          category: 'Built-in',
+          rowDef: { ...b },
+        });
+      }
+    });
+
+    getAllAvailableGenresList().forEach((g) => {
+      if (!existingKeys.has(`genre:${g.toLowerCase()}`)) {
+        choices.push({
+          label: g,
+          value: `genre:${g}`,
+          category: 'Genre',
+          rowDef: {
+            id: `genre:${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+            type: 'genre',
+            key: g,
+            value: g,
+            title: g,
+            subtitle: `Top ${g} titles`,
+          },
+        });
+      }
+    });
+
+    FILM_INDUSTRIES.forEach((ind) => {
+      if (!existingKeys.has(`industry:${ind.toLowerCase()}`)) {
+        choices.push({
+          label: ind,
+          value: `industry:${ind}`,
+          category: 'Industry',
+          rowDef: {
+            id: `industry:${ind.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+            type: 'industry',
+            key: ind,
+            value: ind,
+            title: ind,
+            subtitle: `Featured ${ind} releases`,
+          },
+        });
+      }
+    });
+
+    openHpSearchPopover(addRowBtn, {
+      searchPlaceholder: 'Search genre, industry, or section...',
+      items: choices,
+      emptyText: 'No more rows available',
+      onSelect: async (item) => {
+        if (item.value === '__create_new_genre__' || item.value === '__create_new_industry__') {
+          const cat = item.value === '__create_new_genre__' ? 'genre' : 'industry';
+          const created = await promptCreateTaxonomyValue(cat);
+          if (created) {
+            hpConfig.rows.push({
+              id: `${cat}:${created.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+              type: cat,
+              key: created,
+              value: created,
+              title: created,
+              subtitle: cat === 'industry' ? `Featured ${created} releases` : `Top ${created} titles`,
+            });
+            markHpDirty(true);
+            renderHpRowsEditor();
+          }
+          return;
+        }
+        hpConfig.rows.push(item.rowDef);
+        markHpDirty(true);
+        renderHpRowsEditor();
+      },
+    });
+  });
+
+async function saveHomePageConfigAdmin(triggerBtn = $('hp-save-btn')) {
+  const prev = triggerBtn ? triggerBtn.textContent : '';
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = 'Saving...';
+  }
+  try {
+    const payload = normalizeHomePageConfig(hpConfig);
+    const res = await adminFetch('/api/v1/homepage-config', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    if (res?.data) {
+      hpConfig = normalizeHomePageConfig(res.data);
+    }
+    markHpDirty(false);
+    renderHpBuilderAll();
+    showToast('Layout configuration saved live!');
+  } catch (err) {
+    showToast(`Failed to save layout: ${err.message}`, true);
+    if (triggerBtn) triggerBtn.textContent = prev;
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
+  }
+}
+
+  saveBtn?.addEventListener('click', () => saveHomePageConfigAdmin(saveBtn));
+
+  resetBtn?.addEventListener('click', () => {
+    hpConfig = cloneDefaultHomePageConfig();
+    markHpDirty(true);
+    renderHpBuilderAll();
+    showToast('Reset to default Home Page layout (click Save to apply live).');
+  });
+
+  loadHomePageConfigAdmin();
+}
+
+function initAdminTabs() {
+  const tabHomepage = $('tab-homepage-btn');
+  const tabMovies = $('tab-movies-btn');
+  const tabPeople = $('tab-people-btn');
+  const secHomepage = $('section-homepage');
+  const secMovies = $('section-movies');
+  const secPeople = $('section-people');
+
+  if (!tabMovies || !tabPeople || !secMovies || !secPeople) return;
+
+  const activateTab = (tabName, updateUrl = true) => {
+    const isHome = tabName === 'homepage' && tabHomepage && secHomepage;
+    const isPeople = tabName === 'people';
+    const isMovies = !isHome && !isPeople;
+
+    tabHomepage?.classList.toggle('is-active', isHome);
+    tabHomepage?.setAttribute('aria-selected', String(isHome));
+    tabMovies.classList.toggle('is-active', isMovies);
+    tabMovies.setAttribute('aria-selected', String(isMovies));
+    tabPeople.classList.toggle('is-active', isPeople);
+    tabPeople.setAttribute('aria-selected', String(isPeople));
+
+    if (secHomepage) secHomepage.hidden = !isHome;
+    secMovies.hidden = !isMovies;
+    secPeople.hidden = !isPeople;
+
+    if (updateUrl && !new URLSearchParams(window.location.search).has('edit')) {
+      const url = isHome
+        ? 'admin.html?tab=homepage'
+        : isPeople
+          ? 'admin.html?tab=people'
+          : 'admin.html';
+      history.replaceState({ adminView: 'dashboard', tab: tabName }, '', url);
+    }
+
+    if (isPeople) loadPeople();
+    if (isHome) {
+      loadHomePageConfigAdmin();
+      requestAnimationFrame(() => {
+        const activeSlot = $('hp-social-editor-slot');
+        if (activeSlot) {
+          const cwLeft = activeSlot.closest('.hp-row-skeleton__header')?.querySelector('.hp-row-skeleton__left') || null;
+          syncHpSocialCapacity(activeSlot, cwLeft, $('hp-add-social-btn'), $('hp-social-capacity-badge'));
+        }
+      });
+    }
+  };
+
+  tabHomepage?.addEventListener('click', () => activateTab('homepage'));
+  tabMovies.addEventListener('click', () => activateTab('movies'));
+  tabPeople.addEventListener('click', () => activateTab('people'));
+
+  const initialTab = new URLSearchParams(window.location.search).get('tab');
+  if (initialTab === 'homepage') activateTab('homepage', false);
+  else if (initialTab === 'people') activateTab('people', false);
+}
+
+async function loadPeople() {
+  const tableBody = $('people-table-body');
+  if (tableBody) {
+    tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">Loading People database...</td></tr>`;
+  }
+
+  const q = $('people-search-input')?.value.trim() || '';
+  const role = $('people-role-select')?.value.trim() || '';
+  const industry = $('people-industry-select')?.value.trim() || '';
+  const photo = $('people-photo-select')?.value.trim() || '';
+  const sort = $('people-sort-select')?.value || 'name';
+
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (role) params.set('role', role);
+  if (industry) params.set('industry', industry);
+  if (photo) params.set('photo', photo);
+  if (sort) params.set('sort', sort);
+  params.set('limit', '1000');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/people?${params.toString()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    adminPeopleList = Array.isArray(json.data) ? json.data : [];
+
+    const badge = $('people-count-badge');
+    const tabBadge = $('people-tab-count');
+    if (badge) badge.textContent = String(adminPeopleList.length);
+    if (tabBadge) tabBadge.textContent = String(adminPeopleList.length);
+
+    renderPeopleTable();
+  } catch (err) {
+    if (tableBody) {
+      tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--accent-red);">Failed to load people: ${err.message}</td></tr>`;
+    }
+  }
+}
+
+function renderPeopleTable() {
+  const tableBody = $('people-table-body');
+  if (!tableBody) return;
+
+  if (!adminPeopleList.length) {
+    tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No people match the selected criteria.</td></tr>`;
+    return;
+  }
+
+  tableBody.innerHTML = adminPeopleList.map((p) => {
+    const initial = (p.name || '?').charAt(0).toUpperCase();
+    const roles = Array.isArray(p.roles) && p.roles.length ? p.roles : ['actor'];
+    const rolesHtml = roles.map((r) => `<span class="person-role-tag">${escapeHtml(r)}</span>`).join('');
+    const missingPhotoHtml = !p.profileUrl
+      ? `<span class="badge-missing-photo" title="No profile photo set">⚠ Missing Photo</span>`
+      : '';
+    const industry = p.industry || 'Hollywood';
+    const countryRaw = String(p.country || '').trim();
+    const countryDisplay = countryRaw && countryRaw.toUpperCase() !== 'N/A'
+      ? (formatCountryWithFlags(countryRaw) || countryRaw)
+      : 'N/A';
+    const lang = p.language || 'English';
+    const count = Array.isArray(p.movies) ? p.movies.length : 0;
+    const movieTitles = Array.isArray(p.movies) ? p.movies.map((m) => m.title).join(', ') : '';
+    const isWebpDone = isWebpOptimizedUrl(p.profileUrl);
+
+    const avatarHtml = p.profileUrl
+      ? `<img class="person-thumb-circle" src="${p.profileUrl}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+         <div class="person-thumb-fallback" style="display:none;" aria-hidden="true">${initial}</div>`
+      : `<div class="person-thumb-fallback" aria-hidden="true">${initial}</div>`;
+
+    return `
+      <tr data-slug="${p.slug}">
+        <td>
+          <div class="table-person-cell">
+            ${avatarHtml}
+            <div class="person-cell-info">
+              <span class="person-cell-name">${escapeHtml(p.name)}</span>
+              <div class="person-cell-roles">${rolesHtml}${missingPhotoHtml}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span class="person-industry-tag">${escapeHtml(industry)}</span>
+        </td>
+        <td>
+          <div style="font-size:0.8125rem; color:var(--text-main);">${escapeHtml(countryDisplay)}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(lang)}</div>
+        </td>
+        <td>
+          <span class="person-titles-badge" title="${escapeHtml(movieTitles || 'No linked titles')}">
+            🎬 ${count} ${count === 1 ? 'Title' : 'Titles'}
+          </span>
+        </td>
+        <td class="col-actions">
+          <div style="display:flex; gap:6px; justify-content:flex-end;">
+            <button type="button" class="btn btn--glass admin-btn-sm btn-edit-person" data-slug="${p.slug}" title="Edit person info and photo URL">
+              Edit
+            </button>
+            <button type="button" class="btn btn--glass admin-btn-sm btn-edit-photo" data-slug="${p.slug}" title="Edit or replace profile photo URL">
+              📷 Photo
+            </button>
+            <button type="button" class="btn btn--glass admin-btn-sm btn-opt-person ${isWebpDone ? 'is-webp-done' : 'is-webp-pending'}" data-slug="${p.slug}" data-webp-status="${isWebpDone ? 'done' : 'pending'}" title="${isWebpDone ? 'Photo is already optimized as WebP' : 'Not WebP yet — click to optimize'}">
+              ${isWebpDone ? '✓ WebP' : '⚡ WebP'}
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  // Attach button events
+  tableBody.querySelectorAll('.btn-edit-person').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.slug;
+      const person = adminPeopleList.find((p) => p.slug === slug);
+      if (person) openPersonModal(person);
+    });
+  });
+
+  tableBody.querySelectorAll('.btn-edit-photo').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.slug;
+      const person = adminPeopleList.find((p) => p.slug === slug);
+      if (person) {
+        openPersonModal(person);
+        setTimeout(() => $('person-edit-photo-input')?.focus(), 80);
+      }
+    });
+  });
+
+  tableBody.querySelectorAll('.btn-opt-person').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const slug = btn.dataset.slug;
+      const person = adminPeopleList.find((p) => p.slug === slug);
+      if (!person) return;
+      if (!person.profileUrl) {
+        showToast(`No photo URL set for ${person.name}. Click Edit to add one.`, true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳';
+      try {
+        const res = await adminFetch('/api/v1/images/optimize-rehost', {
+          method: 'POST',
+          body: JSON.stringify({
+            url: person.profileUrl,
+            type: 'person',
+            targetId: person.slug,
+            targetField: 'profileUrl',
+            entityType: 'person',
+          }),
+        });
+        if (res.optimizedUrl) {
+          person.profileUrl = res.optimizedUrl;
+        }
+        syncWebpButtonStatus(btn, person.profileUrl, {
+          doneText: '✓ WebP',
+          pendingText: '⚡ WebP',
+          doneTitle: 'Photo is already optimized as WebP',
+          pendingTitle: 'Not WebP yet — click to optimize',
+        });
+        showToast(`⚡ Photo optimized to WebP! Saved ${res.savingsPercent}% bandwidth.`);
+        await loadPeople();
+      } catch (err) {
+        showToast(`Optimization failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+        syncWebpButtonStatus(btn, person.profileUrl, {
+          doneText: '✓ WebP',
+          pendingText: '⚡ WebP',
+          doneTitle: 'Photo is already optimized as WebP',
+          pendingTitle: 'Not WebP yet — click to optimize',
+        });
+      }
+    });
+  });
+}
+
+function openPersonModal(person) {
+  currentEditingPerson = person;
+  const modal = $('admin-person-modal');
+  if (!modal) return;
+
+  const nameInput = $('person-edit-name-input');
+  const photoInput = $('person-edit-photo-input');
+  const rolesInput = $('person-edit-roles-input');
+  const industrySelect = $('person-edit-industry-select');
+  const countryInput = $('person-edit-country-input');
+  const langInput = $('person-edit-lang-input');
+  const bioInput = $('person-edit-bio-input');
+  const avatarImg = $('person-edit-avatar-img');
+  const avatarFallback = $('person-edit-avatar-fallback');
+  const optMsg = $('person-edit-opt-msg');
+
+  if (nameInput) nameInput.value = person.name || '';
+  if (photoInput) photoInput.value = person.profileUrl || '';
+  if (rolesInput) rolesInput.value = Array.isArray(person.roles) ? person.roles.join(', ') : 'actor';
+  if (industrySelect) industrySelect.value = person.industry || 'Hollywood';
+  if (countryInput) {
+    attachSearchableCountryPicker(countryInput, { multi: true, placeholder: 'Select country...' });
+    countryInput.value = person.country || '';
+    countryInput._countrySync?.();
+  }
+  if (langInput) langInput.value = person.language || 'English';
+  if (bioInput) bioInput.value = person.bio || '';
+  if (optMsg) optMsg.style.display = 'none';
+
+  const personOptBtn = $('person-edit-optimize-btn');
+  const updateAvatar = () => {
+    const url = photoInput?.value.trim() || '';
+    syncWebpButtonStatus(personOptBtn, url, {
+      doneText: '✓ WebP Ready',
+      pendingText: '⚡ Optimize WebP',
+      doneTitle: 'Photo is already optimized as WebP',
+      pendingTitle: 'Not WebP yet — click to convert & re-host',
+    });
+    if (url && (url.startsWith('http') || url.startsWith('/'))) {
+      if (avatarImg) {
+        avatarImg.src = url;
+        avatarImg.style.display = 'block';
+        avatarImg.onerror = () => {
+          avatarImg.style.display = 'none';
+          if (avatarFallback) {
+            avatarFallback.textContent = (nameInput?.value || '?').charAt(0).toUpperCase();
+            avatarFallback.style.display = 'flex';
+          }
+        };
+      }
+      if (avatarFallback) avatarFallback.style.display = 'none';
+    } else {
+      if (avatarImg) avatarImg.style.display = 'none';
+      if (avatarFallback) {
+        avatarFallback.textContent = (nameInput?.value || '?').charAt(0).toUpperCase();
+        avatarFallback.style.display = 'flex';
+      }
+    }
+  };
+
+  updateAvatar();
+  if (photoInput) photoInput.oninput = updateAvatar;
+
+  modal.showModal();
+}
+
+function initPersonModal() {
+  const modal = $('admin-person-modal');
+  if (!modal) return;
+
+  attachSearchableCountryPicker($('person-edit-country-input'), {
+    multi: true,
+    placeholder: 'Select country...',
+  });
+
+  $('person-modal-close')?.addEventListener('click', () => modal.close());
+  $('person-modal-cancel')?.addEventListener('click', () => modal.close());
+  bindDialogBackdropClose(modal, () => modal.close());
+
+  // Optimize & Re-host Button in Person Edit Modal
+  $('person-edit-optimize-btn')?.addEventListener('click', async () => {
+    const photoInput = $('person-edit-photo-input');
+    const url = photoInput?.value.trim();
+    if (!url) {
+      showToast('Please enter a photo URL to optimize.', true);
+      return;
+    }
+    const btn = $('person-edit-optimize-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Optimizing...';
+    const optMsg = $('person-edit-opt-msg');
+    if (optMsg) optMsg.style.display = 'none';
+
+    try {
+      const res = await adminFetch('/api/v1/images/optimize-rehost', {
+        method: 'POST',
+        body: JSON.stringify({
+          url,
+          type: 'person',
+          targetId: currentEditingPerson?.slug,
+          targetField: 'profileUrl',
+          entityType: 'person',
+        }),
+      });
+
+      if (res.optimizedUrl) {
+        photoInput.value = res.optimizedUrl;
+        if (currentEditingPerson) currentEditingPerson.profileUrl = res.optimizedUrl;
+        const avatarImg = $('person-edit-avatar-img');
+        if (avatarImg) {
+          avatarImg.src = res.optimizedUrl;
+          avatarImg.style.display = 'block';
+        }
+        if (optMsg) {
+          optMsg.textContent = `⚡ Optimized to WebP! Saved ${res.savingsPercent}% (${Math.round((res.sizeBytes || 0)/1024)} KB on ${res.storage.toUpperCase()})`;
+          optMsg.style.display = 'block';
+        }
+        showToast(`Photo optimized to WebP (${res.savingsPercent}% smaller)!`);
+      }
+    } catch (err) {
+      showToast(`Optimization failed: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+      syncWebpButtonStatus(btn, photoInput?.value.trim() || '', {
+        doneText: '✓ WebP Ready',
+        pendingText: '⚡ Optimize WebP',
+        doneTitle: 'Photo is already optimized as WebP',
+        pendingTitle: 'Not WebP yet — click to convert & re-host',
+      });
+    }
+  });
+
+  // Save Person Changes
+  $('person-modal-save')?.addEventListener('click', async () => {
+    if (!currentEditingPerson) return;
+    const name = $('person-edit-name-input')?.value.trim();
+    if (!name) {
+      showToast('Name is required.', true);
+      return;
+    }
+
+    const payload = {
+      name,
+      profileUrl: $('person-edit-photo-input')?.value.trim() || '',
+      roles: $('person-edit-roles-input')?.value.split(',').map((r) => r.trim()).filter(Boolean),
+      industry: $('person-edit-industry-select')?.value || 'Hollywood',
+      country: $('person-edit-country-input')?.value.trim() || '',
+      language: $('person-edit-lang-input')?.value.trim() || 'English',
+      bio: $('person-edit-bio-input')?.value.trim() || '',
+    };
+
+    const saveBtn = $('person-modal-save');
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    try {
+      await adminFetch(`/api/v1/people/${encodeURIComponent(currentEditingPerson.slug || currentEditingPerson._id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
+
+      showToast(`Updated profile for ${name}.`);
+      modal.close();
+      await loadPeople();
+    } catch (err) {
+      showToast(`Save failed: ${err.message}`, true);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save Person Changes';
+    }
+  });
+}
+
+// ─── Bootstrap ───────────────────────────────────────────────────────────────
+function initAdmin() {
+  initLoginGate();
+  loadCatalog();
+  loadCustomTaxonomyAdmin();
+
+  // Initialize Navigation Tabs, Home Page Builder & People Manager
+  initAdminTabs();
+  initHomePageBuilder();
+  initPersonModal();
+
+  // Import to Movie Catalog Button
+  $('import-movie-btn')?.addEventListener('click', () => {
+    openVisualEditor(null);
+  });
+
+  // Initialize Visual Editor Components
+  initInlineEditing();
+  initBadgeDropdowns();
+  initUrlModal();
+  initStreamModal();
+  initVisualEditorTopbar();
+  initAdminTaxonomyControls();
+  initAdminFiltersPopover();
+  enhanceAllGlassSelects(document);
+  enableAdminVerticalEdgeAutoScroll();
+
+  // Browser Back / Forward navigation inside Admin CMS (stays on Admin Dashboard)
+  window.addEventListener('popstate', () => {
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('edit');
+    if (!editId) {
+      editorPushedHistory = false;
+      if (!$('skeleton-editor-overlay')?.hidden) {
+        closeVisualEditor(false);
+      }
+      return;
+    }
+    if (editId === 'new') {
+      openVisualEditor(null, true);
+      return;
+    }
+    const matched = catalogMovies.find((m) => m._id === editId || m.slug === editId);
+    if (matched) openVisualEditor(matched, true);
+  });
+
+  // Catalog Table Controls
+  $('table-filter-input')?.addEventListener('input', renderCatalogTable);
+  $('clear-all-btn')?.addEventListener('click', clearAllMovies);
+  $('restore-curated-btn')?.addEventListener('click', restoreCuratedCatalog);
+
+  // People Table Controls
+  $('people-search-input')?.addEventListener('input', () => loadPeople());
+  $('people-role-select')?.addEventListener('change', () => loadPeople());
+  $('people-industry-select')?.addEventListener('change', () => loadPeople());
+  $('people-photo-select')?.addEventListener('change', () => loadPeople());
+  $('people-sort-select')?.addEventListener('change', () => loadPeople());
+  $('people-sync-btn')?.addEventListener('click', async () => {
+    const btn = $('people-sync-btn');
+    btn.disabled = true;
+    btn.textContent = '↻ Syncing...';
+    try {
+      const res = await adminFetch('/api/v1/people/sync', { method: 'POST' });
+      showToast(`Database synced: ${res.count} people indexed.`);
+      await loadPeople();
+    } catch (err) {
+      showToast(`Sync failed: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '↻ Re-Sync Database';
+    }
+  });
+}
+
+// ─── Admin CMS Vertical Edge-Hover Auto-Scroll (Dashboard, People & Editor) ───
+function enableAdminVerticalEdgeAutoScroll() {
+  if (window._adminVerticalEdgeScrollEnabled) return;
+  window._adminVerticalEdgeScrollEnabled = true;
+
+  let hoverSpeed = 0;
+  let animId = null;
+
+  const TOP_EDGE_ZONE = 112;
+  const BOTTOM_EDGE_ZONE = 128;
+  const MAX_SPEED = 16;
+
+  const INTERACTIVE_SELECTOR = [
+    'a',
+    'button',
+    'input',
+    'select',
+    'textarea',
+    'label',
+    'summary',
+    '[contenteditable="true"]',
+    '[role="button"]',
+    '[role="link"]',
+    '[role="combobox"]',
+    '[role="listbox"]',
+    '[role="option"]',
+    '.is-editing',
+    '.skeleton-dropdown-badge',
+    '.skeleton-dropdown-menu',
+    '.editor-lookup',
+    '.editor-chip',
+    '.editor-toggle-switch',
+    '.filters-popover',
+    '#admin-filters-popover',
+    '#admin-filters-wrap',
+    '.glass-select',
+    '.glass-select__trigger',
+    '.glass-select__menu',
+    '.glass-select__option',
+    '.country-picker',
+    '.country-picker__menu',
+    'dialog',
+    '.glass-dialog',
+    '.editor-modal',
+    '.adblock-dialog'
+  ].join(', ');
+
+  const getActiveContainer = () => {
+    if (document.body.classList.contains('editor-open')) {
+      const overlay = $('skeleton-editor-overlay');
+      if (overlay && !overlay.hidden) return overlay;
+    }
+    return null;
+  };
+
+  const canScroll = (container, speed) => {
+    if (container) {
+      if (speed < 0) return container.scrollTop > 0;
+      if (speed > 0) return container.scrollTop + container.clientHeight < container.scrollHeight - 1;
+      return false;
+    }
+    if (speed < 0) return window.scrollY > 0;
+    if (speed > 0) return window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1;
+    return false;
+  };
+
+  const stopHoverLoop = () => {
+    hoverSpeed = 0;
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+    if (document.documentElement.style.scrollBehavior === 'auto') {
+      document.documentElement.style.scrollBehavior = '';
+    }
+    const overlay = $('skeleton-editor-overlay');
+    if (overlay && overlay.style.scrollBehavior === 'auto') {
+      overlay.style.scrollBehavior = '';
+    }
+  };
+
+  const startHoverLoop = () => {
+    if (animId) return;
+    const step = () => {
+      const container = getActiveContainer();
+      if (hoverSpeed !== 0 && canScroll(container, hoverSpeed)) {
+        if (container) {
+          container.style.scrollBehavior = 'auto';
+          container.scrollTop += hoverSpeed;
+        } else {
+          document.documentElement.style.scrollBehavior = 'auto';
+          window.scrollBy({ top: hoverSpeed, left: 0, behavior: 'instant' });
+        }
+        animId = requestAnimationFrame(step);
+      } else {
+        stopHoverLoop();
+      }
+    };
+    animId = requestAnimationFrame(step);
+  };
+
+  const shouldPause = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return true;
+    if (e.buttons !== 0) return true;
+    const loginOverlay = $('admin-login-overlay');
+    if (loginOverlay && !loginOverlay.classList.contains('is-hidden') && !loginOverlay.hidden) return true;
+    if (document.querySelector('.is-dragging, dialog[open], .country-picker__menu')) return true;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target && target.closest(INTERACTIVE_SELECTOR)) return true;
+    return false;
+  };
+
+  document.addEventListener('pointermove', (e) => {
+    if (shouldPause(e)) {
+      stopHoverLoop();
+      return;
+    }
+
+    const vh = window.innerHeight;
+    if (vh < 200) {
+      stopHoverLoop();
+      return;
+    }
+
+    const y = e.clientY;
+    let nextSpeed = 0;
+    if (y >= 0 && y < TOP_EDGE_ZONE) {
+      const factor = (TOP_EDGE_ZONE - y) / TOP_EDGE_ZONE;
+      nextSpeed = -Math.max(1, Math.round(factor * MAX_SPEED));
+    } else if (y <= vh && y > vh - BOTTOM_EDGE_ZONE) {
+      const factor = (y - (vh - BOTTOM_EDGE_ZONE)) / BOTTOM_EDGE_ZONE;
+      nextSpeed = Math.max(1, Math.round(factor * MAX_SPEED));
+    }
+
+    const container = getActiveContainer();
+    if (nextSpeed !== 0 && canScroll(container, nextSpeed)) {
+      hoverSpeed = nextSpeed;
+      startHoverLoop();
+    } else {
+      stopHoverLoop();
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', stopHoverLoop, { passive: true });
+  document.documentElement.addEventListener('mouseleave', stopHoverLoop);
+  window.addEventListener('mouseout', (e) => {
+    if (!e.relatedTarget && !e.toElement) stopHoverLoop();
+  });
+  window.addEventListener('blur', stopHoverLoop);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopHoverLoop();
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAdmin);
+} else {
+  initAdmin();
+}
+

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   CINEHUB DESIGN TOKENS & VARIABLES
+   Rules 1, 5 & 6 Compliant
+   ========================================================================== */
+
+:root {
+  /* Brand Primary Accent (Sampled directly from cinehub Logo.jpeg) */
+  --primary-accent: #fb9202;
+  --primary-accent-rgb: 251, 146, 2;
+  --primary-accent-hover: #ffa31a;
+  --primary-accent-dark: #f87201;
+  --primary-accent-glow: rgba(251, 146, 2, 0.35);
+  --primary-accent-subtle: rgba(251, 146, 2, 0.12);
+
+  /* Dark Theme Palette */
+  --bg-main: #0a0d14;
+  --bg-surface: #121622;
+  --bg-surface-elevated: #161c2a;
+  --bg-card: rgba(18, 22, 34, 0.75);
+  --bg-card-solid: #121622;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  /* Borders */
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-light: rgba(255, 255, 255, 0.14);
+  --border-glass-active: rgba(251, 146, 2, 0.5);
+
+  /* Typography Colors */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+  --text-inverse: #0a0d14;
+
+  /* Glassmorphism Specs (Normal Mode) */
+  --glass-blur: 16px;
+  --glass-blur-sm: 8px;
+  --glass-blur-lg: 24px;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow-lg: 0 16px 48px 0 rgba(0, 0, 0, 0.65);
+
+  /* Border Radii (Smooth futuristic rounded geometry globally) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout Spacing */
+  --header-height: 68px;
+  --container-max-width: 1440px;
+  --gutter-sm: 16px;
+  --gutter-md: 24px;
+  --gutter-lg: 32px;
+
+  /* Animation Timings */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   LOW DATA & GPU OPTIMIZATION OVERRIDES (Rule 1 & Rule 6)
+   Disables expensive GPU compositing layers (backdrop-filter) and animations
+   ========================================================================== */
+body.low-data-mode {
+  --glass-blur: 0px !important;
+  --glass-blur-sm: 0px !important;
+  --glass-blur-lg: 0px !important;
+  --bg-card: var(--bg-card-solid) !important;
+  --bg-glass: #141926 !important;
+  --bg-glass-hover: #1a2233 !important;
+  --border-glass: rgba(255, 255, 255, 0.06) !important;
+  --glass-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.6) !important;
+  --glass-shadow-lg: 0 8px 24px 0 rgba(0, 0, 0, 0.8) !important;
+
+  /* Reduce animation overhead on low-end hardware */
+  --transition-fast: 0ms !important;
+  --transition-smooth: 50ms ease !important;
+}
+

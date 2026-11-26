@@ -1,0 +1,4112 @@
+[
+  {
+    "_id": "6b06fe15acfee111d27b0012",
+    "name": "Ajay Devgn",
+    "slug": "ajay-devgn",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_cf6b0001f0_mwx8py9b.webp",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Venkatarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b012f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.202Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0016",
+    "name": "Alia Bhatt",
+    "slug": "alia-bhatt",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_bb3a5b3eb7_mwx8pzyi.webp",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Sita",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b0133"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.205Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b000e",
+    "name": "Alison Doody",
+    "slug": "alison-doody",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_5bdd6e5794_mwx8q194.webp",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Cassandra Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b012b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.198Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4d4",
+    "name": "Ana de Armas",
+    "slug": "ana-de-armas",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_ead85452b7_mww0ifea.webp",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30db",
+        "title": "Blade Runner 2049",
+        "slug": "blade-runner-2049",
+        "role": "actor",
+        "character": "",
+        "year": 2017,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8456"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.290Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "fsgsdgg",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06cb",
+    "name": "Andrew Kreisberg",
+    "slug": "andrew-kreisberg",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "director",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d652013d"
+      },
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "director",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e542406f"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.837Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 1,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4e1",
+    "name": "Anne Hathaway",
+    "slug": "anne-hathaway",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_ea2d44ff96_mww0ij31.webp",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Dr. Amelia Brand",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8463"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.308Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "ස්ඩ්ග්ස්ෆ් ග්ස් ස්",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b023a",
+    "name": "Benny Kattapana",
+    "slug": "benny-kattapana",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "producer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dcb4"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.917Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afee2",
+    "name": "Bill Block",
+    "slug": "bill-block",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "producer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affe7"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.427Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4f6",
+    "name": "Bill Skarsgard",
+    "slug": "bill-skarsgard",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dd",
+        "title": "John Wick: Chapter 4",
+        "slug": "john-wick-chapter-4",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BY2Q2ZmI5ZjUtNWVhMC00YzJkLTlmYjMtY2RmZDhkNzEzYjZhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8488"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.337Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b01f2",
+    "name": "Bindu Panicker",
+    "slug": "bindu-panicker",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Kunjanty",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc6c"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.855Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeae",
+    "name": "Bobby Naderi",
+    "slug": "bobby-naderi",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/3jfEwF7vyCTIDPPm2OFoFlEEVA0.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Agent Matt Wiley",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affb3"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.352Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06b3",
+    "name": "Brandon McKnight",
+    "slug": "brandon-mcknight",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/214/536736.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Chester P. Runk",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520124"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.809Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06babf4e6bf1b2d6520192",
+    "name": "Cale Boyter",
+    "slug": "cale-boyter",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "producer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d6520193"
+      }
+    ],
+    "createdAt": "2026-11-25T10:38:55.057Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e0697",
+    "name": "Candice Patton",
+    "slug": "candice-patton",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/5942.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Iris Ann West-Allen",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520108"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.766Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06a3",
+    "name": "Carlos Valdés",
+    "slug": "carlos-vald-s",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/441/1103894.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Cisco Ramon",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520114"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.787Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b055e4465533afa24479d3f",
+    "name": "Carolyn Strauss",
+    "slug": "carolyn-strauss",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84eb"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.361Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0046",
+    "name": "Chandrabose",
+    "slug": "chandrabose",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0163"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.250Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb514",
+    "name": "Charlize Theron",
+    "slug": "charlize-theron",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30df",
+        "title": "Mad Max: Fury Road",
+        "slug": "mad-max-fury-road",
+        "role": "actor",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84a7"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.369Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0026",
+    "name": "Chatrapathi Sekhar",
+    "slug": "chatrapathi-sekhar",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/sLP6V1McdVPwp3smHzEzuXs8ubM.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Jangu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0143"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.220Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeea",
+    "name": "Chris Long",
+    "slug": "chris-long",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "producer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affef"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.436Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b067d3672042076c7cb45dd",
+    "name": "Christopher Nolan",
+    "slug": "christopher-nolan",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "director",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb846f"
+      }
+    ],
+    "createdAt": "2026-11-25T06:16:22.670Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb49c",
+    "name": "Cillian Murphy",
+    "slug": "cillian-murphy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30d9",
+        "title": "Oppenheimer",
+        "slug": "oppenheimer",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06b9d44e6bf1b2d6520158"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.147Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 2,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb50b",
+    "name": "Colin Farrell",
+    "slug": "colin-farrell",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30de",
+        "title": "The Batman",
+        "slug": "the-batman",
+        "role": "actor",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb849d"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.358Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b055e4465533afa24479d37",
+    "name": "D.B. Weiss",
+    "slug": "d-b-weiss",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "director",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84e3"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.353Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0052",
+    "name": "DVV Danayya",
+    "slug": "dvv-danayya",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "producer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b016f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.260Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06a7",
+    "name": "Danielle Nicolet",
+    "slug": "danielle-nicolet",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/11/29589.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "DA Cecile Horton",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520118"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.793Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e069b",
+    "name": "Danielle Panabaker",
+    "slug": "danielle-panabaker",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/6033.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Caitlin Snow",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d652010c"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.773Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeda",
+    "name": "David Ayer",
+    "slug": "david-ayer",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "director",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affdf"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.419Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b055e4465533afa24479d33",
+    "name": "David Benioff",
+    "slug": "david-benioff",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "director",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84df"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.349Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06c7",
+    "name": "David Nutter",
+    "slug": "david-nutter",
+    "roles": [
+      "director",
+      "producer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "director",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520138"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.833Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b054542ac0d8b3bf25e0840",
+    "name": "David Ramsey",
+    "slug": "david-ramsey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/14xEMXh4w1K9k2r8V3t6hV4Oa7w.jpg",
+    "movies": [
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "John Diggle / Spartan",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e542405c"
+      }
+    ],
+    "createdAt": "2026-11-24T08:05:22.159Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeb2",
+    "name": "David Witts",
+    "slug": "david-witts",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kqelxzQqffd1Qcz8VKOYSpoP7p8.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Mickey Garnett",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affb7"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.357Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06babf4e6bf1b2d6520182",
+    "name": "Denis Villeneuve",
+    "slug": "denis-villeneuve",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "director",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d6520183"
+      }
+    ],
+    "createdAt": "2026-11-25T10:38:55.035Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b022e",
+    "name": "Dileesh Pothan",
+    "slug": "dileesh-pothan",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "producer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dca8"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.906Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeca",
+    "name": "Don Gilet",
+    "slug": "don-gilet",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/9pXhLmYZRLi9HZ1WJ7UmOydZOQu.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Deputy Director Prigg",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affcf"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.401Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4f2",
+    "name": "Donnie Yen",
+    "slug": "donnie-yen",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dd",
+        "title": "John Wick: Chapter 4",
+        "slug": "john-wick-chapter-4",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BY2Q2ZmI5ZjUtNWVhMC00YzJkLTlmYjMtY2RmZDhkNzEzYjZhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8484"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.333Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0036",
+    "name": "Edward Sonnenblick",
+    "slug": "edward-sonnenblick",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8RAG0dhQp1L50zMpP0sh1rLP3tf.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Edwards",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0153"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.235Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb529",
+    "name": "Elliot Page",
+    "slug": "elliot-page",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30e0",
+        "title": "Inception",
+        "slug": "inception",
+        "role": "actor",
+        "character": "",
+        "year": 2010,
+        "posterNormal": "/uploads/poster_df011da637_mww1rdlv.webp",
+        "_id": "6b06c7fd25ddb364e5423ff2"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.393Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b05356586e200e8010cb629",
+    "name": "Emilia Clarke",
+    "slug": "emilia-clarke",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/460/1150100.jpg",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Daenerys Targaryen",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84cf"
+      }
+    ],
+    "createdAt": "2026-11-24T06:57:41.078Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States, United Kingdom",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b054542ac0d8b3bf25e0844",
+    "name": "Emily Bett Rickards",
+    "slug": "emily-bett-rickards",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/4DalBpqK0nFf6v1L9Q9k2r8V3t6.jpg",
+    "movies": [
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Felicity Smoak / Overwatch",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424060"
+      }
+    ],
+    "createdAt": "2026-11-24T08:05:22.163Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4ae",
+    "name": "Emily Blunt",
+    "slug": "emily-blunt",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30d9",
+        "title": "Oppenheimer",
+        "slug": "oppenheimer",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06b9d44e6bf1b2d652015c"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.226Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b067d3672042076c7cb45e5",
+    "name": "Emma Thomas",
+    "slug": "emma-thomas",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8477"
+      }
+    ],
+    "createdAt": "2026-11-25T06:16:22.691Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afea2",
+    "name": "Emmy Raver-Lampman",
+    "slug": "emmy-raver-lampman",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/cBkHUBzqoqrnkxDXWlqQmm91pD2.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Agent Verona Parker",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affa7"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.332Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afed2",
+    "name": "Enzo Cilenti",
+    "slug": "enzo-cilenti",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lGFHPUsOlAnncpZLfdFXCGq2nji.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Rico Anzalone",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affd7"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.411Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b0232",
+    "name": "Fahadh Faasil",
+    "slug": "fahadh-faasil",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "producer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dcac"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.910Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06babf4e6bf1b2d652018a",
+    "name": "Frank Herbert",
+    "slug": "frank-herbert",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "writer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d652018b"
+      }
+    ],
+    "createdAt": "2026-11-25T10:38:55.046Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06db",
+    "name": "George Papp",
+    "slug": "george-papp",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0544ccac0d8b3bf25e068f",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "writer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b05837465533afa2447a0de"
+      },
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "writer",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424079"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.854Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 1,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b055e4465533afa24479d3b",
+    "name": "George R.R. Martin",
+    "slug": "george-r-r-martin",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "writer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84e7"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.357Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b021e",
+    "name": "Girish A. D.",
+    "slug": "girish-a-d",
+    "roles": [
+      "director",
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "director",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc98"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.892Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e0693",
+    "name": "Grant Gustin",
+    "slug": "grant-gustin",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/5936.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Bartholomew Henry \"Barry\" Allen",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520104"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.757Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06cf",
+    "name": "Greg Berlanti",
+    "slug": "greg-berlanti",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "director",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520142"
+      },
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "director",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424065"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.841Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 1,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4bf",
+    "name": "Hailee Steinfeld",
+    "slug": "hailee-steinfeld",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30da",
+        "title": "Spider-Man: Across the Spider-Verse",
+        "slug": "spider-man-across-the-spider-verse",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8441"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.258Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4d0",
+    "name": "Harrison Ford",
+    "slug": "harrison-ford",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30db",
+        "title": "Blade Runner 2049",
+        "slug": "blade-runner-2049",
+        "role": "actor",
+        "character": "",
+        "year": 2017,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8452"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.286Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06bb",
+    "name": "Hartley Sawyer",
+    "slug": "hartley-sawyer",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "/uploads/person_dff827d841_mww1ql74.webp",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Ralph Dibny",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d652012c"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.818Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb51c",
+    "name": "Hugh Keays-Byrne",
+    "slug": "hugh-keays-byrne",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30df",
+        "title": "Mad Max: Fury Road",
+        "slug": "mad-max-fury-road",
+        "role": "actor",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84af"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.377Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4c7",
+    "name": "Jake Johnson",
+    "slug": "jake-johnson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30da",
+        "title": "Spider-Man: Across the Spider-Verse",
+        "slug": "spider-man-across-the-spider-verse",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8449"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.270Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4d8",
+    "name": "Jared Leto",
+    "slug": "jared-leto",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30db",
+        "title": "Blade Runner 2049",
+        "slug": "blade-runner-2049",
+        "role": "actor",
+        "character": "",
+        "year": 2017,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb845a"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.295Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afe9e",
+    "name": "Jason Statham",
+    "slug": "jason-statham",
+    "roles": [
+      "actor",
+      "producer"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8l6lmrmKFDvhDjMJPj6tBpJdhaA.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Adam Clay",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affa3"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.325Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb53e",
+    "name": "Javier Bardem",
+    "slug": "javier-bardem",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/p0tVdO2wU3Xj1N08G9g2Yn0mY2R.jpg",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "actor",
+        "character": "Stilgar",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d652017f"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.433Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b0212",
+    "name": "Jayashankar Karimuttam",
+    "slug": "jayashankar-karimuttam",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/rvpUDfwNJO1UDp2Y4FNw3rEpbHX.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Thankachan",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc8c"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.881Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afec2",
+    "name": "Jemma Redgrave",
+    "slug": "jemma-redgrave",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/1Lgtd9zpwwuyKqjmd5ME2lN9FUq.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "President Danforth",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affc7"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.383Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06df",
+    "name": "Jennifer Lence",
+    "slug": "jennifer-lence",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d652014b"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.857Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeaa",
+    "name": "Jeremy Irons",
+    "slug": "jeremy-irons",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/w8Ct1q02Ht3sWdOSqfp3B85TzT.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Wallace Westwyld",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affaf"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.344Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e069f",
+    "name": "Jesse L. Martin",
+    "slug": "jesse-l-martin",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/6036.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Joe West",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520110"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.779Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4e5",
+    "name": "Jessica Chastain",
+    "slug": "jessica-chastain",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/62/157467.jpg",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Murphy Cooper",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8467"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.313Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06bf",
+    "name": "Jessica Parker Kennedy",
+    "slug": "jessica-parker-kennedy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/45/114820.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Nora West-Allen",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520130"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.823Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb497",
+    "name": "Jodie Foster",
+    "slug": "jodie-foster",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b051c5b192af266baa9e80b",
+        "title": "Taxi Driver",
+        "slug": "taxi-driver-mwu8l3ck",
+        "role": "actor",
+        "character": "",
+        "year": 1976,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84ca"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.086Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06babf4e6bf1b2d6520186",
+    "name": "Jon Spaihts",
+    "slug": "jon-spaihts",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "writer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d6520187"
+      }
+    ],
+    "createdAt": "2026-11-25T10:38:55.041Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b067d3672042076c7cb45e1",
+    "name": "Jonathan Nolan",
+    "slug": "jonathan-nolan",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "writer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8473"
+      }
+    ],
+    "createdAt": "2026-11-25T06:16:22.686Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b023e",
+    "name": "Jos Vijay",
+    "slug": "jos-vijay",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "producer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dcb8"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.921Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb525",
+    "name": "Joseph Gordon-Levitt",
+    "slug": "joseph-gordon-levitt",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30e0",
+        "title": "Inception",
+        "slug": "inception",
+        "role": "actor",
+        "character": "",
+        "year": 2010,
+        "posterNormal": "/uploads/poster_df011da637_mww1rdlv.webp",
+        "_id": "6b06c7fd25ddb364e5423fee"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.388Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afea6",
+    "name": "Josh Hutcherson",
+    "slug": "josh-hutcherson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/f0eosZ1Fx0VBUyspq8K2f8sUSBn.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Derek Danforth",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affab"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.338Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b004a",
+    "name": "K. Shiva Dutta",
+    "slug": "k-shiva-dutta",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0167"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.254Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0536bd674136383f82bd00",
+    "name": "Katie Cassidy",
+    "slug": "katie-cassidy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/7CcoVFTogQE5nG4VTM59Z5xHjB.jpg",
+    "movies": [
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Laurel Lance / Black Canary",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424058"
+      }
+    ],
+    "createdAt": "2026-11-24T07:03:25.831Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06ab",
+    "name": "Kayla Compton",
+    "slug": "kayla-compton",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/446/1115547.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Allegra Garcia",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d652011c"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.800Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4ee",
+    "name": "Keanu Reeves",
+    "slug": "keanu-reeves",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dd",
+        "title": "John Wick: Chapter 4",
+        "slug": "john-wick-chapter-4",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BY2Q2ZmI5ZjUtNWVhMC00YzJkLTlmYjMtY2RmZDhkNzEzYjZhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8480"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.329Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06b7",
+    "name": "Keiynan Lonsdale",
+    "slug": "keiynan-lonsdale",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/160/401974.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Wallace \"Wally\" West",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520128"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.814Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b0222",
+    "name": "Kiran Josey",
+    "slug": "kiran-josey",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "writer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc9c"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.896Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b055e4465533afa24479d27",
+    "name": "Kit Harington",
+    "slug": "kit-harington",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/1/3229.jpg",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Jon Snow",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84d3"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.335Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afede",
+    "name": "Kurt Wimmer",
+    "slug": "kurt-wimmer",
+    "roles": [
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "writer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affe3"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.423Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4fa",
+    "name": "Laurence Fishburne",
+    "slug": "laurence-fishburne",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dd",
+        "title": "John Wick: Chapter 4",
+        "slug": "john-wick-chapter-4",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BY2Q2ZmI5ZjUtNWVhMC00YzJkLTlmYjMtY2RmZDhkNzEzYjZhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb848c"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.340Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b055e4465533afa24479d2f",
+    "name": "Lena Headey",
+    "slug": "lena-headey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/458/1145115.jpg",
+    "country": "United States, United Kingdom",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Cersei Lannister",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84db"
+      }
+    ],
+    "createdAt": "2026-11-24T09:52:04.344Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb521",
+    "name": "Leonardo DiCaprio",
+    "slug": "leonardo-dicaprio",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30e0",
+        "title": "Inception",
+        "slug": "inception",
+        "role": "actor",
+        "character": "",
+        "year": 2010,
+        "posterNormal": "/uploads/poster_df011da637_mww1rdlv.webp",
+        "_id": "6b06c7fd25ddb364e5423fea"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.384Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b067d3672042076c7cb45e9",
+    "name": "Lynda Obst",
+    "slug": "lynda-obst",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb847b"
+      }
+    ],
+    "createdAt": "2026-11-25T06:16:22.696Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b002a",
+    "name": "Makrand Deshpande",
+    "slug": "makrand-deshpande",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/aGA9mjohVWWTeTmutXikSSCYq9x.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Peddanna",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0147"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.224Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01e6",
+    "name": "Mamitha Baiju",
+    "slug": "mamitha-baiju",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/qc3WDRcaUCMFhFOPy1SxruBRenG.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Ashley Thankachan",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc60"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.844Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b0216",
+    "name": "Manjusree Nair",
+    "slug": "manjusree-nair",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/NermBTHyALJOw9oK6UjShNZEZf.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Biji",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc90"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.885Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06d3",
+    "name": "Marc Guggenheim",
+    "slug": "marc-guggenheim",
+    "roles": [
+      "writer",
+      "producer",
+      "director"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520147"
+      },
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "director",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e542406a"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.845Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 1,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afee6",
+    "name": "Mark Birmingham",
+    "slug": "mark-birmingham",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "producer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affeb"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.431Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06babf4e6bf1b2d652018e",
+    "name": "Mary Parent",
+    "slug": "mary-parent",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "producer",
+        "character": "",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d652018f"
+      }
+    ],
+    "createdAt": "2026-11-25T10:38:55.052Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4b2",
+    "name": "Matt Damon",
+    "slug": "matt-damon",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30d9",
+        "title": "Oppenheimer",
+        "slug": "oppenheimer",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06b9d44e6bf1b2d6520160"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.233Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4dd",
+    "name": "Matthew McConaughey",
+    "slug": "matthew-mcconaughey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/3/8927.jpg",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Joseph Cooper",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb845f"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.304Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b020a",
+    "name": "Meenakshi Raveendran",
+    "slug": "meenakshi-raveendran",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/o5qeAL8Bod9TbY9krLWZIDpf3fX.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Riya",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc84"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.874Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afed6",
+    "name": "Megan Le",
+    "slug": "megan-le",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5WIQmIMgEqSo3w69TiDoUKehae8.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Anisette",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affdb"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.415Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4e9",
+    "name": "Michael Caine",
+    "slug": "michael-caine",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/32/81180.jpg",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30dc",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Professor John Brand",
+        "year": 2014,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb846b"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.319Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeb6",
+    "name": "Michael Epp",
+    "slug": "michael-epp",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/3Nz3sX7QISm5e6mWNvJDKUD2Qyd.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Pettis",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affbb"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.363Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afec6",
+    "name": "Minnie Driver",
+    "slug": "minnie-driver",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/2uwaHwpoutbXMuYY5v2dhWU0hml.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Director Janet Harward",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affcb"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.388Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06d7",
+    "name": "Mort Weisinger",
+    "slug": "mort-weisinger",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b0544ccac0d8b3bf25e068f",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "writer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b05837465533afa2447a0d9"
+      },
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "writer",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424074"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.850Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 1,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27afffe",
+    "name": "N.T. Rama Rao Jr.",
+    "slug": "n-t-rama-rao-jr",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5ycQgZ3SPUa12bq0yn1jpToBq9X.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Komaram Bheem",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b011b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.184Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb518",
+    "name": "Nicholas Hoult",
+    "slug": "nicholas-hoult",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30df",
+        "title": "Mad Max: Fury Road",
+        "slug": "mad-max-fury-road",
+        "role": "actor",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84ab"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.373Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b01e2",
+    "name": "Nivin Pauly",
+    "slug": "nivin-pauly",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Justin Davis",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc5c"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.839Z",
+    "updatedAt": "2026-11-26T15:39:48.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0006",
+    "name": "Olivia Morris",
+    "slug": "olivia-morris",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/iAzUTXzFWwEkRx6Ygudqnx4DmtW.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Jennifer 'Jenny' Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b0123"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.191Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4c3",
+    "name": "Oscar Isaac",
+    "slug": "oscar-isaac",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30da",
+        "title": "Spider-Man: Across the Spider-Verse",
+        "slug": "spider-man-across-the-spider-verse",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8445"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.264Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b020e",
+    "name": "Parvathy Ayyapadas",
+    "slug": "parvathy-ayyapadas",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/mOQQq8XCl4efPYcqcAlDD2xQsf2.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Sayoojya",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc88"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.878Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb507",
+    "name": "Paul Dano",
+    "slug": "paul-dano",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30de",
+        "title": "The Batman",
+        "slug": "the-batman",
+        "role": "actor",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8499"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.355Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b05356586e200e8010cb62d",
+    "name": "Peter Dinklage",
+    "slug": "peter-dinklage",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/593/1483516.jpg",
+    "movies": [
+      {
+        "movieId": "6b05356586e200e8010cb625",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Tyrion Lannister",
+        "year": 2011,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84d7"
+      }
+    ],
+    "createdAt": "2026-11-24T06:57:41.087Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States, United Kingdom",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fdabacfee111d27afebe",
+    "name": "Phylicia Rashād",
+    "slug": "phylicia-rash-d",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/o0sQd9JvPsxRq7BJLOeP6ASsh5Q.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Eloise Parker",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affc3"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.375Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b002e",
+    "name": "Rahul Ramakrishna",
+    "slug": "rahul-ramakrishna",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Lacchu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b014b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.228Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0002",
+    "name": "Ram Charan",
+    "slug": "ram-charan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/twGqYUCR0Yh33j3TcgRTZRBRhTd.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Sitarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b011f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.188Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b004e",
+    "name": "Ramajogayya Sastry",
+    "slug": "ramajogayya-sastry",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b016b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.258Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b000a",
+    "name": "Ray Stevenson",
+    "slug": "ray-stevenson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/msafbswGI6uisRuNvQ8a1wMF5Ca.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Scott Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b0127"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.195Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb53a",
+    "name": "Rebecca Ferguson",
+    "slug": "rebecca-ferguson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/6NRL2QI5Fug9WnIIP5NszvL4Pwf.jpg",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "actor",
+        "character": "Lady Jessica",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d652017b"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.426Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06c3",
+    "name": "Rick Cosnett",
+    "slug": "rick-cosnett",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/603/1508836.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Eddie Thawne",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520134"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.827Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb492",
+    "name": "Robert De Niro",
+    "slug": "robert-de-niro",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b051c5b192af266baa9e80b",
+        "title": "Taxi Driver",
+        "slug": "taxi-driver-mwu8l3ck",
+        "role": "actor",
+        "character": "",
+        "year": 1976,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84c6"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.063Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4a0",
+    "name": "Robert Downey Jr.",
+    "slug": "robert-downey-jr",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30d9",
+        "title": "Oppenheimer",
+        "slug": "oppenheimer",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06b9d44e6bf1b2d6520164"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.165Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 2,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4ff",
+    "name": "Robert Pattinson",
+    "slug": "robert-pattinson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30de",
+        "title": "The Batman",
+        "slug": "the-batman",
+        "role": "actor",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8491"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.348Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b070b82acfee111d27b0202",
+    "name": "Roshan Shanavas",
+    "slug": "roshan-shanavas",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lotiqK0sfK4rZKV6tHvHrg9Cty3.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Glikson",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc7c"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.867Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4cc",
+    "name": "Ryan Gosling",
+    "slug": "ryan-gosling",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30db",
+        "title": "Blade Runner 2049",
+        "slug": "blade-runner-2049",
+        "role": "actor",
+        "character": "",
+        "year": 2017,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb844e"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.279Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27b003a",
+    "name": "S. S. Rajamouli",
+    "slug": "s-s-rajamouli",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "director",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b0157"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.238Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b003e",
+    "name": "Sai Madhav Burra",
+    "slug": "sai-madhav-burra",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b015b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.243Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b001a",
+    "name": "Samuthirakani",
+    "slug": "samuthirakani",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/z8mU71yAUfVLgKWHorsTIsyQwnt.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Venkateshwarulu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b0137"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.209Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01ea",
+    "name": "Sangeeth Prathap",
+    "slug": "sangeeth-prathap",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/2f7mTmZ1RttbacuADm6vv7xpTAi.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Joel Davis",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc64"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.848Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b0206",
+    "name": "Shameer Khan",
+    "slug": "shameer-khan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/9Itf9zkDofkuASocyJVs2FR1W3q.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Brinto",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc80"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.871Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb4bb",
+    "name": "Shameik Moore",
+    "slug": "shameik-moore",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30da",
+        "title": "Spider-Man: Across the Spider-Verse",
+        "slug": "spider-man-across-the-spider-verse",
+        "role": "actor",
+        "character": "",
+        "year": 2023,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb843d"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.253Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0022",
+    "name": "Shriya Saran",
+    "slug": "shriya-saran",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/ioOgKBSCJhOdKoZpg86ld7zANbf.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Sarojini",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b013f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.216Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01fa",
+    "name": "Shyam Mohan",
+    "slug": "shyam-mohan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/wqUndf8mfVUxKtus68hrh7dlBhX.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Hari",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc74"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.861Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0042",
+    "name": "Sirivennela Seetharama Sastry",
+    "slug": "sirivennela-seetharama-sastry",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b015f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.247Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afece",
+    "name": "Sophia Feliciano",
+    "slug": "sophia-feliciano",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/swc8f5uEvwOnahLwpWDt6E3OhZX.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Kelly Krane",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affd3"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.407Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01fe",
+    "name": "Srindaa",
+    "slug": "srindaa",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5kdOuFtZ6T3LPwtu5mQfXSXPYUP.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Reshma",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc78"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.864Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0536bd674136383f82bcfc",
+    "name": "Stephen Amell",
+    "slug": "stephen-amell",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8qB9qW9a2r8V3t6hV4Oa7w6L3c6.jpg",
+    "movies": [
+      {
+        "movieId": "6b0536bd674136383f82bcf8",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Oliver Queen / Green Arrow",
+        "year": 2012,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNjRlNjNlY2YtYzQxNS00ZTUzLTkwMTQtMjM0YjZlOWQwZmFkXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06cd2c25ddb364e5424054"
+      }
+    ],
+    "createdAt": "2026-11-24T07:03:25.823Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "country": "Canada",
+    "industry": "Hollywood",
+    "language": "English",
+    "bio": ""
+  },
+  {
+    "_id": "6b070b82acfee111d27b022a",
+    "name": "Suhail Koya",
+    "slug": "suhail-koya",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "writer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dca4"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.903Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01ee",
+    "name": "Suresh Krishna",
+    "slug": "suresh-krishna",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/hQ4TZgh8IuUh1LJtxCRmUY45fo6.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Baiju Xavier",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc68"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.851Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b0236",
+    "name": "Syam Pushkaran",
+    "slug": "syam-pushkaran",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "producer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dcb0"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.913Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fdabacfee111d27afeba",
+    "name": "Taylor James",
+    "slug": "taylor-james",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/sMMCf0O7GcbJZoxmyWAbU6CsN6B.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fdabacfee111d27afe9a",
+        "title": "The Beekeeper",
+        "slug": "the-beekeeper",
+        "role": "actor",
+        "character": "Lazarus",
+        "year": 2024,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+        "_id": "6b06fdc4acfee111d27affbf"
+      }
+    ],
+    "createdAt": "2026-11-25T15:24:27.368Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b021a",
+    "name": "Thankam Mohan",
+    "slug": "thankam-mohan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/fx1s4h78flAPxNqQDbaN1Pveoju.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Rosily",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc94"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.889Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb532",
+    "name": "Timothee Chalamet",
+    "slug": "timothee-chalamet",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/BE2sdjpgsa2rNTFa66f7upkaOP.jpg",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "actor",
+        "character": "Paul Atreides",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d6520173"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.413Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0544ccac0d8b3bf25e06af",
+    "name": "Tom Cavanagh",
+    "slug": "tom-cavanagh",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/6035.jpg",
+    "movies": [
+      {
+        "movieId": "6b0592c565533afa2447a114",
+        "title": "The Flash",
+        "slug": "the-flash",
+        "role": "actor",
+        "character": "Dr. Harrison Wells",
+        "year": 2014,
+        "posterNormal": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121792.jpg",
+        "_id": "6b06b9724e6bf1b2d6520120"
+      }
+    ],
+    "createdAt": "2026-11-24T08:03:24.804Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb510",
+    "name": "Tom Hardy",
+    "slug": "tom-hardy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30df",
+        "title": "Mad Max: Fury Road",
+        "slug": "mad-max-fury-road",
+        "role": "actor",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb84a3"
+      },
+      {
+        "movieId": "6b02774a44e5852a317a30e0",
+        "title": "Inception",
+        "slug": "inception",
+        "role": "actor",
+        "character": "",
+        "year": 2010,
+        "posterNormal": "/uploads/poster_df011da637_mww1rdlv.webp",
+        "_id": "6b06c7fd25ddb364e5423ff7"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.365Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 1,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b06fe15acfee111d27b001e",
+    "name": "Twinkle Sharma",
+    "slug": "twinkle-sharma",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/xYGDBO8uE6SK8n1wqUcrBBYMmrX.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Malli",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe23acfee111d27b013b"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.212Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b06fe15acfee111d27b0032",
+    "name": "Varun Buddhadev",
+    "slug": "varun-buddhadev",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/u5TGHF81UZwCBuDrv7D3x3DPYuC.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b06fe15acfee111d27afffa",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Young Alluri Sitarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b06fe24acfee111d27b014f"
+      }
+    ],
+    "createdAt": "2026-11-25T15:26:13.231Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b01f6",
+    "name": "Vinay Forrt",
+    "slug": "vinay-forrt",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/26P7CfxRs6Hay7xAkHAghDtvGzO.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "actor",
+        "character": "Alex",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dc70"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.858Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b070b82acfee111d27b0226",
+    "name": "Vinayak Sasikumar",
+    "slug": "vinayak-sasikumar",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b070b82acfee111d27b01de",
+        "title": "Bethlehem Kudumba Unit",
+        "slug": "bethlehem-kudumba-unit",
+        "role": "writer",
+        "character": "",
+        "year": 2026,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+        "_id": "6b0817f4665c785b9df6dca0"
+      }
+    ],
+    "createdAt": "2026-11-25T16:23:30.899Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0533e086e200e8010cb536",
+    "name": "Zendaya",
+    "slug": "zendaya",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/r3A7drrtun9Ns9rXYTaQImRI2Ut.jpg",
+    "movies": [
+      {
+        "movieId": "6b06babe4e6bf1b2d652016e",
+        "title": "Dune: Part Two",
+        "slug": "dune-part-two-mwvzqu4w",
+        "role": "actor",
+        "character": "Chani",
+        "year": 2024,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b06babf4e6bf1b2d6520177"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.420Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "United States",
+    "industry": "Hollywood",
+    "language": "English"
+  },
+  {
+    "_id": "6b0533e086e200e8010cb503",
+    "name": "Zoe Kravitz",
+    "slug": "zoe-kravitz",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "movies": [
+      {
+        "movieId": "6b02774a44e5852a317a30de",
+        "title": "The Batman",
+        "slug": "the-batman",
+        "role": "actor",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_UX500_.jpg",
+        "_id": "6b068e5a36b6d489d5cb8495"
+      }
+    ],
+    "createdAt": "2026-11-24T06:51:12.351Z",
+    "updatedAt": "2026-11-26T15:39:48.219Z",
+    "__v": 0,
+    "bio": "",
+    "country": "",
+    "industry": "Hollywood",
+    "language": "English"
+  }
+]
