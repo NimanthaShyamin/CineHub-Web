@@ -40,13 +40,14 @@
   box-shadow: var(--glass-shadow-lg);
 }
 
-/* Glass Search Dropdown */
+/* Glass Search Dropdown & Shared Floating Surface */
 .glass-dropdown {
-  background-color: rgba(18, 22, 34, 0.94);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--glass-shadow-lg);
+  background-color: var(--surface-dropdown-bg);
+  -webkit-backdrop-filter: var(--surface-dropdown-blur);
+  backdrop-filter: var(--surface-dropdown-blur);
+  border: var(--surface-dropdown-border);
+  border-radius: var(--surface-dropdown-radius);
+  box-shadow: var(--surface-dropdown-shadow);
 }
 
 /* Glass Pill (Filter Buttons & Badges) */
@@ -85,15 +86,31 @@
    Completely removes backdrop-filter blur composite passes to prevent
    frame drops and scroll lag on lower-end mobile devices.
    ========================================================================== */
+html.low-data-mode .glass-panel,
+html.low-data-mode .glass-header,
+html.low-data-mode .glass-dialog,
+html.low-data-mode .glass-modal,
+html.low-data-mode .glass-dropdown,
+html.low-data-mode .glass-pill,
+html.low-data-mode .glass-card,
 body.low-data-mode .glass-panel,
 body.low-data-mode .glass-header,
 body.low-data-mode .glass-dialog,
 body.low-data-mode .glass-modal,
 body.low-data-mode .glass-dropdown,
 body.low-data-mode .glass-pill,
-body.low-data-mode .glass-card {
+body.low-data-mode .glass-card,
+[data-low-data="true"] .glass-panel,
+[data-low-data="true"] .glass-header,
+[data-low-data="true"] .glass-dialog,
+[data-low-data="true"] .glass-modal,
+[data-low-data="true"] .glass-dropdown,
+[data-low-data="true"] .glass-pill,
+[data-low-data="true"] .glass-card {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  animation: none !important;
+  transition: none !important;
 }
 
 body.low-data-mode .glass-panel {
@@ -109,11 +126,15 @@ body.low-data-mode .glass-header {
 
 body.low-data-mode .glass-dialog,
 body.low-data-mode .glass-modal {
-  background-color: #121622 !important;
+  background-color: #10141c !important;
 }
 
-body.low-data-mode .glass-dropdown {
-  background-color: #141926 !important;
+html.low-data-mode .glass-dropdown,
+body.low-data-mode .glass-dropdown,
+[data-low-data="true"] .glass-dropdown {
+  background-color: var(--surface-dropdown-bg) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
 }
 
 body.low-data-mode .glass-pill {
@@ -176,9 +197,75 @@ body.low-data-mode .glass-pill {
 /* Rule 1: Kill animation in Low Data Mode to save GPU cycles */
 body.low-data-mode .skeleton-shimmer,
 body.low-data-mode .skeleton-card__media,
-body.low-data-mode .skeleton-card__line {
+body.low-data-mode .skeleton-card__line,
+body.low-data-mode .skeleton-person-card__avatar,
+body.low-data-mode .skeleton-person-card__line {
   animation: none !important;
   background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Lightweight Person Carousel & Directory Skeleton Cards (Zero network overhead) */
+.skeleton-person-card {
+  flex: 0 0 150px;
+  min-height: 214px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(18, 22, 34, 0.65);
+  border: 1px solid var(--border-glass);
+}
+
+.skeleton-person-dir-card {
+  min-height: 244px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(18, 22, 34, 0.65);
+  border: 1px solid var(--border-glass);
+}
+
+.skeleton-person-card__avatar {
+  width: 90px;
+  height: 90px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.skeleton-person-dir-card .skeleton-person-card__avatar {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 14px;
+}
+
+.skeleton-person-card__line {
+  height: 12px;
+  width: 82%;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.skeleton-person-card__line--short {
+  width: 54%;
+  height: 10px;
+}
+
+/* Atomic Swap Smooth Entrance (No blank frame, disabled cleanly in Low Data Mode) */
+@keyframes clsSwapFadeIn {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.cls-swap-enter {
+  animation: clsSwapFadeIn 0.16s ease-out both;
+}
+
+body.low-data-mode .cls-swap-enter {
+  animation: none !important;
 }
 
 /* ==========================================================================
@@ -242,14 +329,14 @@ body.low-data-mode .skeleton-card__line {
 }
 
 .glass-select__native {
+  display: none !important;
+  visibility: hidden !important;
   position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
+  width: 0 !important;
+  height: 0 !important;
   padding: 0 !important;
-  margin: -1px !important;
+  margin: 0 !important;
   overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
   border: 0 !important;
   opacity: 0 !important;
   pointer-events: none !important;
@@ -338,12 +425,12 @@ body.low-data-mode .skeleton-card__line {
   position: fixed;
   z-index: 2147483000;
   padding: 6px;
-  border-radius: 16px;
-  background: rgba(14, 18, 30, 0.96);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(var(--primary-accent-rgb), 0.35);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.88), 0 0 26px rgba(var(--primary-accent-rgb), 0.16);
+  border-radius: var(--surface-dropdown-radius);
+  background: var(--surface-dropdown-bg);
+  -webkit-backdrop-filter: var(--surface-dropdown-blur);
+  backdrop-filter: var(--surface-dropdown-blur);
+  border: var(--surface-dropdown-border);
+  box-shadow: var(--surface-dropdown-shadow);
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
@@ -387,7 +474,7 @@ body.low-data-mode .skeleton-card__line {
 .glass-select__option:hover:not(:disabled),
 .glass-select__option:focus-visible {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-dropdown-item-hover);
   color: var(--text-main);
 }
 
@@ -413,11 +500,18 @@ body.low-data-mode .skeleton-card__line {
   color: var(--primary-accent);
 }
 
+html.low-data-mode .glass-select__trigger,
+html.low-data-mode .glass-select__menu,
 body.low-data-mode .glass-select__trigger,
-body.low-data-mode .glass-select__menu {
+body.low-data-mode .glass-select__menu,
+[data-low-data="true"] .glass-select__trigger,
+[data-low-data="true"] .glass-select__menu {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  background: #141926 !important;
+  background: var(--surface-dropdown-bg) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
+  transition: none !important;
 }
 
 /* Searchable Glassmorphic Country Picker + Emoji Flags */
@@ -467,6 +561,28 @@ body.low-data-mode .glass-select__menu {
   padding: 8px;
   gap: 6px;
   overflow: hidden !important;
+}
+
+@media (max-width: 768px) {
+  .country-picker__menu.is-mobile-sheet,
+  .hp-search-popover.is-mobile-sheet {
+    position: fixed !important;
+    max-height: 70dvh !important;
+    overflow-y: auto !important;
+    z-index: 2147483647 !important;
+    border-radius: 16px !important;
+  }
+
+  .country-picker__menu.is-mobile-sheet .country-picker__search-wrap,
+  .hp-search-popover.is-mobile-sheet .country-picker__search-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface-dropdown-bg);
+    -webkit-backdrop-filter: var(--surface-dropdown-blur);
+    backdrop-filter: var(--surface-dropdown-blur);
+    padding-bottom: 6px;
+  }
 }
 
 .country-picker__search-wrap {
@@ -572,7 +688,7 @@ body.low-data-mode .glass-select__menu {
   justify-content: space-between;
   gap: 8px;
   padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--surface-dropdown-divider);
 }
 
 .country-picker__footer-btn {

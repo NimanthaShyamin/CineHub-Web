@@ -2,6 +2,7 @@
   "showHero": true,
   "showGenreBar": true,
   "showFooter": true,
+  "adBlockWallEnabled": false,
   "navbarElements": [
     {
       "id": "logo",
@@ -69,15 +70,10 @@
   ],
   "navLanguages": [
     "English",
-    "Hindi",
-    "Tamil",
-    "Telugu",
-    "Malayalam",
-    "Kannada",
-    "Sinhala",
-    "Korean",
-    "Japanese"
+    "Spanish",
+    "French"
   ],
+  "dismissedNavLanguages": [],
   "heroElements": [
     {
       "id": "imdb",
@@ -144,6 +140,14 @@
       "offsetY": 0
     },
     {
+      "id": "trailer",
+      "label": "▶ Trailer",
+      "group": "action",
+      "visible": true,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    {
       "id": "info",
       "label": "ⓘ More Info",
       "group": "action",
@@ -152,51 +156,86 @@
       "offsetY": 0
     }
   ],
+  "heroSpotlight": {
+    "mode": "automatic",
+    "maxItems": 3,
+    "intervalSeconds": 3,
+    "categoryKey": "ageRating",
+    "categoryValue": "G / U",
+    "manualIds": []
+  },
   "genrePills": [
-    "All Genres",
-    "Action",
-    "Sci-Fi",
-    "Thriller",
-    "Cyberpunk",
-    "Adventure",
-    "Drama",
-    "Horror"
+    {
+      "category": "storyGenre",
+      "value": "Drama",
+      "label": "Drama"
+    },
+    {
+      "category": "filmIndustry",
+      "value": "Hollywood",
+      "label": "Hollywood"
+    },
+    {
+      "category": "subGenre",
+      "value": "Court Case",
+      "label": "Court Case"
+    },
+    {
+      "category": "formatMedium",
+      "value": "Live-Action",
+      "label": "Live-Action"
+    },
+    {
+      "category": "productionScale",
+      "value": "Theatrical Release",
+      "label": "Theatrical Release"
+    },
+    {
+      "category": "subGenre",
+      "value": "Death Penalty",
+      "label": "Death Penalty"
+    },
+    {
+      "category": "productionScale",
+      "value": "Independent (Indie) Film",
+      "label": "Independent (Indie) Film"
+    }
+  ],
+  "dismissedQuickFilters": [
+    "productionscale:blockbuster / studio film",
+    "agerating:pg / pg-13 / ua",
+    "subgenre:based on play or musical",
+    "subgenre:anonymity",
+    "formatmedium:feature film"
   ],
   "genrePillOffsets": {},
   "peoplePills": [
     {
-      "label": "All Stars",
-      "filter": "all"
-    },
-    {
       "label": "Actors",
       "filter": "role:actor"
-    },
-    {
-      "label": "Actresses",
-      "filter": "role:actress"
-    },
-    {
-      "label": "Directors",
-      "filter": "role:director"
     },
     {
       "label": "Hollywood",
       "filter": "industry:Hollywood"
     },
     {
-      "label": "Kollywood",
-      "filter": "industry:Kollywood"
+      "label": "Producers",
+      "filter": "role:producer"
     },
     {
-      "label": "Bollywood",
-      "filter": "industry:Bollywood"
+      "label": "Directors",
+      "filter": "role:director"
     },
     {
-      "label": "Korean",
-      "filter": "industry:Korean"
+      "label": "Writers",
+      "filter": "role:writer"
+    },
+    {
+      "label": "European",
+      "filter": "industry:European"
     }
   ],
+  "dismissedPeopleFilters": [],
   "rows": [
     {
       "id": "continue-watching",
@@ -412,6 +451,14 @@
       {
         "id": "watch",
         "label": "▶ Watch Now",
+        "group": "action",
+        "visible": true,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "id": "trailer",
+        "label": "▶ Trailer",
         "group": "action",
         "visible": true,
         "offsetX": 0,

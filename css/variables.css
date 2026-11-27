@@ -39,6 +39,15 @@
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
   --glass-shadow-lg: 0 16px 48px 0 rgba(0, 0, 0, 0.65);
 
+  /* Unified Dropdown & Popover Liquid-Glass Surface (Source of Truth: Top Nav Films Hover Card) */
+  --surface-dropdown-bg: rgba(14, 18, 30, 0.78);
+  --surface-dropdown-blur: blur(24px) saturate(165%);
+  --surface-dropdown-border: 1px solid rgba(var(--primary-accent-rgb), 0.34);
+  --surface-dropdown-shadow: 0 20px 48px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px rgba(var(--primary-accent-rgb), 0.14);
+  --surface-dropdown-radius: 18px;
+  --surface-dropdown-item-hover: rgba(251, 146, 2, 0.12);
+  --surface-dropdown-divider: rgba(255, 255, 255, 0.08);
+
   /* Border Radii (Smooth futuristic rounded geometry globally) */
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -64,16 +73,26 @@
    LOW DATA & GPU OPTIMIZATION OVERRIDES (Rule 1 & Rule 6)
    Disables expensive GPU compositing layers (backdrop-filter) and animations
    ========================================================================== */
-body.low-data-mode {
+html.low-data-mode,
+body.low-data-mode,
+[data-low-data="true"] {
   --glass-blur: 0px !important;
   --glass-blur-sm: 0px !important;
   --glass-blur-lg: 0px !important;
   --bg-card: var(--bg-card-solid) !important;
   --bg-glass: #141926 !important;
   --bg-glass-hover: #1a2233 !important;
-  --border-glass: rgba(255, 255, 255, 0.06) !important;
+  --border-glass: rgba(255, 255, 255, 0.1) !important;
   --glass-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.6) !important;
   --glass-shadow-lg: 0 8px 24px 0 rgba(0, 0, 0, 0.8) !important;
+
+  /* Unified GPU-Lite Matte Dark Dropdown Surface */
+  --surface-dropdown-bg: #10141c !important;
+  --surface-dropdown-blur: none !important;
+  --surface-dropdown-border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  --surface-dropdown-shadow: 0 10px 24px rgba(0, 0, 0, 0.58) !important;
+  --surface-dropdown-item-hover: rgba(255, 255, 255, 0.07) !important;
+  --surface-dropdown-divider: rgba(255, 255, 255, 0.09) !important;
 
   /* Reduce animation overhead on low-end hardware */
   --transition-fast: 0ms !important;

@@ -197,36 +197,35 @@
       <section class="hero" id="hero-banner" aria-label="Featured Movie">
         <div class="hero__backdrop-wrapper">
           <img 
-            src="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg" 
+            src="" 
             alt="Hero Backdrop" 
             class="hero__backdrop"
             id="hero-backdrop-img"
-            data-src-normal="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg"
-            data-src-low="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX600_.jpg"
             width="1600" 
             height="900" 
             fetchpriority="high"
+            hidden
           >
           <div class="hero__gradient-overlay"></div>
         </div>
 
         <div class="hero__content">
           <div class="hero__badge-row" id="hero-badge-row">
-            <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating">
+            <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating" hidden>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
-              <span id="hero-rating-text">IMDB 8.5</span>
+              <span id="hero-rating-text">IMDB</span>
             </button>
-            <span class="badge badge--primary" id="hero-featured-badge">FEATURED SPOTLIGHT</span>
-            <span class="badge badge--quality" id="hero-badge-quality">4K ULTRA HD</span>
-            <span class="badge badge--meta" id="hero-badge-year">2024</span>
-            <span class="badge badge--meta" id="hero-badge-duration">2h 46m</span>
+            <span class="badge badge--primary" id="hero-featured-badge" hidden>FEATURED SPOTLIGHT</span>
+            <span class="badge badge--quality" id="hero-badge-quality" hidden>4K ULTRA HD</span>
+            <span class="badge badge--meta" id="hero-badge-year" hidden></span>
+            <span class="badge badge--meta" id="hero-badge-duration" hidden></span>
           </div>
 
-          <h1 class="hero__title" id="hero-title">Dune: Part Two</h1>
+          <h1 class="hero__title" id="hero-title">Cinehub</h1>
           <p class="hero__synopsis" id="hero-synopsis">
-            Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the universe.
+            No titles have been published yet. Sign in to Admin CMS to import and publish your first movie or series.
           </p>
 
           <div class="hero__actions" id="hero-actions-row">
@@ -234,10 +233,8 @@
               type="button" 
               class="btn btn--primary btn--play" 
               id="hero-play-btn"
-              data-movie-id="dune-part-two"
-              data-video-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-              data-title="Dune: Part Two"
-              aria-label="Stream Dune: Part Two now"
+              aria-label="Watch featured movie"
+              hidden
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
@@ -245,7 +242,7 @@
               <span>Watch Now</span>
             </button>
             
-            <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie">
+            <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie" hidden>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -285,7 +282,7 @@
 
           <div id="home-filters-popover" class="filters-popover glass-panel" role="dialog" aria-label="Multi-Category Catalog Filters" hidden>
             <div class="filters-popover__header">
-              <span class="filters-popover__title">6-Category Catalog Filters</span>
+              <span class="filters-popover__title">8-Category Catalog Filters</span>
               <button type="button" id="home-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
             </div>
             <div class="filters-popover__grid">
@@ -1048,7 +1045,7 @@
 
       <div id="imdb-filters-panel" class="imdb-filters-panel" hidden>
         <div class="filters-popover__header">
-          <span class="filters-popover__title">6-Category Catalog Filters</span>
+          <span class="filters-popover__title">8-Category Catalog Filters</span>
           <button type="button" id="imdb-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
         </div>
         <div class="filters-popover__grid imdb-filters-grid">
@@ -1106,27 +1103,7 @@
     <div class="footer-info-dialog__body" id="footer-info-body"></div>
   </dialog>
 
-  <!-- =========================================================================
-       RULE 2: NON-INTRUSIVE ADBLOCK NOTIFICATION MODAL
-       ========================================================================= -->
-  <dialog id="adblock-modal" class="adblock-dialog glass-dialog" aria-labelledby="adblock-title" aria-modal="true">
-    <div class="adblock-dialog__content">
-      <div class="adblock-dialog__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
-      </div>
-      <h2 id="adblock-title" class="adblock-dialog__title">Adblocker Detected</h2>
-      <p class="adblock-dialog__desc">
-        Cinehub operates with lightweight, zero-pop-up streaming. If streaming issues occur due to adblock blocking stream segments, our first-party proxy fallback will keep your stream playing smoothly.
-      </p>
-      <div class="adblock-dialog__actions">
-        <button type="button" id="adblock-dismiss-btn" class="btn btn--primary">Continue Streaming</button>
-      </div>
-    </div>
-  </dialog>
+  <!-- Hard AdBlock & Brave Shields Wall is mounted dynamically by js/client-guard.js when enabled -->
 
   <!-- =========================================================================
        PERMITTED CDN LIBRARIES (DEFERRED) & ES6+ APPLICATION BOOTSTRAP

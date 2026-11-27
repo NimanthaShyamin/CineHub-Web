@@ -3,14 +3,14 @@
  * Rules 1, 2, 5 & 6 Compliant
  *
  * Strategies:
- * - Static Assets: Stale-While-Revalidate
- * - API /api/v1/movies: Network-First with Cache Fallback
- * - Streams (.m3u8, .ts, /api/v1/proxy): Network-Only (no chunk caching)
+ * - API Routes (/api/*): 100% Network-Only (never cache live catalog or Admin config flags)
+ * - HTML & JS Modules (/, *.html, *.js): Network-First with Cache Fallback
+ * - Other Static Assets (CSS, icons, manifest): Stale-While-Revalidate
+ * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.27.0';
+const CACHE_VERSION = 'cinehub-v1.43.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
-const API_CACHE = `cinehub-api-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
   '/',
@@ -33,7 +33,7 @@ const STATIC_ASSETS = [
   '/js/homepage-defaults.js',
   '/js/data-mode.js',
   '/js/search.js',
-  '/js/adblock.js',
+  '/js/client-guard.js',
   '/js/player.js',
   '/assets/icons/logo.svg',
 ];
@@ -42,18 +42,18 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll([...new Set(STATIC_ASSETS)]);
     }).then(() => self.skipWaiting())
   );
 });
 
-// Activate: purge older version caches
+// Activate: purge ALL older version caches (including legacy API caches)
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
         keys
-          .filter((k) => k !== STATIC_CACHE && k !== API_CACHE)
+          .filter((k) => k !== STATIC_CACHE)
           .map((k) => caches.delete(k))
       );
     }).then(() => self.clients.claim())
@@ -64,36 +64,44 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Bypass non-GET requests
-  if (event.request.method !== 'GET') return;
+  // Bypass non-GET requests and cross-origin probes (so ad probes hit network directly)
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // 1. Bypass video segments, proxy requests, and Admin CMS routes (Network Only)
+  // 1. ALL API Routes, bait scripts, video segments & Admin CMS routes -> STRICT Network-Only
   if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/ads/') ||
+    url.pathname.includes('prebid-ads') ||
     url.pathname.endsWith('.m3u8') ||
     url.pathname.endsWith('.ts') ||
-    url.pathname.includes('/api/v1/proxy') ||
     url.pathname.includes('admin')
   ) {
     return;
   }
 
-  // 2. API Routes (/api/v1/movies) -> Network-First with Cache Fallback
-  if (url.pathname.startsWith('/api/v1/movies')) {
+  // 2. Document & JS Modules -> Network-First with Cache Fallback
+  const isDocOrScript =
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js');
+
+  if (isDocOrScript) {
     event.respondWith(
       fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(API_CACHE).then((cache) => cache.put(event.request, clone));
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put(event.request, clone));
           }
-          return response;
+          return networkResponse;
         })
         .catch(() => caches.match(event.request))
     );
     return;
   }
 
-  // 3. Static Shell Assets -> Stale-While-Revalidate
+  // 3. Other Static Shell Assets (CSS, SVG, Manifest) -> Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)

@@ -12,7 +12,6 @@
  */
 
 import { isLowDataMode } from './data-mode.js';
-import { proxyUrl } from './adblock.js';
 
 let hlsInstance = null;
 let currentMovie = null;
@@ -23,6 +22,7 @@ let isSeeking = false;
 let progressTimer = null;
 let osdTimer = null;
 let isTrailerActive = false;
+let isEmbedActive = false;
 let wasFullscreenBeforeMini = false;
 let pendingMiniTransition = false;
 let isScreenLocked = false;
@@ -204,6 +204,7 @@ function setupCCButton(video) {
 
 // ─── Quality Selector, Auto-Capping & Real Live Resolution Badge ───────────
 function updateLiveResolutionBadge(explicitHeight = 0) {
+  if (isEmbedActive || isTrailerActive) return;
   const badge = $('floating-stream-badge');
   const video = $('floating-video');
   const select = $('floating-quality-select');
@@ -291,6 +292,7 @@ function populateQualitySelector(levels) {
 }
 
 function applyQualityCapping() {
+  if (isEmbedActive || isTrailerActive) return;
   if (!hlsInstance) {
     updateLiveResolutionBadge();
     return;
@@ -337,6 +339,177 @@ function applyQualityCapping() {
   }
 
   updateLiveResolutionBadge();
+}
+
+// ─── Stream Type Resolution & Clean Switching (HLS / MP4 / YouTube / Embed) ─
+function isDirectMediaUrl(url = '') {
+  return /\.(m3u8|mp4|webm|ogg|mov)(\?|#|$)/i.test(String(url || '').trim());
+}
+
+function resolveStreamPlayback(url = '', explicitType = '') {
+  const cleanUrl = String(url || '').trim();
+  const ytEmbed = getYouTubeEmbedUrl(cleanUrl);
+  if (ytEmbed) {
+    return { mode: 'embed', kind: 'youtube', badge: 'YouTube', src: ytEmbed };
+  }
+
+  const normalizedType = String(explicitType || '').trim().toLowerCase();
+  const looksLikeEmbed = normalizedType === 'embed' ||
+    (!isDirectMediaUrl(cleanUrl) && /(\/embed\/|player\.|dailymotion\.com|vimeo\.com|ok\.ru|drive\.google\.com|streamtape|dood|mixdrop)/i.test(cleanUrl));
+  if (looksLikeEmbed && cleanUrl) {
+    return { mode: 'embed', kind: 'iframe', badge: 'Embed', src: cleanUrl };
+  }
+
+  if (/\.mp4(\?|#|$)/i.test(cleanUrl)) {
+    return { mode: 'video', kind: 'mp4', badge: 'MP4', src: cleanUrl };
+  }
+  return { mode: 'video', kind: 'hls', badge: 'Auto (HLS)', src: cleanUrl };
+}
+
+function stopVideoElement(saveProgressFlag = false) {
+  const video = $('floating-video');
+  if (hlsInstance) {
+    try { hlsInstance.destroy(); } catch {}
+    hlsInstance = null;
+  }
+  if (video) {
+    try {
+      if (!video.paused) video.pause();
+      if (saveProgressFlag && currentMovie && video.currentTime > 2) {
+        saveWatchProgress(currentMovie.id || currentMovie._id, video.currentTime, video.duration);
+      }
+      video.playbackRate = 1;
+      video.removeAttribute('src');
+      video.load();
+    } catch {}
+  }
+}
+
+function stopEmbedIframe() {
+  const iframe = $('floating-trailer-iframe');
+  if (iframe) {
+    try {
+      iframe.src = '';
+      iframe.hidden = true;
+    } catch {}
+  }
+}
+
+function syncEmbedShellControls(embedActive) {
+  const root = $('cinehub-floating-player');
+  const headerActions = document.querySelector('.floating-player__header-actions');
+  const controlsRight = document.querySelector('#floating-controls .player-controls__group-right');
+  const modeBtn = $('floating-mode-btn');
+  const watchlistBtn = $('floating-watchlist-btn');
+  const fsBtn = $('floating-fs-btn');
+  const lockBtn = $('floating-lock-btn');
+
+  if (root) {
+    root.classList.toggle('is-embed-source', Boolean(embedActive));
+  }
+
+  if (embedActive) {
+    if (headerActions && modeBtn) {
+      if (watchlistBtn && watchlistBtn.parentNode !== headerActions) {
+        headerActions.insertBefore(watchlistBtn, modeBtn);
+      }
+      if (fsBtn && fsBtn.parentNode !== headerActions) {
+        headerActions.insertBefore(fsBtn, modeBtn);
+      }
+    }
+  } else if (controlsRight) {
+    if (watchlistBtn && lockBtn && watchlistBtn.parentNode !== controlsRight) {
+      controlsRight.insertBefore(watchlistBtn, lockBtn);
+    }
+    if (fsBtn && fsBtn.parentNode !== controlsRight) {
+      controlsRight.appendChild(fsBtn);
+    }
+  }
+}
+
+function startDirectMp4(videoUrl, resumeTime = 0, { autoPlay = true } = {}) {
+  const video = $('floating-video');
+  const overlay = $('floating-overlay');
+  const badge = $('floating-stream-badge');
+  const select = $('floating-quality-select');
+  if (!video || !videoUrl) return;
+
+  if (overlay) overlay.hidden = true;
+  if (select) {
+    select.innerHTML = '<option value="-1">Direct MP4</option>';
+    select.disabled = true;
+    select._glassSync?.();
+  }
+  if (badge) badge.textContent = 'MP4';
+
+  video.src = videoUrl;
+  video.addEventListener('loadedmetadata', () => {
+    video.playbackRate = basePlaybackRate || 1;
+    if (resumeTime > 0 && video.duration) video.currentTime = Math.min(resumeTime, video.duration);
+    if (badge) badge.textContent = video.videoHeight > 0 ? `MP4 • ${video.videoHeight}p` : 'MP4';
+    if (autoPlay) {
+      video.play().catch(() => syncPlayIcons(true));
+    } else {
+      syncPlayIcons(true);
+    }
+  }, { once: true });
+}
+
+function activateStreamSource(url, serverType = '', resumeTime = 0, { autoPlay = true } = {}) {
+  const root = $('cinehub-floating-player');
+  const video = $('floating-video');
+  const iframe = $('floating-trailer-iframe');
+  const badge = $('floating-stream-badge');
+  const controls = $('floating-controls');
+  const overlay = $('floating-overlay');
+
+  const resolved = resolveStreamPlayback(url, serverType);
+
+  if (resolved.mode === 'embed') {
+    stopVideoElement(false);
+    isEmbedActive = true;
+    if (root) {
+      root.classList.remove('is-trailer', 'is-idle-hidden', 'is-screen-locked');
+    }
+    if (video) video.hidden = true;
+    if (overlay) overlay.hidden = true;
+    if (controls) { controls.hidden = true; controls.style.display = 'none'; }
+    syncEmbedShellControls(true);
+    if (badge) badge.textContent = resolved.badge;
+
+    if (iframe) {
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.src = resolved.src;
+      iframe.hidden = false;
+    }
+    return;
+  }
+
+  // Video mode (HLS or MP4): tear down any previous iframe first cleanly
+  stopEmbedIframe();
+  isEmbedActive = false;
+  syncEmbedShellControls(false);
+  if (video) {
+    video.hidden = false;
+    video.playbackRate = basePlaybackRate;
+  }
+  if (controls) {
+    controls.hidden = false;
+    controls.style.display = 'flex';
+  }
+
+  if (resolved.kind === 'mp4') {
+    if (hlsInstance) {
+      try { hlsInstance.destroy(); } catch {}
+      hlsInstance = null;
+    }
+    startDirectMp4(resolved.src, resumeTime, { autoPlay });
+  } else {
+    startHls(resolved.src, resumeTime, { autoPlay });
+  }
 }
 
 // ─── HLS.js Adaptive Bitrate Engine ──────────────────────────────────────────
@@ -452,7 +625,7 @@ function buildFloatingServerPicker(movie) {
   if (!wrap || !dropdown) return;
 
   const servers = Array.isArray(movie.servers) && movie.servers.length ? movie.servers : [
-    { name: 'Server 1 (Primary)', url: movie.hlsUrl, type: 'hls' }
+    { name: 'Server 1 (Primary)', url: movie.hlsUrl, type: '' }
   ];
 
   if (servers.length <= 1) {
@@ -462,11 +635,12 @@ function buildFloatingServerPicker(movie) {
   }
 
   wrap.hidden = false;
-  if (nameEl) nameEl.textContent = servers[0].name;
-  currentServerUrl = servers[0].url;
+  if (!currentServerUrl) currentServerUrl = servers[0].url;
+  const activeIdx = Math.max(0, servers.findIndex((s) => s.url === currentServerUrl));
+  if (nameEl) nameEl.textContent = servers[activeIdx].name;
 
   dropdown.innerHTML = servers.map((s, idx) => `
-    <button type="button" class="server-opt-btn ${idx === 0 ? 'is-active' : ''}" data-url="${s.url}">
+    <button type="button" class="server-opt-btn ${idx === activeIdx ? 'is-active' : ''}" data-url="${s.url}" data-type="${s.type || ''}">
       ${s.name}
     </button>
   `).join('');
@@ -480,10 +654,12 @@ function buildFloatingServerPicker(movie) {
       dropdown.hidden = true;
 
       currentServerUrl = btn.dataset.url;
+      const serverType = btn.dataset.type || '';
       const video = $('floating-video');
-      const cur = video ? video.currentTime : 0;
-      startHls(currentServerUrl, cur);
+      const cur = (video && !isEmbedActive && !isTrailerActive) ? video.currentTime : 0;
+      activateStreamSource(currentServerUrl, serverType, cur, { autoPlay: true });
       showPlayerOsd(`Server: ${btn.textContent.trim()}`);
+      persistPlayerState();
     };
   });
 
@@ -782,11 +958,12 @@ export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options
 
   isPlayerActive = true;
   isTrailerActive = false;
+  isEmbedActive = false;
   setScreenLocked(false);
 
   // Unhide player
   root.hidden = false;
-  root.classList.remove('is-hidden', 'is-trailer', 'is-idle-hidden');
+  root.classList.remove('is-hidden', 'is-trailer', 'is-embed-source', 'is-idle-hidden');
   root.style.display = 'block';
 
   // Set default or restored mode if not fullscreen
@@ -796,25 +973,9 @@ export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options
     setPlayerMode(targetMode, { silent: true });
   }
 
-  // Deactivate trailer if active
-  if (trailerIframe) {
-    trailerIframe.src = '';
-    trailerIframe.hidden = true;
-  }
-  if (video) {
-    video.hidden = false;
-    video.playbackRate = basePlaybackRate;
-  }
-
-  // Restore custom HLS controls bar
-  const controls = $('floating-controls');
-  if (controls) {
-    controls.hidden = false;
-    controls.style.display = 'flex';
-  }
-
   currentMovie = movie;
-  currentServerUrl = serverUrl || movie.hlsUrl;
+  const serversList = Array.isArray(movie.servers) ? movie.servers : [];
+  currentServerUrl = serverUrl || movie.hlsUrl || serversList[0]?.url || '';
 
   if (titleEl) titleEl.textContent = movie.title;
   window.dispatchEvent(new CustomEvent('cinehub:playerstatechange', { detail: { movie } }));
@@ -831,7 +992,8 @@ export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options
     }
   }
 
-  startHls(currentServerUrl, resumeTime, { autoPlay });
+  const matchedSrv = serversList.find((s) => s && s.url === currentServerUrl);
+  activateStreamSource(currentServerUrl, matchedSrv?.type || '', resumeTime, { autoPlay });
   syncPlayIcons(!autoPlay);
   persistPlayerState();
   showPlayerOsd(`Now Playing: ${movie.title}`);
@@ -852,12 +1014,12 @@ export function extractYouTubeId(urlOrId) {
 }
 
 /**
- * Builds a valid, embeddable YouTube URL (avoids Error 153 config issues).
+ * Builds a clean, privacy-enhanced embeddable YouTube URL.
  */
 export function getYouTubeEmbedUrl(urlOrId) {
   const videoId = extractYouTubeId(urlOrId);
   if (!videoId) return null;
-  return `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
 }
 
 export function playTrailer(movie) {
@@ -876,16 +1038,18 @@ export function playTrailer(movie) {
 
   isPlayerActive = true;
   isTrailerActive = true;
+  isEmbedActive = false;
   wasFullscreenBeforeMini = false;
   setScreenLocked(false);
+  syncEmbedShellControls(false);
+  stopVideoElement(false);
   root.hidden = false;
-  root.classList.remove('is-hidden', 'is-idle-hidden');
+  root.classList.remove('is-hidden', 'is-embed-source', 'is-idle-hidden');
   root.classList.add('is-trailer');
   root.style.display = 'block';
   setPlayerMode('expanded', { silent: true });
 
   if (video) {
-    if (!video.paused) video.pause();
     video.hidden = true;
   }
 
@@ -908,6 +1072,7 @@ export function playTrailer(movie) {
   }
 
   showPlayerOsd('Trailer Playing');
+  window.dispatchEvent(new CustomEvent('cinehub:playervisibility', { detail: { open: true, isTrailer: true } }));
 }
 
 export function closeFloatingPlayer(options = {}) {
@@ -918,6 +1083,7 @@ export function closeFloatingPlayer(options = {}) {
 
   isPlayerActive = false;
   isTrailerActive = false;
+  isEmbedActive = false;
   wasFullscreenBeforeMini = false;
   pendingMiniTransition = false;
   isScreenLocked = false;
@@ -926,6 +1092,7 @@ export function closeFloatingPlayer(options = {}) {
   clearTimeout(unlockAutoHideTimer);
   clearTimeout(clickPlayTimer);
   applySoftwareBrightness('auto');
+  syncEmbedShellControls(false);
 
   if (clearSavedState) {
     clearPersistedPlayerState();
@@ -947,7 +1114,7 @@ export function closeFloatingPlayer(options = {}) {
   if (root) {
     root.hidden = true;
     root.classList.add('is-hidden');
-    root.classList.remove('is-expanded', 'is-minimized', 'is-fullscreen', 'is-trailer', 'is-dragging', 'is-idle-hidden', 'is-screen-locked', 'is-paused');
+    root.classList.remove('is-expanded', 'is-minimized', 'is-fullscreen', 'is-trailer', 'is-embed-source', 'is-dragging', 'is-idle-hidden', 'is-screen-locked', 'is-paused');
     root.style.display = 'none';
     root.style.left = '';
     root.style.top = '';
@@ -963,35 +1130,13 @@ export function closeFloatingPlayer(options = {}) {
     controls.style.display = '';
   }
 
-  // STEP 2: Safely stop & clean video playback
-  try {
-    if (video) {
-      if (!video.paused) video.pause();
-      if (currentMovie && video.currentTime > 2) {
-        saveWatchProgress(currentMovie.id || currentMovie._id, video.currentTime, video.duration);
-      }
-      video.playbackRate = 1;
-      video.removeAttribute('src');
-      video.load();
-    }
-  } catch (err) {
-    console.warn('[Cinehub Player] Video stop error:', err);
-  }
+  // STEP 2 & 4: Safely stop & clean video playback + HLS instance
+  stopVideoElement(Boolean(currentMovie && video && video.currentTime > 2));
   syncPlayIcons(true);
+  window.dispatchEvent(new CustomEvent('cinehub:playervisibility', { detail: { open: false, isTrailer: false } }));
 
-  // STEP 3: Safely clear trailer iframe
-  try {
-    if (trailerIframe) {
-      trailerIframe.src = '';
-      trailerIframe.hidden = true;
-    }
-  } catch {}
-
-  // STEP 4: Safely destroy HLS instance
-  if (hlsInstance) {
-    try { hlsInstance.destroy(); } catch {}
-    hlsInstance = null;
-  }
+  // STEP 3: Safely clear trailer / embed iframe
+  stopEmbedIframe();
 
   currentMovie = null;
   currentServerUrl = null;
@@ -1304,6 +1449,20 @@ function setupKeyboardShortcuts(video) {
     const activeEl = document.activeElement;
     const tag = activeEl?.tagName?.toLowerCase();
     if (tag === 'input' || tag === 'textarea' || activeEl?.isContentEditable || isAnyPlayerMenuOpen()) {
+      return;
+    }
+
+    if (isEmbedActive) {
+      if (e.code === 'Escape') {
+        if (document.fullscreenElement) exitFullscreenSafely();
+        else closeFloatingPlayer({ clearSavedState: true });
+      } else if (e.code === 'KeyF') {
+        e.preventDefault();
+        $('floating-fs-btn')?.click();
+      } else if (e.code === 'KeyI' && !isMobileViewport()) {
+        e.preventDefault();
+        togglePlayerMode();
+      }
       return;
     }
 

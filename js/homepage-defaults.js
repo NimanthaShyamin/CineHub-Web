@@ -3,46 +3,90 @@
  * Pure ES6+ module shared cleanly by Express Backend, Public Home Page, and Admin CMS.
  */
 
-export const DEFAULT_GENRE_PILLS = [
-  'All Genres',
-  'Action',
-  'Sci-Fi',
-  'Thriller',
-  'Cyberpunk',
-  'Adventure',
-  'Drama',
-  'Horror',
+import {
+  QUICK_FILTER_CATEGORIES,
+  collectCatalogFilterPools,
+  collectPeoplePools,
+  splitLanguageTokens,
+  movieMatchesQuickFilter,
+  inferMovieTaxonomy,
+} from './taxonomy.js';
+
+export const QUICK_FILTER_SLOT_LIMIT = 7;
+export const NAV_LANGUAGE_SLOT_LIMIT = 9;
+export const PEOPLE_FILTER_SLOT_LIMIT = 7;
+
+export const HERO_SPOTLIGHT_MODES = ['automatic', 'trending', 'category', 'manual'];
+export const HERO_SPOTLIGHT_CATEGORY_KEYS = QUICK_FILTER_CATEGORIES.map((c) => c.key);
+
+export const DEFAULT_HERO_SPOTLIGHT = {
+  mode: 'automatic',
+  maxItems: 5,
+  intervalSeconds: 6,
+  categoryKey: 'storyGenre',
+  categoryValue: '',
+  manualIds: [],
+};
+
+// 100% DB-driven empty defaults (UI prepends built-in "All" / "All Stars" non-removable pills)
+export const DEFAULT_GENRE_PILLS = [];
+
+export const DEFAULT_PEOPLE_PILLS = [];
+
+export const PEOPLE_FILTER_PRESETS = [];
+
+export const AVAILABLE_NAV_LANGUAGES = [];
+
+export const EDITOR_COMMON_LANGUAGES = [
+  'English',
+  'Hindi',
+  'Tamil',
+  'Telugu',
+  'Malayalam',
+  'Kannada',
+  'Sinhala',
+  'Korean',
+  'Japanese',
+  'French',
+  'Spanish',
+  'Chinese',
+  'Thai',
+  'German',
+  'Italian',
+  'Arabic',
+  'Indonesian',
+  'Turkish',
+  'Portuguese',
+  'Russian',
 ];
 
-export const DEFAULT_PEOPLE_PILLS = [
-  { label: 'All Stars', filter: 'all' },
-  { label: 'Actors', filter: 'role:actor' },
-  { label: 'Actresses', filter: 'role:actress' },
-  { label: 'Directors', filter: 'role:director' },
-  { label: 'Hollywood', filter: 'industry:Hollywood' },
-  { label: 'Kollywood', filter: 'industry:Kollywood' },
-  { label: 'Bollywood', filter: 'industry:Bollywood' },
-  { label: 'Korean', filter: 'industry:Korean' },
-];
+const VALID_QUICK_FILTER_CATS = new Set(QUICK_FILTER_CATEGORIES.map((c) => c.key));
 
-export const PEOPLE_FILTER_PRESETS = [
-  { label: 'All Stars', filter: 'all', category: 'General' },
-  { label: 'Actors', filter: 'role:actor', category: 'Role' },
-  { label: 'Actresses', filter: 'role:actress', category: 'Role' },
-  { label: 'Directors', filter: 'role:director', category: 'Role' },
-  { label: 'Writers', filter: 'role:writer', category: 'Role' },
-  { label: 'Producers', filter: 'role:producer', category: 'Role' },
-  { label: 'Hollywood', filter: 'industry:Hollywood', category: 'Industry' },
-  { label: 'Kollywood', filter: 'industry:Kollywood', category: 'Industry' },
-  { label: 'Bollywood', filter: 'industry:Bollywood', category: 'Industry' },
-  { label: 'Tollywood', filter: 'industry:Tollywood', category: 'Industry' },
-  { label: 'Mollywood', filter: 'industry:Mollywood', category: 'Industry' },
-  { label: 'Korean', filter: 'industry:Korean', category: 'Industry' },
-  { label: 'Sri Lankan', filter: 'industry:Sri Lankan', category: 'Industry' },
-  { label: 'Anime / Japanese', filter: 'industry:Anime / Japanese', category: 'Industry' },
-  { label: 'European', filter: 'industry:European', category: 'Industry' },
-  { label: 'Asian Cinema', filter: 'industry:Asian Cinema', category: 'Industry' },
-];
+export function normalizeQuickFilterPill(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'string') {
+    const clean = raw.trim();
+    if (!clean || clean.toLowerCase() === 'all' || clean.toLowerCase() === 'all genres') return null;
+    return { category: 'storyGenre', value: clean, label: clean };
+  }
+  if (typeof raw === 'object') {
+    const rawCat = String(raw.category || 'storyGenre').trim();
+    const category = VALID_QUICK_FILTER_CATS.has(rawCat) ? rawCat : 'storyGenre';
+    const value = String(raw.value || raw.label || '').trim();
+    const label = String(raw.label || value).trim();
+    if (!value || value.toLowerCase() === 'all' || label.toLowerCase() === 'all genres') return null;
+    return { category, value, label };
+  }
+  return null;
+}
+
+export function quickFilterPillKey(pill) {
+  if (!pill) return '';
+  if (typeof pill === 'string') return `storygenre:${pill.trim().toLowerCase()}`;
+  const cat = String(pill.category || 'storyGenre').trim().toLowerCase();
+  const val = String(pill.value || pill.label || '').trim().toLowerCase();
+  return val ? `${cat}:${val}` : '';
+}
 
 export const BUILTIN_HOME_ROWS = [
   {
@@ -88,19 +132,8 @@ export const DEFAULT_HERO_ELEMENTS = [
   { id: 'title',    label: 'Title',              group: 'block',  visible: true },
   { id: 'synopsis', label: 'Synopsis',           group: 'block',  visible: true },
   { id: 'watch',    label: '▶ Watch Now',        group: 'action', visible: true },
+  { id: 'trailer',  label: '▶ Trailer',          group: 'action', visible: true },
   { id: 'info',     label: 'ⓘ More Info',        group: 'action', visible: true },
-];
-
-export const AVAILABLE_NAV_LANGUAGES = [
-  'English',
-  'Hindi',
-  'Tamil',
-  'Telugu',
-  'Malayalam',
-  'Kannada',
-  'Sinhala',
-  'Korean',
-  'Japanese',
 ];
 
 export const DEFAULT_NAVBAR_ELEMENTS = [
@@ -320,17 +353,65 @@ export function cloneDefaultMobileLayout() {
   };
 }
 
+export function normalizeHeroSpotlightConfig(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const rawMode = String(src.mode || '').trim().toLowerCase();
+  const mode = HERO_SPOTLIGHT_MODES.includes(rawMode) ? rawMode : DEFAULT_HERO_SPOTLIGHT.mode;
+
+  const parsedMax = Number(src.maxItems);
+  const maxItems = Number.isFinite(parsedMax)
+    ? Math.max(1, Math.min(10, Math.round(parsedMax)))
+    : DEFAULT_HERO_SPOTLIGHT.maxItems;
+
+  const parsedInterval = Number(src.intervalSeconds);
+  const intervalSeconds = Number.isFinite(parsedInterval)
+    ? Math.max(3, Math.min(30, Math.round(parsedInterval)))
+    : DEFAULT_HERO_SPOTLIGHT.intervalSeconds;
+
+  const rawCat = String(src.categoryKey || '').trim();
+  const categoryKey = HERO_SPOTLIGHT_CATEGORY_KEYS.includes(rawCat)
+    ? rawCat
+    : DEFAULT_HERO_SPOTLIGHT.categoryKey;
+
+  const categoryValue = String(src.categoryValue ?? '')
+    .replace(/\s*\(\d+\)\s*$/, '')
+    .trim();
+
+  const seenIds = new Set();
+  const manualIds = [];
+  (Array.isArray(src.manualIds) ? src.manualIds : []).forEach((id) => {
+    const clean = String(id || '').trim();
+    if (!clean || seenIds.has(clean)) return;
+    seenIds.add(clean);
+    manualIds.push(clean);
+  });
+
+  return {
+    mode,
+    maxItems,
+    intervalSeconds,
+    categoryKey,
+    categoryValue,
+    manualIds: manualIds.slice(0, 20),
+  };
+}
+
 export function cloneDefaultHomePageConfig() {
   return {
     showHero: true,
     showGenreBar: true,
     showFooter: true,
+    adBlockWallEnabled: false,
     navbarElements: DEFAULT_NAVBAR_ELEMENTS.map((el) => ({ ...el, offsetX: 0, offsetY: 0 })),
-    navLanguages: [...AVAILABLE_NAV_LANGUAGES],
+    navLanguages: [],
+    dismissedNavLanguages: [],
     heroElements: DEFAULT_HERO_ELEMENTS.map((el) => ({ ...el, offsetX: 0, offsetY: 0 })),
-    genrePills: [...DEFAULT_GENRE_PILLS],
+    heroSpotlight: { ...DEFAULT_HERO_SPOTLIGHT, manualIds: [] },
+    genrePills: [],
+    dismissedQuickFilters: [],
     genrePillOffsets: {},
-    peoplePills: DEFAULT_PEOPLE_PILLS.map((p) => ({ ...p })),
+    peoplePills: [],
+    dismissedPeopleFilters: [],
     rows: BUILTIN_HOME_ROWS.map((r) => ({ ...r, offsetX: 0, offsetY: 0 })),
     socialLinks: DEFAULT_SOCIAL_LINKS.map((s) => ({ ...s })),
     footerLinks: DEFAULT_FOOTER_LINKS.map((f) => ({ ...f, offsetX: 0, offsetY: 0 })),
@@ -345,6 +426,7 @@ export function normalizeHomePageConfig(raw) {
   const showHero = raw.showHero !== undefined ? Boolean(raw.showHero) : true;
   const showGenreBar = raw.showGenreBar !== undefined ? Boolean(raw.showGenreBar) : true;
   const showFooter = raw.showFooter !== undefined ? Boolean(raw.showFooter) : true;
+  const adBlockWallEnabled = raw.adBlockWallEnabled !== undefined ? Boolean(raw.adBlockWallEnabled) : false;
 
   // -1. Top Navbar Elements (order, visibility, language hover toggles, micro-offsets)
   let navbarElements = defaults.navbarElements;
@@ -378,21 +460,24 @@ export function normalizeHomePageConfig(raw) {
     navbarElements = next;
   }
 
-  // -0.5. Hover Card Languages (managed in Admin Top Navigation Bar)
-  let navLanguages = [...defaults.navLanguages];
-  if (Array.isArray(raw.navLanguages)) {
+  // -0.5. Hover Card Languages (managed in Admin Top Navigation Bar + DB auto-fill up to 9)
+  const dedupeLowerStrings = (arr) => {
     const seen = new Set();
-    navLanguages = [];
-    raw.navLanguages.forEach((lang) => {
-      const clean = String(lang || '').trim();
+    const out = [];
+    (Array.isArray(arr) ? arr : []).forEach((item) => {
+      const clean = String(item || '').trim();
       if (!clean) return;
       const key = clean.toLowerCase();
       if (!seen.has(key)) {
         seen.add(key);
-        navLanguages.push(clean);
+        out.push(clean);
       }
     });
-  }
+    return out;
+  };
+
+  let navLanguages = dedupeLowerStrings(raw.navLanguages).slice(0, NAV_LANGUAGE_SLOT_LIMIT);
+  let dismissedNavLanguages = dedupeLowerStrings(raw.dismissedNavLanguages).map((x) => x.toLowerCase());
 
   // 0. Hero Spotlight Elements (order, visibility & micro-offsets)
   let heroElements = defaults.heroElements;
@@ -417,59 +502,82 @@ export function normalizeHomePageConfig(raw) {
     });
     DEFAULT_HERO_ELEMENTS.forEach((def) => {
       if (!seen.has(def.id)) {
-        next.push({ ...def, offsetX: 0, offsetY: 0 });
+        const entry = { ...def, offsetX: 0, offsetY: 0 };
+        if (def.id === 'trailer') {
+          const watchIdx = next.findIndex((el) => el.id === 'watch');
+          if (watchIdx >= 0) {
+            next.splice(watchIdx + 1, 0, entry);
+            return;
+          }
+        }
+        next.push(entry);
       }
     });
     heroElements = next;
   }
 
-  // 1. Genre Pills + Micro-Offsets
-  let genrePills = defaults.genrePills;
+  // 1. Typed 6-Category Quick-Filter Pills + Dismissed List + Micro-Offsets
+  let genrePills = [];
   if (Array.isArray(raw.genrePills)) {
     const seen = new Set();
-    genrePills = [];
-    raw.genrePills.forEach((g) => {
-      const clean = String(g || '').trim();
-      if (!clean) return;
-      const key = clean.toLowerCase();
+    raw.genrePills.forEach((rawPill) => {
+      const norm = normalizeQuickFilterPill(rawPill);
+      if (!norm) return;
+      const key = quickFilterPillKey(norm);
       if (!seen.has(key)) {
         seen.add(key);
-        genrePills.push(clean);
+        genrePills.push(norm);
       }
     });
+    genrePills = genrePills.slice(0, QUICK_FILTER_SLOT_LIMIT);
   }
+  const dismissedQuickFilters = Array.from(
+    new Set(
+      (Array.isArray(raw.dismissedQuickFilters) ? raw.dismissedQuickFilters : [])
+        .map((s) => String(s || '').trim().toLowerCase())
+        .filter((s) => s.includes(':'))
+    )
+  );
 
   const genrePillOffsets = {};
   if (raw.genrePillOffsets && typeof raw.genrePillOffsets === 'object') {
-    genrePills.forEach((g) => {
-      const entry = raw.genrePillOffsets[g];
+    genrePills.forEach((pill) => {
+      const pillKey = quickFilterPillKey(pill);
+      const entry = raw.genrePillOffsets[pillKey] || raw.genrePillOffsets[pill.label];
       if (entry && typeof entry === 'object') {
         const ox = clampOffset(entry.offsetX, 120);
         const oy = 0;
         if (ox !== 0) {
-          genrePillOffsets[g] = { offsetX: ox, offsetY: oy };
+          genrePillOffsets[pillKey] = { offsetX: ox, offsetY: oy };
         }
       }
     });
   }
 
-  // 2. People Filter Pills
-  let peoplePills = defaults.peoplePills;
+  // 2. People Filter Pills + Dismissed List (Built-in "All Stars" prepended in UI)
+  let peoplePills = [];
   if (Array.isArray(raw.peoplePills)) {
     const seen = new Set();
-    peoplePills = [];
     raw.peoplePills.forEach((item) => {
       if (!item || typeof item !== 'object') return;
       const label = String(item.label || '').trim();
       const filter = String(item.filter || '').trim();
-      if (!label || !filter) return;
+      if (!label || !filter || filter.toLowerCase() === 'all') return;
       const key = filter.toLowerCase();
       if (!seen.has(key)) {
         seen.add(key);
         peoplePills.push({ label, filter });
       }
     });
+    peoplePills = peoplePills.slice(0, PEOPLE_FILTER_SLOT_LIMIT);
   }
+  const dismissedPeopleFilters = Array.from(
+    new Set(
+      (Array.isArray(raw.dismissedPeopleFilters) ? raw.dismissedPeopleFilters : [])
+        .map((s) => String(s || '').trim().toLowerCase())
+        .filter((s) => s && s !== 'all')
+    )
+  );
 
   // 3. Rows stack
   let rows = defaults.rows;
@@ -639,7 +747,17 @@ export function normalizeHomePageConfig(raw) {
       });
     });
     DEFAULT_HERO_ELEMENTS.forEach((def) => {
-      if (!seen.has(def.id)) next.push({ ...def, offsetX: 0, offsetY: 0 });
+      if (!seen.has(def.id)) {
+        const entry = { ...def, offsetX: 0, offsetY: 0 };
+        if (def.id === 'trailer') {
+          const watchIdx = next.findIndex((el) => el.id === 'watch');
+          if (watchIdx >= 0) {
+            next.splice(watchIdx + 1, 0, entry);
+            return;
+          }
+        }
+        next.push(entry);
+      }
     });
     homeHeroElements = next;
   }
@@ -740,21 +858,141 @@ export function normalizeHomePageConfig(raw) {
     movieBlocks,
   };
 
+  const heroSpotlight = normalizeHeroSpotlightConfig(raw.heroSpotlight);
+
   return {
     showHero,
     showGenreBar,
     showFooter,
+    adBlockWallEnabled,
     navbarElements,
     navLanguages,
+    dismissedNavLanguages,
     heroElements,
+    heroSpotlight,
     genrePills,
+    dismissedQuickFilters,
     genrePillOffsets,
     peoplePills,
+    dismissedPeopleFilters,
     rows,
     socialLinks,
     footerLinks,
     mobileLayout,
   };
+}
+
+/**
+ * Smart slot-limited Auto-Fill engine shared by Backend & Admin CMS.
+ * Automatically fills open slots across:
+ * 1) 6-Category Quick-Filter Bar (max 7 pills besides "All")
+ * 2) Top Nav Hover Languages (max 9 languages)
+ * 3) Find Your Favorite Person Filter Bar (max 7 pills besides "All Stars")
+ * Respects manually dismissed items and never overflows slot caps.
+ */
+export function autoFillHomePageConfig(config, movies = [], people = []) {
+  const next = normalizeHomePageConfig(config);
+  let changed = false;
+
+  const moviePools = collectCatalogFilterPools(movies);
+  const peoplePools = collectPeoplePools(people);
+
+  // 1. Quick-Filter Pills (round-robin across all 8 categories for balanced discovery)
+  if (next.genrePills.length < QUICK_FILTER_SLOT_LIMIT) {
+    const existingKeys = new Set(next.genrePills.map(quickFilterPillKey));
+    const dismissedKeys = new Set(next.dismissedQuickFilters || []);
+    const categoryOrder = ['storyGenre', 'filmIndustry', 'language', 'releaseYear', 'subGenre', 'formatMedium', 'productionScale', 'ageRating'];
+    const queues = categoryOrder.map((cat) =>
+      (moviePools.ranked?.[cat] || []).map((entry) => ({
+        category: cat,
+        value: entry.value,
+        label: entry.value,
+      }))
+    );
+
+    let progress = true;
+    while (next.genrePills.length < QUICK_FILTER_SLOT_LIMIT && progress) {
+      progress = false;
+      for (const queue of queues) {
+        if (next.genrePills.length >= QUICK_FILTER_SLOT_LIMIT) break;
+        while (queue.length) {
+          const cand = queue.shift();
+          const key = quickFilterPillKey(cand);
+          if (!key || existingKeys.has(key) || dismissedKeys.has(key)) continue;
+          existingKeys.add(key);
+          next.genrePills.push(cand);
+          changed = true;
+          progress = true;
+          break;
+        }
+      }
+    }
+  }
+
+  // 2. Nav Languages (combined frequency across published movies + people)
+  if (next.navLanguages.length < NAV_LANGUAGE_SLOT_LIMIT) {
+    const existingLangs = new Set(next.navLanguages.map((l) => l.toLowerCase()));
+    const dismissedLangs = new Set(next.dismissedNavLanguages || []);
+    const langCounts = new Map();
+
+    const bumpLang = (lang, amount = 1) => {
+      const clean = String(lang || '').trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      const prev = langCounts.get(key);
+      if (prev) prev.count += amount;
+      else langCounts.set(key, { value: clean, count: amount });
+    };
+
+    (Array.isArray(movies) ? movies : []).forEach((m) => {
+      splitLanguageTokens(m?.language).forEach((tok) => bumpLang(tok, 1));
+    });
+    (Array.isArray(people) ? people : []).forEach((p) => {
+      splitLanguageTokens(p?.language).forEach((tok) => bumpLang(tok, 1));
+    });
+
+    const sortedLangs = Array.from(langCounts.values()).sort(
+      (a, b) => (b.count - a.count) || a.value.localeCompare(b.value)
+    );
+    for (const item of sortedLangs) {
+      if (next.navLanguages.length >= NAV_LANGUAGE_SLOT_LIMIT) break;
+      const key = item.value.toLowerCase();
+      if (existingLangs.has(key) || dismissedLangs.has(key)) continue;
+      existingLangs.add(key);
+      next.navLanguages.push(item.value);
+      changed = true;
+    }
+  }
+
+  // 3. People Filter Pills (interleave DB roles & industries by popularity)
+  if (next.peoplePills.length < PEOPLE_FILTER_SLOT_LIMIT) {
+    const existingPpl = new Set(next.peoplePills.map((p) => p.filter.toLowerCase()));
+    const dismissedPpl = new Set(next.dismissedPeopleFilters || []);
+    const queues = [
+      (peoplePools.rankedRoles || []).map((r) => ({ label: r.label, filter: r.filter })),
+      (peoplePools.rankedIndustries || []).map((i) => ({ label: i.label, filter: i.filter })),
+    ];
+
+    let progress = true;
+    while (next.peoplePills.length < PEOPLE_FILTER_SLOT_LIMIT && progress) {
+      progress = false;
+      for (const queue of queues) {
+        if (next.peoplePills.length >= PEOPLE_FILTER_SLOT_LIMIT) break;
+        while (queue.length) {
+          const cand = queue.shift();
+          const key = cand.filter.toLowerCase();
+          if (existingPpl.has(key) || dismissedPpl.has(key)) continue;
+          existingPpl.add(key);
+          next.peoplePills.push(cand);
+          changed = true;
+          progress = true;
+          break;
+        }
+      }
+    }
+  }
+
+  return { config: next, changed };
 }
 
 /**
@@ -787,4 +1025,123 @@ export function getUniqueSortedAllCatalog(movies = []) {
   });
 
   return unique.map((u) => u.movie);
+}
+
+function movieHasCategoryValue(movie, categoryKey) {
+  if (!movie) return false;
+  const tax = inferMovieTaxonomy(movie, { preserveManual: true });
+  switch (categoryKey) {
+    case 'storyGenre':
+      return (tax.genres || []).some((v) => String(v || '').trim());
+    case 'formatMedium':
+      return (tax.formatMedium || []).some((v) => String(v || '').trim());
+    case 'filmIndustry':
+      return Boolean(String(tax.filmIndustry || '').trim());
+    case 'ageRating':
+      return Boolean(String(tax.audienceRating || '').trim());
+    case 'productionScale':
+      return (tax.productionScale || []).some((v) => String(v || '').trim());
+    case 'subGenre':
+      return (tax.subGenres || []).some((v) => String(v || '').trim());
+    case 'language':
+      return splitLanguageTokens(movie.language).length > 0;
+    case 'releaseYear':
+      return Boolean(Number(movie.year) > 0);
+    default:
+      return false;
+  }
+}
+
+function scoreSpotlightTrendingMovie(movie) {
+  if (Number(movie?.trendingScore) > 0) return Number(movie.trendingScore);
+  const views = Number(movie?.views || 0) * 10;
+  const rating = (parseFloat(movie?.rating) || 0) * 2;
+  const featured = movie?.isFeatured ? 8 : 0;
+  const recentYear = Number(movie?.year) >= 2023 ? 5 : 0;
+  return views + rating + featured + recentYear;
+}
+
+/**
+ * Resolves the Hero Spotlight carousel items according to heroSpotlight config,
+ * with automatic graceful fallback to newest uploads when manual/category yields 0 titles.
+ */
+export function resolveHeroSpotlightMovies(movies = [], configOrSpotlight = null) {
+  const hsRaw = configOrSpotlight && typeof configOrSpotlight === 'object' && 'heroSpotlight' in configOrSpotlight
+    ? configOrSpotlight.heroSpotlight
+    : configOrSpotlight;
+  const hs = normalizeHeroSpotlightConfig(hsRaw);
+
+  const newestFirst = getUniqueSortedAllCatalog(movies);
+  if (!newestFirst.length) {
+    return { items: [], modeUsed: hs.mode, fallbackReason: '' };
+  }
+
+  if (hs.mode === 'manual') {
+    const byId = new Map();
+    newestFirst.forEach((m) => {
+      [m._id, m.id, m.slug].forEach((k) => {
+        const clean = String(k || '').trim();
+        if (clean && !byId.has(clean)) byId.set(clean, m);
+      });
+    });
+
+    const picked = [];
+    const seen = new Set();
+    hs.manualIds.forEach((id) => {
+      const matched = byId.get(String(id || '').trim());
+      if (!matched) return;
+      const canon = String(matched._id || matched.id || matched.slug || '').trim();
+      if (!canon || seen.has(canon)) return;
+      seen.add(canon);
+      picked.push(matched);
+    });
+
+    if (picked.length > 0) {
+      return { items: picked.slice(0, hs.maxItems), modeUsed: 'manual', fallbackReason: '' };
+    }
+    return {
+      items: newestFirst.slice(0, hs.maxItems),
+      modeUsed: 'automatic',
+      fallbackReason: 'empty-manual',
+    };
+  }
+
+  if (hs.mode === 'trending') {
+    const sortedTrending = [...newestFirst].sort((a, b) => {
+      const sDiff = scoreSpotlightTrendingMovie(b) - scoreSpotlightTrendingMovie(a);
+      if (sDiff !== 0) return sDiff;
+      return (Number(b.views || 0) - Number(a.views || 0)) || ((parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+    });
+    return {
+      items: sortedTrending.slice(0, hs.maxItems),
+      modeUsed: 'trending',
+      fallbackReason: '',
+    };
+  }
+
+  if (hs.mode === 'category') {
+    const matched = newestFirst.filter((m) => (
+      hs.categoryValue
+        ? movieMatchesQuickFilter(m, { category: hs.categoryKey, value: hs.categoryValue })
+        : movieHasCategoryValue(m, hs.categoryKey)
+    ));
+    if (matched.length > 0) {
+      return {
+        items: matched.slice(0, hs.maxItems),
+        modeUsed: 'category',
+        fallbackReason: '',
+      };
+    }
+    return {
+      items: newestFirst.slice(0, hs.maxItems),
+      modeUsed: 'automatic',
+      fallbackReason: 'empty-category',
+    };
+  }
+
+  return {
+    items: newestFirst.slice(0, hs.maxItems),
+    modeUsed: 'automatic',
+    fallbackReason: '',
+  };
 }

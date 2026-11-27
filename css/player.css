@@ -72,17 +72,23 @@ body.low-data-mode dialog::backdrop {
 
 .floating-player .glass-select__menu {
   z-index: 2147483647 !important;
-  background: rgba(12, 16, 28, 0.92) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
-  backdrop-filter: blur(20px) saturate(165%) !important;
-  border: 1px solid rgba(var(--primary-accent-rgb), 0.35) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
+  background: var(--surface-dropdown-bg) !important;
+  -webkit-backdrop-filter: var(--surface-dropdown-blur) !important;
+  backdrop-filter: var(--surface-dropdown-blur) !important;
+  border: var(--surface-dropdown-border) !important;
+  border-radius: var(--surface-dropdown-radius) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
 }
 
-body.low-data-mode .floating-player .glass-select__menu {
+body.low-data-mode .floating-player .glass-select__menu,
+html.low-data-mode .floating-player .glass-select__menu,
+[data-low-data="true"] .floating-player .glass-select__menu {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  background: rgba(12, 16, 28, 0.98) !important;
+  background: var(--surface-dropdown-bg) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
+  transition: none !important;
 }
 
 /* Strict Hiding when hidden attribute or is-hidden class is present */
@@ -282,6 +288,26 @@ body.low-data-mode .floating-player .glass-select__menu {
   transform: scale(1.06);
 }
 
+.floating-player__header-actions .ctrl-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-player__header-actions .ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--primary-accent);
+  transform: scale(1.06);
+}
+
 .floating-btn--close:hover {
   background: rgba(239, 68, 68, 0.35);
   border-color: #ef4444;
@@ -318,18 +344,18 @@ body.low-data-mode .floating-player .glass-select__menu {
   top: 100%;
   right: 0;
   margin-top: 6px;
-  background: rgba(14, 18, 30, 0.94);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
+  background: var(--surface-dropdown-bg);
+  -webkit-backdrop-filter: var(--surface-dropdown-blur);
+  backdrop-filter: var(--surface-dropdown-blur);
+  border: var(--surface-dropdown-border);
+  border-radius: var(--surface-dropdown-radius);
   padding: 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   z-index: 50;
   min-width: 170px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--surface-dropdown-shadow);
 }
 
 .server-opt-btn {
@@ -366,8 +392,21 @@ body.low-data-mode .floating-player .glass-select__menu {
   display: none !important;
 }
 
-.floating-player.is-trailer .floating-player__trailer {
+.floating-player.is-trailer .floating-player__trailer,
+.floating-player.is-embed-source .floating-player__trailer {
   display: block !important;
+}
+
+/* YouTube / Embed Source Mode inside Persistent Floating Player (keeps header, watchlist, mode, server switcher & close active) */
+.floating-player.is-embed-source .floating-player__controls,
+.floating-player.is-embed-source .floating-center-play,
+.floating-player.is-embed-source .floating-player__speed-pill,
+.floating-player.is-embed-source .floating-player__unlock-btn,
+.floating-player.is-embed-source .floating-player__overlay,
+.floating-player.is-embed-source .floating-player__video,
+.floating-player.is-embed-source .floating-player__brightness-overlay,
+.floating-player.is-embed-source .floating-player__gesture-layer {
+  display: none !important;
 }
 
 /* ─── Full-Bleed Video Viewport & Gesture Surface (Zero Black Bars) ───────── */
@@ -823,6 +862,16 @@ body.low-data-mode .floating-player .glass-select__menu {
 
 /* ─── GPU Optimization: Low Data Mode Overrides (Rule 1) ──────────────────── */
 body.low-data-mode .floating-player,
+body.low-data-mode .server-dropdown-menu,
+html.low-data-mode .server-dropdown-menu,
+[data-low-data="true"] .server-dropdown-menu {
+  background: var(--surface-dropdown-bg) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 body.low-data-mode .floating-player__header-left,
 body.low-data-mode .floating-player__header-actions,
 body.low-data-mode .player-controls__bottom,
@@ -839,6 +888,16 @@ body.low-data-mode .floating-player {
   background: #000 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9) !important;
   transition: none !important;
+}
+
+body.low-data-mode .server-dropdown-menu,
+html.low-data-mode .server-dropdown-menu,
+[data-low-data="true"] .server-dropdown-menu {
+  background: var(--surface-dropdown-bg) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 body.low-data-mode .floating-player__header-left,

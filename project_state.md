@@ -1,7 +1,7 @@
 # Cinehub — Project State & Architectural Blueprint
 
 > **Current Status**: PHASE 10 COMPLETED — Smart Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home People Discovery Ready  
-> **Last Updated**: 2026-11-26    
+> **Last Updated**: 2026-11-27    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
 ---
@@ -1052,4 +1052,244 @@ Cinehub Website/
 - `.gitignore`, `server/.gitignore`, `server/uploads/.gitkeep` — Full secret, auth-store, dependency, upload, and OS/IDE artifact ignore coverage.
 - `docker-compose.yml` & `DEPLOYMENT.md` — Replaced hardcoded legacy key reference with `ADMIN_DEFAULT_PASSWORD` placeholder guidance.
 - `project_state.md` — Logged Part 32 pre-publish audit in Section 6 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 33: Removal of Test Presets, Auto-Seeding & Dummy Seed Catalog [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Removed Hardcoded Admin Presets & Reset Action (`admin.html`, `js/admin.js`: deleted quick-test preset chips `Dune 2`, `Oppenheimer`, `Blade Runner 2049`, `Stranger Things` next to `Auto-Fetch` and removed the `Reset to Blockbusters` button + `restoreCuratedCatalog()` handler) | [x] DONE |
+| 2 | Disabled Auto-Seeding & Purged Seed Catalog Data (`server/routes/movieRoutes.js`, `server/seed.js`, `server/data/movies.json`, `server/data/people.json`, `js/catalog.js`: removed `buildCuratedSeedDocs()`, removed `POST /api/v1/movies/reset`, disabled startup blockbuster auto-seeding and `seed.js`, cleared `MOVIES_CATALOG` to `[]`, set local JSON stores to `[]`, and purged MongoDB `movies` and `people` collections) | [x] DONE |
+| 3 | Clean Empty-State Public & Admin UI (`index.html`, `movie.html`, `js/app.js`: replaced hardcoded `Dune: Part Two` hero fallback markup with neutral empty-state spotlight and verified empty-catalog rendering across `index.html` and `admin.html` with zero errors) | [x] DONE |
+
+**Files modified in this update:**
+- `admin.html` & `js/admin.js` — Removed quick-lookup preset chips and `Reset to Blockbusters` button/handlers.
+- `server/routes/movieRoutes.js`, `server/seed.js`, `server/data/movies.json`, `server/data/people.json`, & `js/catalog.js` — Disabled startup auto-seeding/`/reset` and cleared default seed movies and orphaned people.
+- `index.html`, `movie.html`, `js/app.js`, `sw.js`, & `project_state.md` — Added clean zero-movie hero/rail empty states, bumped SW cache to `cinehub-v1.28.0`, and logged Part 33 (`Last Updated: 2026-11-26`).
+
+---
+
+### Phase 10 Post-Verification Part 34: 100% DB-Driven Filters, 6-Category Quick-Filter Bar, Slot Auto-Fill & Inline `+ Add Custom` Editors [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | 100% DB-Driven 8-Dropdown Catalog Filters Popover (`js/taxonomy.js`, `js/app.js`, `js/admin.js`, `index.html`, `admin.html`: extracted `collectCatalogFilterPools()` so all 8 dropdowns—Story Genre, Format & Medium, Film Industry, Age Rating, Production Scale, Sub-Genre / Tag, Language, and Release Year—populate exclusively from live published DB titles and show only `All ...` when empty) | [x] DONE |
+| 2 | 6-Category Quick-Filter Bar, Top Nav Languages & People Filter Bar (`js/homepage-defaults.js`, `js/app.js`, `js/admin.js`, `index.html`, `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`: removed all hardcoded pill/language/people lists, upgraded `genrePills` to typed `{ category, value, label }` objects across all 6 taxonomy categories with built-in non-removable `All` & `All Stars`, pruned dead zero-match pills/languages/person filters on Public Home Page, and cleared legacy config pills/languages while keeping Social & Footer config) | [x] DONE |
+| 3 | Smart Slot-Limited Auto-Fill (`7 / 9 / 7`) & Dismissed Tracking (`js/homepage-defaults.js`, `server/routes/homepageRoutes.js`, `server/routes/movieRoutes.js`, `server/routes/peopleRoutes.js`, `js/admin.js`: implemented `autoFillHomePageConfig()` + `syncHomePageConfigAutoFill()` triggered on movie/person create/update/sync to auto-populate open slots up to 7 quick-filter pills, 9 nav languages, and 7 people filters while honoring `dismissedQuickFilters`, `dismissedNavLanguages`, `dismissedPeopleFilters` on `✕` removal) | [x] DONE |
+| 4 | Movie Editor (SS6) & People Manager `+ Add Custom` Everywhere (`admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`: added glassmorphic inline `+ Add Custom` controls across Official Genres, Film Industry, Audience Age Rating, Format & Medium, Production Scale, Sub-Genres, and a floating multi-select Language picker on Specs & Audio—zero `window.prompt()`; added custom Roles & Industries support in People Manager Modal; bumped SW cache to `cinehub-v1.29.0`) | [x] DONE |
+
+**Files modified in this update:**
+- `js/taxonomy.js` & `js/homepage-defaults.js` — Added DB-only pool extractors (`collectCatalogFilterPools`, `collectPeoplePools`), typed pill normalization, slot caps (`7/9/7`), empty defaults, and `autoFillHomePageConfig()`.
+- `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/routes/movieRoutes.js`, `server/routes/peopleRoutes.js`, & `server/data/homepage-config.json` — Added `Mixed` typed `genrePills` + `dismissed*` persistence, automatic backend slot auto-fill on publish/edit/sync, and cleared legacy hardcoded config lists.
+- `index.html`, `js/app.js`, `admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`, & `project_state.md` — Wired 100% DB-driven public/admin filters, categorized builder `+ Add Filter`, dead-pill pruning, glassmorphic inline `+ Add Custom` across all 7 Movie Editor classification fields + People Manager, bumped SW cache to `cinehub-v1.29.0`, and logged Part 34 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 35: Fix Home Initialization Crash in `populateImdbExplorerSelects()` & Add Section Render Guards [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fixed `populateImdbExplorerSelects()` Runtime Crash (`js/app.js`: converted `populateImdbExplorerSelects()` from removed static taxonomy constants (`COMMON_MICRO_TAGS`, `OFFICIAL_GENRES`, `FORMAT_MEDIUMS`, `FILM_INDUSTRIES`, `AUDIENCE_RATINGS`, `PRODUCTION_SCALES`) to `collectCatalogFilterPools(movies)` so it populates from live DB pools and no longer throws a `ReferenceError` that halted Hero, Quick-Filter Pills, Language Hover Cards, Social Bar, Trending, `All`, and `Find Your Favorite Person` rendering) | [x] DONE |
+| 2 | Isolated Section Render Guards & SW Cache Bump (`js/app.js`, `sw.js`, `project_state.md`: wrapped independent `initApp()` UI render calls in `runSafeStep()` guards so optional blocks cannot freeze the page on skeletons, bumped `sw.js` cache to `cinehub-v1.30.0`, and verified `node --check` + live `12 Angry Men` DB hydration cleanly) | [x] DONE |
+
+**Files modified in this update:**
+- `js/app.js` — Switched `populateImdbExplorerSelects()` to DB-driven `collectCatalogFilterPools(movies)` and added `runSafeStep()` guards around each Home render section.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.30.0` and logged Part 35 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 36: `8-Category Catalog Filters` Quick-Filter Expansion & YouTube/Embed Video Player Support [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | `8-Category Catalog Filters` Across Quick-Filter Bar, Picker & Auto-Fill (`js/taxonomy.js`, `js/homepage-defaults.js`, `index.html`, `movie.html`, `admin.html`, `js/app.js`, `js/admin.js`: renamed all catalog filter headings from `6-Category` to `8-Category Catalog Filters` and expanded `QUICK_FILTER_CATEGORIES`, `collectCatalogFilterPools().ranked`, `movieMatchesQuickFilter()`, `autoFillHomePageConfig()`, Admin `+ Add Filter` picker, and Public Home pill clicks to support `language` and `releaseYear` alongside the 6 taxonomy categories) | [x] DONE |
+| 2 | Automatic YouTube & Iframe Embed Playback (`admin.html`, `js/admin.js`, `js/player.js`, `css/player.css`: updated Primary Stream & Server Mirror fields to accept `.m3u8, .mp4, or YouTube/Embed URL` with smart type auto-detection; updated `getYouTubeEmbedUrl()` to `youtube-nocookie.com/embed/VIDEO_ID?autoplay=1&rel=0&modestbranding=1`, added `resolveStreamPlayback()` + `activateStreamSource()` + `syncEmbedShellControls()` so embeds play cleanly inside the persistent draggable/fullscreen shell while keeping top drag bar, title/source badge, server switcher, Watchlist Heart, Mini-Player toggle & Close `×` active and cleanly tearing down previous `<video>`/`hls.js`/`<iframe>` on source switches) | [x] DONE |
+| 3 | Cache Bump & State Log (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.31.0` and logged Part 36 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `js/taxonomy.js`, `js/homepage-defaults.js`, `index.html`, `movie.html`, `js/app.js`, & `js/admin.js` — Upgraded Quick-Filter Pills, Admin picker, Auto-Fill, and labels to full 8-Category Catalog Filters (`Language` & `Release Year` included).
+- `admin.html`, `js/admin.js`, `js/player.js`, `css/player.css`, `sw.js`, & `project_state.md` — Added YouTube & iframe embed stream playback/server switching inside the persistent player shell, bumped SW cache to `cinehub-v1.31.0`, and logged Part 36 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 37: Hero Spotlights Manager, Smooth Horizontal Auto-Swipe Carousel & Site-Wide Zero-CLS Atomic Filtering [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Admin `★ Manage Spotlights` Modal & Backend `heroSpotlight` Config (`server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, `js/homepage-defaults.js`, `admin.html`, `css/admin.css`, `js/admin.js`: extended `HomePageConfig` with structured `heroSpotlight` `{ mode, maxItems, intervalSeconds, categoryKey, categoryValue, manualIds }`; built dark glassmorphism Manage Spotlights dialog supporting Automatic, Trending, DB-driven 8-Category Filter, and Manual Selection with search/reorder/overflow preview, bidirectional sync with `Set as Hero` / Movie Editor `Hero Spotlight` toggle, and automatic fallback to `automatic` when manual/category yields `0` titles) | [x] DONE |
+| 2 | Smooth Horizontal Hero Carousel & Low-Data Lazy Window (`index.html`, `css/layout.css`, `js/app.js`: refactored Hero Spotlight Banner to `.hero__viewport > .hero__track` horizontal flex carousel using `translate3d(-idx * 100%, 0, 0)` with `0.65s cubic-bezier(0.22, 1, 0.36, 1)` transitions, hover/focus pause, mobile touch swipe drag/snap, arrow/dot timer reset respecting `intervalSeconds`, and Low-Data friendly neighbor-only backdrop loading) | [x] DONE |
+| 3 | Site-Wide Zero Layout Shift (CLS) via Height Locking, CSS Skeletons & Atomic Swap (`css/glassmorphism.css`, `css/layout.css`, `css/admin.css`, `js/app.js`, `js/admin.js`, `js/search.js`, `sw.js`: added explicit `min-height` & `aspect-ratio` rules across hero/posters/avatars/rails/grids, pure-CSS person & table skeleton placeholders, instant in-memory filtering on `Find Your Favorite Person`, and height-locked `DocumentFragment` + `replaceChildren()` atomic swaps via `atomicSwapChildren()` eliminating flicker and footer jumps; bumped SW cache to `cinehub-v1.32.0`) | [x] DONE |
+
+**Files modified in this update:**
+- `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, & `js/homepage-defaults.js` — Added `heroSpotlight` schema, normalization (`normalizeHeroSpotlightConfig`), and resolver (`resolveHeroSpotlightMovies`) with automatic fallback.
+- `admin.html`, `css/admin.css`, & `js/admin.js` — Built `★ Manage Spotlights` modal UI, 4 source modes, 8-category DB value dropdowns, manual curator & preview strip, two-way `manualIds` <-> `isFeatured` sync, and Zero-CLS table skeleton rows + atomic swaps.
+- `index.html`, `css/layout.css`, `css/glassmorphism.css`, `js/app.js`, `js/search.js`, `sw.js`, & `project_state.md` — Implemented GPU-accelerated horizontal hero carousel with neighbor-only backdrop loading and touch swipe, added site-wide Zero-CLS CSS bounds, pure-CSS skeletons, and atomic fragment swaps, bumped SW cache to `cinehub-v1.32.0`, and logged Part 37 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 38: Fix `Manage Spotlights` Save Pipeline & Liquid-Smooth Infinite-Loop Rounded Hero Carousel [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Fix `Apply & Save Live` Save Pipeline in `★ Manage Hero Spotlights` (`js/admin.js`, `admin.html`, `js/homepage-defaults.js`, `server/routes/homepageRoutes.js`, `js/app.js`, `sw.js`: hoisted `saveHomePageConfigAdmin` out of `initHomePageBuilder()` so `initManageSpotlightsModal()` no longer throws `ReferenceError`; read live `<select>` values directly and stripped accidental `" (N)"` counts; returned `{ ok, data, error }` with inline `#spotlight-modal-status` error display keeping modal open on failure; added `Cache-Control: no-store` on `GET /api/v1/homepage-config`, `{ cache: 'no-store' }` on fetches, and bypassed `/api/` stale-while-revalidate caching in `sw.js`) | [x] DONE |
+| 2 | Seamless Infinite-Loop Boundary Clone Hero Carousel (`js/app.js`: built `[cloneOfLast, ...realSlides, cloneOfFirst]` initialized silently at track index `1`; moving forward from last real slide glides onto `cloneOfFirst` and silently resets via `is-no-transition` + reflow on `transitionend` + `1380ms` fallback timer; symmetric backward wrap via `cloneOfLast`; rapid-click protection; keeps boundary clones lazy-attached in neighbor window; `slides.length <= 1` stays completely static) | [x] DONE |
+| 3 | Liquid-Smooth `1.25s` Glide Physics & Rounded Non-Boxy Slides (`css/layout.css`, `index.html`, `js/app.js`, `sw.js`, `project_state.md`: refined track transition to `1.25s cubic-bezier(0.16, 1, 0.3, 1)` with subtle backdrop wrapper zoom `scale(1.035) -> scale(1)` and content fade/slide ease; wrapped hero slide surfaces in `.hero__slide-surface` with `24px`/`16px` rounded corners, horizontal `mask-image` edge feathering, and radial vignette; bumped `sw.js` to `cinehub-v1.33.0` and logged Part 38 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `js/admin.js`, `admin.html`, `js/homepage-defaults.js`, `server/routes/homepageRoutes.js`, & `sw.js` — Fixed top-level `saveHomePageConfigAdmin` scope, live select sync, inline error status, cache-bypassed `/api/v1/homepage-config` persistence, and bumped SW cache to `cinehub-v1.33.0`.
+- `index.html`, `css/layout.css`, `js/app.js`, & `project_state.md` — Built infinite-loop `[cloneOfLast, ...realSlides, cloneOfFirst]` carousel, `1.25s` liquid glide physics, sleek rounded `.hero__slide-surface` cards, and logged Part 38 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 39: Full-Bleed Zero-Crease Hero Framing, Multi-Hero `Set as Hero` Sync & Automatic Mode Reset [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Restore Full-Bleed Edge-to-Edge Hero & Zero Bottom Crease (`index.html`, `css/layout.css`, `js/app.js`: removed boxed `.hero__slide-surface` container, margins, border, and card `box-shadow`; added tall multi-stop bottom gradient blending seamlessly into `var(--bg-main)` plus feathered horizontal `mask-image` edges and soft top-corner contour during `1.25s` liquid glides) | [x] DONE |
+| 2 | Multi-Movie `Set as Hero` Sync & Automatic Fallback (`server/routes/movieRoutes.js`, `js/admin.js`: removed the 4 `isFeatured: false` wipe blocks on `POST`/`PUT` so multiple movies stay hero-featured simultaneously; wired `Set as Hero` ON -> adds to `manualIds` and switches `heroSpotlight.mode` to `'manual'`, and toggle OFF -> removes from `manualIds` and falls back to `'automatic'` when `0` remain) | [x] DONE |
+| 3 | Fix Nav-Button Focus Auto-Swipe Trap & Reset Persisted Mode to `'automatic'` (`js/app.js`, `server/data/homepage-config.json`, MongoDB `HomePageConfig`, `sw.js`, `project_state.md`: fixed `focusin` locking auto-swipe after arrow/dot clicks, added `visibilitychange` loop recovery, reset DB `heroSpotlight.mode` back to `'automatic'` (`maxItems: 5`, `intervalSeconds: 6`) showing all published movies, bumped SW cache to `cinehub-v1.34.0`, and logged Part 39 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `index.html`, `css/layout.css`, & `js/app.js` — Restored 100% edge-to-edge hero framing with zero bottom crease, feathered side edges during horizontal glide, fixed arrow/dot click focus trap on auto-swipe, and added `visibilitychange` safety recovery.
+- `server/routes/movieRoutes.js` & `js/admin.js` — Enabled multi-movie `isFeatured`/`isHero` persistence and automatic `'manual'` / `'automatic'` spotlight mode switching cleanly synced with `manualIds`.
+- `server/data/homepage-config.json`, `sw.js`, & `project_state.md` — Reset live MongoDB + JSON `heroSpotlight.mode` to `'automatic'`, bumped SW cache to `cinehub-v1.34.0`, and logged Part 39 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 40: Dual Seamless Hero Bottom Fade, Deterministic Auto-Swipe `setTimeout` & Strict Mode-Aware Hero Active Sync [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Dual Seamless Bottom Blend Eliminating Edge Crease (`css/layout.css`: added static bottom `.hero::after` scrim, `.hero__backdrop-wrapper::after` 45% multi-stop fade to `var(--bg-main)` `#0a0d14`, nested vertical bottom alpha mask `linear-gradient(to bottom, #000 0%, #000 68%, transparent 96%)` on `img.hero__backdrop` + horizontal side feathering on `.hero__backdrop-wrapper`, and zero top/bottom borders or shadows) | [x] DONE |
+| 2 | Deterministic Single `setTimeout` Auto-Swipe Timer (`js/app.js`: replaced `setInterval` with `scheduleNextAutoSwipe()` counting exact `intervalSeconds * 1000` after `finishTransition()` settles, clean `mouseenter`/`mouseleave` `isHoverPaused` without interrupting in-flight glides, touch/tab visibility pause & recovery, and strict `transitionend` + `1400ms` safety timer) | [x] DONE |
+| 3 | Strict Mode-Aware `Hero Active` & `Hero Spotlight` Toggle Sync (`js/admin.js`, `server/routes/homepageRoutes.js`, `server/routes/movieRoutes.js`, `sw.js`, `project_state.md`: added `isMovieHeroActiveForConfig()` so non-manual modes never render orange `Hero Active` / `HERO` badges or checked toggles, cleared `manualIds` and all `isFeatured` flags when saving non-manual modes, wired single/multi manual selection + `maxItems` cap + auto fallback to `'automatic'` on empty, purged stale hero flags, bumped SW cache to `cinehub-v1.35.0`, and logged Part 40 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` & `js/app.js` — Applied dual seamless bottom blend (nested vertical + horizontal masks + `::after` fade scrims) and deterministic single `setTimeout` post-transition auto-swipe with clean `isHoverPaused`.
+- `js/admin.js`, `server/routes/homepageRoutes.js`, `server/routes/movieRoutes.js`, `sw.js`, & `project_state.md` — Enforced mode-aware `Hero Active` / Movie Editor toggle state machine, cleared stale non-manual hero flags, bumped SW cache to `cinehub-v1.35.0`, and logged Part 40 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 41: AdBlock Audit, Hero Carousel & Social Orange Outlines, Hero YouTube Trailer Button & Card Watchlist Heart Sync [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | AdBlock Implementation Audit (`js/adblock.js`, `index.html`, `movie.html`, `admin.html`: audited Vector 1 DOM bait & Vector 2 Google Ads network probe + `setProxyMode(true)` + dismissible `#adblock-modal`; confirmed `navigator.brave` Brave Shields detection and non-dismissible blocking wall + re-check are absent, so Admin Wall Toggle was intentionally deferred per spec) | [x] DONE |
+| 2 | Subtle Orange Borders on Hero Carousel Pill & Social Buttons (`css/layout.css`: added `1px solid rgba(var(--primary-accent-rgb), 0.35)` + soft orange glow to `.hero__carousel-nav` and `1px solid rgba(var(--primary-accent-rgb), 0.38)` resting outline to `.social-pill`; switched `.social-pill:hover, :focus-visible` strictly to `border-color: var(--brand-color)` and `outline: none` with zero orange leak) | [x] DONE |
+| 3 | Hero Spotlight YouTube `Trailer` Button (`index.html`, `js/homepage-defaults.js`, `js/player.js`, `js/app.js`: added matching `.btn--trailer` button between `Watch Now` and `More Info` on every Hero slide, hidden when `trailerUrl` is empty, registered `trailer` in `DEFAULT_HERO_ELEMENTS` right after `watch`, wired `playTrailer(movie)` & `cinehub:playervisibility` events to pause/resume Hero auto-swipe cleanly) | [x] DONE |
+| 4 | Top-Left Watchlist Heart Toggle Across All Cards (`css/layout.css`, `css/movie-page.css`, `js/app.js`, `js/movie-page.js`, `js/search.js`, `sw.js`, `project_state.md`: added circular glassmorphic `.card-watchlist-btn` on top-left of `buildMovieCard()`, `renderContinueWatchingRail()`, `renderRelatedMovies()`, and compact `.search-item__watchlist-btn` in search dropdown rows with `e.preventDefault(); e.stopPropagation();` + real-time `cinehub:watchlistchange` state sync across all visible UI; bumped SW cache to `cinehub-v1.36.0` and logged Part 41 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` & `css/movie-page.css` — Added Hero nav/social orange resting borders with brand-only hover/focus, `.card-watchlist-btn`, `.search-item__watchlist-btn`, and `.related-card` layout styling.
+- `index.html`, `js/homepage-defaults.js`, `js/player.js`, & `js/app.js` — Added Hero Spotlight `Trailer` button (`playTrailer`), Hero Builder action slot, trailer auto-swipe pause listener, and top-left Watchlist Heart toggles with live `cinehub:watchlistchange` sync.
+- `js/movie-page.js`, `js/search.js`, `sw.js`, & `project_state.md` — Synced `toggleWatchlist` event dispatch, added top-left heart toggles to `movie.html` related cards and search dropdown rows, bumped SW cache to `cinehub-v1.36.0`, and logged Part 41 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 42: Non-Dismissible AdBlock & Brave Shields Hard Wall + Admin Header ON/OFF Toggle [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | DB-Persisted `adBlockWallEnabled` Flag (`server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, `js/homepage-defaults.js`: added boolean `adBlockWallEnabled` defaulting to `false` across schema, normalizer, defaults, API persistence & JSON seed config) | [x] DONE |
+| 2 | Admin CMS Header `AdBlock Wall` Toggle Pill (`admin.html`, `css/admin.css`, `js/admin.js`: added `#admin-adblock-toggle-btn` next to `Security` and `Lock` showing neutral glass when OFF and glowing amber/orange when ON, persisted via `PUT /api/v1/homepage-config` with `credentials: 'include'` and status toast; admin routes strictly exempt from AdBlock wall) | [x] DONE |
+| 3 | Non-Dismissible Hard Wall & Brave Shields Detection (`js/adblock.js`, `css/layout.css`, `index.html`, `movie.html`, `js/app.js`, `js/movie-page.js`: gated execution strictly on `adBlockWallEnabled === true`, combined EasyList DOM bait + online-guarded network probe (`navigator.onLine`), detected Brave via `navigator.brave.isBrave()` for Lion Shields step-by-step instructions, removed dismiss/`sessionStorage` bypass, added scroll/playback lock + `Escape` blocker + `MutationObserver` tamper guard + working `I've Disabled AdBlock — Re-check` button) | [x] DONE |
+| 4 | Verification & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.37.0`, verified `node --check` on all edited JS modules, verified `adBlockWallEnabled` round-trip persistence across API & reloaded server state, and logged Part 42 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, & `js/homepage-defaults.js` — Persisted boolean `adBlockWallEnabled` flag (default `false`) across MongoDB, JSON, and normalizers.
+- `admin.html`, `css/admin.css`, & `js/admin.js` — Added `#admin-adblock-toggle-btn` pill in Admin CMS top header with live `PUT /api/v1/homepage-config` persistence and toast feedback.
+- `js/adblock.js`, `css/layout.css`, `index.html`, `movie.html`, `js/app.js`, `js/movie-page.js`, `sw.js`, & `project_state.md` — Built non-dismissible AdBlock & Brave Shields Hard Wall gated on `adBlockWallEnabled`, bumped SW cache to `cinehub-v1.37.0`, and logged Part 42 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 43: Fix Home Page ES Module Freeze via `client-guard.js` Rename & Isolated Dynamic Boot [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Diagnose Root Cause of Home Page Freeze (`js/app.js`, `js/catalog.js`, `js/player.js`, `js/movie-page.js`, `sw.js`: identified static top-level ES module imports of `adblock.js` across 4 boot modules + `STATIC_ASSETS` cache entry; when AdBlockers/Brave Shields block requests matching `/adblock.js`, the module graph aborts before `initApp()` runs, freezing `index.html` on the skeleton shell) | [x] DONE |
+| 2 | Rename to `js/client-guard.js` & Remove Dead Proxy Imports (`js/client-guard.js`, `js/catalog.js`, `js/player.js`, `js/app.js`, `js/movie-page.js`, `index.html`, `movie.html`: moved `js/adblock.js` -> `js/client-guard.js` exporting `initClientGuard` + legacy `initAdblockDetection`, removed unused static `proxyFetch`/`proxyUrl` imports from `catalog.js` & `player.js`, and eliminated all references to `adblock.js`) | [x] DONE |
+| 3 | Isolated Post-Hydration Dynamic Import & Cache Reset (`js/app.js`, `js/movie-page.js`, `sw.js`, `project_state.md`: loaded `./client-guard.js` inside defensive `try { await import('./client-guard.js'); ... } catch {}` AFTER homepage hydration and only when `adBlockWallEnabled === true`, bumped SW cache to `cinehub-v1.38.0`, verified all JS imports/exports + `node --check` + HTTP `200` across pages/scripts/APIs, and logged Part 43 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `js/client-guard.js` (renamed from `js/adblock.js`) — Neutral non-filterlisted filename with `initClientGuard` export alongside Hard Wall helpers.
+- `js/catalog.js` & `js/player.js` — Removed dead static imports of `adblock.js` (`proxyFetch` / `proxyUrl`) from boot-critical modules.
+- `js/app.js`, `js/movie-page.js`, `index.html`, `movie.html`, `sw.js`, & `project_state.md` — Isolated dynamic guard loading behind `adBlockWallEnabled === true` post-hydration, replaced SW asset path & bumped cache to `cinehub-v1.38.0`, and logged Part 43 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 44: SW Network-First HTML/JS Fix & 3-Signal Brave Shields Detection [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Diagnose Missing `client-guard.js` Request in Brave (`sw.js`, `js/app.js`, `js/movie-page.js`: identified `sw.js` `Stale-While-Revalidate` on `/` `.html` and `.js` causing active browsers to execute cached pre-update `app.js` bundles even after config updates; switched document & JS routes in `sw.js` to **Network-First with Cache Fallback**, registered `sw.js` with `{ updateViaCache: 'none' }`, wrapped `restorePersistentPlayerState()` in `runSafeStep`, and loaded `./client-guard.js?v=1.39.0` with explicit cache-bust query when `adBlockWallEnabled === true`) | [x] DONE |
+| 2 | Upgrade 3-Signal Brave Shields Detection (`js/client-guard.js`: added `checkAdScriptProbe()` injecting `adsbygoogle.js` to catch Brave Shields Standard mode empty `200 OK` surrogate stubs, added `checkNetworkProbe()` testing `securepubads.g.doubleclick.net/tag/js/gpt.js` & `static.ads-twitter.com/uwt.js` under `navigator.onLine === true` guard, preserved multi-class cosmetic DOM bait `checkDomBait()`, and ensured wall only activates when a real probe fails so lowering Brave Shields unlocks access cleanly on Re-check) | [x] DONE |
+| 3 | Verify Persistence, Cache Bump & Live Checks (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.39.0`, verified `node --check` on all JS files, verified `adBlockWallEnabled` round-trip persistence via live MongoDB/API/JSON stack + restored clean state, and logged Part 44 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `sw.js` — Switched `/` `.html` & `.js` routes to Network-First with Cache Fallback, bypassed cross-origin ad probes cleanly, and bumped SW cache to `cinehub-v1.39.0`.
+- `js/app.js` & `js/movie-page.js` — Added `updateViaCache: 'none'` on SW registration, protected `restorePersistentPlayerState` in `runSafeStep`, and cache-busted `./client-guard.js?v=1.39.0` dynamic import.
+- `js/client-guard.js` & `project_state.md` — Implemented 3-signal Brave Shields & AdBlock detection (`checkDomBait`, `checkAdScriptProbe`, `checkNetworkProbe`), clean unlock flow, and logged Part 44 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 45: Strict `/api/` Network-Only SW, Anti-Stretch Grid Alignment & Mobile Keyboard Popover Fixes [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Bug #1: Strict `/api/` Network-Only SW & Immediate Non-Blocking Guard Boot (`sw.js`, `js/app.js`, `js/movie-page.js`, `js/client-guard.js`: eliminated `API_CACHE` so ALL `/api/*` requests bypass Service Worker cache and stay 100% live-network; added `?t=${Date.now()}` + `no-store` to `/api/v1/homepage-config`, moved isolated `import('./client-guard.js?v=1.40.0')` immediately after `activeHomePageConfig` resolves with `[Cinehub Guard] AdBlock Wall active — running probe` diagnostics, and bumped SW cache to `cinehub-v1.40.0`) | [x] DONE |
+| 2 | Bug #2: Anti-Stretch Grid Alignment & Safe `atomicSwapChildren` (`css/layout.css`, `css/movie-page.css`, `js/app.js`, `js/admin.js`: added `align-items: start; align-content: start;` across `.people-directory-grid`, `.all-catalog-grid-rail`, `.movies-grid`, `.people-grid`, `.movie-grid`, `.catalog-grid` and `height: auto; align-self: start;` on cards; fixed overlapping `rAF` lock trap so temporary `minHeight` never gets captured into `prevMinHeight` or stranded on filtered/searched grids) | [x] DONE |
+| 3 | Bug #3: Mobile Virtual-Keyboard Safe Admin Popovers & Select Menus (`js/admin.js`, `js/glass-select.js`, `js/countries.js`, `css/admin.css`, `css/glassmorphism.css`: prevented height-only `resize`, software-keyboard `scroll`/`blur`, and same-tap `pointerdown` races from closing `+ Add Filter`, `+ Add Language`, `+ Add Social`, Filters, Country/Language pickers, or Glass Selects; rendered mobile `<= 768px` popovers as fixed `70dvh` viewport-safe overlays using `visualViewport.height` above the keyboard) | [x] DONE |
+| 4 | Live Verification & Cache Bump (`sw.js`, `project_state.md`: verified `node --check` across all edited JS modules, balanced braces across CSS files, verified `GET /api/v1/homepage-config` returns `adBlockWallEnabled: true` cleanly, and logged Part 45 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `sw.js`, `js/app.js`, `js/movie-page.js`, & `js/client-guard.js` — Made `/api/*` 100% network-only in SW (`cinehub-v1.40.0`), ran immediate non-blocking guard probe when `adBlockWallEnabled === true`, and added `[Cinehub Guard]` log.
+- `css/layout.css`, `css/movie-page.css`, `js/app.js`, & `js/admin.js` — Fixed stretched person/movie grid cards via `align-items/content: start` and eliminated stranded temporary `minHeight` locks in `atomicSwapChildren`.
+- `js/admin.js`, `js/glass-select.js`, `js/countries.js`, `css/admin.css`, `css/glassmorphism.css`, & `project_state.md` — Fixed mobile keyboard closing/clipping on Admin popovers and custom pickers, and logged Part 45 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 46: 4-Probe Anti-Surrogate Brave Shields Upgrade & `/ads/prebid-ads.js` Bait Endpoint [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Local EasyList Bait Script Endpoint (`server/server.js`, `sw.js`: added `GET /ads/prebid-ads.js` returning `window.__cinehubAdBaitLoaded = true;` with `application/javascript` + `Cache-Control: no-store`, and ensured `sw.js` `v1.41.0` bypasses `/ads/*` & third-party probes strictly) | [x] DONE |
+| 2 | 4-Probe Anti-Surrogate & Non-Surrogated Guard (`js/client-guard.js`, `js/app.js`, `js/movie-page.js`: removed duplicate logs, ran 4 independent signals: local `/ads/prebid-ads.js` load/execution check, non-surrogated ad endpoints `adservice.google.com`, `ads.pubmatic.com`, `pixel.advertising.com` with backend reachability guard, `adsbygoogle.js` Resource Timing (`< 1500B` surrogate) + API signature check, and cosmetic DOM bait `adsbox pub_300x250 text-ad banner_ad ad-unit`; emits single structured `[Cinehub Guard] Probe results:` log and triggers strictly from real probe failures so turning Brave Shields DOWN unlocks cleanly on Re-check) | [x] DONE |
+| 3 | Verification & Docs (`sw.js`, `project_state.md`: restarted Express daemon, verified `node --check` across all modified files, verified live `GET /ads/prebid-ads.js` returns `200`, bumped SW cache to `cinehub-v1.41.0`, and logged Part 46 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/server.js` — Added local `GET /ads/prebid-ads.js` EasyList bait endpoint with `no-store` cache headers.
+- `js/client-guard.js`, `js/app.js`, `js/movie-page.js`, `sw.js`, & `project_state.md` — Implemented 4-probe Brave Shields & surrogate detection with single structured DevTools log, bypassed `/ads/*` & bumped SW cache to `cinehub-v1.41.0`, and logged Part 46 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 47: Site-Wide Elimination of Native `<select>` Leaks & Automatic Observer Upgrades [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Hide Native `<select>` Completely (`css/glassmorphism.css`, `js/glass-select.js`: changed `.glass-select__native` from clip/1px box to `display: none !important; visibility: hidden !important; width: 0 !important; height: 0 !important; pointer-events: none !important;`, added inline `display: none` + `focus` redirect onto custom trigger, and safely handled any future `required` attributes on form submit) | [x] DONE |
+| 2 | Global `<label>`-to-Trigger Routing (`js/glass-select.js`: added capture-phase `click` handler intercepting `<label for="...">` and wrapping `<label><select>...</select></label>`, calling `preventDefault()`/`stopPropagation()` and opening the custom `.glass-select` menu cleanly without ever activating OS popups) | [x] DONE |
+| 3 | Early Initialization & Live `MutationObserver` Auto-Upgrades (`js/glass-select.js`, `js/app.js`, `js/movie-page.js`, `sw.js`, `project_state.md`: added `initGlobalGlassSelectObserver()` to upgrade dynamically injected `<select>` elements automatically unless opted out with `data-native-select="true"`, synced dynamic `<option>`/`disabled` mutations cleanly, invoked `enhanceAllGlassSelects(document)` immediately on boot across pages, bumped SW cache to `cinehub-v1.42.0`, verified `node --check` + zero `<select>` leaks across HTML/JS, and logged Part 47 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `css/glassmorphism.css` & `js/glass-select.js` — Replaced 1px native `<select>` clipping with `display: none !important`, routed `<label>` clicks directly to custom triggers, added `MutationObserver` auto-upgrade & dynamic sync, and safeguarded keyboard/mobile interactions.
+- `js/app.js`, `js/movie-page.js`, `sw.js`, & `project_state.md` — Upgraded static selects immediately at page boot, bumped SW cache to `cinehub-v1.42.0`, and logged Part 47 (`Last Updated: 2026-11-27`).
+
+---
+
+### Phase 10 Post-Verification Part 48: Unified Frosted-Glass & GPU-Lite Low-Data Dropdown Design System [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Centralized `Films`-Derived Surface Tokens (`css/variables.css`, `js/data-mode.js`: extracted `--surface-dropdown-bg`, `--surface-dropdown-blur`, `--surface-dropdown-border`, `--surface-dropdown-shadow`, `--surface-dropdown-radius`, `--surface-dropdown-item-hover`, and `--surface-dropdown-divider` from `.nav-lang-card`; synced `low-data-mode` class + `data-low-data` across `<html>` and `<body>`) | [x] DONE |
+| 2 | Unified Floating Dropdowns & Popovers Site-Wide (`css/glassmorphism.css`, `css/layout.css`, `css/player.css`, `css/admin.css`: refactored `.nav-lang-card`, `.search-dropdown` desktop + mobile, `.watchlist-popover`, `.filters-popover`, `#admin-filters-popover`, `.glass-dropdown`, `.glass-select__menu`, `.server-dropdown-menu`, and `.floating-lang-picker` onto the shared tokens) | [x] DONE |
+| 3 | GPU-Lite Low Data Mode & Zero-Image Search Rows (`css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/player.css`, `js/search.js`, `sw.js`, `project_state.md`: disabled `backdrop-filter` across all dropdowns/navbars/modals/popovers under Low Data Mode using matte `#10141c`, subtle border, flat shadow, and zero transition cost; skipped `<img>` thumbnails inside `search.js` results when Low Data Mode is ON using compact initial badges; bumped SW cache to `cinehub-v1.43.0` and logged Part 48 (`Last Updated: 2026-11-27`)) | [x] DONE |
+
+**Files modified in this update:**
+- `css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/player.css`, & `css/admin.css` — Unified all floating dropdowns, popovers, player menus, and pickers around `--surface-dropdown-*` tokens with matte GPU-lite Low Data Mode overrides.
+- `js/data-mode.js`, `js/search.js`, `sw.js`, & `project_state.md` — Synced `low-data-mode` state on `html`/`body`, replaced search result `<img>` tags with compact initial badges in Data Saver mode, bumped SW cache to `cinehub-v1.43.0`, and logged Part 48 (`Last Updated: 2026-11-27`).
+
+
+
+
 

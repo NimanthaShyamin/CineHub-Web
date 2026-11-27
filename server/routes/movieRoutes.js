@@ -9,11 +9,11 @@ import { fileURLToPath } from 'url';
 import Movie from '../models/Movie.js';
 import Person from '../models/Person.js';
 import { requireApiKey } from '../middleware/auth.js';
-import { MOVIES_CATALOG } from '../../js/catalog.js';
 import { inferMovieTaxonomy } from '../../js/taxonomy.js';
 import { validateCommentFields } from '../../js/validation.js';
 import { syncMoviePeople, syncAllCatalogPeople, removeMovieFromPeople, cleanupOrphanedPeople, readJsonPeople } from '../services/peopleService.js';
 import { fetchDualApiMetadata, fetchTvMazeMetadata } from '../services/metadataService.js';
+import { syncHomePageConfigAutoFill } from './homepageRoutes.js';
 
 const router = Router();
 
@@ -122,7 +122,9 @@ function normalizePayload(body, existing = null) {
     section: ['trending', 'action', 'both', 'hero'].includes(body.section)
       ? body.section
       : existing?.section || 'trending',
-    isFeatured: body.isFeatured !== undefined ? Boolean(body.isFeatured) : Boolean(existing?.isFeatured),
+    isFeatured: body.isHero !== undefined
+      ? Boolean(body.isHero)
+      : (body.isFeatured !== undefined ? Boolean(body.isFeatured) : Boolean(existing?.isFeatured)),
     servers: Array.isArray(body.servers)
       ? body.servers
       : existing?.servers || [],
@@ -218,67 +220,12 @@ function filterJsonMovies(movies, query) {
     .sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
 }
 
-function buildCuratedSeedDocs() {
-  const now = new Date().toISOString();
-  return MOVIES_CATALOG.map((item) => ({
-    _id: item.id,
-    slug: item.id,
-    imdbId: item.imdbId || '',
-    title: item.title,
-    year: item.year || null,
-    rating: item.rating || 'NR',
-    duration: item.duration || '',
-    quality: item.quality || 'HD',
-    genres: item.genres || [],
-    cast: item.cast || [],
-    synopsis: item.synopsis || '',
-    posterNormal: item.posterNormal || '',
-    posterLow: item.posterLow || '',
-    backdropUrl: item.backdropUrl || '',
-    backdropPosition: item.backdropPosition || 'center 20%',
-    backdropFlip: Boolean(item.backdropFlip),
-    hlsUrl: item.hlsUrl,
-    servers: item.servers || [{ name: 'Server 1 (Primary)', url: item.hlsUrl, type: 'hls' }],
-    subtitles: item.subtitles || [],
-    section: item.section || 'trending',
-    isFeatured: Boolean(item.isFeatured),
-    views: 0,
-    director: item.director || '',
-    country: item.country || '',
-    language: item.language || '',
-    subtitleAuthor: item.subtitleAuthor || '',
-    trailerUrl: item.trailerUrl || '',
-    originalTitle: item.originalTitle || item.title || '',
-    releaseDate: item.releaseDate || (item.year ? `${item.year}-01-01` : ''),
-    certification: item.certification || 'PG-13',
-    imdbVotes: item.imdbVotes || '',
-    writers: item.writers || (item.director ? [item.director] : []),
-    producers: item.producers || [],
-    keywords: item.keywords || item.genres || [],
-    similarTitles: item.similarTitles || [],
-    ...inferMovieTaxonomy(item, { preserveManual: true }),
-    downloads: item.downloads || [],
-    comments: item.comments || [],
-    createdAt: now,
-    updatedAt: now,
-  }));
-}
-
-// Auto-seed ONCE on server startup ONLY if movies.json does not exist yet
+// Production mode: auto-seeding dummy blockbusters is disabled. Empty store remains [] cleanly.
 const PEOPLE_STORE_PATH = path.join(__dirname, '../data/people.json');
 if (!fsSync.existsSync(JSON_STORE_PATH)) {
-  const initialDocs = buildCuratedSeedDocs();
-  writeJsonCatalog(initialDocs)
-    .then(() => syncAllCatalogPeople(initialDocs))
-    .catch((err) => {
-      console.error('[Cinehub] Initial catalog bootstrap error:', err.message);
-    });
-} else if (!fsSync.existsSync(PEOPLE_STORE_PATH)) {
-  readJsonCatalog()
-    .then((catalog) => syncAllCatalogPeople(catalog))
-    .catch((err) => {
-      console.error('[Cinehub] Initial people bootstrap error:', err.message);
-    });
+  writeJsonCatalog([]).catch((err) => {
+    console.error('[Cinehub] Initial empty catalog creation error:', err.message);
+  });
 }
 
 // ─── Built-in Curated Real Cinema Metadata Dictionary (Offline-Safe) ────────
@@ -972,27 +919,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// ─── POST /api/v1/movies/reset  (admin — restore curated real blockbusters) ──
-router.post('/reset', requireApiKey, async (req, res) => {
-  try {
-    const seedDocs = buildCuratedSeedDocs();
-
-    if (isDbConnected()) {
-      await Movie.deleteMany({});
-      await Movie.insertMany(seedDocs.map(({ _id, ...rest }) => rest));
-      const synced = await syncDbToJson();
-      await syncAllCatalogPeople(synced);
-      return res.json({ message: 'Catalog restored to curated cinema titles.', count: synced.length, data: synced });
-    }
-
-    await writeJsonCatalog(seedDocs);
-    await syncAllCatalogPeople(seedDocs);
-    return res.json({ message: 'JSON catalog restored to curated cinema titles.', count: seedDocs.length, data: seedDocs });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // ─── POST /api/v1/movies  (admin) ───────────────────────────────────────────
 router.post('/', requireApiKey, async (req, res) => {
   try {
@@ -1002,9 +928,6 @@ router.post('/', requireApiKey, async (req, res) => {
     }
 
     if (isDbConnected()) {
-      if (payload.isFeatured) {
-        await Movie.updateMany({}, { isFeatured: false });
-      }
       // Ensure unique slug if duplicate title added
       const exists = await Movie.findOne({ slug: payload.slug });
       if (exists) payload.slug = `${payload.slug}-${Date.now().toString(36)}`;
@@ -1012,13 +935,11 @@ router.post('/', requireApiKey, async (req, res) => {
       const created = await Movie.create(payload);
       await syncDbToJson();
       await syncMoviePeople(created);
+      await syncHomePageConfigAutoFill();
       return res.status(201).json({ data: created });
     }
 
     const allJson = await readJsonCatalog();
-    if (payload.isFeatured) {
-      allJson.forEach((m) => { m.isFeatured = false; });
-    }
     const slugTaken = allJson.some((m) => m.slug === payload.slug);
     if (slugTaken) payload.slug = `${payload.slug}-${Date.now().toString(36)}`;
 
@@ -1034,6 +955,7 @@ router.post('/', requireApiKey, async (req, res) => {
     allJson.unshift(doc);
     await writeJsonCatalog(allJson);
     await syncMoviePeople(doc);
+    await syncHomePageConfigAutoFill(allJson);
     return res.status(201).json({ data: doc });
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -1051,8 +973,8 @@ router.put('/:id', requireApiKey, async (req, res) => {
       if (!existing) return res.status(404).json({ error: 'Movie not found.' });
 
       const payload = normalizePayload(req.body, existing);
-      if (payload.isFeatured) {
-        await Movie.updateMany({ _id: { $ne: existing._id } }, { isFeatured: false });
+      if (req.body?.resetOthersHero && payload.isFeatured) {
+        await Movie.updateMany({ _id: { $ne: existing._id } }, { $set: { isFeatured: false } });
       }
 
       const updated = await Movie.findByIdAndUpdate(existing._id, payload, {
@@ -1061,6 +983,7 @@ router.put('/:id', requireApiKey, async (req, res) => {
       });
       await syncDbToJson();
       await syncMoviePeople(updated);
+      await syncHomePageConfigAutoFill();
       return res.json({ data: updated });
     }
 
@@ -1069,7 +992,7 @@ router.put('/:id', requireApiKey, async (req, res) => {
     if (idx === -1) return res.status(404).json({ error: 'Movie not found.' });
 
     const payload = normalizePayload(req.body, allJson[idx]);
-    if (payload.isFeatured) {
+    if (req.body?.resetOthersHero && payload.isFeatured) {
       allJson.forEach((m, i) => {
         if (i !== idx) m.isFeatured = false;
       });
@@ -1082,6 +1005,7 @@ router.put('/:id', requireApiKey, async (req, res) => {
     };
     await writeJsonCatalog(allJson);
     await syncMoviePeople(allJson[idx]);
+    await syncHomePageConfigAutoFill(allJson);
     return res.json({ data: allJson[idx] });
   } catch (err) {
     res.status(400).json({ error: err.message });

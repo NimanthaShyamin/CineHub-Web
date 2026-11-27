@@ -447,6 +447,233 @@ export function inferMovieTaxonomy(movie = {}, { preserveManual = true } = {}) {
   };
 }
 
+export const QUICK_FILTER_CATEGORIES = [
+  { key: 'storyGenre',      label: 'Story Genre',      field: 'genres',          multi: true },
+  { key: 'formatMedium',    label: 'Format & Medium',  field: 'formatMedium',    multi: true },
+  { key: 'filmIndustry',    label: 'Film Industry',    field: 'filmIndustry',    multi: false },
+  { key: 'ageRating',       label: 'Age Rating',       field: 'audienceRating',  multi: false },
+  { key: 'productionScale', label: 'Production Scale', field: 'productionScale', multi: true },
+  { key: 'subGenre',        label: 'Sub-Genre / Tag',  field: 'subGenres',       multi: true },
+  { key: 'language',        label: 'Language',         field: 'language',        multi: true },
+  { key: 'releaseYear',     label: 'Release Year',     field: 'year',            multi: false },
+];
+
+export const QUICK_FILTER_CATEGORY_LABELS = Object.fromEntries(
+  QUICK_FILTER_CATEGORIES.map((c) => [c.key, c.label])
+);
+
+export function splitLanguageTokens(rawLang = '') {
+  const seen = new Set();
+  const out = [];
+  String(rawLang || '')
+    .split(',')
+    .forEach((part) => {
+      const clean = part.trim();
+      if (!clean || clean.toUpperCase() === 'N/A' || clean.toLowerCase() === 'all') return;
+      const lower = clean.toLowerCase();
+      if (!seen.has(lower)) {
+        seen.add(lower);
+        out.push(clean);
+      }
+    });
+  return out;
+}
+
+/**
+ * Extracts strictly DB-present filter values and frequency counts across all 8 filter dimensions
+ * from published movies/series. Returns empty arrays when catalog has 0 titles.
+ */
+export function collectCatalogFilterPools(movies = []) {
+  const list = Array.isArray(movies) ? movies : [];
+  const maps = {
+    storyGenre: new Map(),
+    formatMedium: new Map(),
+    filmIndustry: new Map(),
+    ageRating: new Map(),
+    productionScale: new Map(),
+    subGenre: new Map(),
+    language: new Map(),
+    filmLanguage: new Map(),
+    seriesLanguage: new Map(),
+    yearCounts: new Map(),
+    year: new Set(),
+  };
+
+  const bump = (map, rawVal) => {
+    const clean = String(rawVal || '').trim();
+    if (!clean || clean.toUpperCase() === 'N/A') return;
+    const key = clean.toLowerCase();
+    const existing = map.get(key);
+    if (existing) existing.count += 1;
+    else map.set(key, { value: clean, count: 1 });
+  };
+
+  list.forEach((m) => {
+    if (!m) return;
+    const tax = inferMovieTaxonomy(m, { preserveManual: true });
+    (tax.genres || []).forEach((g) => bump(maps.storyGenre, g));
+    (tax.formatMedium || []).forEach((f) => bump(maps.formatMedium, f));
+    if (tax.filmIndustry) bump(maps.filmIndustry, tax.filmIndustry);
+    if (tax.audienceRating) bump(maps.ageRating, tax.audienceRating);
+    (tax.productionScale || []).forEach((p) => bump(maps.productionScale, p));
+    (tax.subGenres || []).forEach((s) => bump(maps.subGenre, s));
+
+    const isSeries = m.contentType === 'series';
+    splitLanguageTokens(m.language).forEach((lang) => {
+      bump(maps.language, lang);
+      bump(isSeries ? maps.seriesLanguage : maps.filmLanguage, lang);
+    });
+
+    const yr = parseInt(m.year, 10);
+    if (Number.isFinite(yr) && yr >= 1888 && yr <= 2100) {
+      maps.year.add(yr);
+      bump(maps.yearCounts, String(yr));
+    }
+  });
+
+  const sortedAlpha = (map) =>
+    Array.from(map.values())
+      .map((e) => e.value)
+      .sort((a, b) => a.localeCompare(b));
+
+  const sortedByCount = (map) =>
+    Array.from(map.values()).sort((a, b) => (b.count - a.count) || a.value.localeCompare(b.value));
+
+  return {
+    genres: sortedAlpha(maps.storyGenre),
+    formatMediums: sortedAlpha(maps.formatMedium),
+    filmIndustries: sortedAlpha(maps.filmIndustry),
+    audienceRatings: sortedAlpha(maps.ageRating),
+    productionScales: sortedAlpha(maps.productionScale),
+    subGenres: sortedAlpha(maps.subGenre),
+    languages: sortedAlpha(maps.language),
+    filmLanguages: sortedAlpha(maps.filmLanguage),
+    seriesLanguages: sortedAlpha(maps.seriesLanguage),
+    years: Array.from(maps.year).sort((a, b) => b - a).map(String),
+    ranked: {
+      storyGenre: sortedByCount(maps.storyGenre),
+      formatMedium: sortedByCount(maps.formatMedium),
+      filmIndustry: sortedByCount(maps.filmIndustry),
+      ageRating: sortedByCount(maps.ageRating),
+      productionScale: sortedByCount(maps.productionScale),
+      subGenre: sortedByCount(maps.subGenre),
+      language: sortedByCount(maps.language),
+      releaseYear: Array.from(maps.yearCounts.values()).sort((a, b) => (b.count - a.count) || Number(b.value) - Number(a.value)),
+    },
+  };
+}
+
+/**
+ * Checks whether a single movie matches a typed 8-category quick filter pill { category, value }.
+ */
+export function movieMatchesQuickFilter(movie, pill) {
+  if (!movie || !pill) return false;
+  const category = String(pill.category || 'storyGenre').trim();
+  const value = String(pill.value || pill.label || '').trim();
+  if (!value || category === 'all' || value.toLowerCase() === 'all') return true;
+
+  const targetLower = value.toLowerCase();
+  const tax = inferMovieTaxonomy(movie, { preserveManual: true });
+
+  switch (category) {
+    case 'storyGenre':
+      return (tax.genres || []).some((g) => String(g).toLowerCase() === targetLower);
+    case 'formatMedium':
+      return (tax.formatMedium || []).some((f) => String(f).toLowerCase() === targetLower);
+    case 'filmIndustry':
+      return String(tax.filmIndustry || '').trim().toLowerCase() === targetLower;
+    case 'ageRating':
+      return String(tax.audienceRating || '').trim().toLowerCase() === targetLower;
+    case 'productionScale':
+      return (tax.productionScale || []).some((p) => String(p).toLowerCase() === targetLower);
+    case 'subGenre':
+      return (tax.subGenres || []).some((s) => String(s).toLowerCase() === targetLower);
+    case 'language':
+      return splitLanguageTokens(movie.language).some((tok) => tok.toLowerCase() === targetLower);
+    case 'releaseYear':
+      return String(movie.year ?? '').trim() === value;
+    default:
+      return (tax.genres || []).some((g) => String(g).toLowerCase() === targetLower);
+  }
+}
+
+export function formatPersonRoleLabel(role = '') {
+  const r = String(role || '').trim();
+  if (!r) return '';
+  const lower = r.toLowerCase();
+  if (lower === 'actor') return 'Actors';
+  if (lower === 'actress') return 'Actresses';
+  if (lower === 'director') return 'Directors';
+  if (lower === 'writer') return 'Writers';
+  if (lower === 'producer') return 'Producers';
+  return r.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/**
+ * Checks whether a person record matches a filter string ("all", "role:...", or "industry:...").
+ */
+export function personMatchesFilter(person, filterStr = 'all') {
+  if (!person) return false;
+  const f = String(filterStr || 'all').trim();
+  if (!f || f.toLowerCase() === 'all') return true;
+  if (f.toLowerCase().startsWith('role:')) {
+    const targetRole = f.slice(5).trim().toLowerCase();
+    return (Array.isArray(person.roles) ? person.roles : []).some(
+      (r) => String(r || '').trim().toLowerCase() === targetRole
+    );
+  }
+  if (f.toLowerCase().startsWith('industry:')) {
+    const targetInd = f.slice(9).trim().toLowerCase();
+    return String(person.industry || '').trim().toLowerCase() === targetInd;
+  }
+  return true;
+}
+
+/**
+ * Extracts strictly DB-present person roles, industries, languages, and filter presets
+ * from live People DB records. Returns empty pools when People DB has 0 records.
+ */
+export function collectPeoplePools(people = []) {
+  const list = Array.isArray(people) ? people : [];
+  const roleMap = new Map();
+  const industryMap = new Map();
+  const languageMap = new Map();
+
+  const bump = (map, rawVal, extra = {}) => {
+    const clean = String(rawVal || '').trim();
+    if (!clean || clean.toUpperCase() === 'N/A') return;
+    const key = clean.toLowerCase();
+    const existing = map.get(key);
+    if (existing) existing.count += 1;
+    else map.set(key, { value: clean, count: 1, ...extra });
+  };
+
+  list.forEach((p) => {
+    if (!p) return;
+    (Array.isArray(p.roles) ? p.roles : []).forEach((r) => {
+      const clean = String(r || '').trim();
+      if (clean) bump(roleMap, clean.toLowerCase(), { label: formatPersonRoleLabel(clean), filter: `role:${clean.toLowerCase()}` });
+    });
+    if (p.industry) {
+      const ind = String(p.industry).trim();
+      bump(industryMap, ind, { label: ind, filter: `industry:${ind}` });
+    }
+    splitLanguageTokens(p.language).forEach((lang) => bump(languageMap, lang));
+  });
+
+  const sortedByCount = (map) =>
+    Array.from(map.values()).sort((a, b) => (b.count - a.count) || String(a.label || a.value).localeCompare(String(b.label || b.value)));
+
+  return {
+    roles: Array.from(roleMap.values()).map((r) => ({ value: r.value, label: r.label, filter: r.filter })).sort((a, b) => a.label.localeCompare(b.label)),
+    industries: Array.from(industryMap.values()).map((i) => i.value).sort((a, b) => a.localeCompare(b)),
+    languages: Array.from(languageMap.values()).map((l) => l.value).sort((a, b) => a.localeCompare(b)),
+    rankedRoles: sortedByCount(roleMap),
+    rankedIndustries: sortedByCount(industryMap),
+    rankedLanguages: sortedByCount(languageMap),
+  };
+}
+
 /**
  * Checks whether a movie matches a multi-category filter state object.
  * Filter shape: { contentType, genre, formatMedium, filmIndustry, audienceRating, productionScale, subGenre, q }
@@ -513,8 +740,8 @@ export function matchesTaxonomyFilters(movie, filters = {}) {
 
   if (language) {
     const lLower = String(language).trim().toLowerCase();
-    const movieLang = String(movie.language || '').toLowerCase();
-    if (!movieLang || !movieLang.includes(lLower)) return false;
+    const tokens = splitLanguageTokens(movie.language);
+    if (!tokens.some((tok) => tok.toLowerCase() === lLower)) return false;
   }
 
   if (releaseYear) {

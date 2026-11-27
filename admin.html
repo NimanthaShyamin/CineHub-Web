@@ -99,6 +99,10 @@
           </svg>
           <span>View Site</span>
         </a>
+        <button type="button" id="admin-adblock-toggle-btn" class="admin-adblock-toggle"
+          title="Toggle mandatory AdBlock &amp; Brave Shields Hard Wall on public pages" aria-pressed="false" hidden>
+          AdBlock Wall: OFF
+        </button>
         <button type="button" id="admin-security-btn" class="admin-security-btn"
           title="Manage password, trusted devices & backup codes" hidden>
           🛡️ Security
@@ -251,12 +255,12 @@
           <!-- 1. Hero Spotlight Skeleton (Top) -->
           <div class="hp-hero-skeleton" id="hp-hero-skeleton">
             <div class="hp-hero-skeleton__topbar">
-              <span class="hp-skel-zone-tag">1. Hero Spotlight Banner</span>
+              <span class="hp-skel-zone-tag">1. Hero Spotlight Banner <span class="hp-slot-counter" id="hp-spotlight-summary-pill">Auto • Max 5 • 6s</span></span>
               <div class="hp-hero-skeleton__controls">
                 <button type="button" id="hp-hero-toggle-btn" class="hp-toggle-pill is-on" aria-pressed="true" title="Show or hide Hero Spotlight on Home Page">
                   👁 Hero Visible
                 </button>
-                <button type="button" id="hp-hero-manage-btn" class="btn btn--glass admin-btn-sm" title="Jump to Movie Catalog to edit Spotlight titles">
+                <button type="button" id="hp-hero-manage-btn" class="btn btn--glass admin-btn-sm" title="Configure Hero Spotlight source mode, max items, interval &amp; manual order">
                   ★ Manage Spotlights
                 </button>
               </div>
@@ -354,7 +358,7 @@
               <div id="admin-filters-popover" class="filters-popover glass-panel" role="dialog"
                 aria-label="Admin Catalog Filters" hidden>
                 <div class="filters-popover__header">
-                  <span class="filters-popover__title">6-Category Catalog Filters</span>
+                  <span class="filters-popover__title">8-Category Catalog Filters</span>
                   <button type="button" id="admin-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
                 </div>
                 <div class="filters-popover__grid">
@@ -386,13 +390,13 @@
                     <span class="filter-field__label">Release Year</span>
                     <select id="admin-filter-year" class="filter-select" aria-label="Release Year"><option value="">All Years</option></select>
                   </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Language</span>
+                    <select id="admin-filter-language" class="filter-select" aria-label="Language"><option value="">All Languages</option></select>
+                  </div>
                 </div>
               </div>
             </div>
-            <button type="button" id="restore-curated-btn" class="btn btn--glass admin-btn-sm"
-              title="Restore 10 verified real cinema blockbusters">
-              Reset to Blockbusters
-            </button>
             <button type="button" id="clear-all-btn" class="btn admin-btn-danger admin-btn-sm"
               title="Delete every movie from database">
               Clear All
@@ -435,23 +439,9 @@
               placeholder="Search people..." aria-label="Search people database">
             <select id="people-role-select" class="admin-select" aria-label="Filter by role">
               <option value="">All Roles</option>
-              <option value="actor">Actors</option>
-              <option value="actress">Actresses</option>
-              <option value="director">Directors</option>
-              <option value="writer">Writers</option>
-              <option value="producer">Producers</option>
             </select>
             <select id="people-industry-select" class="admin-select" aria-label="Filter by industry">
               <option value="">All Industries</option>
-              <option value="Hollywood">Hollywood</option>
-              <option value="Kollywood">Kollywood</option>
-              <option value="Bollywood">Bollywood</option>
-              <option value="Tollywood">Tollywood</option>
-              <option value="Korean">Korean</option>
-              <option value="Sri Lankan">Sri Lankan</option>
-              <option value="Anime / Japanese">Anime / Japanese</option>
-              <option value="European">European</option>
-              <option value="Asian Cinema">Asian Cinema</option>
             </select>
             <select id="people-photo-select" class="admin-select" aria-label="Filter by photo status">
               <option value="">All Photos</option>
@@ -512,14 +502,6 @@
             </svg>
             <span>Auto-Fetch</span>
           </button>
-        </div>
-
-        <!-- Quick Lookup Chips -->
-        <div class="editor-lookup-chips" aria-label="Quick metadata lookup suggestions">
-          <button type="button" class="editor-chip" data-query="tt15239678">Dune 2</button>
-          <button type="button" class="editor-chip" data-query="Oppenheimer">Oppenheimer</button>
-          <button type="button" class="editor-chip" data-query="Blade Runner 2049">Blade Runner 2049</button>
-          <button type="button" class="editor-chip" data-query="Stranger Things">Stranger Things</button>
         </div>
       </div>
 
@@ -859,11 +841,21 @@
             </div>
             <div class="taxonomy-field">
               <label for="editor-film-industry" class="form-label">Film Industry &amp; Origin</label>
-              <select id="editor-film-industry" class="admin-select"></select>
+              <div class="taxonomy-select-row">
+                <select id="editor-film-industry" class="admin-select"></select>
+                <button type="button" id="editor-industry-custom-btn" class="inline-custom-add-btn"
+                  title="Enter a custom film industry">+ Add Custom</button>
+              </div>
+              <div id="editor-industry-custom-wrap" class="inline-custom-input-wrap" hidden></div>
             </div>
             <div class="taxonomy-field">
               <label for="editor-audience-rating" class="form-label">Audience Age Rating</label>
-              <select id="editor-audience-rating" class="admin-select"></select>
+              <div class="taxonomy-select-row">
+                <select id="editor-audience-rating" class="admin-select"></select>
+                <button type="button" id="editor-rating-custom-btn" class="inline-custom-add-btn"
+                  title="Enter a custom audience age rating">+ Add Custom</button>
+              </div>
+              <div id="editor-rating-custom-wrap" class="inline-custom-input-wrap" hidden></div>
             </div>
             <div class="taxonomy-field taxonomy-field--wide">
               <span class="form-label">Format &amp; Medium</span>
@@ -917,7 +909,7 @@
       <div class="editor-modal__header">
         <div>
           <h2 id="stream-modal-title" class="editor-modal__title">Configure Video Stream &amp; Sources</h2>
-          <p class="editor-modal__desc">Manage primary HLS stream, alternative mirror servers, and WebVTT closed
+          <p class="editor-modal__desc">Manage primary stream (.m3u8, .mp4, or YouTube URL), alternative mirror servers, and WebVTT closed
             captions.</p>
         </div>
         <button type="button" id="stream-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
@@ -926,7 +918,7 @@
       <div class="editor-modal__body">
         <!-- Primary Stream -->
         <div class="form-field">
-          <label for="editor-stream-preset" class="form-label">Primary HLS Stream Preset</label>
+          <label for="editor-stream-preset" class="form-label">Primary Stream Preset</label>
           <select id="editor-stream-preset" class="admin-select">
             <option value="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8">Mux Big Buck Bunny (1080p HLS)</option>
             <option value="https://bitdash-a.akamaihd.net/content/sintel/hls/video/sintel.m3u8">Akamai Sintel
@@ -934,14 +926,14 @@
             <option
               value="https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8">
               Tears of Steel (Sci-Fi HLS)</option>
-            <option value="custom">Custom Stream URL...</option>
+            <option value="custom">Custom Stream URL (.m3u8 / .mp4 / YouTube)...</option>
           </select>
         </div>
 
         <div class="form-field">
-          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8 or MP4) <span
+          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, .mp4, or YouTube URL) <span
               class="req">*</span></label>
-          <input type="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8" required>
+          <input type="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8 or https://youtube.com/watch?v=..." required>
         </div>
 
         <!-- Alternative Multi-Servers Repeater -->
@@ -1059,23 +1051,19 @@
 
         <div class="person-edit-grid">
           <div class="form-field">
-            <label for="person-edit-roles-input" class="form-label">Roles (e.g. Actor, Director)</label>
+            <label for="person-edit-roles-input" class="form-label">Roles (comma-separated or pick below)</label>
             <input type="text" id="person-edit-roles-input" class="admin-input" placeholder="actor, director">
+            <div id="person-roles-presets" class="taxonomy-chips-wrap" style="margin-top:6px;"></div>
           </div>
 
           <div class="form-field">
-            <label for="person-edit-industry-select" class="form-label">Industry</label>
-            <select id="person-edit-industry-select" class="admin-select" style="width:100%;">
-              <option value="Hollywood">Hollywood</option>
-              <option value="Kollywood">Kollywood</option>
-              <option value="Bollywood">Bollywood</option>
-              <option value="Tollywood">Tollywood</option>
-              <option value="Korean">Korean</option>
-              <option value="Sri Lankan">Sri Lankan</option>
-              <option value="Anime / Japanese">Anime / Japanese</option>
-              <option value="European">European</option>
-              <option value="Asian Cinema">Asian Cinema</option>
-            </select>
+            <label for="person-edit-industry-select" class="form-label">Industry / Origin</label>
+            <div class="taxonomy-select-row">
+              <select id="person-edit-industry-select" class="admin-select" style="width:100%;"></select>
+              <button type="button" id="person-industry-custom-btn" class="inline-custom-add-btn"
+                title="Add custom industry">+ Custom</button>
+            </div>
+            <div id="person-industry-custom-wrap" class="inline-custom-input-wrap" hidden></div>
           </div>
 
           <div class="form-field">
@@ -1373,6 +1361,92 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Manage Hero Spotlights Modal -->
+  <dialog id="manage-spotlights-modal" class="editor-modal" aria-labelledby="spotlights-modal-title" aria-modal="true">
+    <div class="editor-modal__content spotlights-modal__content">
+      <div class="editor-modal__header">
+        <div>
+          <h2 id="spotlights-modal-title" class="editor-modal__title">★ Manage Hero Spotlights</h2>
+          <p class="spotlights-modal__sub">Control Hero slide source, maximum count, swipe interval, and manual title curation.</p>
+        </div>
+        <button type="button" id="spotlights-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="editor-modal__body spotlights-modal__body">
+        <div class="spotlights-config-grid">
+          <div class="form-field spotlights-config-grid__wide">
+            <label for="spotlight-mode-select" class="form-label">Spotlight Source Mode</label>
+            <select id="spotlight-mode-select" class="admin-select" style="width:100%;">
+              <option value="automatic">Automatic (Latest Uploads)</option>
+              <option value="trending">Trending (Top Played &amp; Scored)</option>
+              <option value="category">8-Category Filter (Latest Matching)</option>
+              <option value="manual">Manual Selection (Custom Pick &amp; Order)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="spotlight-max-input" class="form-label">Max Spotlight Count (1–10)</label>
+            <input type="number" id="spotlight-max-input" class="admin-input" min="1" max="10" step="1" value="5">
+          </div>
+          <div class="form-field">
+            <label for="spotlight-interval-input" class="form-label">Auto-Swipe Interval (3–30 sec)</label>
+            <input type="number" id="spotlight-interval-input" class="admin-input" min="3" max="30" step="1" value="6">
+          </div>
+        </div>
+
+        <!-- 8-Category Subpanel -->
+        <div id="spotlight-category-panel" class="spotlights-subpanel" hidden>
+          <div class="spotlights-subpanel__head">
+            <span class="spotlights-subpanel__title">8-Category Filter Source</span>
+            <span class="hp-slot-counter" id="spotlight-cat-match-count">0 matching</span>
+          </div>
+          <div class="person-edit-grid">
+            <div class="form-field">
+              <label for="spotlight-cat-key-select" class="form-label">Catalog Category</label>
+              <select id="spotlight-cat-key-select" class="admin-select" style="width:100%;"></select>
+            </div>
+            <div class="form-field">
+              <label for="spotlight-cat-val-select" class="form-label">DB Value / Sub-Element</label>
+              <select id="spotlight-cat-val-select" class="admin-select" style="width:100%;"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manual Selection Subpanel -->
+        <div id="spotlight-manual-panel" class="spotlights-subpanel" hidden>
+          <div class="spotlights-subpanel__head">
+            <span class="spotlights-subpanel__title">Manual Spotlight Order <span class="hp-slot-counter" id="spotlight-manual-count">0 picked</span></span>
+            <button type="button" id="spotlight-manual-clear-btn" class="btn btn--glass btn--xs">Clear All</button>
+          </div>
+          <div class="spotlights-manual-split">
+            <div class="spotlights-manual-col">
+              <div class="spotlights-col-label">Selected Slides (Ordered Top → Bottom)</div>
+              <div id="spotlight-manual-selected" class="spotlights-pick-list"></div>
+            </div>
+            <div class="spotlights-manual-col">
+              <div class="spotlights-col-label">Add from Published Catalog</div>
+              <input type="search" id="spotlight-manual-search" class="admin-input spotlights-search-input"
+                placeholder="Search title, year, genre..." autocomplete="off">
+              <div id="spotlight-manual-catalog" class="spotlights-pick-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Resolved Hero Queue Preview -->
+        <div class="spotlights-preview-box">
+          <div class="spotlights-subpanel__head">
+            <span class="spotlights-subpanel__title">Live Hero Queue Preview</span>
+            <span class="spotlights-fallback-note" id="spotlight-preview-status">Ready</span>
+          </div>
+          <div id="spotlight-preview-strip" class="spotlights-preview-strip"></div>
+        </div>
+        <p id="spotlight-modal-status" class="sec-status-msg" aria-live="polite" hidden></p>
+      </div>
+      <div class="editor-modal__actions">
+        <button type="button" id="spotlights-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="spotlights-modal-save" class="btn btn--primary">Apply &amp; Save Live</button>
       </div>
     </div>
   </dialog>

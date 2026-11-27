@@ -24,6 +24,33 @@ function debounce(fn, delay = 250) {
 let fuseInstance = null;
 let currentResults = [];
 let selectedIndex = -1;
+const WL_KEY = 'cinehub_watchlist';
+
+function getSearchWatchlist() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WL_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function isInSearchWatchlist(movieId) {
+  return Boolean(movieId) && getSearchWatchlist().includes(movieId);
+}
+
+function toggleSearchWatchlist(movieId) {
+  if (!movieId) return false;
+  let list = getSearchWatchlist();
+  if (list.includes(movieId)) {
+    list = list.filter((id) => id !== movieId);
+  } else {
+    list.push(movieId);
+  }
+  localStorage.setItem(WL_KEY, JSON.stringify(list));
+  window.dispatchEvent(new CustomEvent('cinehub:watchlistchange', { detail: { movieId } }));
+  return list.includes(movieId);
+}
 // Live catalog reference — synced with getActiveCatalog() or catalogloaded event
 let _liveCatalog = MOVIES_CATALOG;
 
@@ -138,7 +165,7 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
       const initial = (person.name || '?').charAt(0).toUpperCase();
       const roleText = Array.isArray(person.roles) ? person.roles.join(', ') : 'Cast';
       const titlesCount = Array.isArray(person.movies) ? person.movies.length : 1;
-      const thumbHtml = person.profileUrl
+      const thumbHtml = !isLow && person.profileUrl
         ? `<img src="${person.profileUrl}" alt="${person.name}" class="search-person-thumb" loading="lazy">`
         : `<div class="search-person-thumb-fallback" aria-hidden="true">${initial}</div>`;
 
@@ -183,16 +210,13 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
       }
       const metaHtml = metaParts.length ? `<div class="search-item__meta">${metaParts.join(' • ')}</div>` : '';
 
-      html += `
-        <li 
-          class="search-item" 
-          role="option" 
-          id="search-item-${idx}"
-          data-index="${idx}"
-          data-type="movie"
-          aria-selected="false"
-        >
-          <img 
+      const movieId = String(movie.id || movie._id || '');
+      const inList = isInSearchWatchlist(movieId);
+      const safeTitle = String(movie.title || 'title').replace(/"/g, '&quot;');
+      const movieInitial = (String(movie.title || '?').trim().charAt(0) || '?').toUpperCase();
+      const posterThumbHtml = isLow
+        ? `<div class="search-item__thumb search-item__thumb-fallback" aria-hidden="true">${movieInitial}</div>`
+        : `<img 
             src="${posterSrc}" 
             data-src-normal="${movie.posterNormal}" 
             data-src-low="${movie.posterLow}" 
@@ -202,17 +226,42 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
             decoding="async"
             width="36"
             height="52"
-          >
+          >`;
+      html += `
+        <li 
+          class="search-item" 
+          role="option" 
+          id="search-item-${idx}"
+          data-index="${idx}"
+          data-type="movie"
+          aria-selected="false"
+        >
+          ${posterThumbHtml}
           <div class="search-item__info">
             <div class="search-item__title">${movie.title}</div>
             ${metaHtml}
           </div>
+          <button
+            type="button"
+            class="search-item__watchlist-btn${inList ? ' is-in-watchlist' : ''}"
+            data-watchlist-id="${movieId}"
+            data-movie-title="${safeTitle}"
+            aria-pressed="${inList ? 'true' : 'false'}"
+            aria-label="${inList ? `Remove ${safeTitle} from watchlist` : `Add ${safeTitle} to watchlist`}"
+            title="${inList ? 'In Watchlist' : 'Add to Watchlist'}"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
         </li>
       `;
     });
   }
 
-  resultsList.innerHTML = html;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  resultsList.replaceChildren(tpl.content);
   resultsContainer.hidden = false;
 }
 
@@ -411,6 +460,14 @@ export function initSearch() {
 
   // Result item click delegation
   resultsList.addEventListener('click', (e) => {
+    const wlBtn = e.target.closest('.search-item__watchlist-btn');
+    if (wlBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleSearchWatchlist(wlBtn.dataset.watchlistId);
+      return;
+    }
+
     const personItem = e.target.closest('.search-person-item');
     if (personItem) {
       const idx = parseInt(personItem.getAttribute('data-index'), 10);

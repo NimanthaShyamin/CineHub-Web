@@ -9,6 +9,7 @@ import {
 } from '../services/peopleService.js';
 import { requireApiKey } from '../middleware/auth.js';
 import Movie from '../models/Movie.js';
+import { syncHomePageConfigAutoFill } from './homepageRoutes.js';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -60,6 +61,7 @@ router.put('/:id', requireApiKey, async (req, res) => {
     if (!updated) {
       return res.status(404).json({ error: `Person "${req.params.id}" not found.` });
     }
+    await syncHomePageConfigAutoFill();
     res.json({ message: 'Person updated successfully.', data: updated });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -82,6 +84,7 @@ router.post('/sync', requireApiKey, async (req, res) => {
 
     await syncAllCatalogPeople(movies);
     const all = await readJsonPeople();
+    await syncHomePageConfigAutoFill(movies, all);
     res.json({ message: 'People database synced successfully.', count: all.length });
   } catch (err) {
     res.status(500).json({ error: err.message });

@@ -23,7 +23,6 @@ import {
   LOW_DATA_POSTER_PLACEHOLDER
 } from './catalog.js';
 import { initDataMode, isLowDataMode } from './data-mode.js';
-import { initAdblockDetection, proxyUrl } from './adblock.js';
 import { initSearch } from './search.js';
 import { validateCommentFields } from './validation.js';
 import { enhanceAllGlassSelects } from './glass-select.js';
@@ -117,7 +116,21 @@ function toggleWatchlist(movieId) {
     list.push(movieId);
   }
   localStorage.setItem(WL_KEY, JSON.stringify(list));
+  window.dispatchEvent(new CustomEvent('cinehub:watchlistchange', { detail: { movieId } }));
   return list.includes(movieId);
+}
+
+function syncCardWatchlistButtons() {
+  document.querySelectorAll('.card-watchlist-btn[data-watchlist-id], .search-item__watchlist-btn[data-watchlist-id]').forEach((btn) => {
+    const id = btn.dataset.watchlistId;
+    if (!id) return;
+    const inList = isInWatchlist(id);
+    btn.classList.toggle('is-in-watchlist', inList);
+    btn.setAttribute('aria-pressed', inList ? 'true' : 'false');
+    const title = btn.dataset.movieTitle || 'title';
+    btn.setAttribute('aria-label', inList ? `Remove ${title} from watchlist` : `Add ${title} to watchlist`);
+    btn.title = inList ? 'In Watchlist' : 'Add to Watchlist';
+  });
 }
 
 function updateWatchlistBtn(movieId) {
@@ -1245,11 +1258,13 @@ function renderRelatedMovies(current, allMovies) {
   $('related-section')?.removeAttribute('hidden');
 
   rail.innerHTML = related.map((m) => {
+    const mid = String(m.id || m._id || '');
+    const inList = isInWatchlist(mid);
     const posterNormal = m.posterNormal || LOW_DATA_POSTER_PLACEHOLDER;
     const posterLow = m.posterLow || getLowResPoster(m.posterNormal, m.posterLow);
     const posterSrc = isLowDataMode() ? posterLow : posterNormal;
     return `
-    <a href="movie.html?id=${encodeURIComponent(m.id || m._id)}" class="related-card" aria-label="Stream ${m.title}">
+    <a href="movie.html?id=${encodeURIComponent(mid)}" class="related-card" aria-label="Stream ${m.title}">
       <div class="related-card__poster-wrap">
         <img 
           src="${posterSrc}" 
@@ -1259,6 +1274,19 @@ function renderRelatedMovies(current, allMovies) {
           class="related-card__poster" 
           loading="lazy"
         >
+        <button
+          type="button"
+          class="card-watchlist-btn${inList ? ' is-in-watchlist' : ''}"
+          data-watchlist-id="${mid}"
+          data-movie-title="${(m.title || 'title').replace(/"/g, '&quot;')}"
+          aria-pressed="${inList ? 'true' : 'false'}"
+          aria-label="${inList ? `Remove ${m.title} from watchlist` : `Add ${m.title} to watchlist`}"
+          title="${inList ? 'In Watchlist' : 'Add to Watchlist'}"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
         <span class="related-card__rating">★ ${m.rating || '8.0'}</span>
       </div>
       <span class="related-card__title">${m.title}</span>
@@ -1266,6 +1294,15 @@ function renderRelatedMovies(current, allMovies) {
     </a>
   `;
   }).join('');
+
+  rail.querySelectorAll('.card-watchlist-btn[data-watchlist-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.dataset.watchlistId;
+      if (id) toggleWatchlist(id);
+    });
+  });
 
   enableModernRailScrolling(rail);
 }
@@ -1949,9 +1986,29 @@ function setupCommentForm(movie) {
 // ─── Bootstrap & Data Loading ───────────────────────────────────────────────
 async function initMoviePage() {
   initDataMode();
-  initAdblockDetection();
+  enhanceAllGlassSelects(document);
   setupPlayerControls();
   initSearch();
+
+  const fetchWallSetting = async () => {
+    try {
+      const cfgRes = await fetch(`${API_BASE}/api/v1/homepage-config?t=${Date.now()}`, { cache: 'no-store' });
+      if (cfgRes.ok) {
+        const cfgJson = await cfgRes.json();
+        return Boolean(cfgJson?.data?.adBlockWallEnabled);
+      }
+    } catch {}
+    return false;
+  };
+  fetchWallSetting()
+    .then(async (wallEnabled) => {
+      if (wallEnabled !== true) return;
+      try {
+        const mod = await import('./client-guard.js?v=1.41.0');
+        await (mod.initClientGuard || mod.initAdblockDetection)?.({ wallEnabled: true });
+      } catch {}
+    })
+    .catch(() => {});
 
   window.cinehubNavigateToPerson = navigateToPerson;
   window.cinehubNavigateToPeopleDirectory = navigateToPeopleDirectory;
@@ -2059,6 +2116,10 @@ async function initMoviePage() {
 
   window.addEventListener('cinehub:datamode', (e) => onDataModeChange(Boolean(e.detail?.enabled)));
   window.addEventListener('cinehub:datamodechange', (e) => onDataModeChange(Boolean(e.detail?.lowData)));
+  window.addEventListener('cinehub:watchlistchange', () => {
+    if (currentMovie) updateWatchlistBtn(currentMovie.id || currentMovie._id);
+    syncCardWatchlistButtons();
+  });
 
   // Top Navbar: Films, TV Series, People
   $('nav-films-btn')?.addEventListener('click', (e) => {

@@ -195,64 +195,75 @@
 
       <!-- FEATURED HERO BANNER -->
       <section class="hero" id="hero-banner" aria-label="Featured Movie">
-        <div class="hero__backdrop-wrapper">
-          <img 
-            src="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg" 
-            alt="Hero Backdrop" 
-            class="hero__backdrop"
-            id="hero-backdrop-img"
-            data-src-normal="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX1200_.jpg"
-            data-src-low="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_UX600_.jpg"
-            width="1600" 
-            height="900" 
-            fetchpriority="high"
-          >
-          <div class="hero__gradient-overlay"></div>
-        </div>
+        <div class="hero__viewport" id="hero-viewport">
+          <div class="hero__track" id="hero-track">
+            <article class="hero__slide is-active-slide" id="hero-initial-slide">
+              <div class="hero__backdrop-wrapper">
+                <img 
+                  src="" 
+                  alt="Hero Backdrop" 
+                  class="hero__backdrop"
+                  id="hero-backdrop-img"
+                  width="1600" 
+                  height="900" 
+                  fetchpriority="high"
+                  hidden
+                >
+                <div class="hero__gradient-overlay"></div>
+              </div>
 
-        <div class="hero__content">
-          <div class="hero__badge-row" id="hero-badge-row">
-            <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span id="hero-rating-text">IMDB 8.5</span>
-            </button>
-            <span class="badge badge--primary" id="hero-featured-badge">FEATURED SPOTLIGHT</span>
-            <span class="badge badge--quality" id="hero-badge-quality">4K ULTRA HD</span>
-            <span class="badge badge--meta" id="hero-badge-year">2024</span>
-            <span class="badge badge--meta" id="hero-badge-duration">2h 46m</span>
-          </div>
+              <div class="hero__content">
+                <div class="hero__badge-row" id="hero-badge-row">
+                  <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating" hidden>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="hero-rating-text">IMDB</span>
+                  </button>
+                  <span class="badge badge--primary" id="hero-featured-badge" hidden>FEATURED SPOTLIGHT</span>
+                  <span class="badge badge--quality" id="hero-badge-quality" hidden>4K ULTRA HD</span>
+                  <span class="badge badge--meta" id="hero-badge-year" hidden></span>
+                  <span class="badge badge--meta" id="hero-badge-duration" hidden></span>
+                </div>
 
-          <h1 class="hero__title" id="hero-title">Dune: Part Two</h1>
-          <p class="hero__synopsis" id="hero-synopsis">
-            Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the universe.
-          </p>
+                <h1 class="hero__title" id="hero-title">Cinehub</h1>
+                <p class="hero__synopsis" id="hero-synopsis">
+                  No titles have been published yet. Sign in to Admin CMS to import and publish your first movie or series.
+                </p>
 
-          <div class="hero__actions" id="hero-actions-row">
-            <button 
-              type="button" 
-              class="btn btn--primary btn--play" 
-              id="hero-play-btn"
-              data-movie-id="dune-part-two"
-              data-video-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-              data-title="Dune: Part Two"
-              aria-label="Stream Dune: Part Two now"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
-              </svg>
-              <span>Watch Now</span>
-            </button>
-            
-            <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              <span>More Info</span>
-            </button>
+                <div class="hero__actions" id="hero-actions-row">
+                  <button 
+                    type="button" 
+                    class="btn btn--primary btn--play" 
+                    id="hero-play-btn"
+                    aria-label="Watch featured movie"
+                    hidden
+                  >
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
+                    </svg>
+                    <span>Watch Now</span>
+                  </button>
+
+                  <button type="button" class="btn btn--trailer" id="hero-home-trailer-btn" aria-label="Watch movie trailer" hidden>
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                      <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"></rect>
+                      <path d="M10 8.8L15.8 12L10 15.2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"></path>
+                    </svg>
+                    <span>Trailer</span>
+                  </button>
+                  
+                  <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie" hidden>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>More Info</span>
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -285,7 +296,7 @@
 
           <div id="home-filters-popover" class="filters-popover glass-panel" role="dialog" aria-label="Multi-Category Catalog Filters" hidden>
             <div class="filters-popover__header">
-              <span class="filters-popover__title">6-Category Catalog Filters</span>
+              <span class="filters-popover__title">8-Category Catalog Filters</span>
               <button type="button" id="home-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
             </div>
             <div class="filters-popover__grid">
@@ -326,14 +337,7 @@
         </div>
 
         <div class="genre-rail__container">
-          <button type="button" class="genre-pill active" data-genre="all">All Genres</button>
-          <button type="button" class="genre-pill" data-genre="Action">Action</button>
-          <button type="button" class="genre-pill" data-genre="Sci-Fi">Sci-Fi</button>
-          <button type="button" class="genre-pill" data-genre="Thriller">Thriller</button>
-          <button type="button" class="genre-pill" data-genre="Cyberpunk">Cyberpunk</button>
-          <button type="button" class="genre-pill" data-genre="Adventure">Adventure</button>
-          <button type="button" class="genre-pill" data-genre="Drama">Drama</button>
-          <button type="button" class="genre-pill" data-genre="Horror">Horror</button>
+          <button type="button" class="genre-pill active" data-category="all" data-value="all" data-genre="all">All</button>
         </div>
       </nav>
 
@@ -797,34 +801,12 @@
             <div class="directory-filters-row">
               <select id="dir-role-select" class="admin-select directory-select" aria-label="Filter by role">
                 <option value="">All Roles</option>
-                <option value="actor">Actors</option>
-                <option value="actress">Actresses</option>
-                <option value="director">Directors</option>
-                <option value="writer">Writers</option>
-                <option value="producer">Producers</option>
               </select>
               <select id="dir-industry-select" class="admin-select directory-select" aria-label="Filter by industry">
                 <option value="">All Industries</option>
-                <option value="Hollywood">Hollywood</option>
-                <option value="Kollywood">Kollywood</option>
-                <option value="Bollywood">Bollywood</option>
-                <option value="Tollywood">Tollywood</option>
-                <option value="Korean">Korean</option>
-                <option value="Sri Lankan">Sri Lankan</option>
-                <option value="Anime / Japanese">Anime / Japanese</option>
-                <option value="European">European</option>
               </select>
               <select id="dir-language-select" class="admin-select directory-select" aria-label="Filter by language">
                 <option value="">All Languages</option>
-                <option value="English">English</option>
-                <option value="Hindi">Hindi</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Telugu">Telugu</option>
-                <option value="Malayalam">Malayalam</option>
-                <option value="Kannada">Kannada</option>
-                <option value="Sinhala">Sinhala</option>
-                <option value="Korean">Korean</option>
-                <option value="Japanese">Japanese</option>
               </select>
               <select id="dir-sort-select" class="admin-select directory-select" aria-label="Sort people">
                 <option value="name">Sort: Name (A-Z)</option>
@@ -1056,7 +1038,7 @@
 
       <div id="imdb-filters-panel" class="imdb-filters-panel" hidden>
         <div class="filters-popover__header">
-          <span class="filters-popover__title">6-Category Catalog Filters</span>
+          <span class="filters-popover__title">8-Category Catalog Filters</span>
           <button type="button" id="imdb-filters-clear-btn" class="filters-clear-btn">Clear Filters</button>
         </div>
         <div class="filters-popover__grid imdb-filters-grid">
@@ -1114,27 +1096,7 @@
     <div class="footer-info-dialog__body" id="footer-info-body"></div>
   </dialog>
 
-  <!-- =========================================================================
-       RULE 2: NON-INTRUSIVE ADBLOCK NOTIFICATION MODAL
-       ========================================================================= -->
-  <dialog id="adblock-modal" class="adblock-dialog glass-dialog" aria-labelledby="adblock-title" aria-modal="true">
-    <div class="adblock-dialog__content">
-      <div class="adblock-dialog__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
-      </div>
-      <h2 id="adblock-title" class="adblock-dialog__title">Adblocker Detected</h2>
-      <p class="adblock-dialog__desc">
-        Cinehub operates with lightweight, zero-pop-up streaming. If streaming issues occur due to adblock blocking stream segments, our first-party proxy fallback will keep your stream playing smoothly.
-      </p>
-      <div class="adblock-dialog__actions">
-        <button type="button" id="adblock-dismiss-btn" class="btn btn--primary">Continue Streaming</button>
-      </div>
-    </div>
-  </dialog>
+  <!-- Hard AdBlock & Brave Shields Wall is mounted dynamically by js/client-guard.js when enabled -->
 
   <!-- =========================================================================
        PERMITTED CDN LIBRARIES (DEFERRED) & ES6+ APPLICATION BOOTSTRAP

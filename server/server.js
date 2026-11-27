@@ -112,6 +112,13 @@ app.use('/api/v1/taxonomy', taxonomyRoutes);
 const uploadsDir = path.join(__dirname, 'uploads');
 app.use('/uploads', express.static(uploadsDir, { maxAge: '30d', immutable: true }));
 
+// ─── Local EasyList Bait Script Endpoint (for AdBlock/Brave Guard) ──────────
+app.get('/ads/prebid-ads.js', (req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.send('window.__cinehubAdBaitLoaded = true;\n');
+});
+
 // ─── Admin CMS Direct Routes ─────────────────────────────────────────────────
 app.get(['/admin', '/admin/'], (req, res) => {
   res.sendFile(path.join(frontendRoot, 'admin.html'));

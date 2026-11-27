@@ -273,6 +273,8 @@ export function formatCountryWithFlags(countryStr) {
 // ─── Shared Floating Searchable Country Dropdown Popover ───────────────────────
 let activeCountryPopover = null;
 let globalPickerEventsBound = false;
+let lastCountryViewportWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+let countryPickerOpenedAt = 0;
 
 export function closeActiveCountryPicker() {
   if (!activeCountryPopover) return;
@@ -288,6 +290,7 @@ function bindCountryPickerGlobals() {
 
   document.addEventListener('pointerdown', (e) => {
     if (!activeCountryPopover) return;
+    if (Date.now() - countryPickerOpenedAt < 180) return;
     const target = e.target;
     if (
       target instanceof Element &&
@@ -309,13 +312,35 @@ function bindCountryPickerGlobals() {
     }
   });
 
-  window.addEventListener('resize', closeActiveCountryPicker, { passive: true });
-  window.addEventListener('blur', closeActiveCountryPicker);
+  window.addEventListener('resize', () => {
+    const vw = window.innerWidth || 0;
+    const widthChanged = Math.abs(vw - lastCountryViewportWidth) >= 4;
+    lastCountryViewportWidth = vw;
+    if (!activeCountryPopover) return;
+    const focusInside = Boolean(document.activeElement && activeCountryPopover.menu.contains(document.activeElement));
+    if (focusInside || !widthChanged) {
+      positionCountryMenu(activeCountryPopover.anchor, activeCountryPopover.menu);
+      return;
+    }
+    closeActiveCountryPicker();
+  }, { passive: true });
+  window.visualViewport?.addEventListener('resize', () => {
+    if (activeCountryPopover) {
+      positionCountryMenu(activeCountryPopover.anchor, activeCountryPopover.menu);
+    }
+  }, { passive: true });
+  window.addEventListener('blur', () => {
+    if (activeCountryPopover && document.activeElement && activeCountryPopover.menu.contains(document.activeElement)) {
+      return;
+    }
+    closeActiveCountryPicker();
+  });
   window.addEventListener(
     'scroll',
     (e) => {
       if (!activeCountryPopover) return;
       if (e.target instanceof Node && activeCountryPopover.menu.contains(e.target)) return;
+      if (document.activeElement && activeCountryPopover.menu.contains(document.activeElement)) return;
       closeActiveCountryPicker();
     },
     { capture: true, passive: true }
@@ -324,9 +349,30 @@ function bindCountryPickerGlobals() {
 
 function positionCountryMenu(anchor, menu) {
   const rect = anchor.getBoundingClientRect();
-  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const vv = window.visualViewport;
+  const vh = vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight);
   const vw = window.innerWidth || document.documentElement.clientWidth;
 
+  if (vw <= 768) {
+    const maxH = Math.max(180, Math.min(Math.round(vh * 0.7), Math.round(vh - 20)));
+    menu.classList.add('is-mobile-sheet');
+    menu.style.left = '12px';
+    menu.style.right = '12px';
+    menu.style.width = 'auto';
+    menu.style.minWidth = '0';
+    menu.style.maxWidth = 'none';
+    menu.style.maxHeight = `${maxH}px`;
+    menu.style.top = `${Math.max(10, Math.round((vv?.offsetTop || 0) + 12))}px`;
+    menu.style.zIndex = '2147483647';
+    const listEl = menu.querySelector('.country-picker__list');
+    if (listEl) listEl.style.maxHeight = `${Math.max(100, maxH - 110)}px`;
+    menu.style.visibility = '';
+    return;
+  }
+
+  menu.classList.remove('is-mobile-sheet');
+  menu.style.right = '';
+  menu.style.width = '';
   const menuWidth = Math.min(Math.max(rect.width, 250), Math.min(340, vw - 16));
   menu.style.minWidth = `${menuWidth}px`;
   menu.style.maxWidth = `${menuWidth}px`;
@@ -566,11 +612,15 @@ export function openFloatingCountryPicker(anchorEl, initialValue = '', { multi =
     closeActiveCountryPicker();
   });
 
-  const mountTarget = anchorEl.closest('dialog') || document.body;
+  const mountTarget = (window.innerWidth <= 768) ? document.body : (anchorEl.closest('dialog') || document.body);
+  menu.addEventListener('pointerdown', (e) => e.stopPropagation());
+  menu.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
   mountTarget.appendChild(menu);
 
   renderSelectedChips();
   renderList('');
+  countryPickerOpenedAt = Date.now();
+  lastCountryViewportWidth = window.innerWidth || 0;
   positionCountryMenu(anchorEl, menu);
 
   activeCountryPopover = {
@@ -581,7 +631,7 @@ export function openFloatingCountryPicker(anchorEl, initialValue = '', { multi =
     },
   };
 
-  requestAnimationFrame(() => searchInput.focus());
+  requestAnimationFrame(() => searchInput.focus({ preventScroll: true }));
   return activeCountryPopover;
 }
 

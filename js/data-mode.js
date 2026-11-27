@@ -50,7 +50,9 @@ export function setLowDataMode(isLow, persist = true) {
     }
   }
 
-  // GPU Optimization: toggle class to disable expensive backdrop-filters
+  // GPU Optimization: toggle class & data attribute cleanly across html and body
+  document.documentElement.classList.toggle('low-data-mode', currentLowDataState);
+  document.documentElement.dataset.lowData = currentLowDataState ? 'true' : 'false';
   document.body.classList.toggle('low-data-mode', currentLowDataState);
 
   // Update header toggle switch state & label

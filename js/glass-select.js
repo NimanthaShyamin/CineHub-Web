@@ -1,7 +1,8 @@
 /**
  * Cinehub Futuristic Dark Glassmorphic Custom Select Enhancer
  * Transparently upgrades native <select> elements into rounded glass dropdowns
- * while keeping the underlying <select>.value and change events 100% intact.
+ * while keeping underlying <select>.value and change events 100% intact and
+ * making native OS <select> popup menus impossible (including via <label> clicks).
  */
 
 const CHEVRON_SVG = `<svg class="glass-select__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
@@ -9,6 +10,8 @@ const CHEVRON_SVG = `<svg class="glass-select__chevron" viewBox="0 0 24 24" widt
 const activeInstances = new Set();
 let openInstance = null;
 let globalEventsBound = false;
+let globalDomObserver = null;
+let lastViewportWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
 
 function closeOpenMenu(restoreFocus = false) {
   if (!openInstance) return;
@@ -23,13 +26,78 @@ function closeOpenMenu(restoreFocus = false) {
     window.dispatchEvent(new CustomEvent('cinehub:playermenu', { detail: { open: false } }));
   }
   if (restoreFocus && typeof inst.trigger.focus === 'function') {
-    inst.trigger.focus();
+    inst.trigger.focus({ preventScroll: true });
   }
 }
 
+function resolveLabelTargetSelect(labelEl) {
+  if (!labelEl) return null;
+  const forId = labelEl.getAttribute('for');
+  if (forId) {
+    const candidate = document.getElementById(forId);
+    if (candidate && candidate.tagName === 'SELECT') return candidate;
+    return null;
+  }
+  return labelEl.querySelector('select');
+}
+
+function initGlobalGlassSelectObserver() {
+  if (globalDomObserver || typeof MutationObserver !== 'function') return;
+  const target = document.body || document.documentElement;
+  if (!target) return;
+
+  globalDomObserver = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type !== 'childList' || !m.addedNodes.length) continue;
+      for (const node of m.addedNodes) {
+        if (!node || node.nodeType !== 1) continue;
+        if (node.tagName === 'SELECT') {
+          if (node.dataset.glassEnhanced !== '1' && node.dataset.nativeSelect !== 'true') {
+            enhanceGlassSelect(node);
+          }
+          continue;
+        }
+        if (typeof node.querySelectorAll === 'function') {
+          node.querySelectorAll('select:not([data-glass-enhanced="1"]):not([data-native-select="true"])').forEach((sel) => {
+            enhanceGlassSelect(sel);
+          });
+        }
+      }
+    }
+  });
+
+  globalDomObserver.observe(target, { childList: true, subtree: true });
+}
+
 function bindGlobalEvents() {
+  initGlobalGlassSelectObserver();
   if (globalEventsBound) return;
   globalEventsBound = true;
+
+  // Route ALL <label> clicks (explicit `for` or wrapping `<label><select>`) to the custom glass trigger
+  document.addEventListener('click', (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    if (target.closest('.glass-select__trigger, .glass-select__menu')) return;
+
+    const label = target.closest('label');
+    if (!label) return;
+    const selectEl = resolveLabelTargetSelect(label);
+    if (!selectEl || selectEl.dataset.nativeSelect === 'true') return;
+
+    if (selectEl.dataset.glassEnhanced !== '1') {
+      enhanceGlassSelect(selectEl);
+    }
+    const inst = selectEl._glassInst;
+    if (!inst || !inst.trigger) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (!selectEl.disabled) {
+      inst.trigger.focus({ preventScroll: true });
+      inst.trigger.click();
+    }
+  }, true);
 
   document.addEventListener('pointerdown', (e) => {
     if (!openInstance) return;
@@ -52,13 +120,50 @@ function bindGlobalEvents() {
     }
   });
 
-  window.addEventListener('resize', () => closeOpenMenu(false), { passive: true });
-  window.addEventListener('blur', () => closeOpenMenu(false));
+  // Validate required custom selects cleanly without browser "invalid control is not focusable" errors
+  document.addEventListener('submit', (e) => {
+    const form = e.target instanceof HTMLFormElement ? e.target : null;
+    if (!form || form.noValidate) return;
+    const requiredSelects = form.querySelectorAll('select[data-glass-required="1"]:not(:disabled)');
+    for (const sel of requiredSelects) {
+      if (!sel.value) {
+        e.preventDefault();
+        e.stopPropagation();
+        const inst = sel._glassInst;
+        if (inst?.trigger) {
+          inst.trigger.focus();
+          inst.trigger.click();
+        }
+        break;
+      }
+    }
+  }, true);
+
+  window.addEventListener('resize', () => {
+    const vw = window.innerWidth || 0;
+    const widthChanged = Math.abs(vw - lastViewportWidth) >= 4;
+    lastViewportWidth = vw;
+    if (!openInstance) return;
+    if (!widthChanged) {
+      positionMenu(openInstance);
+      return;
+    }
+    closeOpenMenu(false);
+  }, { passive: true });
+  window.addEventListener('blur', () => {
+    const active = document.activeElement;
+    if (openInstance && active && (openInstance.wrapper.contains(active) || openInstance.menu.contains(active))) {
+      return;
+    }
+    closeOpenMenu(false);
+  });
   window.addEventListener(
     'scroll',
     (e) => {
       if (!openInstance) return;
       if (e.target instanceof Node && openInstance.menu.contains(e.target)) return;
+      const active = document.activeElement;
+      if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
       closeOpenMenu(false);
     },
     { capture: true, passive: true }
@@ -68,7 +173,8 @@ function bindGlobalEvents() {
 function positionMenu(inst) {
   const { trigger, menu, isMini } = inst;
   const rect = trigger.getBoundingClientRect();
-  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const vv = window.visualViewport;
+  const vh = vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight);
   const vw = window.innerWidth || document.documentElement.clientWidth;
 
   const minWidth = isMini ? Math.max(rect.width, 96) : Math.max(rect.width, 170);
@@ -118,6 +224,7 @@ function getSelectedLabel(selectEl) {
 
 export function enhanceGlassSelect(selectEl) {
   if (!selectEl || selectEl.tagName !== 'SELECT') return null;
+  if (selectEl.dataset.nativeSelect === 'true') return null;
   if (selectEl.dataset.glassEnhanced === '1') {
     selectEl._glassSync?.();
     return selectEl._glassWrapper || null;
@@ -175,6 +282,8 @@ export function enhanceGlassSelect(selectEl) {
   menu.className = `glass-select__menu glass-dropdown${isMini ? ' glass-select__menu--mini' : ''}`;
   menu.setAttribute('role', 'listbox');
   menu.hidden = true;
+  menu.addEventListener('pointerdown', (e) => e.stopPropagation());
+  menu.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
 
   // Insert wrapper around native select
   const parent = selectEl.parentNode;
@@ -183,7 +292,12 @@ export function enhanceGlassSelect(selectEl) {
   wrapper.appendChild(trigger);
   wrapper.appendChild(selectEl);
 
+  if (selectEl.hasAttribute('required')) {
+    selectEl.dataset.glassRequired = '1';
+    selectEl.removeAttribute('required');
+  }
   selectEl.classList.add('glass-select__native');
+  selectEl.style.display = 'none';
   selectEl.setAttribute('tabindex', '-1');
   selectEl.setAttribute('aria-hidden', 'true');
 
@@ -199,6 +313,12 @@ export function enhanceGlassSelect(selectEl) {
 
   const inst = { selectEl, wrapper, trigger, labelSpan, menu, isMini };
   activeInstances.add(inst);
+  selectEl._glassInst = inst;
+
+  // Guard against programmatic .focus() calls ever activating a native control
+  selectEl.addEventListener('focus', () => {
+    trigger.focus({ preventScroll: true });
+  });
 
   const buildMenuOptions = () => {
     menu.innerHTML = '';
@@ -364,8 +484,9 @@ export function enhanceGlassSelect(selectEl) {
 }
 
 export function enhanceAllGlassSelects(root = document) {
+  bindGlobalEvents();
   if (!root || typeof root.querySelectorAll !== 'function') return;
-  root.querySelectorAll('select').forEach((sel) => {
+  root.querySelectorAll('select:not([data-native-select="true"])').forEach((sel) => {
     enhanceGlassSelect(sel);
   });
 }
