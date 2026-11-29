@@ -43,7 +43,10 @@ import {
   DEFAULT_FOOTER_LINKS,
   SOCIAL_PLATFORMS,
   DEFAULT_SOCIAL_LINKS,
-  buildSocialPlatformSvg
+  buildSocialPlatformSvg,
+  DEFAULT_WELCOME_POPUP,
+  normalizeWelcomePopupConfig,
+  formatWelcomeMessageHtml
 } from './homepage-defaults.js';
 
 function atomicSwapChildrenAdmin(container, content, { preserveHeight = true } = {}) {
@@ -173,6 +176,8 @@ function setInlineStatus(el, msg, tone = 'error') {
 
 function showLoginOverlay(noticeMsg = '', tone = 'error') {
   const overlay = $('admin-login-overlay');
+  const backupBtn = $('admin-backup-btn');
+  const welcomeBtn = $('admin-welcome-popup-btn');
   const adblockBtn = $('admin-adblock-toggle-btn');
   const secBtn = $('admin-security-btn');
   const lockBtn = $('admin-lock-btn');
@@ -182,6 +187,8 @@ function showLoginOverlay(noticeMsg = '', tone = 'error') {
     overlay.classList.remove('is-hidden');
     overlay.hidden = false;
   }
+  if (backupBtn) backupBtn.hidden = true;
+  if (welcomeBtn) welcomeBtn.hidden = true;
   if (adblockBtn) adblockBtn.hidden = true;
   if (secBtn) secBtn.hidden = true;
   if (lockBtn) lockBtn.hidden = true;
@@ -204,6 +211,8 @@ function showLoginOverlay(noticeMsg = '', tone = 'error') {
 
 function hideLoginOverlay() {
   const overlay = $('admin-login-overlay');
+  const backupBtn = $('admin-backup-btn');
+  const welcomeBtn = $('admin-welcome-popup-btn');
   const adblockBtn = $('admin-adblock-toggle-btn');
   const secBtn = $('admin-security-btn');
   const lockBtn = $('admin-lock-btn');
@@ -213,6 +222,8 @@ function hideLoginOverlay() {
     overlay.classList.add('is-hidden');
     overlay.hidden = true;
   }
+  if (backupBtn) backupBtn.hidden = false;
+  if (welcomeBtn) welcomeBtn.hidden = false;
   if (adblockBtn) adblockBtn.hidden = false;
   if (secBtn) secBtn.hidden = false;
   if (lockBtn) lockBtn.hidden = false;
@@ -2786,7 +2797,7 @@ function renderModalServers() {
       if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|\/embed\/)/i.test(val)) {
         s.type = 'embed';
         if (typeSel && typeSel.value !== 'embed') { typeSel.value = 'embed'; typeSel._glassSync?.(); }
-      } else if (/\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
+      } else if (/m3u8-proxy|\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
         s.type = 'hls';
         if (typeSel && typeSel.value !== 'hls') { typeSel.value = 'hls'; typeSel._glassSync?.(); }
       }
@@ -5249,6 +5260,15 @@ function renderHpFooterEditor() {
   }
 }
 
+function renderAdminWelcomeBtn() {
+  const btn = $('admin-welcome-popup-btn');
+  const tag = $('admin-welcome-state-tag');
+  if (!btn) return;
+  const enabled = Boolean(hpConfig?.welcomePopup?.enabled);
+  btn.classList.toggle('is-on', enabled);
+  if (tag) tag.textContent = enabled ? 'ON' : 'OFF';
+}
+
 function renderAdminAdblockToggle() {
   const btn = $('admin-adblock-toggle-btn');
   if (!btn) return;
@@ -5259,6 +5279,7 @@ function renderAdminAdblockToggle() {
 }
 
 function renderHpBuilderAll() {
+  renderAdminWelcomeBtn();
   renderAdminAdblockToggle();
   renderHpVisibilityControls();
   renderHpNavbarEditor();
@@ -6523,6 +6544,395 @@ function initPersonModal() {
   });
 }
 
+function initWelcomePopupEditor() {
+  const openBtn = $('admin-welcome-popup-btn');
+  const modal = $('admin-welcome-modal');
+  const card = $('wp-wysiwyg-card');
+  if (!modal || !card) return;
+
+  let draft = normalizeWelcomePopupConfig(DEFAULT_WELCOME_POPUP);
+  let activeInlineCommit = null;
+
+  const syncPreview = () => {
+    const enabledToggle = $('wp-enabled-toggle');
+    const enabledLabel = $('wp-enabled-label');
+    if (enabledToggle) {
+      enabledToggle.classList.toggle('is-on', Boolean(draft.enabled));
+      enabledToggle.setAttribute('aria-pressed', String(Boolean(draft.enabled)));
+    }
+    if (enabledLabel) enabledLabel.textContent = draft.enabled ? 'Popup: ON' : 'Popup: OFF';
+
+    const bindVisBtn = (id, key) => {
+      const b = $(id);
+      if (!b) return;
+      b.classList.toggle('is-on', Boolean(draft[key]));
+      b.setAttribute('aria-pressed', String(Boolean(draft[key])));
+    };
+    bindVisBtn('wp-graphic-toggle', 'showGraphic');
+    bindVisBtn('wp-protip-toggle', 'showProTip');
+    bindVisBtn('wp-never-toggle', 'showNeverAgain');
+
+    const vBadge = $('wp-version-badge');
+    if (vBadge) vBadge.textContent = `v${draft.version || 1}`;
+
+    $('wp-preview-graphic')?.classList.toggle('wp-section-hidden-preview', !draft.showGraphic);
+    $('wp-preview-protip')?.classList.toggle('wp-section-hidden-preview', !draft.showProTip);
+    $('wp-preview-never-wrap')?.classList.toggle('wp-section-hidden-preview', !draft.showNeverAgain);
+
+    const setField = (field, val) => {
+      const el = card.querySelector(`[data-wp-field="${field}"]`);
+      if (!el || el.querySelector('input, textarea')) return;
+      if (field === 'messageHtml') {
+        el.innerHTML = formatWelcomeMessageHtml(val);
+      } else {
+        el.textContent = val;
+      }
+    };
+    setField('icon', draft.icon);
+    setField('titlePrefix', draft.titlePrefix);
+    setField('titleHighlight', draft.titleHighlight);
+    setField('messageHtml', draft.messageHtml);
+    setField('proTipTitle', draft.proTipTitle);
+    setField('proTipText', draft.proTipText);
+    setField('ctaText', draft.ctaText);
+    setField('neverAgainLabel', draft.neverAgainLabel);
+  };
+
+  card.querySelectorAll('[data-wp-field]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (el.querySelector('input, textarea')) return;
+      if (activeInlineCommit) activeInlineCommit();
+
+      const field = el.dataset.wpField;
+      const isMulti = field === 'messageHtml' || field === 'proTipText';
+      const input = document.createElement(isMulti ? 'textarea' : 'input');
+      if (!isMulti) input.type = 'text';
+      input.className = isMulti ? 'wp-inline-textarea' : 'wp-inline-input';
+      input.value = draft[field] || '';
+
+      el.innerHTML = '';
+      el.appendChild(input);
+      input.focus();
+      input.select?.();
+
+      let done = false;
+      const commit = () => {
+        if (done) return;
+        done = true;
+        if (activeInlineCommit === commit) activeInlineCommit = null;
+        const clean = String(input.value || '').trim();
+        if (clean) draft[field] = clean;
+        syncPreview();
+      };
+      activeInlineCommit = commit;
+
+      input.addEventListener('blur', commit);
+      input.addEventListener('keydown', (ke) => {
+        if (ke.key === 'Escape') {
+          ke.stopPropagation();
+          done = true;
+          if (activeInlineCommit === commit) activeInlineCommit = null;
+          syncPreview();
+        } else if (ke.key === 'Enter' && (!isMulti || ke.ctrlKey || ke.metaKey)) {
+          ke.preventDefault();
+          commit();
+        }
+      });
+    });
+  });
+
+  $('wp-enabled-toggle')?.addEventListener('click', () => {
+    draft.enabled = !draft.enabled;
+    syncPreview();
+  });
+  $('wp-graphic-toggle')?.addEventListener('click', () => {
+    draft.showGraphic = !draft.showGraphic;
+    syncPreview();
+  });
+  $('wp-protip-toggle')?.addEventListener('click', () => {
+    draft.showProTip = !draft.showProTip;
+    syncPreview();
+  });
+  $('wp-never-toggle')?.addEventListener('click', () => {
+    draft.showNeverAgain = !draft.showNeverAgain;
+    syncPreview();
+  });
+
+  const openEditor = () => {
+    draft = normalizeWelcomePopupConfig(hpConfig?.welcomePopup || DEFAULT_WELCOME_POPUP);
+    setInlineStatus($('wp-modal-status'), '');
+    syncPreview();
+    if (!modal.open) modal.showModal();
+  };
+
+  openBtn?.addEventListener('click', openEditor);
+  $('wp-modal-close')?.addEventListener('click', () => modal.close());
+  $('wp-modal-cancel')?.addEventListener('click', () => modal.close());
+  bindDialogBackdropClose(modal, () => modal.close());
+
+  $('wp-modal-save')?.addEventListener('click', async () => {
+    if (activeInlineCommit) activeInlineCommit();
+    const saveBtn = $('wp-modal-save');
+    const prevText = saveBtn?.textContent || 'Save & Publish Popup';
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+    }
+    setInlineStatus($('wp-modal-status'), '');
+
+    const prevVer = Number(hpConfig?.welcomePopup?.version) || 1;
+    const nextPopup = normalizeWelcomePopupConfig({ ...draft, version: prevVer + 1 });
+    const prevPopup = hpConfig.welcomePopup;
+    hpConfig.welcomePopup = nextPopup;
+
+    try {
+      const payload = normalizeHomePageConfig(hpConfig);
+      const res = await adminFetch('/api/v1/homepage-config', {
+        method: 'PUT',
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+      if (!res || !res.data) throw new Error(res?.error || 'Failed to save Welcome Popup.');
+      hpConfig = normalizeHomePageConfig(res.data);
+      renderAdminWelcomeBtn();
+      showToast(`Welcome Popup saved (v${hpConfig.welcomePopup.version}) — ${hpConfig.welcomePopup.enabled ? 'ON' : 'OFF'}.`);
+      modal.close();
+    } catch (err) {
+      hpConfig.welcomePopup = prevPopup;
+      renderAdminWelcomeBtn();
+      setInlineStatus($('wp-modal-status'), `Save failed: ${err.message}`, 'error');
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = prevText;
+      }
+    }
+  });
+}
+
+function initBackupModal() {
+  const openBtn = $('admin-backup-btn');
+  const modal = $('admin-backup-modal');
+  if (!modal) return;
+
+  let backupEnabled = false;
+  const formatBytes = (b) => {
+    const n = Number(b) || 0;
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  };
+
+  const syncToggleUi = () => {
+    const t = $('backup-enabled-toggle');
+    const lbl = $('backup-enabled-label');
+    if (t) {
+      t.classList.toggle('is-on', backupEnabled);
+      t.setAttribute('aria-pressed', String(backupEnabled));
+    }
+    if (lbl) lbl.textContent = backupEnabled ? 'Auto-Backup: ON' : 'Auto-Backup: OFF';
+  };
+
+  const renderBackupState = (data) => {
+    const s = data?.settings || {};
+    const list = Array.isArray(data?.backups) ? data.backups : [];
+    backupEnabled = Boolean(s.enabled);
+    syncToggleUi();
+
+    if ($('backup-path-input')) $('backup-path-input').value = s.backupPath || '';
+    if ($('backup-retention-input')) $('backup-retention-input').value = String(s.retentionCount || 5);
+    if ($('backup-interval-input')) $('backup-interval-input').value = String(s.intervalHours || 24);
+
+    const statusBox = $('backup-last-status');
+    if (statusBox) {
+      const when = s.lastBackupAt ? new Date(s.lastBackupAt).toLocaleString() : 'Never';
+      const fileTxt = s.lastBackupFile ? ` • ${s.lastBackupFile} (${formatBytes(s.lastBackupSizeBytes)})` : '';
+      statusBox.textContent = `Last run: ${s.lastBackupStatus || 'Never run'} • ${when}${fileTxt}`;
+    }
+
+    const listEl = $('backup-files-list');
+    if (listEl) {
+      listEl.innerHTML = '';
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'backup-file-sub';
+        empty.textContent = 'No .zip backups found in configured backup directory yet.';
+        listEl.appendChild(empty);
+      } else {
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'backup-file-row';
+          row.innerHTML = `
+            <div class="backup-file-meta">
+              <span class="backup-file-name"></span>
+              <span class="backup-file-sub"></span>
+            </div>
+            <button type="button" class="btn btn--glass btn--xs backup-restore-item-btn">Restore</button>
+          `;
+          row.querySelector('.backup-file-name').textContent = item.name;
+          row.querySelector('.backup-file-sub').textContent = `${formatBytes(item.sizeBytes)} • ${new Date(item.modifiedAt).toLocaleString()}`;
+          row.querySelector('.backup-restore-item-btn').addEventListener('click', async () => {
+            const ok = await confirmAction('Restore Site From Backup', `Replace current catalog, people, homepage config, and uploads using "${item.name}"?`);
+            if (!ok) return;
+            await runRestoreRequest({ filename: item.name });
+          });
+          listEl.appendChild(row);
+        });
+      }
+    }
+  };
+
+  const loadBackupStatus = async () => {
+    try {
+      const res = await adminFetch('/api/v1/backup/status');
+      renderBackupState(res.data || {});
+    } catch (err) {
+      setInlineStatus($('backup-modal-status'), `Failed to load backup status: ${err.message}`, 'error');
+    }
+  };
+
+  const runRestoreRequest = async ({ file = null, filename = '' } = {}) => {
+    const statusEl = $('backup-modal-status');
+    setInlineStatus(statusEl, 'Restoring site from archive...', 'success');
+    try {
+      let res;
+      if (file) {
+        const fd = new FormData();
+        fd.append('backup', file);
+        res = await fetch(`${API_BASE}/api/v1/backup/restore`, {
+          method: 'POST',
+          credentials: 'include',
+          body: fd,
+        });
+      } else {
+        res = await fetch(`${API_BASE}/api/v1/backup/restore`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename }),
+        });
+      }
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        handleUnauthorizedSession(json.error || 'Authentication required.');
+        return;
+      }
+      if (!res.ok) throw new Error(json.error || `Restore failed (${res.status})`);
+      setInlineStatus(statusEl, json.message || 'Site restored successfully!', 'success');
+      showToast(json.message || 'Site restored successfully!');
+      await Promise.all([loadCatalog(), loadPeople(), loadHomePageConfigAdmin()]);
+      await loadBackupStatus();
+    } catch (err) {
+      setInlineStatus(statusEl, err.message, 'error');
+      showToast(err.message, true);
+    }
+  };
+
+  openBtn?.addEventListener('click', async () => {
+    setInlineStatus($('backup-modal-status'), '');
+    if (!modal.open) modal.showModal();
+    await loadBackupStatus();
+  });
+  $('backup-modal-close')?.addEventListener('click', () => modal.close());
+  bindDialogBackdropClose(modal, () => modal.close());
+
+  $('backup-enabled-toggle')?.addEventListener('click', () => {
+    backupEnabled = !backupEnabled;
+    syncToggleUi();
+  });
+
+  $('backup-save-settings-btn')?.addEventListener('click', async () => {
+    const btn = $('backup-save-settings-btn');
+    if (btn) btn.disabled = true;
+    try {
+      const payload = {
+        enabled: backupEnabled,
+        backupPath: $('backup-path-input')?.value.trim() || '',
+        retentionCount: Number($('backup-retention-input')?.value) || 5,
+        intervalHours: Number($('backup-interval-input')?.value) || 24,
+      };
+      const res = await adminFetch('/api/v1/backup/settings', {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
+      renderBackupState(res.data || {});
+      setInlineStatus($('backup-modal-status'), 'Backup settings saved.', 'success');
+      showToast('Backup settings saved.');
+    } catch (err) {
+      setInlineStatus($('backup-modal-status'), err.message, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  $('backup-run-now-btn')?.addEventListener('click', async () => {
+    const btn = $('backup-run-now-btn');
+    const prev = btn?.textContent || '⚡ Run Server Backup Now';
+    if (btn) { btn.disabled = true; btn.textContent = 'Running...'; }
+    setInlineStatus($('backup-modal-status'), '');
+    try {
+      const res = await adminFetch('/api/v1/backup/run', { method: 'POST' });
+      renderBackupState(res.data || {});
+      setInlineStatus($('backup-modal-status'), res.message || 'Backup completed.', 'success');
+      showToast(res.message || 'Server backup completed.');
+    } catch (err) {
+      setInlineStatus($('backup-modal-status'), err.message, 'error');
+      showToast(err.message, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prev; }
+    }
+  });
+
+  $('backup-download-btn')?.addEventListener('click', async () => {
+    const btn = $('backup-download-btn');
+    const prev = btn?.textContent || '⬇ Download Full Backup (.zip)';
+    if (btn) { btn.disabled = true; btn.textContent = 'Preparing .zip...'; }
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/backup/download`, { credentials: 'include' });
+      if (res.status === 401) {
+        handleUnauthorizedSession('Authentication required.');
+        return;
+      }
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(j.error || `Download failed (${res.status})`);
+      }
+      const blob = await res.blob();
+      const disp = res.headers.get('content-disposition') || '';
+      const nameMatch = disp.match(/filename="([^"]+)"/i);
+      const fname = nameMatch ? nameMatch[1] : `cinehub-backup-${Date.now()}.zip`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Downloading ${fname}`);
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prev; }
+    }
+  });
+
+  $('backup-restore-upload-btn')?.addEventListener('click', async () => {
+    const fileInput = $('backup-restore-file');
+    const file = fileInput?.files?.[0];
+    if (!file) {
+      showToast('Select a .zip backup file first.', true);
+      return;
+    }
+    const ok = await confirmAction('Restore Site From Backup', `Replace current catalog titles, people, homepage config, and uploads using "${file.name}"?`);
+    if (!ok) return;
+    await runRestoreRequest({ file });
+    if (fileInput) fileInput.value = '';
+  });
+}
+
 // ─── Bootstrap ───────────────────────────────────────────────────────────────
 function initAdmin() {
   initLoginGate();
@@ -6533,8 +6943,11 @@ function initAdmin() {
   initAdminTabs();
   initHomePageBuilder();
   initPersonModal();
+  initWelcomePopupEditor();
+  initBackupModal();
 
   // Header AdBlock & Brave Shields Hard Wall Toggle
+  renderAdminWelcomeBtn();
   renderAdminAdblockToggle();
   $('admin-adblock-toggle-btn')?.addEventListener('click', async () => {
     const btn = $('admin-adblock-toggle-btn');

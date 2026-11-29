@@ -27,6 +27,7 @@ import { initSearch } from './search.js';
 import { validateCommentFields } from './validation.js';
 import { enhanceAllGlassSelects } from './glass-select.js';
 import { formatCountryWithFlags } from './countries.js';
+import { normalizeHomePageConfig, normalizeWelcomePopupConfig, formatWelcomeMessageHtml } from './homepage-defaults.js';
 
 let hlsInstance = null;
 let currentMovie = null;
@@ -1990,23 +1991,83 @@ async function initMoviePage() {
   setupPlayerControls();
   initSearch();
 
-  const fetchWallSetting = async () => {
+  const showMoviePageWelcome = (cfg) => {
+    const pathLower = String(window.location?.pathname || '').toLowerCase();
+    if (pathLower.includes('admin') || document.getElementById('cinehub-adblock-wall')) return;
+    const wp = normalizeWelcomePopupConfig(cfg?.welcomePopup);
+    if (wp.enabled !== true) return;
+    const DISMISS_KEY = 'cinehub_welcome_dismissed_v';
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === String(wp.version)) return;
+    } catch {}
+    if (document.getElementById('cinehub-welcome-overlay')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'cinehub-welcome-overlay';
+    overlay.className = 'welcome-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    const graphicHtml = wp.showGraphic
+      ? `<div class="welcome-graphic" aria-hidden="true"><div class="welcome-graphic__bar"><span class="welcome-graphic__back-pill">← Back</span><span class="welcome-graphic__url">https://cinehub.stream</span></div><div class="welcome-graphic__caption">Tap Browser Back if a mirror opens a redirect tab</div></div>`
+      : '';
+    const proTipHtml = wp.showProTip
+      ? `<div class="welcome-protip"><div class="welcome-protip__title"></div><div class="welcome-protip__body"></div></div>`
+      : '';
+    const neverHtml = wp.showNeverAgain
+      ? `<label class="welcome-modal__never"><input type="checkbox" id="welcome-never-checkbox"><span id="welcome-never-label"></span></label>`
+      : '';
+    overlay.innerHTML = `<div class="welcome-modal__card"><button type="button" id="welcome-close-x" class="welcome-modal__close" aria-label="Close notice">✕</button><div class="welcome-modal__icon" id="welcome-icon" aria-hidden="true"></div><h2 class="welcome-modal__heading"><span id="welcome-title-prefix"></span> <span id="welcome-title-highlight" class="welcome-modal__heading-accent"></span></h2><p id="welcome-message-body" class="welcome-modal__message"></p>${graphicHtml}${proTipHtml}<button type="button" id="welcome-cta-btn" class="btn btn--primary welcome-modal__cta"></button>${neverHtml}</div>`;
+    overlay.querySelector('#welcome-icon').textContent = wp.icon;
+    overlay.querySelector('#welcome-title-prefix').textContent = wp.titlePrefix;
+    overlay.querySelector('#welcome-title-highlight').textContent = wp.titleHighlight;
+    overlay.querySelector('#welcome-message-body').innerHTML = formatWelcomeMessageHtml(wp.messageHtml);
+    overlay.querySelector('#welcome-cta-btn').textContent = wp.ctaText;
+    if (wp.showProTip) {
+      overlay.querySelector('.welcome-protip__title').textContent = wp.proTipTitle;
+      overlay.querySelector('.welcome-protip__body').textContent = wp.proTipText;
+    }
+    if (wp.showNeverAgain) overlay.querySelector('#welcome-never-label').textContent = wp.neverAgainLabel;
+    const dismiss = () => {
+      if (overlay.querySelector('#welcome-never-checkbox')?.checked) {
+        try { localStorage.setItem(DISMISS_KEY, String(wp.version)); } catch {}
+      }
+      document.removeEventListener('keydown', onKey);
+      overlay.remove();
+    };
+    const onKey = (e) => {
+      if (document.getElementById('cinehub-adblock-wall')) return;
+      if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); dismiss(); }
+    };
+    overlay.querySelector('#welcome-close-x')?.addEventListener('click', dismiss);
+    overlay.querySelector('#welcome-cta-btn')?.addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
+    document.body.appendChild(overlay);
+    document.addEventListener('keydown', onKey);
+  };
+
+  const fetchSiteConfig = async () => {
     try {
       const cfgRes = await fetch(`${API_BASE}/api/v1/homepage-config?t=${Date.now()}`, { cache: 'no-store' });
       if (cfgRes.ok) {
         const cfgJson = await cfgRes.json();
-        return Boolean(cfgJson?.data?.adBlockWallEnabled);
+        if (cfgJson?.data) return normalizeHomePageConfig(cfgJson.data);
       }
     } catch {}
-    return false;
+    return null;
   };
-  fetchWallSetting()
-    .then(async (wallEnabled) => {
-      if (wallEnabled !== true) return;
-      try {
-        const mod = await import('./client-guard.js?v=1.41.0');
-        await (mod.initClientGuard || mod.initAdblockDetection)?.({ wallEnabled: true });
-      } catch {}
+  fetchSiteConfig()
+    .then(async (cfg) => {
+      if (!cfg) return;
+      if (cfg.adBlockWallEnabled === true) {
+        try {
+          const mod = await import('./client-guard.js?v=1.41.0');
+          const blocked = await (mod.initClientGuard || mod.initAdblockDetection)?.({ wallEnabled: true });
+          if (!blocked) showMoviePageWelcome(cfg);
+        } catch {
+          showMoviePageWelcome(cfg);
+        }
+      } else {
+        showMoviePageWelcome(cfg);
+      }
     })
     .catch(() => {});
 

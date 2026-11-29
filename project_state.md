@@ -1289,6 +1289,63 @@ Cinehub Website/
 - `css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/player.css`, & `css/admin.css` — Unified all floating dropdowns, popovers, player menus, and pickers around `--surface-dropdown-*` tokens with matte GPU-lite Low Data Mode overrides.
 - `js/data-mode.js`, `js/search.js`, `sw.js`, & `project_state.md` — Synced `low-data-mode` state on `html`/`body`, replaced search result `<img>` tags with compact initial badges in Data Saver mode, bumped SW cache to `cinehub-v1.43.0`, and logged Part 48 (`Last Updated: 2026-11-27`).
 
+---
+
+### Phase 10 Post-Verification Part 49: Built-In Express `/api/v1/m3u8-proxy` HLS Playlist Rewriter & Segment Relay [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Built-In Express M3U8 Proxy & Relay (`server/routes/m3u8ProxyRoutes.js`, `server/server.js`: mounted `/api/v1/m3u8-proxy` forwarding parsed custom `Referer`/`User-Agent`/`Origin`/`Range` headers, unwrapping nested `localhost:8787/m3u8-proxy` links cleanly, rewriting all `.m3u8` variant playlists, media segments, `#EXT-X-KEY` & `#EXT-X-MAP` URIs recursively, streaming binary chunks with `Access-Control-Allow-Origin: *`, blocking non-HTTP schemes + private/loopback SSRF targets, and enforcing `12s` timeouts) | [x] DONE |
+| 2 | Player & Admin Stream Modal Integration (`js/player.js`, `admin.html`, `js/admin.js`: rewrote `localhost:8787/m3u8-proxy` / `/m3u8-proxy` links to `${API_BASE}/api/v1/m3u8-proxy` cleanly for `hls.js` & native HLS playback, added bounded fatal network/media retry recovery, changed `#editor-stream-url` to `type="text"` accepting relative/proxied URLs, and auto-detected `m3u8-proxy` URLs in mirror server rows) | [x] DONE |
+| 3 | Verification & Cache Bump (`sw.js`, `project_state.md`: explicitly bypassed `m3u8-proxy` & `.m4s` in SW and bumped cache to `cinehub-v1.44.0`, verified `node --check` on all modified JS files, verified playlist rewriting + SSRF guards + live HTTP server `/api/v1/m3u8-proxy` validation responses, and logged Part 49 (`Last Updated: 2026-11-28`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/m3u8ProxyRoutes.js` & `server/server.js` — Implemented and mounted `/api/v1/m3u8-proxy` HLS playlist/key rewriter, header forwarder, Range binary relay, and SSRF protection.
+- `js/player.js`, `admin.html`, `js/admin.js`, `sw.js`, & `project_state.md` — Integrated proxy URL normalization + bounded retry recovery in `hls.js` player and Admin stream modal, bumped SW cache to `cinehub-v1.44.0`, and logged Part 49 (`Last Updated: 2026-11-28`).
+
+---
+
+### Phase 10 Post-Verification Part 50: Customizable Welcome / Site Notice Popup + Admin 1:1 WYSIWYG Visual Editor [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Database-Persisted `welcomePopup` Config (`server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, `js/homepage-defaults.js`: added `welcomePopup` object (`enabled: false`, `version`, `titlePrefix`, `titleHighlight`, `icon`, `messageHtml` supporting `**highlighted**`, `showGraphic`, `showProTip`, `proTipTitle`, `proTipText`, `ctaText`, `showNeverAgain`, `neverAgainLabel`) plus XSS-safe `formatWelcomeMessageHtml()` renderer) | [x] DONE |
+| 2 | Public Welcome Popup & Low-Data Support (`css/layout.css`, `js/app.js`, `js/movie-page.js`: built frosted glass Welcome Popup modal with pure-CSS/SVG mini Back-Button illustration, orange PRO TIP box, `×`/CTA/`Enter`/`Escape` close, `localStorage` versioned `Never show again` persistence, automatic AdBlock Hard Wall yield, and GPU-lite solid matte `#10141c` Low Data fallback) | [x] DONE |
+| 3 | Admin Header Status Button + 1:1 WYSIWYG Skeleton Editor (`admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`, `project_state.md`: added `#admin-welcome-popup-btn` with live ON/OFF status dot in header next to AdBlock Wall, built 1:1 click-to-edit popup editor modal with visibility toggles & version bump on `Save & Publish Popup`, bumped SW cache to `cinehub-v1.45.0`, verified persistence & checks, and logged Part 50 (`Last Updated: 2026-11-29`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/models/HomePageConfig.js`, `server/routes/homepageRoutes.js`, `server/data/homepage-config.json`, & `js/homepage-defaults.js` — Added persisted `welcomePopup` schema, normalizer, and XSS-safe `**highlight**` formatter.
+- `css/layout.css`, `js/app.js`, & `js/movie-page.js` — Implemented public Welcome Popup modal with mini SVG Back-Button graphic, Low Data matte styling, AdBlock Hard Wall yield, and versioned dismissal.
+- `admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`, & `project_state.md` — Added Admin header Welcome Popup button + 1:1 WYSIWYG editor modal, bumped SW cache to `cinehub-v1.45.0`, and logged Part 50 (`Last Updated: 2026-11-29`).
+
+---
+
+### Phase 10 Post-Verification Part 51: Hero Spotlight Pull-Back & Glide Transition + Desktop Mouse Drag Swipe [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Pull-Back & Glide GPU Slide Motion (`css/layout.css`, `js/app.js`: upgraded `.hero__track` & `.hero__backdrop-wrapper` with GPU `transform` (`scale(0.93)` <-> `scale(1)`) + `opacity` transitions synchronized with `.is-active-slide` and crisp `.hero__content` fade/slide; disabled scale/transitions cleanly under Low Data Mode for instant zero-GPU swaps) | [x] DONE |
+| 2 | Desktop Mouse Click & Drag Swipe (`css/layout.css`, `js/app.js`: added left-button `mousedown`/`mousemove`/`mouseup` horizontal drag-to-advance (`>= 50px` threshold) alongside mobile touch swipe, added `.hero__viewport.is-draggable` `grab`/`grabbing` cursors & `-webkit-user-drag: none`, ignored clicks on `a`, `button`, `input`, `.btn`, `.hero__carousel-nav`, `.social-pill`, and paused/reset auto-swipe timer cleanly around manual drags) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.46.0`, verified `node --check` on `js/app.js` + `sw.js` and CSS brace balance on `css/layout.css`, and logged Part 51 (`Last Updated: 2026-11-29`)) | [x] DONE |
+
+**Files modified in this update:**
+- `css/layout.css` & `js/app.js` — Implemented Hero Pull-Back & Glide GPU transitions (`scale(0.93)` <-> `scale(1)`), Low Data Mode instant swap fallback, and Desktop Mouse Click & Drag swipe with interactive control exclusions.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.46.0` and logged Part 51 (`Last Updated: 2026-11-29`).
+
+---
+
+### Phase 10 Post-Verification Part 52: Admin Backup & Disaster Recovery System (`rclone` + .zip Export/Restore) [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Protected Express Backup & Restore Engine (`server/routes/backupRoutes.js`, `server/server.js`, `server/package.json`, `.gitignore`: added `archiver`, `adm-zip`, `multer`; built admin-authenticated `/api/v1/backup/status`, `/settings`, `/run`, `/download`, and `/restore` backing up `manifest.json`, `movies.json`, `people.json`, `homepage-config.json`, and `server/uploads/`; added `retentionCount` cleanup, `multer` + zip-slip path-traversal protection, and hourly `startBackupScheduler()`) | [x] DONE |
+| 2 | Admin Header Button & Backup Modal (`admin.html`, `css/admin.css`, `js/admin.js`: added `#admin-backup-btn` next to Welcome Popup opening `#admin-backup-modal` with manual `.zip` download, Run Server Backup Now, `rclone` path/retention/interval scheduler settings, and one-click file/recent-backup Restore with confirmation dialog) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.47.0` with `/api/` strict network-only bypass, verified `node --check` + CSS brace balance + full `.zip` backup stream/extract/restore + live `/api/v1/backup/*` checks, and logged Part 52 (`Last Updated: 2026-11-29`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/backupRoutes.js`, `server/server.js`, `server/package.json`, & `.gitignore` — Implemented protected `.zip` backup/restore engine, `rclone`-friendly folder retention scheduler, and ignored generated backup files.
+- `admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`, & `project_state.md` — Added Admin Backup header button + modal UI, bumped SW cache to `cinehub-v1.47.0`, and logged Part 52 (`Last Updated: 2026-11-29`).
+
 
 
 

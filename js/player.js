@@ -13,6 +13,12 @@
 
 import { isLowDataMode } from './data-mode.js';
 
+const API_BASE =
+  (typeof window !== 'undefined' &&
+    (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '5000')))
+    ? 'http://localhost:5000'
+    : '';
+
 let hlsInstance = null;
 let currentMovie = null;
 let currentServerUrl = null;
@@ -342,12 +348,35 @@ function applyQualityCapping() {
 }
 
 // ─── Stream Type Resolution & Clean Switching (HLS / MP4 / YouTube / Embed) ─
+function normalizeProxyStreamUrl(rawUrl = '') {
+  const cleanUrl = String(rawUrl || '').trim();
+  if (!cleanUrl) return '';
+  // Transparently rewrite localhost:8787/m3u8-proxy or bare /m3u8-proxy links to built-in Express /api/v1/m3u8-proxy
+  if (/^https?:\/\/(?:localhost|127\.0\.0\.1):8787\/m3u8-proxy\b/i.test(cleanUrl)) {
+    try {
+      const u = new URL(cleanUrl);
+      return `${API_BASE}/api/v1/m3u8-proxy${u.search}`;
+    } catch {}
+  }
+  if (/^\/(?:api\/v1\/)?m3u8-proxy\b/i.test(cleanUrl)) {
+    const qIdx = cleanUrl.indexOf('?');
+    const search = qIdx >= 0 ? cleanUrl.slice(qIdx) : '';
+    return `${API_BASE}/api/v1/m3u8-proxy${search}`;
+  }
+  return cleanUrl;
+}
+
 function isDirectMediaUrl(url = '') {
-  return /\.(m3u8|mp4|webm|ogg|mov)(\?|#|$)/i.test(String(url || '').trim());
+  const s = String(url || '').trim();
+  return /\/(?:api\/v1\/)?m3u8-proxy\b/i.test(s) || /\.(m3u8|mp4|webm|ogg|mov)(\?|#|$)/i.test(s);
 }
 
 function resolveStreamPlayback(url = '', explicitType = '') {
-  const cleanUrl = String(url || '').trim();
+  const cleanUrl = normalizeProxyStreamUrl(url);
+  if (/\/(?:api\/v1\/)?m3u8-proxy\b/i.test(cleanUrl)) {
+    return { mode: 'video', kind: 'hls', badge: 'Auto (HLS)', src: cleanUrl };
+  }
+
   const ytEmbed = getYouTubeEmbedUrl(cleanUrl);
   if (ytEmbed) {
     return { mode: 'embed', kind: 'youtube', badge: 'YouTube', src: ytEmbed };
@@ -557,20 +586,40 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true } = {}) {
       updateLiveResolutionBadge(level?.height || 0);
     });
 
+    let netRetries = 0;
+    let mediaRetries = 0;
     hlsInstance.on(Hls.Events.ERROR, (event, data) => {
       if (data.fatal) {
         switch (data.type) {
           case Hls.ErrorTypes.NETWORK_ERROR:
-            hlsInstance.startLoad();
+            if (netRetries < 2) {
+              netRetries++;
+              setTimeout(() => hlsInstance?.startLoad(), 500 * netRetries);
+            } else {
+              if (overlay) overlay.hidden = true;
+              showPlayerOsd('Stream unreachable or token expired');
+              try { hlsInstance.destroy(); } catch {}
+              hlsInstance = null;
+            }
             break;
           case Hls.ErrorTypes.MEDIA_ERROR:
-            hlsInstance.recoverMediaError();
+            if (mediaRetries < 2) {
+              mediaRetries++;
+              hlsInstance.recoverMediaError();
+            } else {
+              if (overlay) overlay.hidden = true;
+              showPlayerOsd('Playback error — try switching server');
+            }
             break;
           default:
-            hlsInstance.destroy();
-            video.src = videoUrl;
-            if (resumeTime > 0) video.currentTime = resumeTime;
-            if (autoPlay) video.play().catch(() => syncPlayIcons(true));
+            try { hlsInstance.destroy(); } catch {}
+            hlsInstance = null;
+            if (video.canPlayType('application/vnd.apple.mpegurl')) {
+              video.src = videoUrl;
+              if (resumeTime > 0) video.currentTime = resumeTime;
+              if (autoPlay) video.play().catch(() => syncPlayIcons(true));
+            }
+            if (overlay) overlay.hidden = true;
             break;
         }
       }

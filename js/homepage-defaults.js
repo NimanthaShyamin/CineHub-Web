@@ -396,12 +396,70 @@ export function normalizeHeroSpotlightConfig(raw) {
   };
 }
 
+export const DEFAULT_WELCOME_POPUP = {
+  enabled: false,
+  version: 1,
+  titlePrefix: 'WELCOME TO',
+  titleHighlight: 'CINEHUB',
+  icon: '🎬',
+  messageHtml:
+    'Enjoy ultra-fast, high-definition streaming with zero clutter. If a stream opens a mirror redirect or pop-up tab, simply press your **Browser Back Button** to return directly to **Cinehub**.',
+  showGraphic: true,
+  showProTip: true,
+  proTipTitle: '💡 PRO TIP:',
+  proTipText: 'Turn on Data Saver in the header anytime for instant GPU-lite scrolling & reduced bandwidth.',
+  ctaText: 'I Understand (ENTER)',
+  showNeverAgain: true,
+  neverAgainLabel: "Don't show this again (Never show again)",
+};
+
+export function normalizeWelcomePopupConfig(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const strOr = (val, fallback, maxLen = 600) => {
+    if (val === undefined || val === null) return fallback;
+    return String(val).trim().slice(0, maxLen) || fallback;
+  };
+  const numVer = Number(src.version);
+  return {
+    enabled: src.enabled !== undefined ? Boolean(src.enabled) : false,
+    version: Number.isFinite(numVer) && numVer >= 1 ? Math.floor(numVer) : 1,
+    titlePrefix: strOr(src.titlePrefix, DEFAULT_WELCOME_POPUP.titlePrefix, 60),
+    titleHighlight: strOr(src.titleHighlight, DEFAULT_WELCOME_POPUP.titleHighlight, 60),
+    icon: strOr(src.icon, DEFAULT_WELCOME_POPUP.icon, 16),
+    messageHtml: strOr(src.messageHtml, DEFAULT_WELCOME_POPUP.messageHtml, 1200),
+    showGraphic: src.showGraphic !== undefined ? Boolean(src.showGraphic) : true,
+    showProTip: src.showProTip !== undefined ? Boolean(src.showProTip) : true,
+    proTipTitle: strOr(src.proTipTitle, DEFAULT_WELCOME_POPUP.proTipTitle, 80),
+    proTipText: strOr(src.proTipText, DEFAULT_WELCOME_POPUP.proTipText, 500),
+    ctaText: strOr(src.ctaText, DEFAULT_WELCOME_POPUP.ctaText, 80),
+    showNeverAgain: src.showNeverAgain !== undefined ? Boolean(src.showNeverAgain) : true,
+    neverAgainLabel: strOr(src.neverAgainLabel, DEFAULT_WELCOME_POPUP.neverAgainLabel, 140),
+  };
+}
+
+export function escapeWelcomeHtml(text = '') {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatWelcomeMessageHtml(raw = '') {
+  const safe = escapeWelcomeHtml(raw);
+  return safe
+    .replace(/\*\*([^*]+)\*\*/g, '<span class="welcome-highlight">$1</span>')
+    .replace(/\r?\n/g, '<br>');
+}
+
 export function cloneDefaultHomePageConfig() {
   return {
     showHero: true,
     showGenreBar: true,
     showFooter: true,
     adBlockWallEnabled: false,
+    welcomePopup: { ...DEFAULT_WELCOME_POPUP },
     navbarElements: DEFAULT_NAVBAR_ELEMENTS.map((el) => ({ ...el, offsetX: 0, offsetY: 0 })),
     navLanguages: [],
     dismissedNavLanguages: [],
@@ -859,12 +917,14 @@ export function normalizeHomePageConfig(raw) {
   };
 
   const heroSpotlight = normalizeHeroSpotlightConfig(raw.heroSpotlight);
+  const welcomePopup = normalizeWelcomePopupConfig(raw.welcomePopup);
 
   return {
     showHero,
     showGenreBar,
     showFooter,
     adBlockWallEnabled,
+    welcomePopup,
     navbarElements,
     navLanguages,
     dismissedNavLanguages,

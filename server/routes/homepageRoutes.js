@@ -94,6 +94,7 @@ export async function persistHomePageConfigDoc(normalized) {
           showGenreBar: normalized.showGenreBar,
           showFooter: normalized.showFooter,
           adBlockWallEnabled: normalized.adBlockWallEnabled,
+          welcomePopup: normalized.welcomePopup,
           navbarElements: normalized.navbarElements,
           navLanguages: normalized.navLanguages,
           dismissedNavLanguages: normalized.dismissedNavLanguages,

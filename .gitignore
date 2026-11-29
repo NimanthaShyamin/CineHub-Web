@@ -29,6 +29,11 @@ server/uploads/*
 !server/uploads/.gitkeep
 media/
 
+# Backups & Local Backup Config
+server/backups/
+server/data/backup-config.json
+*.zip
+
 # Logs, OS & Local IDE Artifacts
 *.log
 npm-debug.log*

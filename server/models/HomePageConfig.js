@@ -8,6 +8,7 @@ const HomePageConfigSchema = new mongoose.Schema(
     showGenreBar:   { type: Boolean, default: true },
     showFooter:     { type: Boolean, default: true },
     adBlockWallEnabled: { type: Boolean, default: false },
+    welcomePopup:   { type: mongoose.Schema.Types.Mixed, default: {} },
     navbarElements: [{ type: mongoose.Schema.Types.Mixed }],
     navLanguages:   [{ type: String, trim: true }],
     dismissedNavLanguages: [{ type: String, trim: true }],

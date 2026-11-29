@@ -99,6 +99,16 @@
           </svg>
           <span>View Site</span>
         </a>
+        <button type="button" id="admin-backup-btn" class="admin-backup-btn"
+          title="Backup &amp; Disaster Recovery (.zip export, rclone scheduler &amp; restore)" hidden>
+          💾 Backup
+        </button>
+        <button type="button" id="admin-welcome-popup-btn" class="admin-welcome-btn"
+          title="Configure Welcome / Site Notice Popup modal (1:1 Visual Editor)" hidden>
+          <span class="welcome-status-dot" aria-hidden="true"></span>
+          <span>Welcome Popup</span>
+          <span class="welcome-state-tag" id="admin-welcome-state-tag">OFF</span>
+        </button>
         <button type="button" id="admin-adblock-toggle-btn" class="admin-adblock-toggle"
           title="Toggle mandatory AdBlock &amp; Brave Shields Hard Wall on public pages" aria-pressed="false" hidden>
           AdBlock Wall: OFF
@@ -931,9 +941,9 @@
         </div>
 
         <div class="form-field">
-          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, .mp4, or YouTube URL) <span
+          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, proxied link, .mp4, or YouTube URL) <span
               class="req">*</span></label>
-          <input type="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8 or https://youtube.com/watch?v=..." required>
+          <input type="text" inputmode="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8, /api/v1/m3u8-proxy?url=..., or YouTube URL" required>
         </div>
 
         <!-- Alternative Multi-Servers Repeater -->
@@ -1447,6 +1457,140 @@
       <div class="editor-modal__actions">
         <button type="button" id="spotlights-modal-cancel" class="btn btn--glass">Cancel</button>
         <button type="button" id="spotlights-modal-save" class="btn btn--primary">Apply &amp; Save Live</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Welcome / Site Notice Popup 1:1 WYSIWYG Skeleton Editor Modal -->
+  <dialog id="admin-welcome-modal" class="editor-modal" aria-labelledby="wp-modal-title" aria-modal="true">
+    <div class="editor-modal__content welcome-editor-modal__content">
+      <div class="editor-modal__header">
+        <div>
+          <h2 id="wp-modal-title" class="editor-modal__title">🎬 Welcome / Site Notice Popup — 1:1 Visual Editor</h2>
+          <p class="spotlights-modal__sub">Click any text or icon directly inside the live preview card below to customize it inline.</p>
+        </div>
+        <button type="button" id="wp-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="editor-modal__body">
+        <div class="wp-editor-toolbar">
+          <button type="button" id="wp-enabled-toggle" class="wp-toggle-pill" aria-pressed="false">
+            <span class="welcome-status-dot" aria-hidden="true"></span>
+            <span id="wp-enabled-label">Popup: OFF</span>
+          </button>
+          <div class="wp-editor-toggles">
+            <button type="button" id="wp-graphic-toggle" class="wp-toggle-pill is-on" aria-pressed="true">Back Graphic</button>
+            <button type="button" id="wp-protip-toggle" class="wp-toggle-pill is-on" aria-pressed="true">PRO TIP Box</button>
+            <button type="button" id="wp-never-toggle" class="wp-toggle-pill is-on" aria-pressed="true">Never Show Again</button>
+          </div>
+        </div>
+
+        <p class="wp-editor-hint">Tip: Wrap words in <strong>**double asterisks**</strong> inside the main message for CineHub orange highlight.</p>
+
+        <div class="wp-wysiwyg-stage">
+          <div id="wp-wysiwyg-card" class="welcome-modal__card wp-wysiwyg-card">
+            <button type="button" class="welcome-modal__close" tabindex="-1" title="Preview Close Button">✕</button>
+            <div class="welcome-modal__icon wp-wysiwyg-editable" data-wp-field="icon" title="Click to change emoji/icon">🎬</div>
+            <h3 class="welcome-modal__heading">
+              <span class="wp-wysiwyg-editable" data-wp-field="titlePrefix" title="Click to edit title prefix">WELCOME TO</span>
+              <span class="welcome-modal__heading-accent wp-wysiwyg-editable" data-wp-field="titleHighlight" title="Click to edit orange highlight">CINEHUB</span>
+            </h3>
+            <p class="welcome-modal__message wp-wysiwyg-editable" data-wp-field="messageHtml" title="Click to edit message (supports **highlight**)"></p>
+
+            <div id="wp-preview-graphic" class="welcome-graphic">
+              <div class="welcome-graphic__bar">
+                <span class="welcome-graphic__back-pill">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  Back
+                </span>
+                <span class="welcome-graphic__url">https://cinehub.stream</span>
+              </div>
+              <div class="welcome-graphic__caption">Tap Browser Back if a stream mirror opens a redirect tab</div>
+            </div>
+
+            <div id="wp-preview-protip" class="welcome-protip">
+              <div class="welcome-protip__title wp-wysiwyg-editable" data-wp-field="proTipTitle" title="Click to edit PRO TIP title">💡 PRO TIP:</div>
+              <div class="welcome-protip__body wp-wysiwyg-editable" data-wp-field="proTipText" title="Click to edit PRO TIP body"></div>
+            </div>
+
+            <button type="button" id="wp-preview-cta" class="btn btn--primary welcome-modal__cta wp-wysiwyg-editable" data-wp-field="ctaText" title="Click to edit CTA button text">I Understand (ENTER)</button>
+
+            <label id="wp-preview-never-wrap" class="welcome-modal__never">
+              <input type="checkbox" disabled>
+              <span class="wp-wysiwyg-editable" data-wp-field="neverAgainLabel" title="Click to edit Never Show Again label">Don't show this again (Never show again)</span>
+            </label>
+          </div>
+        </div>
+        <p id="wp-modal-status" class="sec-status-msg" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="editor-modal__actions">
+        <span id="wp-version-badge" class="hp-slot-counter" style="margin-right:auto;">v1</span>
+        <button type="button" id="wp-modal-cancel" class="btn btn--glass">Cancel</button>
+        <button type="button" id="wp-modal-save" class="btn btn--primary">Save &amp; Publish Popup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Backup & Disaster Recovery Modal (rclone / VPS + Local .zip) -->
+  <dialog id="admin-backup-modal" class="editor-modal" aria-labelledby="backup-modal-title" aria-modal="true">
+    <div class="editor-modal__content backup-modal__content">
+      <div class="editor-modal__header">
+        <div>
+          <h2 id="backup-modal-title" class="editor-modal__title">💾 Backup &amp; Disaster Recovery</h2>
+          <p class="spotlights-modal__sub">Export full site snapshots (.zip), schedule automated rclone/disk backups, or restore cleanly.</p>
+        </div>
+        <button type="button" id="backup-modal-close" class="editor-modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="editor-modal__body">
+        <div class="backup-section">
+          <h3 class="backup-section__title">Manual Full Backup</h3>
+          <div class="backup-actions-row">
+            <button type="button" id="backup-download-btn" class="btn btn--primary">⬇ Download Full Backup (.zip)</button>
+            <button type="button" id="backup-run-now-btn" class="btn btn--glass">⚡ Run Server Backup Now</button>
+          </div>
+        </div>
+
+        <div class="backup-section">
+          <div class="backup-section__head">
+            <h3 class="backup-section__title">Auto-Backup Scheduler (Linux rclone / Folder Sync)</h3>
+            <button type="button" id="backup-enabled-toggle" class="wp-toggle-pill" aria-pressed="false">
+              <span class="welcome-status-dot" aria-hidden="true"></span>
+              <span id="backup-enabled-label">Auto-Backup: OFF</span>
+            </button>
+          </div>
+          <div class="backup-settings-grid">
+            <div class="form-field backup-settings-grid__wide">
+              <label for="backup-path-input" class="form-label">Backup Folder Path (rclone mount or local folder)</label>
+              <input type="text" id="backup-path-input" class="admin-input" placeholder="/mnt/gdrive/cinehub-backups">
+            </div>
+            <div class="form-field">
+              <label for="backup-retention-input" class="form-label">Keep Last N Backups</label>
+              <input type="number" id="backup-retention-input" class="admin-input" min="1" max="50" step="1" value="5">
+            </div>
+            <div class="form-field">
+              <label for="backup-interval-input" class="form-label">Interval (Hours)</label>
+              <input type="number" id="backup-interval-input" class="admin-input" min="1" max="720" step="1" value="24">
+            </div>
+          </div>
+          <div id="backup-last-status" class="backup-status-box">Loading status...</div>
+          <div class="backup-actions-row">
+            <button type="button" id="backup-save-settings-btn" class="btn btn--primary btn--sm">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="backup-section">
+          <h3 class="backup-section__title">One-Click Restore</h3>
+          <p class="backup-warn-note">Restoring replaces current catalog titles, people, homepage config, and uploaded images.</p>
+          <div class="backup-restore-upload-row">
+            <input type="file" id="backup-restore-file" accept=".zip,application/zip" class="admin-input">
+            <button type="button" id="backup-restore-upload-btn" class="btn btn--danger btn--sm">♻️ Restore Site From Backup</button>
+          </div>
+          <div id="backup-files-list" class="backup-files-list"></div>
+        </div>
+
+        <p id="backup-modal-status" class="sec-status-msg" aria-live="polite" hidden></p>
       </div>
     </div>
   </dialog>

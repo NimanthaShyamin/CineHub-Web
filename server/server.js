@@ -27,6 +27,8 @@ import peopleRoutes from './routes/peopleRoutes.js';
 import imageRoutes from './routes/imageRoutes.js';
 import homepageRoutes from './routes/homepageRoutes.js';
 import taxonomyRoutes from './routes/taxonomyRoutes.js';
+import m3u8ProxyRoutes from './routes/m3u8ProxyRoutes.js';
+import backupRoutes, { startBackupScheduler } from './routes/backupRoutes.js';
 
 // ─── App Init ───────────────────────────────────────────────────────────────
 const app  = express();
@@ -54,6 +56,7 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
   skip: async (req) => {
     if (req.path.startsWith('/v1/auth/')) return true; // Auth endpoints have dedicated strict brute-force limiters
+    if (req.path.startsWith('/v1/m3u8-proxy')) return true; // High-frequency HLS segment & key relay must not hit JSON rate cap
     if (req.method === 'GET' && (req.path.startsWith('/v1/homepage-config') || req.path.startsWith('/v1/taxonomy'))) return true;
     return await hasValidAdminCookie(req);
   },
@@ -107,6 +110,8 @@ app.use('/api/v1/people', peopleRoutes);
 app.use('/api/v1/images', imageRoutes);
 app.use('/api/v1/homepage-config', homepageRoutes);
 app.use('/api/v1/taxonomy', taxonomyRoutes);
+app.use('/api/v1/m3u8-proxy', m3u8ProxyRoutes);
+app.use('/api/v1/backup', backupRoutes);
 
 // ─── Local Optimized Uploads Directory Static Serving ───────────────────────
 const uploadsDir = path.join(__dirname, 'uploads');
@@ -146,5 +151,6 @@ try {
 app.listen(PORT, () => {
   console.log(`[Cinehub] Server running at http://localhost:${PORT}`);
   console.log(`[Cinehub] Frontend served from: ${frontendRoot}`);
+  startBackupScheduler();
 });
 

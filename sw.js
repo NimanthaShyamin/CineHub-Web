@@ -9,7 +9,7 @@
  * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.43.0';
+const CACHE_VERSION = 'cinehub-v1.47.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -70,10 +70,12 @@ self.addEventListener('fetch', (event) => {
   // 1. ALL API Routes, bait scripts, video segments & Admin CMS routes -> STRICT Network-Only
   if (
     url.pathname.startsWith('/api/') ||
+    url.pathname.includes('m3u8-proxy') ||
     url.pathname.startsWith('/ads/') ||
     url.pathname.includes('prebid-ads') ||
     url.pathname.endsWith('.m3u8') ||
     url.pathname.endsWith('.ts') ||
+    url.pathname.endsWith('.m4s') ||
     url.pathname.includes('admin')
   ) {
     return;

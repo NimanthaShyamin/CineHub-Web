@@ -59,7 +59,9 @@ import {
   DEFAULT_FOOTER_LINKS,
   SOCIAL_PLATFORMS,
   DEFAULT_SOCIAL_LINKS,
-  buildSocialPlatformSvg
+  buildSocialPlatformSvg,
+  normalizeWelcomePopupConfig,
+  formatWelcomeMessageHtml
 } from './homepage-defaults.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -3843,8 +3845,15 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     attachSlideWindow(clamped);
     syncDots(targetRealIdx);
 
-    if (!animate) {
+    if (!animate || isLowDataMode()) {
       setTrackInstant(clamped);
+      if (hasLoop && clamped === realCount + 1) {
+        attachSlideWindow(1);
+        setTrackInstant(1);
+      } else if (hasLoop && clamped === 0) {
+        attachSlideWindow(realCount);
+        setTrackInstant(realCount);
+      }
       scheduleNextAutoSwipe();
       return;
     }
@@ -3856,7 +3865,7 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     track.style.transform = `translate3d(-${trackIdx * 100}%, 0, 0)`;
 
     clearTimeout(boundarySafetyTimer);
-    boundarySafetyTimer = setTimeout(finishTransition, 1400);
+    boundarySafetyTimer = setTimeout(finishTransition, 1150);
   };
 
   if (hasLoop && navContainer && dotsContainer) {
@@ -3957,15 +3966,22 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     window.addEventListener('cinehub:playervisibility', heroBanner._heroTrailerVisibilityHandler);
 
     const touchSurface = viewport || heroBanner;
+    const INTERACTIVE_HERO_SELECTOR = 'a, button, input, select, textarea, label, .btn, .hero__carousel-nav, .hero-nav-btn, .hero-dot, .social-pill';
     let startX = 0;
     let startY = 0;
     let deltaX = 0;
     let swipeLocked = false;
     let horizontalIntent = false;
 
+    const isInteractiveHeroTarget = (target) =>
+      target instanceof Element && Boolean(target.closest(INTERACTIVE_HERO_SELECTOR));
+
+    touchSurface.addEventListener('dragstart', (e) => e.preventDefault());
+
     touchSurface.addEventListener('touchstart', (e) => {
       const c = heroBanner._heroController;
       if (!c || !c.hasLoop() || e.touches.length !== 1) return;
+      if (isInteractiveHeroTarget(e.target)) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
       deltaX = 0;
@@ -3995,7 +4011,7 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
       const c = heroBanner._heroController;
       if (!c) return;
       track.classList.remove('is-dragging');
-      const threshold = Math.min(60, (touchSurface.clientWidth || 320) * 0.18);
+      const threshold = Math.min(50, (touchSurface.clientWidth || 320) * 0.16);
       if (horizontalIntent && Math.abs(deltaX) > threshold) {
         c.onAdvance(deltaX < 0 ? c.getTrackIndex() + 1 : c.getTrackIndex() - 1, { animate: true });
       } else if (horizontalIntent) {
@@ -4008,8 +4024,69 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
 
     touchSurface.addEventListener('touchend', finishTouch, { passive: true });
     touchSurface.addEventListener('touchcancel', finishTouch, { passive: true });
+
+    // Desktop Mouse Click & Drag Swipe
+    let isMouseDragging = false;
+    let mouseStartX = 0;
+    let mouseDeltaX = 0;
+    let mouseHasDragged = false;
+
+    touchSurface.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const c = heroBanner._heroController;
+      if (!c || !c.hasLoop()) return;
+      if (isInteractiveHeroTarget(e.target)) return;
+
+      isMouseDragging = true;
+      mouseStartX = e.clientX;
+      mouseDeltaX = 0;
+      mouseHasDragged = false;
+      track.classList.add('is-dragging');
+      touchSurface.classList.add('is-pointer-dragging');
+      c.onTouchState(true);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isMouseDragging) return;
+      const c = heroBanner._heroController;
+      if (!c || !c.hasLoop()) return;
+      mouseDeltaX = e.clientX - mouseStartX;
+      if (!mouseHasDragged && Math.abs(mouseDeltaX) > 6) {
+        mouseHasDragged = true;
+      }
+      if (!mouseHasDragged) return;
+      const basePct = -(c.getTrackIndex() * 100);
+      track.style.transform = `translate3d(calc(${basePct}% + ${mouseDeltaX}px), 0, 0)`;
+    });
+
+    const finishMouseDrag = () => {
+      if (!isMouseDragging) return;
+      isMouseDragging = false;
+      track.classList.remove('is-dragging');
+      touchSurface.classList.remove('is-pointer-dragging');
+
+      const c = heroBanner._heroController;
+      if (c) {
+        const threshold = Math.min(50, (touchSurface.clientWidth || 320) * 0.16);
+        if (mouseHasDragged && Math.abs(mouseDeltaX) >= threshold) {
+          c.onAdvance(mouseDeltaX < 0 ? c.getTrackIndex() + 1 : c.getTrackIndex() - 1, { animate: true });
+        } else if (mouseHasDragged) {
+          c.onAdvance(c.getTrackIndex(), { animate: true });
+        }
+        c.onTouchState(false);
+      }
+      mouseDeltaX = 0;
+      mouseHasDragged = false;
+    };
+
+    window.addEventListener('mouseup', finishMouseDrag);
+    window.addEventListener('blur', finishMouseDrag);
   } else if (heroBanner?._heroController) {
     syncCtrlFns(heroBanner._heroController);
+  }
+
+  if (viewport) {
+    viewport.classList.toggle('is-draggable', hasLoop);
   }
 
   // Initialize track silently at slide 1 (when looping) or 0 (static single slide) and start deterministic timeout
@@ -4544,16 +4621,131 @@ async function initApp() {
     activeHomePageConfig = homeConfigResult.value;
   }
 
+function renderPublicWelcomePopup(config = activeHomePageConfig) {
+  const pathLower = String(window.location?.pathname || '').toLowerCase();
+  if (pathLower.includes('admin')) return;
+  if (document.getElementById('cinehub-adblock-wall')) return;
+
+  const wp = normalizeWelcomePopupConfig(config?.welcomePopup);
+  if (wp.enabled !== true) return;
+
+  const DISMISS_KEY = 'cinehub_welcome_dismissed_v';
+  try {
+    if (localStorage.getItem(DISMISS_KEY) === String(wp.version)) return;
+  } catch {}
+
+  if (document.getElementById('cinehub-welcome-overlay')) return;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'cinehub-welcome-overlay';
+  overlay.className = 'welcome-modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'welcome-popup-heading');
+
+  const graphicHtml = wp.showGraphic
+    ? `
+      <div class="welcome-graphic" aria-hidden="true">
+        <div class="welcome-graphic__bar">
+          <span class="welcome-graphic__back-pill">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back
+          </span>
+          <span class="welcome-graphic__url">https://cinehub.stream</span>
+        </div>
+        <div class="welcome-graphic__caption">Tap Browser Back if a mirror opens a redirect tab</div>
+      </div>`
+    : '';
+
+  const proTipHtml = wp.showProTip
+    ? `
+      <div class="welcome-protip">
+        <div class="welcome-protip__title"></div>
+        <div class="welcome-protip__body"></div>
+      </div>`
+    : '';
+
+  const neverHtml = wp.showNeverAgain
+    ? `
+      <label class="welcome-modal__never">
+        <input type="checkbox" id="welcome-never-checkbox">
+        <span id="welcome-never-label"></span>
+      </label>`
+    : '';
+
+  overlay.innerHTML = `
+    <div class="welcome-modal__card">
+      <button type="button" id="welcome-close-x" class="welcome-modal__close" aria-label="Close notice">✕</button>
+      <div class="welcome-modal__icon" id="welcome-icon" aria-hidden="true"></div>
+      <h2 id="welcome-popup-heading" class="welcome-modal__heading">
+        <span id="welcome-title-prefix"></span>
+        <span id="welcome-title-highlight" class="welcome-modal__heading-accent"></span>
+      </h2>
+      <p id="welcome-message-body" class="welcome-modal__message"></p>
+      ${graphicHtml}
+      ${proTipHtml}
+      <button type="button" id="welcome-cta-btn" class="btn btn--primary welcome-modal__cta"></button>
+      ${neverHtml}
+    </div>
+  `;
+
+  overlay.querySelector('#welcome-icon').textContent = wp.icon;
+  overlay.querySelector('#welcome-title-prefix').textContent = wp.titlePrefix;
+  overlay.querySelector('#welcome-title-highlight').textContent = wp.titleHighlight;
+  overlay.querySelector('#welcome-message-body').innerHTML = formatWelcomeMessageHtml(wp.messageHtml);
+  overlay.querySelector('#welcome-cta-btn').textContent = wp.ctaText;
+  if (wp.showProTip) {
+    overlay.querySelector('.welcome-protip__title').textContent = wp.proTipTitle;
+    overlay.querySelector('.welcome-protip__body').textContent = wp.proTipText;
+  }
+  if (wp.showNeverAgain) {
+    overlay.querySelector('#welcome-never-label').textContent = wp.neverAgainLabel;
+  }
+
+  const dismiss = () => {
+    const checked = Boolean(overlay.querySelector('#welcome-never-checkbox')?.checked);
+    if (checked) {
+      try {
+        localStorage.setItem(DISMISS_KEY, String(wp.version));
+      } catch {}
+    }
+    document.removeEventListener('keydown', onKey);
+    overlay.remove();
+  };
+
+  const onKey = (e) => {
+    if (document.getElementById('cinehub-adblock-wall')) return;
+    if (e.key === 'Escape' || e.key === 'Enter') {
+      e.preventDefault();
+      dismiss();
+    }
+  };
+
+  overlay.querySelector('#welcome-close-x')?.addEventListener('click', dismiss);
+  overlay.querySelector('#welcome-cta-btn')?.addEventListener('click', dismiss);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) dismiss();
+  });
+
+  document.body.appendChild(overlay);
+  document.addEventListener('keydown', onKey);
+  overlay.querySelector('#welcome-cta-btn')?.focus();
+}
+
   // Launch isolated Client Guard probe immediately when enabled in DB config (non-blocking)
   if (activeHomePageConfig?.adBlockWallEnabled === true) {
     (async () => {
       try {
         const mod = await import('./client-guard.js?v=1.41.0');
-        await (mod.initClientGuard || mod.initAdblockDetection)?.({ wallEnabled: true });
+        const blocked = await (mod.initClientGuard || mod.initAdblockDetection)?.({ wallEnabled: true });
+        if (!blocked) renderPublicWelcomePopup(activeHomePageConfig);
       } catch (err) {
         console.warn('[Cinehub Guard] Guard skipped:', err?.message || err);
+        renderPublicWelcomePopup(activeHomePageConfig);
       }
     })();
+  } else {
+    renderPublicWelcomePopup(activeHomePageConfig);
   }
 
   const runSafeStep = (label, fn) => {

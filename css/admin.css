@@ -1116,6 +1116,297 @@ body.editor-open {
   border-color: var(--primary-accent);
 }
 
+.admin-welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.admin-welcome-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: var(--text-main);
+}
+
+.admin-welcome-btn.is-on {
+  background: rgba(251, 146, 2, 0.18);
+  border-color: rgba(251, 146, 2, 0.72);
+  color: var(--primary-accent);
+  box-shadow: 0 0 16px rgba(251, 146, 2, 0.25);
+}
+
+.welcome-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(156, 163, 175, 0.6);
+  flex-shrink: 0;
+}
+
+.admin-welcome-btn.is-on .welcome-status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+.welcome-state-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+
+/* Welcome Popup 1:1 WYSIWYG Skeleton Modal */
+.welcome-editor-modal__content {
+  width: min(680px, calc(100vw - 24px));
+}
+
+.wp-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wp-editor-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wp-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wp-toggle-pill.is-on {
+  background: rgba(251, 146, 2, 0.18);
+  border-color: rgba(251, 146, 2, 0.58);
+  color: var(--primary-accent);
+}
+
+.wp-editor-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  text-align: center;
+}
+
+.wp-wysiwyg-stage {
+  display: flex;
+  justify-content: center;
+  padding: 14px 8px 6px;
+}
+
+.wp-wysiwyg-card {
+  width: min(510px, 100%);
+  max-height: none;
+  overflow: visible;
+}
+
+.wp-wysiwyg-editable {
+  border-radius: 8px;
+  outline: 1px dashed transparent;
+  outline-offset: 3px;
+  cursor: text;
+  transition: outline-color 0.14s ease, background-color 0.14s ease;
+}
+
+.wp-wysiwyg-editable:hover {
+  outline-color: rgba(251, 146, 2, 0.55);
+  background-color: rgba(251, 146, 2, 0.06);
+}
+
+.wp-inline-input,
+.wp-inline-textarea {
+  width: 100%;
+  background: rgba(10, 13, 20, 0.92);
+  border: 1px solid var(--primary-accent);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 6px 10px;
+  outline: none;
+  box-shadow: 0 0 14px rgba(251, 146, 2, 0.24);
+}
+
+.wp-inline-textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.wp-section-hidden-preview {
+  opacity: 0.36;
+  filter: grayscale(0.6);
+}
+
+/* Backup & Disaster Recovery Button + Modal */
+.admin-backup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.admin-backup-btn:hover {
+  background: rgba(251, 146, 2, 0.16);
+  border-color: rgba(251, 146, 2, 0.65);
+  color: var(--primary-accent);
+}
+
+.backup-modal__content {
+  width: min(680px, calc(100vw - 24px));
+}
+
+.backup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.backup-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.backup-section__title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.backup-actions-row,
+.backup-restore-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.backup-restore-upload-row input[type="file"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+.backup-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.backup-settings-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.backup-status-box {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 13, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.backup-warn-note {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #fca5a5;
+}
+
+.backup-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.backup-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(10, 13, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+}
+
+.backup-file-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.backup-file-name {
+  font-weight: 700;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backup-file-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+html.low-data-mode #admin-backup-modal .editor-modal__content,
+body.low-data-mode #admin-backup-modal .editor-modal__content,
+[data-low-data="true"] #admin-backup-modal .editor-modal__content {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #10141c !important;
+}
+
 .admin-security-btn {
   display: inline-flex;
   align-items: center;

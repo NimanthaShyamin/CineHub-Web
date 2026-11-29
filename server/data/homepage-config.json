@@ -3,6 +3,21 @@
   "showGenreBar": true,
   "showFooter": true,
   "adBlockWallEnabled": false,
+  "welcomePopup": {
+    "enabled": true,
+    "version": 5,
+    "titlePrefix": "WELCOME TO",
+    "titleHighlight": "CINEHUB",
+    "icon": "🎬",
+    "messageHtml": "Enjoy ultra-fast, high-definition streaming with zero clutter. If a stream opens a mirror redirect or pop-up tab, simply press your **Browser Back Button** to return directly to **Cinehub**.",
+    "showGraphic": true,
+    "showProTip": true,
+    "proTipTitle": "💡 PRO TIP:",
+    "proTipText": "Turn on Data Saver in the header anytime for instant GPU-lite scrolling & reduced bandwidth.",
+    "ctaText": "I Understand (ENTER)",
+    "showNeverAgain": true,
+    "neverAgainLabel": "Don't show this again (Never show again)"
+  },
   "navbarElements": [
     {
       "id": "logo",
@@ -161,7 +176,7 @@
     "maxItems": 3,
     "intervalSeconds": 3,
     "categoryKey": "ageRating",
-    "categoryValue": "G / U",
+    "categoryValue": "",
     "manualIds": []
   },
   "genrePills": [
