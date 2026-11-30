@@ -920,8 +920,8 @@
       <div class="floating-player__gesture-layer" id="floating-gesture-layer" aria-hidden="true"></div>
       <iframe id="floating-trailer-iframe" class="floating-player__trailer" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Trailer" hidden></iframe>
       <button type="button" id="floating-center-play-btn" class="floating-center-play" aria-label="Play or pause video">
-        <svg id="center-icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
-        <svg id="center-icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        <svg id="center-icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
+        <svg id="center-icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"></path></svg>
       </button>
       <div class="floating-player__overlay" id="floating-overlay" hidden>
         <div class="spinner" aria-label="Loading stream"></div>
@@ -946,8 +946,8 @@
         <div class="player-controls__group-left">
           <!-- Play / Pause -->
           <button type="button" class="ctrl-btn" id="floating-play-btn" aria-label="Play or pause video">
-            <svg id="floating-icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
-            <svg id="floating-icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            <svg id="floating-icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg>
+            <svg id="floating-icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"></path></svg>
           </button>
           <!-- Mute & Volume -->
           <div class="volume-container">

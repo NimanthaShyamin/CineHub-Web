@@ -3715,6 +3715,7 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
 
   atomicSwapChildren(track, slidesFrag, { preserveHeight: false, fade: false });
 
+  const HERO_TRANSITION_MS = 950;
   let trackIdx = hasLoop ? 1 : 0;
   let isTransitioning = false;
   let isHoverPaused = false;
@@ -3738,8 +3739,11 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
   const setTrackInstant = (targetTrackIdx) => {
     clearTimeout(boundarySafetyTimer);
     boundarySafetyTimer = null;
+    const maxIdx = Math.max(0, track.children.length - 1);
+    const bounded = Math.max(0, Math.min(maxIdx, targetTrackIdx));
+    track.classList.remove('is-dragging');
     track.classList.add('is-no-transition');
-    trackIdx = targetTrackIdx;
+    trackIdx = bounded;
     track.style.transform = `translate3d(-${trackIdx * 100}%, 0, 0)`;
     updateActiveSlideClasses(trackIdx);
     void track.offsetWidth;
@@ -3785,18 +3789,21 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
   };
 
   const finishTransition = () => {
-    if (!isTransitioning && !boundarySafetyTimer) return;
     clearTimeout(boundarySafetyTimer);
     boundarySafetyTimer = null;
 
-    if (hasLoop && trackIdx === realCount + 1) {
+    if (hasLoop && trackIdx >= realCount + 1) {
       attachSlideWindow(1);
       setTrackInstant(1);
-    } else if (hasLoop && trackIdx === 0) {
+    } else if (hasLoop && trackIdx <= 0) {
       attachSlideWindow(realCount);
       setTrackInstant(realCount);
     } else {
       isTransitioning = false;
+      track.classList.remove('is-no-transition', 'is-dragging');
+      track.style.transform = `translate3d(-${trackIdx * 100}%, 0, 0)`;
+      attachSlideWindow(trackIdx);
+      updateActiveSlideClasses(trackIdx);
     }
     scheduleNextAutoSwipe();
   };
@@ -3820,7 +3827,7 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     }
   };
 
-  const advanceToTrackIdx = (targetTIdx, { animate = true } = {}) => {
+  const advanceToTrackIdx = (targetTIdx, { animate = true, force = false } = {}) => {
     stopAutoSwipe();
     if (!hasLoop) {
       attachSlideWindow(0);
@@ -3829,10 +3836,12 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
       return;
     }
 
-    if (isTransitioning && (trackIdx === 0 || trackIdx === realCount + 1)) {
-      finishTransition();
-    } else if (isTransitioning) {
-      return;
+    if (isTransitioning) {
+      if (force || trackIdx <= 0 || trackIdx >= realCount + 1) {
+        finishTransition();
+      } else {
+        return;
+      }
     }
 
     const clamped = Math.max(0, Math.min(realCount + 1, targetTIdx));
@@ -3845,27 +3854,23 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     attachSlideWindow(clamped);
     syncDots(targetRealIdx);
 
-    if (!animate || isLowDataMode()) {
-      setTrackInstant(clamped);
-      if (hasLoop && clamped === realCount + 1) {
-        attachSlideWindow(1);
-        setTrackInstant(1);
-      } else if (hasLoop && clamped === 0) {
-        attachSlideWindow(realCount);
-        setTrackInstant(realCount);
-      }
+    if (!animate || isLowDataMode() || isPageHidden) {
+      const wrapped = clamped === realCount + 1 ? 1 : (clamped === 0 ? realCount : clamped);
+      attachSlideWindow(wrapped);
+      setTrackInstant(wrapped);
       scheduleNextAutoSwipe();
       return;
     }
 
     isTransitioning = true;
     trackIdx = clamped;
-    track.classList.remove('is-no-transition');
+    track.classList.remove('is-no-transition', 'is-dragging');
     updateActiveSlideClasses(trackIdx);
+    void track.offsetWidth;
     track.style.transform = `translate3d(-${trackIdx * 100}%, 0, 0)`;
 
     clearTimeout(boundarySafetyTimer);
-    boundarySafetyTimer = setTimeout(finishTransition, 1150);
+    boundarySafetyTimer = setTimeout(finishTransition, HERO_TRANSITION_MS + 100);
   };
 
   if (hasLoop && navContainer && dotsContainer) {
@@ -3910,6 +3915,17 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
     ctrl.hasLoop = () => hasLoop;
     ctrl.getTrackIndex = () => trackIdx;
     ctrl.onAdvance = advanceToTrackIdx;
+    ctrl.settleBeforeDrag = () => {
+      clearTimeout(boundarySafetyTimer);
+      boundarySafetyTimer = null;
+      if (hasLoop && (trackIdx <= 0 || trackIdx >= realCount + 1)) {
+        const wrapped = trackIdx >= realCount + 1 ? 1 : realCount;
+        attachSlideWindow(wrapped);
+        setTrackInstant(wrapped);
+      } else {
+        setTrackInstant(trackIdx);
+      }
+    };
     ctrl.onHoverChange = (paused) => {
       isHoverPaused = Boolean(paused);
       if (isHoverPaused) {
@@ -3930,10 +3946,8 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
       isPageHidden = Boolean(hiddenNow);
       if (isPageHidden) {
         stopAutoSwipe();
-      } else if (isTransitioning) {
-        finishTransition();
       } else {
-        scheduleNextAutoSwipe();
+        finishTransition();
       }
     };
     ctrl.onTrailerState = (active) => {
@@ -3967,120 +3981,128 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
 
     const touchSurface = viewport || heroBanner;
     const INTERACTIVE_HERO_SELECTOR = 'a, button, input, select, textarea, label, .btn, .hero__carousel-nav, .hero-nav-btn, .hero-dot, .social-pill';
+    let activePointerId = null;
+    let isDragging = false;
     let startX = 0;
     let startY = 0;
     let deltaX = 0;
-    let swipeLocked = false;
+    let axisLocked = false;
     let horizontalIntent = false;
+    let suppressNextClickUntil = 0;
 
     const isInteractiveHeroTarget = (target) =>
       target instanceof Element && Boolean(target.closest(INTERACTIVE_HERO_SELECTOR));
 
     touchSurface.addEventListener('dragstart', (e) => e.preventDefault());
 
-    touchSurface.addEventListener('touchstart', (e) => {
-      const c = heroBanner._heroController;
-      if (!c || !c.hasLoop() || e.touches.length !== 1) return;
-      if (isInteractiveHeroTarget(e.target)) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      deltaX = 0;
-      swipeLocked = false;
-      horizontalIntent = false;
-      c.onTouchState(true);
-    }, { passive: true });
-
-    touchSurface.addEventListener('touchmove', (e) => {
-      const c = heroBanner._heroController;
-      if (!c || !c.hasLoop() || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
-
-      if (!swipeLocked && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-        swipeLocked = true;
-        horizontalIntent = Math.abs(dx) > Math.abs(dy);
-        if (horizontalIntent) track.classList.add('is-dragging');
+    touchSurface.addEventListener('click', (e) => {
+      if (Date.now() < suppressNextClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
       }
+    }, true);
+
+    const onWindowPointerMove = (e) => {
+      if (!isDragging || e.pointerId !== activePointerId) return;
+      const c = heroBanner._heroController;
+      if (!c || !c.hasLoop()) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (!axisLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        axisLocked = true;
+        horizontalIntent = Math.abs(dx) >= Math.abs(dy) || e.pointerType === 'mouse';
+        if (!horizontalIntent) {
+          finishPointerDrag(e, { canceled: true });
+          return;
+        }
+        track.classList.add('is-dragging');
+        touchSurface.classList.add('is-pointer-dragging');
+      }
+
       if (!horizontalIntent) return;
       deltaX = dx;
       const basePct = -(c.getTrackIndex() * 100);
       track.style.transform = `translate3d(calc(${basePct}% + ${deltaX}px), 0, 0)`;
-    }, { passive: true });
-
-    const finishTouch = () => {
-      const c = heroBanner._heroController;
-      if (!c) return;
-      track.classList.remove('is-dragging');
-      const threshold = Math.min(50, (touchSurface.clientWidth || 320) * 0.16);
-      if (horizontalIntent && Math.abs(deltaX) > threshold) {
-        c.onAdvance(deltaX < 0 ? c.getTrackIndex() + 1 : c.getTrackIndex() - 1, { animate: true });
-      } else if (horizontalIntent) {
-        c.onAdvance(c.getTrackIndex(), { animate: true });
-      }
-      deltaX = 0;
-      horizontalIntent = false;
-      c.onTouchState(false);
     };
 
-    touchSurface.addEventListener('touchend', finishTouch, { passive: true });
-    touchSurface.addEventListener('touchcancel', finishTouch, { passive: true });
+    const finishPointerDrag = (e, { canceled = false } = {}) => {
+      if (!isDragging) return;
+      if (e?.pointerId != null && e.pointerId !== activePointerId) return;
 
-    // Desktop Mouse Click & Drag Swipe
-    let isMouseDragging = false;
-    let mouseStartX = 0;
-    let mouseDeltaX = 0;
-    let mouseHasDragged = false;
+      const capturedId = activePointerId;
+      activePointerId = null;
+      isDragging = false;
 
-    touchSurface.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return;
-      const c = heroBanner._heroController;
-      if (!c || !c.hasLoop()) return;
-      if (isInteractiveHeroTarget(e.target)) return;
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', finishPointerDrag);
+      window.removeEventListener('pointercancel', finishPointerDrag);
+      window.removeEventListener('blur', finishPointerDrag);
 
-      isMouseDragging = true;
-      mouseStartX = e.clientX;
-      mouseDeltaX = 0;
-      mouseHasDragged = false;
-      track.classList.add('is-dragging');
-      touchSurface.classList.add('is-pointer-dragging');
-      c.onTouchState(true);
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isMouseDragging) return;
-      const c = heroBanner._heroController;
-      if (!c || !c.hasLoop()) return;
-      mouseDeltaX = e.clientX - mouseStartX;
-      if (!mouseHasDragged && Math.abs(mouseDeltaX) > 6) {
-        mouseHasDragged = true;
+      if (capturedId !== null) {
+        try {
+          if (touchSurface.hasPointerCapture?.(capturedId)) {
+            touchSurface.releasePointerCapture(capturedId);
+          }
+        } catch {}
       }
-      if (!mouseHasDragged) return;
-      const basePct = -(c.getTrackIndex() * 100);
-      track.style.transform = `translate3d(calc(${basePct}% + ${mouseDeltaX}px), 0, 0)`;
-    });
 
-    const finishMouseDrag = () => {
-      if (!isMouseDragging) return;
-      isMouseDragging = false;
       track.classList.remove('is-dragging');
       touchSurface.classList.remove('is-pointer-dragging');
 
       const c = heroBanner._heroController;
+      const movedX = deltaX;
+      const hadHorizontalDrag = horizontalIntent && Math.abs(movedX) > 6;
+      deltaX = 0;
+      axisLocked = false;
+      horizontalIntent = false;
+
+      if (hadHorizontalDrag) {
+        suppressNextClickUntil = Date.now() + 260;
+      }
+
       if (c) {
         const threshold = Math.min(50, (touchSurface.clientWidth || 320) * 0.16);
-        if (mouseHasDragged && Math.abs(mouseDeltaX) >= threshold) {
-          c.onAdvance(mouseDeltaX < 0 ? c.getTrackIndex() + 1 : c.getTrackIndex() - 1, { animate: true });
-        } else if (mouseHasDragged) {
-          c.onAdvance(c.getTrackIndex(), { animate: true });
+        if (!canceled && hadHorizontalDrag && Math.abs(movedX) >= threshold) {
+          c.onAdvance(movedX < 0 ? c.getTrackIndex() + 1 : c.getTrackIndex() - 1, { animate: true, force: true });
+        } else if (hadHorizontalDrag) {
+          c.onAdvance(c.getTrackIndex(), { animate: true, force: true });
+        } else {
+          // Zero/tiny movement: ensure clean resting transform with no inline calc leftovers
+          c.settleBeforeDrag();
         }
         c.onTouchState(false);
       }
-      mouseDeltaX = 0;
-      mouseHasDragged = false;
     };
 
-    window.addEventListener('mouseup', finishMouseDrag);
-    window.addEventListener('blur', finishMouseDrag);
+    touchSurface.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const c = heroBanner._heroController;
+      if (!c || !c.hasLoop()) return;
+      if (isInteractiveHeroTarget(e.target)) return;
+
+      c.settleBeforeDrag();
+
+      activePointerId = e.pointerId;
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      deltaX = 0;
+      axisLocked = false;
+      horizontalIntent = false;
+
+      try {
+        touchSurface.setPointerCapture?.(e.pointerId);
+      } catch {}
+
+      c.onTouchState(true);
+      window.addEventListener('pointermove', onWindowPointerMove);
+      window.addEventListener('pointerup', finishPointerDrag);
+      window.addEventListener('pointercancel', finishPointerDrag);
+      window.addEventListener('blur', finishPointerDrag);
+    });
   } else if (heroBanner?._heroController) {
     syncCtrlFns(heroBanner._heroController);
   }
@@ -4090,7 +4112,7 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
   }
 
   // Initialize track silently at slide 1 (when looping) or 0 (static single slide) and start deterministic timeout
-  advanceToTrackIdx(hasLoop ? 1 : 0, { animate: false });
+  advanceToTrackIdx(hasLoop ? 1 : 0, { animate: false, force: true });
 }
 
 function renderContinueWatchingRail() {

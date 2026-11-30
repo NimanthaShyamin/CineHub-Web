@@ -9,7 +9,7 @@
  * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.47.0';
+const CACHE_VERSION = 'cinehub-v1.50.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -71,6 +71,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.pathname.startsWith('/api/') ||
     url.pathname.includes('m3u8-proxy') ||
+    url.pathname.includes('peertube') ||
     url.pathname.startsWith('/ads/') ||
     url.pathname.includes('prebid-ads') ||
     url.pathname.endsWith('.m3u8') ||

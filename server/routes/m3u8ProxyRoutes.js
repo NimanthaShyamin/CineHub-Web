@@ -62,7 +62,7 @@ function isBlockedHostname(hostname) {
   return false;
 }
 
-async function assertSafeUpstreamUrl(parsedUrl) {
+export async function assertSafeUpstreamUrl(parsedUrl) {
   if (!parsedUrl || (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:')) {
     throw Object.assign(new Error('Invalid URL scheme. Only http and https URLs are permitted.'), { statusCode: 400 });
   }
@@ -189,8 +189,11 @@ export function rewriteM3u8Playlist(playlistText, baseUrl, rawHeaders = '') {
       if (!trimmed) return line;
 
       if (trimmed.startsWith('#')) {
-        if (/URI="[^"]+"/i.test(line)) {
-          return line.replace(/URI="([^"]+)"/gi, (_, uriVal) => `URI="${toProxied(uriVal)}"`);
+        if (/\bURI=/i.test(line)) {
+          return line.replace(/(\bURI=)(?:"([^"]+)"|'([^']+)'|([^,\s]+))/gi, (_, prefix, dq, sq, uq) => {
+            const rawUri = dq ?? sq ?? uq ?? '';
+            return `${prefix}"${toProxied(rawUri)}"`;
+          });
         }
         return line;
       }
@@ -260,7 +263,7 @@ router.get('/', async (req, res) => {
     const contentType = upstream.headers.get('content-type') || '';
 
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Content-Type');
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Content-Type, Accept-Ranges');
 
     if (!upstream.ok && upstream.status !== 206) {
       const errSnippet = await upstream.text().catch(() => '');
@@ -271,17 +274,16 @@ router.get('/', async (req, res) => {
     }
 
     const ctLower = contentType.toLowerCase();
+    let effectivePath = '';
+    try {
+      effectivePath = new URL(effectiveUrl).pathname.toLowerCase();
+    } catch {}
+    const isBinaryMedia = /\.(mp4|m4s|m4v|m4a|ts|aac|webm|mkv)(\?|#|$)/i.test(effectivePath) || ctLower.startsWith('video/') || ctLower.startsWith('audio/');
     const isUrlOrCtM3u8 =
       ctLower.includes('mpegurl') ||
       ctLower.includes('m3u8') ||
-      (() => {
-        try {
-          return new URL(effectiveUrl).pathname.toLowerCase().endsWith('.m3u8');
-        } catch {
-          return false;
-        }
-      })();
-    const isTextCandidate = isUrlOrCtM3u8 || ctLower.startsWith('text/') || !contentType;
+      effectivePath.endsWith('.m3u8');
+    const isTextCandidate = !isBinaryMedia && (isUrlOrCtM3u8 || ctLower.startsWith('text/') || !contentType);
 
     if (isTextCandidate) {
       const arrBuf = await upstream.arrayBuffer();
@@ -306,15 +308,15 @@ router.get('/', async (req, res) => {
       return res.send(Buffer.from(arrBuf));
     }
 
-    // Stream binary video/audio/key chunks cleanly with Range support
+    // Stream binary video/audio/key chunks cleanly with Range / 206 Partial Content support
     res.status(upstream.status);
     res.setHeader('Content-Type', contentType || 'application/octet-stream');
-    const contentLen = upstream.headers.get('content-length');
+    const contentLen = !upstream.headers.get('content-encoding') ? upstream.headers.get('content-length') : null;
     if (contentLen) res.setHeader('Content-Length', contentLen);
     const contentRange = upstream.headers.get('content-range');
     if (contentRange) res.setHeader('Content-Range', contentRange);
     const acceptRanges = upstream.headers.get('accept-ranges');
-    if (acceptRanges) res.setHeader('Accept-Ranges', acceptRanges);
+    res.setHeader('Accept-Ranges', acceptRanges || 'bytes');
 
     if (!upstream.body) {
       return res.end();

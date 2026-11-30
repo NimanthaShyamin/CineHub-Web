@@ -28,6 +28,7 @@ import imageRoutes from './routes/imageRoutes.js';
 import homepageRoutes from './routes/homepageRoutes.js';
 import taxonomyRoutes from './routes/taxonomyRoutes.js';
 import m3u8ProxyRoutes from './routes/m3u8ProxyRoutes.js';
+import peertubeRoutes from './routes/peertubeRoutes.js';
 import backupRoutes, { startBackupScheduler } from './routes/backupRoutes.js';
 
 // ─── App Init ───────────────────────────────────────────────────────────────
@@ -111,6 +112,7 @@ app.use('/api/v1/images', imageRoutes);
 app.use('/api/v1/homepage-config', homepageRoutes);
 app.use('/api/v1/taxonomy', taxonomyRoutes);
 app.use('/api/v1/m3u8-proxy', m3u8ProxyRoutes);
+app.use('/api/v1/peertube', peertubeRoutes);
 app.use('/api/v1/backup', backupRoutes);
 
 // ─── Local Optimized Uploads Directory Static Serving ───────────────────────

@@ -1,7 +1,7 @@
 # Cinehub — Project State & Architectural Blueprint
 
 > **Current Status**: PHASE 10 COMPLETED — Smart Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home People Discovery Ready  
-> **Last Updated**: 2026-11-27    
+> **Last Updated**: 2026-11-30    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
 ---
@@ -1345,6 +1345,53 @@ Cinehub Website/
 **Files modified in this update:**
 - `server/routes/backupRoutes.js`, `server/server.js`, `server/package.json`, & `.gitignore` — Implemented protected `.zip` backup/restore engine, `rclone`-friendly folder retention scheduler, and ignored generated backup files.
 - `admin.html`, `css/admin.css`, `js/admin.js`, `sw.js`, & `project_state.md` — Added Admin Backup header button + modal UI, bumped SW cache to `cinehub-v1.47.0`, and logged Part 52 (`Last Updated: 2026-11-29`).
+
+---
+
+### Phase 10 Post-Verification Part 53: PeerTube Auto-Resolver, IMDb Explorer Fixed Height & Hero Swipe Hardening [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | PeerTube Auto-Resolver & CC Menu (`server/routes/peertubeRoutes.js`, `server/routes/m3u8ProxyRoutes.js`, `server/server.js`, `js/player.js`, `css/player.css`: added SSRF-protected `GET /api/v1/peertube/resolve?url=` supporting `/w/`, `/videos/watch/`, and `/videos/embed/` URLs with HLS/MP4 & `.vtt` caption extraction routed via `/api/v1/m3u8-proxy`; updated `js/player.js` to auto-resolve PeerTube in Primary & Mirror servers without iframes, merge resolved `.vtt` tracks into `#floating-cc-dropdown`, and added keyboard/UI CC controls) | [x] DONE |
+| 2 | Admin Default Stream Preset (`admin.html`, `js/admin.js`: made `Custom Stream URL` the default selected preset in Configure Video Stream & Sources and synced custom Glass Select display + PeerTube URL server type detection) | [x] DONE |
+| 3 | IMDb Explorer Fixed Height (`css/layout.css`: locked `.imdb-explorer-modal` to `height: min(82vh, 660px)` desktop / `min(86vh, 640px)` mobile with pinned header/controls and scrollable `flex: 1; min-height: 0; align-content: start` body so slider drags never shift layout) | [x] DONE |
+| 4 | Hero Spotlight Pointer Swipe & Lock (`js/app.js`, `css/layout.css`: unified Pointer Events (`pointerdown` + `setPointerCapture` + `window` `pointermove`/`pointerup`/`pointercancel`/`blur`) with strict transition lock, active backdrop safety, and `HERO_TRANSITION_MS + 100` (`1050ms`) fallback timer so rapid swipes/background tabs never stick mid-slide or blank) | [x] DONE |
+| 5 | Verify & Cache Bump (`sw.js`, `project_state.md`: explicitly bypassed `/api/` and `peertube` in `sw.js`, bumped SW cache to `cinehub-v1.48.0`, verified JS syntax, CSS braces, and live endpoints, and logged Part 53 (`Last Updated: 2026-11-30`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/peertubeRoutes.js`, `server/routes/m3u8ProxyRoutes.js`, & `server/server.js` — Added `GET /api/v1/peertube/resolve` endpoint with SSRF validation and HLS/MP4/WebVTT extraction.
+- `js/player.js`, `css/player.css`, `admin.html`, & `js/admin.js` — Auto-resolved PeerTube streams natively in `hls.js`/HTML5 player, added frosted-glass CC track picker popover, and defaulted `Custom Stream URL` preset.
+- `css/layout.css`, `js/app.js`, `sw.js`, & `project_state.md` — Fixed IMDb modal viewport height jump, hardened Hero Spotlight pointer swipe + transition safety timers, bumped SW cache to `cinehub-v1.48.0`, and logged Part 53 (`Last Updated: 2026-11-30`).
+
+---
+
+### Phase 10 Post-Verification Part 54: PeerTube Multi-Resolution Quality Switcher, Caption Proxy & Preset Removal [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | PeerTube Multi-Resolution & Caption Proxy (`server/routes/peertubeRoutes.js`: prioritized HLS `streamingPlaylists[0].playlistUrl` via `/api/v1/m3u8-proxy`; collected all MP4 `files` across `video.files` and `streamingPlaylists[].files` sorted highest->lowest resolution into `qualities: [{ label, height, url }]` with highest quality as default `streamUrl`; added SSRF-protected `GET /api/v1/peertube/caption?url=` returning `text/vtt; charset=utf-8` + `Access-Control-Allow-Origin: *`) | [x] DONE |
+| 2 | Multi-MP4 Player Quality Switcher & CC Injection (`js/player.js`: updated `startDirectMp4`, `updateLiveResolutionBadge`, and `applyQualityCapping` to populate `#floating-quality-select` with all resolved MP4 resolutions, preserve `currentTime` + play state across switches, respect Low Data Mode capping, and inject proxied PeerTube `.vtt` tracks cleanly into `#floating-cc-dropdown`) | [x] DONE |
+| 3 | Remove Demo Presets (`admin.html`, `js/admin.js`: completely removed `#editor-stream-preset` and all 3 demo URLs (`Mux Big Buck Bunny`, `Akamai Sintel`, `Tears of Steel`), placing the Primary Stream URL input directly at the top of the modal) | [x] DONE |
+| 4 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.49.0`, verified JS syntax + PeerTube multi-res/caption assertions + live endpoints, and logged Part 54 (`Last Updated: 2026-11-30`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/peertubeRoutes.js` & `js/player.js` — Added HLS-first + sorted multi-MP4 `qualities` array, `/api/v1/peertube/caption` VTT CORS proxy, and seamless MP4 quality switching preserving playback time/state.
+- `admin.html`, `js/admin.js`, `sw.js`, & `project_state.md` — Removed all demo test stream presets, bumped SW cache to `cinehub-v1.49.0`, and logged Part 54 (`Last Updated: 2026-11-30`).
+
+---
+
+### Phase 10 Post-Verification Part 55: PeerTube fMP4 Proxy Hardening, Automatic MP4 Fallback & Player Pause Icon Fix [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Proxy fMP4 & PeerTube MP4 Fallback (`server/routes/m3u8ProxyRoutes.js`, `js/player.js`: upgraded `rewriteM3u8Playlist` to rewrite quoted/single-quoted/unquoted `URI=` directives including `#EXT-X-MAP`, `#EXT-X-MEDIA`, and `#EXT-X-KEY`, avoided buffering binary `.mp4`/`.m4s`/`.ts` chunks even without Content-Type, exposed `Accept-Ranges` + forwarded `206 Partial Content`/`Content-Range`; wired `triggerMp4Fallback()` inside `startHls()` so fatal HLS errors on PeerTube automatically fall back to direct multi-MP4 `qualities` preserving `currentTime`) | [x] DONE |
+| 2 | Center & Control Bar Pause (`⏸`) Icon Visibility (`index.html`, `movie.html`, `css/player.css`, `js/player.js`: replaced `<rect>` SVGs with clean `<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>` with `fill="currentColor"`, added explicit SVG dimensions + `.floating-player.is-playing` / `:not(.is-playing)` visibility rules in `css/player.css`, and synced `is-paused`/`is-playing` classes + `hidden` attributes in `syncPlayIcons`) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.50.0`, verified JS syntax, CSS braces, `m3u8-proxy` fMP4 `#EXT-X-MAP`/`Range`/`206` relay, and live pages, and logged Part 55 (`Last Updated: 2026-11-30`)) | [x] DONE |
+
+**Files modified in this update:**
+- `server/routes/m3u8ProxyRoutes.js` & `js/player.js` — Hardened `.m3u8` fMP4 `URI=` rewriting + `Range`/`206` binary streaming and added automatic `hls.js` -> PeerTube multi-MP4 fallback.
+- `index.html`, `movie.html`, `css/player.css`, `sw.js`, & `project_state.md` — Fixed Pause (`⏸`) icon markup, CSS state rules, and SVG sizing in both center and bottom-left buttons; bumped SW cache to `cinehub-v1.50.0` (`Last Updated: 2026-11-30`).
+
 
 
 

@@ -928,22 +928,9 @@
       <div class="editor-modal__body">
         <!-- Primary Stream -->
         <div class="form-field">
-          <label for="editor-stream-preset" class="form-label">Primary Stream Preset</label>
-          <select id="editor-stream-preset" class="admin-select">
-            <option value="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8">Mux Big Buck Bunny (1080p HLS)</option>
-            <option value="https://bitdash-a.akamaihd.net/content/sintel/hls/video/sintel.m3u8">Akamai Sintel
-              (Open-source Cinema 4K)</option>
-            <option
-              value="https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8">
-              Tears of Steel (Sci-Fi HLS)</option>
-            <option value="custom">Custom Stream URL (.m3u8 / .mp4 / YouTube)...</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, proxied link, .mp4, or YouTube URL) <span
+          <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, proxied link, PeerTube, .mp4, or YouTube URL) <span
               class="req">*</span></label>
-          <input type="text" inputmode="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8, /api/v1/m3u8-proxy?url=..., or YouTube URL" required>
+          <input type="text" inputmode="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8, https://peertube.../w/..., /api/v1/m3u8-proxy?url=..., or YouTube URL" required>
         </div>
 
         <!-- Alternative Multi-Servers Repeater -->

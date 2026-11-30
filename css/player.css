@@ -375,6 +375,22 @@ html.low-data-mode .floating-player .glass-select__menu,
   color: #000;
 }
 
+.cc-picker-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cc-dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 8px);
+  right: 0;
+  margin-top: 0;
+  min-width: 155px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
 /* Trailer Mode inside Persistent Floating Player */
 .floating-player.is-trailer .floating-player__controls,
 .floating-player.is-trailer .floating-center-play,
@@ -512,6 +528,44 @@ html.low-data-mode .floating-player .glass-select__menu,
 .floating-player.is-minimized .floating-center-play {
   width: 46px;
   height: 46px;
+}
+
+.floating-center-play svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+#floating-play-btn {
+  flex-shrink: 0;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+#floating-play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.floating-player.is-playing #center-icon-play,
+.floating-player.is-playing #floating-icon-play,
+.floating-player:not(.is-playing) #center-icon-pause,
+.floating-player:not(.is-playing) #floating-icon-pause {
+  display: none !important;
+}
+
+.floating-player.is-playing #center-icon-pause,
+.floating-player.is-playing #floating-icon-pause,
+.floating-player:not(.is-playing) #center-icon-play,
+.floating-player:not(.is-playing) #floating-icon-play {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 /* Buffering Overlay */

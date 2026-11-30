@@ -1,1438 +1,58 @@
 [
   {
-    "_id": "6b091efae358cceffd613fa7",
-    "name": "Martin Balsam",
-    "slug": "martin-balsam",
+    "_id": "6b0ab1c391cebe48177eb2c9",
+    "name": "Ajay Devgn",
+    "slug": "ajay-devgn",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/2q7xs6j6vGll3pc9Mm6TUEvvwBf.jpg",
-    "country": "United States",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/vnHQQFzTjJ0sv14DGMIoKa3qTxN.jpg",
+    "country": "India",
     "language": "English",
-    "industry": "Hollywood",
+    "industry": "Bollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
         "role": "actor",
-        "character": "Juror 1",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0e7"
+        "character": "Alluri Venkatarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902010a"
       }
     ],
-    "createdAt": "2026-11-27T06:11:06.056Z",
-    "updatedAt": "2026-11-27T08:50:49.057Z",
+    "createdAt": "2026-11-28T10:49:39.912Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b091efae358cceffd613fab",
-    "name": "John Fiedler",
-    "slug": "john-fiedler",
+    "_id": "6b092b6ae358cceffd6149b1",
+    "name": "Albert Augier",
+    "slug": "albert-augier",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/27sXisLWQJQ49PD40j89miNhL73.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 2",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0eb"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.061Z",
-    "updatedAt": "2026-11-27T08:50:49.061Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613faf",
-    "name": "Lee J. Cobb",
-    "slug": "lee-j-cobb",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/yxMxBvM0PZwu7YXQamG0kFwt9DZ.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 3",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0ef"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.065Z",
-    "updatedAt": "2026-11-27T08:50:49.066Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fb3",
-    "name": "E.G. Marshall",
-    "slug": "e-g-marshall",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/psimeVoRk64DV7UNm4cLQylRFy2.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 4",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0f3"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.070Z",
-    "updatedAt": "2026-11-27T08:50:49.071Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fb7",
-    "name": "Jack Klugman",
-    "slug": "jack-klugman",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/oJxveOxlunD8C9OczqKeryU0k6D.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 5",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0f7"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.074Z",
-    "updatedAt": "2026-11-27T08:50:49.075Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fbb",
-    "name": "Edward Binns",
-    "slug": "edward-binns",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/s3fk0d0fwuj6bDVP9AcPUXFsGmK.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 6",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0fb"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.077Z",
-    "updatedAt": "2026-11-27T08:50:49.079Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fbf",
-    "name": "Jack Warden",
-    "slug": "jack-warden",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/hSShXiYMfRpMByaB5euZ59qCKN.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 7",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a0ff"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.082Z",
-    "updatedAt": "2026-11-27T08:50:49.085Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fc3",
-    "name": "Henry Fonda",
-    "slug": "henry-fonda",
-    "roles": [
-      "actor",
-      "producer"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/6wXWsqSXF3wCsGcwVqiszy6RX9X.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 8",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a103"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.087Z",
-    "updatedAt": "2026-11-27T08:50:49.091Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fc7",
-    "name": "Joseph Sweeney",
-    "slug": "joseph-sweeney",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/yUDYdj0yk9dvDAR4dKHvK9zRpDv.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 9",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a107"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.091Z",
-    "updatedAt": "2026-11-27T08:50:49.094Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fcb",
-    "name": "Ed Begley",
-    "slug": "ed-begley",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/AuPwjGgPphtfQOShb8pTtp5W7Ft.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 10",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a10b"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.095Z",
-    "updatedAt": "2026-11-27T08:50:49.098Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fcf",
-    "name": "George Voskovec",
-    "slug": "george-voskovec",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/nxW7pLtG8xLo4J3QHXzLxt8fd8P.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 11",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a10f"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.099Z",
-    "updatedAt": "2026-11-27T08:50:49.104Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fd3",
-    "name": "Robert Webber",
-    "slug": "robert-webber",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/1RlhCcfCkaSz0cWRSowsj5FiKXg.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Juror 12",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a113"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.103Z",
-    "updatedAt": "2026-11-27T08:50:49.108Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fd7",
-    "name": "Rudy Bond",
-    "slug": "rudy-bond",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/bd3YONpGsvQrpz6MkhsqsiPSaOD.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Judge (uncredited)",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a117"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.106Z",
-    "updatedAt": "2026-11-27T08:50:49.113Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fdb",
-    "name": "Tom Gorman",
-    "slug": "tom-gorman",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Stenographer (uncredited)",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a11b"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.110Z",
-    "updatedAt": "2026-11-27T08:50:49.120Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fdf",
-    "name": "James Kelly",
-    "slug": "james-kelly",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "actor",
-        "character": "Guard (uncredited)",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a11f"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.114Z",
-    "updatedAt": "2026-11-27T08:50:49.128Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fe3",
-    "name": "Sidney Lumet",
-    "slug": "sidney-lumet",
-    "roles": [
-      "director"
-    ],
-    "profileUrl": "",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "director",
-        "character": "",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a123"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.118Z",
-    "updatedAt": "2026-11-27T08:50:49.136Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b091efae358cceffd613fe7",
-    "name": "Reginald Rose",
-    "slug": "reginald-rose",
-    "roles": [
-      "writer",
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b091efae358cceffd613fa3",
-        "title": "12 Angry Men",
-        "slug": "12-angry-men",
-        "role": "writer",
-        "character": "",
-        "year": 1957,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-        "_id": "6b0944698f304bed2b31a127"
-      }
-    ],
-    "createdAt": "2026-11-27T06:11:06.121Z",
-    "updatedAt": "2026-11-27T08:50:49.143Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144a0",
-    "name": "Paola Mendoza",
-    "slug": "paola-mendoza",
-    "roles": [
-      "actor",
-      "director",
-      "writer"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/7rT1dqqEo9R5TvAn88Kdj2p0X9S.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Mariana",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c03e"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.698Z",
-    "updatedAt": "2026-11-27T09:56:46.613Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144a4",
-    "name": "Sebastian Villada",
-    "slug": "sebastian-villada",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Gabriel",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c042"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.704Z",
-    "updatedAt": "2026-11-27T09:56:46.620Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144a8",
-    "name": "Laura Montana",
-    "slug": "laura-montana",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Andrea",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c046"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.708Z",
-    "updatedAt": "2026-11-27T09:56:46.626Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144ac",
-    "name": "Anthony Chisholm",
-    "slug": "anthony-chisholm",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/oQUte5zDXeKyY56mW69FF8msSvm.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Joe",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c04a"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.713Z",
-    "updatedAt": "2026-11-27T09:56:46.631Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144b0",
-    "name": "Andres Munar",
-    "slug": "andres-munar",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/e6xVn8Emwq9VKIgRNKlkSvcJpqs.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Antonio",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c04e"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.719Z",
-    "updatedAt": "2026-11-27T09:56:46.637Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144b4",
-    "name": "Sarita Choudhury",
-    "slug": "sarita-choudhury",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/kBONPmppdMUElp0PhCgCNgkeWit.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Preet",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c052"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.723Z",
-    "updatedAt": "2026-11-27T09:56:46.643Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144b8",
-    "name": "Isabel Sung",
-    "slug": "isabel-sung",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Mi-Sun",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c056"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.727Z",
-    "updatedAt": "2026-11-27T09:56:46.649Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144bc",
-    "name": "Farah Bala",
-    "slug": "farah-bala",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/e6oQ6WL7tJAs554yntn7v8peSyT.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Gloria",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c05a"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.730Z",
-    "updatedAt": "2026-11-27T09:56:46.655Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144c0",
-    "name": "Felipe Bonilla",
-    "slug": "felipe-bonilla",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/kXVneaPMvuSYnRihX76JpJgkJsL.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Manager",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c05e"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.736Z",
-    "updatedAt": "2026-11-27T09:56:46.662Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144c4",
-    "name": "Jacqueline Duprey",
-    "slug": "jacqueline-duprey",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/3HK1MZXlScoB5ccCS499tJSi2kv.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Rosa",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c062"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.740Z",
-    "updatedAt": "2026-11-27T09:56:46.668Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144c8",
-    "name": "Mi-Sun Choi",
-    "slug": "mi-sun-choi",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Ms. Kwong",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c066"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.743Z",
-    "updatedAt": "2026-11-27T09:56:46.675Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144cc",
-    "name": "Eddie Martinez",
-    "slug": "eddie-martinez",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/77nwrGFFTWa3otlKKfTBxAlMJom.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Alejo",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c06a"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.747Z",
-    "updatedAt": "2026-11-27T09:56:46.682Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144d0",
-    "name": "Sekou Jackson",
-    "slug": "sekou-jackson",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Sekou",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c06e"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.752Z",
-    "updatedAt": "2026-11-27T09:56:46.689Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144d4",
-    "name": "Annie Henk",
-    "slug": "annie-henk",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/pgksrdfvFYTFXX7une0X2ryYmMU.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Attendant",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c072"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.755Z",
-    "updatedAt": "2026-11-27T09:56:46.695Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144d8",
-    "name": "Clem Cheung",
-    "slug": "clem-cheung",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/d9RxHEtiFwEOojDBXKY1ct1gvAn.jpg",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "actor",
-        "character": "Mr. Kim",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c076"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.759Z",
-    "updatedAt": "2026-11-27T09:56:46.700Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144dc",
-    "name": "Gloria La Morte",
-    "slug": "gloria-la-morte",
-    "roles": [
-      "director",
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "director",
-        "character": "",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c07a"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.763Z",
-    "updatedAt": "2026-11-27T09:56:46.705Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144e0",
-    "name": "Michael Skolnik",
-    "slug": "michael-skolnik",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "producer",
-        "character": "",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c07e"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.766Z",
-    "updatedAt": "2026-11-27T09:56:46.710Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092555e358cceffd6144e4",
-    "name": "Joseph La Morte",
-    "slug": "joseph-la-morte",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "Colombia, United States",
-    "language": "Spanish",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092555e358cceffd61449c",
-        "title": "Between Us",
-        "slug": "between-us",
-        "role": "producer",
-        "character": "",
-        "year": 2009,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-        "_id": "6b0953de00be653c6742c082"
-      }
-    ],
-    "createdAt": "2026-11-27T06:38:13.771Z",
-    "updatedAt": "2026-11-27T09:56:46.714Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145a7",
-    "name": "Roger Carel",
-    "slug": "roger-carel",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/nIibRj2FbvhGQqXMrLJJqAsG107.jpg",
-    "country": "France, United Kingdom",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/qrh9HIvl7VK9dEYY0rpErpTFG6Q.jpg",
+    "country": "France, Italy, United States",
     "language": "French",
     "industry": "European",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
         "role": "actor",
-        "character": "Astérix / Caius Pupus / Idefix / Sénateur (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a030"
+        "character": "Ginko (FR)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742befe"
       }
     ],
-    "createdAt": "2026-11-27T06:43:02.339Z",
-    "updatedAt": "2026-11-27T08:50:46.117Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145ab",
-    "name": "Jacques Morel",
-    "slug": "jacques-morel",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/joRVlfzc82ESHq69C3s6xpeipUT.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Obélix / Employé sur la balançoire (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a034"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.345Z",
-    "updatedAt": "2026-11-27T08:50:46.124Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145af",
-    "name": "Jean Martinelli",
-    "slug": "jean-martinelli",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/kItuj3hxe5z6iUxTQcvWm1G2LX1.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Jules César / Jupiter (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a038"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.349Z",
-    "updatedAt": "2026-11-27T08:50:46.128Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145b3",
-    "name": "Henri Virlogeux",
-    "slug": "henri-virlogeux",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/o1hWKhYtzzIMg44IcSJHb7bDT0r.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Panoramix / Iris / Décurion (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a03c"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.355Z",
-    "updatedAt": "2026-11-27T08:50:46.132Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145b7",
-    "name": "Micheline Dax",
-    "slug": "micheline-dax",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/5tenvBWqABF4lJSZdBxuDwapDbn.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Grande prêtresse de l'Île du plaisir / Cléopâtre (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a040"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.360Z",
-    "updatedAt": "2026-11-27T08:50:46.138Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145bb",
-    "name": "Pierre Tornade",
-    "slug": "pierre-tornade",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/jtxGufvDwQSpwyuJKitxSMTEAfd.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Abraracourcix / Assurancetourix (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a044"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.364Z",
-    "updatedAt": "2026-11-27T08:50:46.143Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145bf",
-    "name": "Roger Lumont",
-    "slug": "roger-lumont",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/ziJQtP0tYua77eJdLRfoJ2lPPiB.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Cylindric le Germain (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a048"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.368Z",
-    "updatedAt": "2026-11-27T08:50:46.149Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145c3",
-    "name": "Stéphane Steeman",
-    "slug": "st-phane-steeman",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/7uD7gXhtWwqzhyHuJrDYp9IdJdZ.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Mannekenpix (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a04c"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.374Z",
-    "updatedAt": "2026-11-27T08:50:46.155Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145c7",
-    "name": "Gérard Hernandez",
-    "slug": "g-rard-hernandez",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/uTFlCgZva7PMNCIRHnbTvJKbXKb.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Vénérable du sommet (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a050"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.379Z",
-    "updatedAt": "2026-11-27T08:50:46.161Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145cb",
-    "name": "Henri Labussière",
-    "slug": "henri-labussi-re",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/aiefHWaaE67s8jtdtNgOgzhmo0k.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Huissier de la maison qui rend fou (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a054"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.383Z",
-    "updatedAt": "2026-11-27T08:50:46.165Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145cf",
-    "name": "Pierre Tchernia",
-    "slug": "pierre-tchernia",
-    "roles": [
-      "actor",
-      "writer"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/8P8QzItNC5fsLTCyFnbjHWJKhMx.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Narrator (voice) (uncredited)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a058"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.386Z",
-    "updatedAt": "2026-11-27T08:50:46.169Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145d3",
-    "name": "Georges Atlas",
-    "slug": "georges-atlas",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/5fXDvDIRm3N0fwzKkVlh67R4vEs.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Fantôme de la plaine des trépassés / Cétautomatix (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a05c"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.391Z",
-    "updatedAt": "2026-11-27T08:50:46.177Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145d7",
-    "name": "Nicole Vervil",
-    "slug": "nicole-vervil",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/nFfjfIDC3QP3s6TvoK7Ss43i0oA.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Bonemine (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a060"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.396Z",
-    "updatedAt": "2026-11-27T08:50:46.182Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145db",
-    "name": "Jacques Hilling",
-    "slug": "jacques-hilling",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/4XhyjIKhUNE7I66gHf1IhPjYipL.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Dresseur du cirque (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a064"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.400Z",
-    "updatedAt": "2026-11-27T08:50:46.187Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145df",
-    "name": "Odette Laure",
-    "slug": "odette-laure",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/1Jq4KxYEJRnqzczsL7z1SMN80gA.jpg",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "actor",
-        "character": "Employée du Guichet II de la maison qui rend fou (voice)",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a068"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.405Z",
-    "updatedAt": "2026-11-27T08:50:46.194Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092676e358cceffd6145e3",
-    "name": "René Goscinny",
-    "slug": "ren-goscinny",
-    "roles": [
-      "director",
-      "writer",
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "director",
-        "character": "",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a06c"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.410Z",
-    "updatedAt": "2026-11-27T08:50:46.199Z",
+    "createdAt": "2026-11-27T07:04:10.044Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -1462,371 +82,232 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.414Z",
-    "updatedAt": "2026-11-27T08:50:46.203Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b092676e358cceffd6145eb",
-    "name": "Georges Dargaud",
-    "slug": "georges-dargaud",
+    "_id": "6b0ab1c391cebe48177eb2cd",
+    "name": "Alia Bhatt",
+    "slug": "alia-bhatt",
     "roles": [
-      "producer"
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lAgBZgHKTo6amIO9CfNxUbm1usH.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Sita",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902010e"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.915Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2c5",
+    "name": "Alison Doody",
+    "slug": "alison-doody",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/q5CpMFAjLP40JHgwS6qWku6arSC.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Cassandra Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020106"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.908Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b1545b",
+    "name": "Amala Paul",
+    "slug": "amala-paul",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Mili Nair",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d64335f6"
+      }
+    ],
+    "createdAt": "2026-11-30T16:23:07.390Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b154fb",
+    "name": "Ambika",
+    "slug": "ambika",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Mercy",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643360a"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.147Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b15513",
+    "name": "Amol Parashar",
+    "slug": "amol-parashar",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Arun Iyer",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433622"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.168Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144b0",
+    "name": "Andres Munar",
+    "slug": "andres-munar",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/e6xVn8Emwq9VKIgRNKlkSvcJpqs.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Antonio",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c04e"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.719Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201c5",
+    "name": "Andrew Kreisberg",
+    "slug": "andrew-kreisberg",
+    "roles": [
+      "director",
+      "writer"
     ],
     "profileUrl": "",
-    "country": "France, United Kingdom",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092676e358cceffd6145a3",
-        "title": "The Twelve Tasks of Asterix",
-        "slug": "the-twelve-tasks-of-asterix",
-        "role": "producer",
-        "character": "",
-        "year": 1976,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
-        "_id": "6b0944668f304bed2b31a074"
-      }
-    ],
-    "createdAt": "2026-11-27T06:43:02.419Z",
-    "updatedAt": "2026-11-27T08:50:46.209Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149a9",
-    "name": "Pierre-François Pistorio",
-    "slug": "pierre-fran-ois-pistorio",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/lT9SlOju52aNmtycrYo21p4U5Zi.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Diabolik (FR)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bef6"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.036Z",
-    "updatedAt": "2026-11-27T09:10:33.552Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149ad",
-    "name": "Blanche Ravalec",
-    "slug": "blanche-ravalec",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/eT6LkwsgbHiPxluOwfzraJB4p0i.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Eva Kant (FR)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742befa"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.040Z",
-    "updatedAt": "2026-11-27T09:10:33.560Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149b1",
-    "name": "Albert Augier",
-    "slug": "albert-augier",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/qrh9HIvl7VK9dEYY0rpErpTFG6Q.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Ginko (FR)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742befe"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.044Z",
-    "updatedAt": "2026-11-27T09:10:33.564Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149b5",
-    "name": "Bernard Woringer",
-    "slug": "bernard-woringer",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/rYWXarR1Z76Dj94Z6rSSnQPmZrQ.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Dane (FR)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf02"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.048Z",
-    "updatedAt": "2026-11-27T09:10:33.568Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149b9",
-    "name": "Maik Darah",
-    "slug": "maik-darah",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Ravanalona (FR)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf06"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.051Z",
-    "updatedAt": "2026-11-27T09:10:33.576Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149bd",
-    "name": "Claudio Moneta",
-    "slug": "claudio-moneta",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/ueVLARuwYeGIVd3jWHRlvxVr7iU.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Diabolik (IT)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf0a"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.055Z",
-    "updatedAt": "2026-11-27T09:10:33.585Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149c1",
-    "name": "Sonia Mazza",
-    "slug": "sonia-mazza",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/3yMC1mclioWCr4dNjG4Cop4kyDV.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Eva Kant (IT)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf0e"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.058Z",
-    "updatedAt": "2026-11-27T09:10:33.593Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149c5",
-    "name": "Marco Balbi",
-    "slug": "marco-balbi",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/lZSnXeZvBK8cUsvZWZ6w8Dz6xda.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Ginko (IT)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf12"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.061Z",
-    "updatedAt": "2026-11-27T09:10:33.603Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149c9",
-    "name": "Marco Balzarotti",
-    "slug": "marco-balzarotti",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/d2R9bmSXVFJybO7b3wkkwwBhrIg.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Dane (IT)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf16"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.065Z",
-    "updatedAt": "2026-11-27T09:10:33.610Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149cd",
-    "name": "Elda Olivieri",
-    "slug": "elda-olivieri",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/8nEahblamosCYpDQIwqcxewdUO0.jpg",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "actor",
-        "character": "Naomi (IT)",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf1a"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.069Z",
-    "updatedAt": "2026-11-27T09:10:33.615Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b092b6ae358cceffd6149d1",
-    "name": "Jean Luc Ayach",
-    "slug": "jean-luc-ayach",
-    "roles": [
-      "director"
-    ],
-    "profileUrl": "",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "industry": "European",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b092b6ae358cceffd6149a5",
-        "title": "Diabolik",
-        "slug": "diabolik",
-        "role": "director",
-        "character": "",
-        "year": 2000,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-        "_id": "6b09490900be653c6742bf1e"
-      }
-    ],
-    "createdAt": "2026-11-27T07:04:10.073Z",
-    "updatedAt": "2026-11-27T09:10:33.625Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab4c",
-    "name": "Matthew McConaughey",
-    "slug": "matthew-mcconaughey",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/lCySuYjhXix3FzQdS4oceDDrXKI.jpg",
-    "country": "United Kingdom, United States",
+    "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Cooper",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1e4"
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "director",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201c6"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.219Z",
-    "updatedAt": "2026-11-28T10:39:25.740Z",
+    "createdAt": "2026-11-29T11:15:23.151Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b1550f",
+    "name": "Anjali P Nair",
+    "slug": "anjali-p-nair",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Anitha",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643361e"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.165Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -1854,231 +335,203 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.232Z",
-    "updatedAt": "2026-11-28T10:39:25.747Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab54",
-    "name": "Michael Caine",
-    "slug": "michael-caine",
+    "_id": "6b092555e358cceffd6144d4",
+    "name": "Annie Henk",
+    "slug": "annie-henk",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg",
-    "country": "United Kingdom, United States",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/pgksrdfvFYTFXX7une0X2ryYmMU.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Attendant",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c072"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.755Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144ac",
+    "name": "Anthony Chisholm",
+    "slug": "anthony-chisholm",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/oQUte5zDXeKyY56mW69FF8msSvm.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Joe",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c04a"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.713Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b1551f",
+    "name": "Ashraf Pezhumoodu",
+    "slug": "ashraf-pezhumoodu",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Assication Member",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643362e"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.179Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b1552b",
+    "name": "B. K. Hari Narayanan",
+    "slug": "b-k-hari-narayanan",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643363a"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.196Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201b9",
+    "name": "Ben Lewis",
+    "slug": "ben-lewis",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/BRpbnTNVO5ZA2dyIaQXPXFAARg.jpg",
+    "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
         "role": "actor",
-        "character": "Professor Brand",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1ec"
+        "character": "Adult William Clayton",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201ba"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.236Z",
-    "updatedAt": "2026-11-28T10:39:25.752Z",
+    "createdAt": "2026-11-29T11:15:23.137Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab58",
-    "name": "Jessica Chastain",
-    "slug": "jessica-chastain",
+    "_id": "6b092b6ae358cceffd6149b5",
+    "name": "Bernard Woringer",
+    "slug": "bernard-woringer",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
-    "country": "United Kingdom, United States",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/rYWXarR1Z76Dj94Z6rSSnQPmZrQ.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Dane (FR)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf02"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.048Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201d1",
+    "name": "Beth Schwartz",
+    "slug": "beth-schwartz",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Murph",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1f0"
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "producer",
+        "character": "",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201d2"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.242Z",
-    "updatedAt": "2026-11-28T10:39:25.755Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab5c",
-    "name": "Casey Affleck",
-    "slug": "casey-affleck",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/304ilSygaCRWykoBWAL67TOw8g9.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Tom",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1f4"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.246Z",
-    "updatedAt": "2026-11-28T10:39:25.761Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab60",
-    "name": "Wes Bentley",
-    "slug": "wes-bentley",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/voD93lzFZrr9xfAggwFcPRBi84i.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Doyle",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1f8"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.249Z",
-    "updatedAt": "2026-11-28T10:39:25.767Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab64",
-    "name": "Topher Grace",
-    "slug": "topher-grace",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/89sF57Br5lq8nrepS7HLzJ41QD1.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Getty",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb1fc"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.253Z",
-    "updatedAt": "2026-11-28T10:39:25.771Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab68",
-    "name": "Mackenzie Foy",
-    "slug": "mackenzie-foy",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/gW9BdiA9eooBWa5bzHWkV7rbTa8.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Murph (10 Yrs.)",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb200"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.255Z",
-    "updatedAt": "2026-11-28T10:39:25.778Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab6c",
-    "name": "Ellen Burstyn",
-    "slug": "ellen-burstyn",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/zGihSIVRzwmCqilnA4PmNM4C2RT.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Murph (older)",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb204"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.257Z",
-    "updatedAt": "2026-11-28T10:39:25.786Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab70",
-    "name": "John Lithgow",
-    "slug": "john-lithgow",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/ajfuBSm1HuVqFJlbTmAlza62Xxr.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Donald",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb208"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.260Z",
-    "updatedAt": "2026-11-28T10:39:25.793Z",
+    "createdAt": "2026-11-29T11:15:23.161Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -2106,17 +559,73 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.265Z",
-    "updatedAt": "2026-11-28T10:39:25.802Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab78",
-    "name": "David Gyasi",
-    "slug": "david-gyasi",
+    "_id": "6b0da352733b6ed923b1550b",
+    "name": "Bindu Panicker",
+    "slug": "bindu-panicker",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/1382u2e4jiGhuDKgeK9UZtXXqfh.jpg",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Ramani",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643361a"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.161Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149ad",
+    "name": "Blanche Ravalec",
+    "slug": "blanche-ravalec",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/eT6LkwsgbHiPxluOwfzraJB4p0i.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Eva Kant (FR)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742befa"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.040Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab5c",
+    "name": "Casey Affleck",
+    "slug": "casey-affleck",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/304ilSygaCRWykoBWAL67TOw8g9.jpg",
     "country": "United Kingdom, United States",
     "language": "English",
     "industry": "Hollywood",
@@ -2127,98 +636,70 @@
         "title": "Interstellar",
         "slug": "interstellar",
         "role": "actor",
-        "character": "Romilly",
+        "character": "Tom",
         "year": 2014,
         "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb210"
+        "_id": "6b0aaf5d91cebe48177eb1f4"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.266Z",
-    "updatedAt": "2026-11-28T10:39:25.810Z",
+    "createdAt": "2026-11-28T09:44:34.246Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab7c",
-    "name": "Timothée Chalamet",
-    "slug": "timoth-e-chalamet",
+    "_id": "6b0ab1c391cebe48177eb2fd",
+    "name": "Chandrabose",
+    "slug": "chandrabose",
     "roles": [
-      "actor"
+      "writer"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/dFxpwRpmzpVfP1zjluH68DeQhyj.jpg",
-    "country": "United Kingdom, United States",
+    "profileUrl": "",
+    "country": "India",
     "language": "English",
-    "industry": "Hollywood",
+    "industry": "Bollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "Tom (15 Yrs.)",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb214"
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902013e"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.268Z",
-    "updatedAt": "2026-11-28T10:39:25.818Z",
+    "createdAt": "2026-11-28T10:49:39.962Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab80",
-    "name": "Matt Damon",
-    "slug": "matt-damon",
+    "_id": "6b0ab1c391cebe48177eb2dd",
+    "name": "Chatrapathi Sekhar",
+    "slug": "chatrapathi-sekhar",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/aCvBXTAR9B1qRjIRzMBYhhbm1fR.jpg",
-    "country": "United Kingdom, United States",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/sLP6V1McdVPwp3smHzEzuXs8ubM.jpg",
+    "country": "India",
     "language": "English",
-    "industry": "Hollywood",
+    "industry": "Bollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
         "role": "actor",
-        "character": "Mann",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb218"
+        "character": "Jangu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902011e"
       }
     ],
-    "createdAt": "2026-11-28T09:44:34.271Z",
-    "updatedAt": "2026-11-28T10:39:25.825Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab84",
-    "name": "Josh Stewart",
-    "slug": "josh-stewart",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/prgoT9fq5Z2ZCGmC1rrSZkq4wH9.jpg",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "actor",
-        "character": "CASE (voice)",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb21c"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.274Z",
-    "updatedAt": "2026-11-28T10:39:25.835Z",
+    "createdAt": "2026-11-28T10:49:39.930Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -2248,735 +729,63 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.277Z",
-    "updatedAt": "2026-11-28T10:39:25.853Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0aa2828c2a54e3b54bab8c",
-    "name": "Jonathan Nolan",
-    "slug": "jonathan-nolan",
+    "_id": "6b092b6ae358cceffd6149bd",
+    "name": "Claudio Moneta",
+    "slug": "claudio-moneta",
     "roles": [
-      "writer"
+      "actor"
     ],
-    "profileUrl": "",
-    "country": "United Kingdom, United States",
-    "language": "English",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/ueVLARuwYeGIVd3jWHRlvxVr7iU.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Diabolik (IT)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf0a"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.055Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144d8",
+    "name": "Clem Cheung",
+    "slug": "clem-cheung",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/d9RxHEtiFwEOojDBXKY1ct1gvAn.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "writer",
-        "character": "",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb224"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.279Z",
-    "updatedAt": "2026-11-28T10:39:25.879Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab90",
-    "name": "Lynda Obst",
-    "slug": "lynda-obst",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "producer",
-        "character": "",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb228"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.281Z",
-    "updatedAt": "2026-11-28T10:39:25.908Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab94",
-    "name": "Emma Thomas",
-    "slug": "emma-thomas",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "producer",
-        "character": "",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb22c"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.283Z",
-    "updatedAt": "2026-11-28T10:39:25.946Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab98",
-    "name": "Jake Myers",
-    "slug": "jake-myers",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "producer",
-        "character": "",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb230"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.286Z",
-    "updatedAt": "2026-11-28T10:39:25.955Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab9c",
-    "name": "Thomas Tull",
-    "slug": "thomas-tull",
-    "roles": [
-      "producer"
-    ],
-    "profileUrl": "",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "industry": "Hollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0aa2828c2a54e3b54bab48",
-        "title": "Interstellar",
-        "slug": "interstellar",
-        "role": "producer",
-        "character": "",
-        "year": 2014,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-        "_id": "6b0aaf5d91cebe48177eb234"
-      }
-    ],
-    "createdAt": "2026-11-28T09:44:34.287Z",
-    "updatedAt": "2026-11-28T10:39:25.970Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2b5",
-    "name": "N.T. Rama Rao Jr.",
-    "slug": "n-t-rama-rao-jr",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/5ycQgZ3SPUa12bq0yn1jpToBq9X.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
         "role": "actor",
-        "character": "Komaram Bheem",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200f6"
+        "character": "Mr. Kim",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c076"
       }
     ],
-    "createdAt": "2026-11-28T10:49:39.892Z",
-    "updatedAt": "2026-11-29T11:14:12.746Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2b9",
-    "name": "Ram Charan",
-    "slug": "ram-charan",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/twGqYUCR0Yh33j3TcgRTZRBRhTd.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Alluri Sitarama Raju",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200fa"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.897Z",
-    "updatedAt": "2026-11-29T11:14:12.775Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2bd",
-    "name": "Olivia Morris",
-    "slug": "olivia-morris",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/iAzUTXzFWwEkRx6Ygudqnx4DmtW.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Jennifer 'Jenny' Buxton",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200fe"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.900Z",
-    "updatedAt": "2026-11-29T11:14:12.782Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2c1",
-    "name": "Ray Stevenson",
-    "slug": "ray-stevenson",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/msafbswGI6uisRuNvQ8a1wMF5Ca.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Scott Buxton",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020102"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.904Z",
-    "updatedAt": "2026-11-29T11:14:12.787Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2c5",
-    "name": "Alison Doody",
-    "slug": "alison-doody",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/q5CpMFAjLP40JHgwS6qWku6arSC.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Cassandra Buxton",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020106"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.908Z",
-    "updatedAt": "2026-11-29T11:14:12.793Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2c9",
-    "name": "Ajay Devgn",
-    "slug": "ajay-devgn",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/vnHQQFzTjJ0sv14DGMIoKa3qTxN.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Alluri Venkatarama Raju",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902010a"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.912Z",
-    "updatedAt": "2026-11-29T11:14:12.799Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2cd",
-    "name": "Alia Bhatt",
-    "slug": "alia-bhatt",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/lAgBZgHKTo6amIO9CfNxUbm1usH.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Sita",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902010e"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.915Z",
-    "updatedAt": "2026-11-29T11:14:12.804Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2d1",
-    "name": "Samuthirakani",
-    "slug": "samuthirakani",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/z8mU71yAUfVLgKWHorsTIsyQwnt.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Alluri Venkateshwarulu",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020112"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.919Z",
-    "updatedAt": "2026-11-29T11:14:12.809Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2d5",
-    "name": "Twinkle Sharma",
-    "slug": "twinkle-sharma",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/xYGDBO8uE6SK8n1wqUcrBBYMmrX.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Malli",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020116"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.922Z",
-    "updatedAt": "2026-11-29T11:14:12.813Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2d9",
-    "name": "Shriya Saran",
-    "slug": "shriya-saran",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/ioOgKBSCJhOdKoZpg86ld7zANbf.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Alluri Sarojini",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902011a"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.926Z",
-    "updatedAt": "2026-11-29T11:14:12.819Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2dd",
-    "name": "Chatrapathi Sekhar",
-    "slug": "chatrapathi-sekhar",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/sLP6V1McdVPwp3smHzEzuXs8ubM.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Jangu",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902011e"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.930Z",
-    "updatedAt": "2026-11-29T11:14:12.824Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2e1",
-    "name": "Makrand Deshpande",
-    "slug": "makrand-deshpande",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/aGA9mjohVWWTeTmutXikSSCYq9x.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Peddanna",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020122"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.933Z",
-    "updatedAt": "2026-11-29T11:14:12.829Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2e5",
-    "name": "Rahul Ramakrishna",
-    "slug": "rahul-ramakrishna",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Lacchu",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020126"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.937Z",
-    "updatedAt": "2026-11-29T11:14:12.836Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2e9",
-    "name": "Varun Buddhadev",
-    "slug": "varun-buddhadev",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/u5TGHF81UZwCBuDrv7D3x3DPYuC.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Young Alluri Sitarama Raju",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902012a"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.941Z",
-    "updatedAt": "2026-11-29T11:14:12.842Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2ed",
-    "name": "Edward Sonnenblick",
-    "slug": "edward-sonnenblick",
-    "roles": [
-      "actor"
-    ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/8RAG0dhQp1L50zMpP0sh1rLP3tf.jpg",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "actor",
-        "character": "Edwards",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902012e"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.945Z",
-    "updatedAt": "2026-11-29T11:14:12.847Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2f1",
-    "name": "S. S. Rajamouli",
-    "slug": "s-s-rajamouli",
-    "roles": [
-      "director"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "director",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020132"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.948Z",
-    "updatedAt": "2026-11-29T11:14:12.851Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2f5",
-    "name": "Sai Madhav Burra",
-    "slug": "sai-madhav-burra",
-    "roles": [
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "writer",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020136"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.953Z",
-    "updatedAt": "2026-11-29T11:14:12.855Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2f9",
-    "name": "Sirivennela Seetharama Sastry",
-    "slug": "sirivennela-seetharama-sastry",
-    "roles": [
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "writer",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902013a"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.957Z",
-    "updatedAt": "2026-11-29T11:14:12.860Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2fd",
-    "name": "Chandrabose",
-    "slug": "chandrabose",
-    "roles": [
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "writer",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902013e"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.962Z",
-    "updatedAt": "2026-11-29T11:14:12.865Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb301",
-    "name": "K. Shiva Dutta",
-    "slug": "k-shiva-dutta",
-    "roles": [
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "writer",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020142"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.965Z",
-    "updatedAt": "2026-11-29T11:14:12.874Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb305",
-    "name": "Ramajogayya Sastry",
-    "slug": "ramajogayya-sastry",
-    "roles": [
-      "writer"
-    ],
-    "profileUrl": "",
-    "country": "India",
-    "language": "English",
-    "industry": "Bollywood",
-    "bio": "",
-    "movies": [
-      {
-        "movieId": "6b0ab1c391cebe48177eb2ac",
-        "title": "RRR",
-        "slug": "rrr",
-        "role": "writer",
-        "character": "",
-        "year": 2022,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020146"
-      }
-    ],
-    "createdAt": "2026-11-28T10:49:39.970Z",
-    "updatedAt": "2026-11-29T11:14:12.879Z",
+    "createdAt": "2026-11-27T06:38:13.759Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -3004,35 +813,35 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.974Z",
-    "updatedAt": "2026-11-29T11:14:12.882Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201a5",
-    "name": "Stephen Amell",
-    "slug": "stephen-amell",
+    "_id": "6b0aa2828c2a54e3b54bab78",
+    "name": "David Gyasi",
+    "slug": "david-gyasi",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/hyg78jsQLLaIVs4Je2znPysAUxj.jpg",
-    "country": "United States",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/1382u2e4jiGhuDKgeK9UZtXXqfh.jpg",
+    "country": "United Kingdom, United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
         "role": "actor",
-        "character": "Oliver Queen / Green Arrow",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201a6"
+        "character": "Romilly",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb210"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.118Z",
-    "updatedAt": "2026-11-29T11:15:23.118Z",
+    "createdAt": "2026-11-28T09:44:34.266Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -3060,204 +869,400 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.123Z",
-    "updatedAt": "2026-11-29T11:15:23.123Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201ad",
-    "name": "Rick Gonzalez",
-    "slug": "rick-gonzalez",
+    "_id": "6b091efae358cceffd613fb3",
+    "name": "E.G. Marshall",
+    "slug": "e-g-marshall",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/pVHDPq1a2oCZktgI3VumMRzGBd3.jpg",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/psimeVoRk64DV7UNm4cLQylRFy2.jpg",
     "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
         "role": "actor",
-        "character": "Rene Ramirez / Wild Dog",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ae"
+        "character": "Juror 4",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0f3"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.127Z",
-    "updatedAt": "2026-11-29T11:15:23.127Z",
+    "createdAt": "2026-11-27T06:11:06.070Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201b1",
-    "name": "Juliana Harkavy",
-    "slug": "juliana-harkavy",
+    "_id": "6b091efae358cceffd613fcb",
+    "name": "Ed Begley",
+    "slug": "ed-begley",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/mO8gTYhjrVO2N2dtjwWt1PEYjoo.jpg",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/AuPwjGgPphtfQOShb8pTtp5W7Ft.jpg",
     "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
         "role": "actor",
-        "character": "Dinah Drake / Black Canary",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201b2"
+        "character": "Juror 10",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a10b"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.130Z",
-    "updatedAt": "2026-11-29T11:15:23.130Z",
+    "createdAt": "2026-11-27T06:11:06.095Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201b5",
-    "name": "Katherine McNamara",
-    "slug": "katherine-mcnamara",
+    "_id": "6b092555e358cceffd6144cc",
+    "name": "Eddie Martinez",
+    "slug": "eddie-martinez",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/cuGVMcnpi6HjobaGADo1xtaDglR.jpg",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/77nwrGFFTWa3otlKKfTBxAlMJom.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Alejo",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c06a"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.747Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fbb",
+    "name": "Edward Binns",
+    "slug": "edward-binns",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/s3fk0d0fwuj6bDVP9AcPUXFsGmK.jpg",
     "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
         "role": "actor",
-        "character": "Mia Smoak / Blackstar",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201b6"
+        "character": "Juror 6",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0fb"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.134Z",
-    "updatedAt": "2026-11-29T11:15:23.134Z",
+    "createdAt": "2026-11-27T06:11:06.077Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201b9",
-    "name": "Ben Lewis",
-    "slug": "ben-lewis",
+    "_id": "6b0ab1c391cebe48177eb2ed",
+    "name": "Edward Sonnenblick",
+    "slug": "edward-sonnenblick",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/BRpbnTNVO5ZA2dyIaQXPXFAARg.jpg",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8RAG0dhQp1L50zMpP0sh1rLP3tf.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Edwards",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902012e"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.945Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149cd",
+    "name": "Elda Olivieri",
+    "slug": "elda-olivieri",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8nEahblamosCYpDQIwqcxewdUO0.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Naomi (IT)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf1a"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.069Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab6c",
+    "name": "Ellen Burstyn",
+    "slug": "ellen-burstyn",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/zGihSIVRzwmCqilnA4PmNM4C2RT.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Murph (older)",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb204"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.257Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab94",
+    "name": "Emma Thomas",
+    "slug": "emma-thomas",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb22c"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.283Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144bc",
+    "name": "Farah Bala",
+    "slug": "farah-bala",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/e6oQ6WL7tJAs554yntn7v8peSyT.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Gloria",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c05a"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.730Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144c0",
+    "name": "Felipe Bonilla",
+    "slug": "felipe-bonilla",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kXVneaPMvuSYnRihX76JpJgkJsL.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Manager",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c05e"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.736Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fcf",
+    "name": "George Voskovec",
+    "slug": "george-voskovec",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/nxW7pLtG8xLo4J3QHXzLxt8fd8P.jpg",
     "country": "United States",
     "language": "English",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
         "role": "actor",
-        "character": "Adult William Clayton",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ba"
+        "character": "Juror 11",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a10f"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.137Z",
-    "updatedAt": "2026-11-29T11:15:23.137Z",
+    "createdAt": "2026-11-27T06:11:06.099Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201bd",
-    "name": "Joseph David-Jones",
-    "slug": "joseph-david-jones",
+    "_id": "6b092676e358cceffd6145d3",
+    "name": "Georges Atlas",
+    "slug": "georges-atlas",
     "roles": [
       "actor"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/qwX7ciIV8jwssmIqHv1eyzzqEvh.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5fXDvDIRm3N0fwzKkVlh67R4vEs.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
         "role": "actor",
-        "character": "Connor Hawke",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201be"
+        "character": "Fantôme de la plaine des trépassés / Cétautomatix (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a05c"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.142Z",
-    "updatedAt": "2026-11-29T11:15:23.142Z",
+    "createdAt": "2026-11-27T06:43:02.391Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201c1",
-    "name": "Katie Cassidy",
-    "slug": "katie-cassidy",
+    "_id": "6b092676e358cceffd6145eb",
+    "name": "Georges Dargaud",
+    "slug": "georges-dargaud",
     "roles": [
-      "actor"
+      "producer"
     ],
-    "profileUrl": "https://image.tmdb.org/t/p/w185/v7cs7RFcfoiL8W1YRkZK5lBc57H.jpg",
-    "country": "United States",
-    "language": "English",
-    "industry": "Hollywood",
+    "profileUrl": "",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
-        "role": "actor",
-        "character": "Laurel Lance / Black Canary",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201c2"
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "producer",
+        "character": "",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a074"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.146Z",
-    "updatedAt": "2026-11-29T11:15:23.146Z",
+    "createdAt": "2026-11-27T06:43:02.419Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201c5",
-    "name": "Andrew Kreisberg",
-    "slug": "andrew-kreisberg",
+    "_id": "6b092555e358cceffd6144dc",
+    "name": "Gloria La Morte",
+    "slug": "gloria-la-morte",
     "roles": [
       "director",
       "writer"
     ],
     "profileUrl": "",
-    "country": "United States",
-    "language": "English",
+    "country": "Colombia, United States",
+    "language": "Spanish",
     "industry": "Hollywood",
     "bio": "",
     "movies": [
       {
-        "movieId": "6b0c094bf6502dc2890201a1",
-        "title": "Arrow",
-        "slug": "arrow",
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
         "role": "director",
         "character": "",
-        "year": 2012,
-        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201c6"
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c07a"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.151Z",
-    "updatedAt": "2026-11-29T11:15:23.151Z",
+    "createdAt": "2026-11-27T06:38:13.763Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -3287,7 +1292,960 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.154Z",
-    "updatedAt": "2026-11-29T11:15:23.154Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145c7",
+    "name": "Gérard Hernandez",
+    "slug": "g-rard-hernandez",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/uTFlCgZva7PMNCIRHnbTvJKbXKb.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Vénérable du sommet (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a050"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.379Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145cb",
+    "name": "Henri Labussière",
+    "slug": "henri-labussi-re",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/aiefHWaaE67s8jtdtNgOgzhmo0k.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Huissier de la maison qui rend fou (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a054"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.383Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145b3",
+    "name": "Henri Virlogeux",
+    "slug": "henri-virlogeux",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/o1hWKhYtzzIMg44IcSJHb7bDT0r.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Panoramix / Iris / Décurion (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a03c"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.355Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fc3",
+    "name": "Henry Fonda",
+    "slug": "henry-fonda",
+    "roles": [
+      "actor",
+      "producer"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/6wXWsqSXF3wCsGcwVqiszy6RX9X.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 8",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a103"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.087Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b154ff",
+    "name": "Idavela Babu",
+    "slug": "idavela-babu",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Philip",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643360e"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.150Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144b8",
+    "name": "Isabel Sung",
+    "slug": "isabel-sung",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Mi-Sun",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c056"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.727Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fb7",
+    "name": "Jack Klugman",
+    "slug": "jack-klugman",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/oJxveOxlunD8C9OczqKeryU0k6D.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 5",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0f7"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.074Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fbf",
+    "name": "Jack Warden",
+    "slug": "jack-warden",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/hSShXiYMfRpMByaB5euZ59qCKN.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 7",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0ff"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.082Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144c4",
+    "name": "Jacqueline Duprey",
+    "slug": "jacqueline-duprey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/3HK1MZXlScoB5ccCS499tJSi2kv.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Rosa",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c062"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.740Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145db",
+    "name": "Jacques Hilling",
+    "slug": "jacques-hilling",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/4XhyjIKhUNE7I66gHf1IhPjYipL.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Dresseur du cirque (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a064"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.400Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145ab",
+    "name": "Jacques Morel",
+    "slug": "jacques-morel",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/joRVlfzc82ESHq69C3s6xpeipUT.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Obélix / Employé sur la balançoire (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a034"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.345Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab98",
+    "name": "Jake Myers",
+    "slug": "jake-myers",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb230"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.286Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fdf",
+    "name": "James Kelly",
+    "slug": "james-kelly",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Guard (uncredited)",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a11f"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.114Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149d1",
+    "name": "Jean Luc Ayach",
+    "slug": "jean-luc-ayach",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "director",
+        "character": "",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf1e"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.073Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145af",
+    "name": "Jean Martinelli",
+    "slug": "jean-martinelli",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kItuj3hxe5z6iUxTQcvWm1G2LX1.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Jules César / Jupiter (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a038"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.349Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab58",
+    "name": "Jessica Chastain",
+    "slug": "jessica-chastain",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Murph",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb1f0"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.242Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fab",
+    "name": "John Fiedler",
+    "slug": "john-fiedler",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/27sXisLWQJQ49PD40j89miNhL73.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 2",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0eb"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.061Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab70",
+    "name": "John Lithgow",
+    "slug": "john-lithgow",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/ajfuBSm1HuVqFJlbTmAlza62Xxr.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Donald",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb208"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.260Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab8c",
+    "name": "Jonathan Nolan",
+    "slug": "jonathan-nolan",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "writer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb224"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.279Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201bd",
+    "name": "Joseph David-Jones",
+    "slug": "joseph-david-jones",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/qwX7ciIV8jwssmIqHv1eyzzqEvh.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Connor Hawke",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201be"
+      }
+    ],
+    "createdAt": "2026-11-29T11:15:23.142Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144e4",
+    "name": "Joseph La Morte",
+    "slug": "joseph-la-morte",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "producer",
+        "character": "",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c082"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.771Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fc7",
+    "name": "Joseph Sweeney",
+    "slug": "joseph-sweeney",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/yUDYdj0yk9dvDAR4dKHvK9zRpDv.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 9",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a107"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.091Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab84",
+    "name": "Josh Stewart",
+    "slug": "josh-stewart",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/prgoT9fq5Z2ZCGmC1rrSZkq4wH9.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "CASE (voice)",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb21c"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.274Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201b1",
+    "name": "Juliana Harkavy",
+    "slug": "juliana-harkavy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/mO8gTYhjrVO2N2dtjwWt1PEYjoo.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Dinah Drake / Black Canary",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201b2"
+      }
+    ],
+    "createdAt": "2026-11-29T11:15:23.130Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb301",
+    "name": "K. Shiva Dutta",
+    "slug": "k-shiva-dutta",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020142"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.965Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201b5",
+    "name": "Katherine McNamara",
+    "slug": "katherine-mcnamara",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/cuGVMcnpi6HjobaGADo1xtaDglR.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Mia Smoak / Blackstar",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201b6"
+      }
+    ],
+    "createdAt": "2026-11-29T11:15:23.134Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201c1",
+    "name": "Katie Cassidy",
+    "slug": "katie-cassidy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/v7cs7RFcfoiL8W1YRkZK5lBc57H.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Laurel Lance / Black Canary",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201c2"
+      }
+    ],
+    "createdAt": "2026-11-29T11:15:23.146Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144a8",
+    "name": "Laura Montana",
+    "slug": "laura-montana",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Andrea",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c046"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.708Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613faf",
+    "name": "Lee J. Cobb",
+    "slug": "lee-j-cobb",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/yxMxBvM0PZwu7YXQamG0kFwt9DZ.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 3",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0ef"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.065Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab90",
+    "name": "Lynda Obst",
+    "slug": "lynda-obst",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb228"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.281Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab68",
+    "name": "Mackenzie Foy",
+    "slug": "mackenzie-foy",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/gW9BdiA9eooBWa5bzHWkV7rbTa8.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Murph (10 Yrs.)",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb200"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.255Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b15467",
+    "name": "Mahesh Narayanan",
+    "slug": "mahesh-narayanan",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433636"
+      }
+    ],
+    "createdAt": "2026-11-30T16:23:07.400Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149b9",
+    "name": "Maik Darah",
+    "slug": "maik-darah",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Ravanalona (FR)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf06"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.051Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2e1",
+    "name": "Makrand Deshpande",
+    "slug": "makrand-deshpande",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/aGA9mjohVWWTeTmutXikSSCYq9x.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Peddanna",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020122"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.933Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
@@ -3316,14 +2274,746 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.158Z",
-    "updatedAt": "2026-11-29T11:15:23.158Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   },
   {
-    "_id": "6b0c094bf6502dc2890201d1",
-    "name": "Beth Schwartz",
-    "slug": "beth-schwartz",
+    "_id": "6b092b6ae358cceffd6149c5",
+    "name": "Marco Balbi",
+    "slug": "marco-balbi",
     "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lZSnXeZvBK8cUsvZWZ6w8Dz6xda.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Ginko (IT)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf12"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.061Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149c9",
+    "name": "Marco Balzarotti",
+    "slug": "marco-balzarotti",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/d2R9bmSXVFJybO7b3wkkwwBhrIg.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Dane (IT)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf16"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.065Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fa7",
+    "name": "Martin Balsam",
+    "slug": "martin-balsam",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/2q7xs6j6vGll3pc9Mm6TUEvvwBf.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 1",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a0e7"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.056Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab80",
+    "name": "Matt Damon",
+    "slug": "matt-damon",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/aCvBXTAR9B1qRjIRzMBYhhbm1fR.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Mann",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb218"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.271Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab4c",
+    "name": "Matthew McConaughey",
+    "slug": "matthew-mcconaughey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lCySuYjhXix3FzQdS4oceDDrXKI.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Cooper",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb1e4"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.219Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144c8",
+    "name": "Mi-Sun Choi",
+    "slug": "mi-sun-choi",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Ms. Kwong",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c066"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.743Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab54",
+    "name": "Michael Caine",
+    "slug": "michael-caine",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Professor Brand",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb1ec"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.236Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144e0",
+    "name": "Michael Skolnik",
+    "slug": "michael-skolnik",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "producer",
+        "character": "",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c07e"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.766Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145b7",
+    "name": "Micheline Dax",
+    "slug": "micheline-dax",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5tenvBWqABF4lJSZdBxuDwapDbn.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Grande prêtresse de l'Île du plaisir / Cléopâtre (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a040"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.360Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2b5",
+    "name": "N.T. Rama Rao Jr.",
+    "slug": "n-t-rama-rao-jr",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/5ycQgZ3SPUa12bq0yn1jpToBq9X.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Komaram Bheem",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc2890200f6"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.892Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b15507",
+    "name": "Nandana Varma",
+    "slug": "nandana-varma",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Young Mili",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433616"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.158Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145d7",
+    "name": "Nicole Vervil",
+    "slug": "nicole-vervil",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/nFfjfIDC3QP3s6TvoK7Ss43i0oA.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Bonemine (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a060"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.396Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b15457",
+    "name": "Nivin Pauly",
+    "slug": "nivin-pauly",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Naveen",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d64335fa"
+      }
+    ],
+    "createdAt": "2026-11-30T16:23:07.372Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145df",
+    "name": "Odette Laure",
+    "slug": "odette-laure",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/1Jq4KxYEJRnqzczsL7z1SMN80gA.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Employée du Guichet II de la maison qui rend fou (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a068"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.405Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2bd",
+    "name": "Olivia Morris",
+    "slug": "olivia-morris",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/iAzUTXzFWwEkRx6Ygudqnx4DmtW.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Jennifer 'Jenny' Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc2890200fe"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.900Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144a0",
+    "name": "Paola Mendoza",
+    "slug": "paola-mendoza",
+    "roles": [
+      "actor",
+      "director",
+      "writer"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/7rT1dqqEo9R5TvAn88Kdj2p0X9S.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Mariana",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c03e"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.698Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145cf",
+    "name": "Pierre Tchernia",
+    "slug": "pierre-tchernia",
+    "roles": [
+      "actor",
+      "writer"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8P8QzItNC5fsLTCyFnbjHWJKhMx.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Narrator (voice) (uncredited)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a058"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.386Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145bb",
+    "name": "Pierre Tornade",
+    "slug": "pierre-tornade",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/jtxGufvDwQSpwyuJKitxSMTEAfd.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Abraracourcix / Assurancetourix (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a044"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.364Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149a9",
+    "name": "Pierre-François Pistorio",
+    "slug": "pierre-fran-ois-pistorio",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lT9SlOju52aNmtycrYo21p4U5Zi.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Diabolik (FR)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bef6"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.036Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b1551b",
+    "name": "Poojappura Radhakrishnan",
+    "slug": "poojappura-radhakrishnan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Security guard",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d643362a"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.175Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b1545f",
+    "name": "Praveena",
+    "slug": "praveena",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Nancy",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d64335fe"
+      }
+    ],
+    "createdAt": "2026-11-30T16:23:07.394Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2e5",
+    "name": "Rahul Ramakrishna",
+    "slug": "rahul-ramakrishna",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Lacchu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020126"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.937Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b15463",
+    "name": "Rajesh Pillai",
+    "slug": "rajesh-pillai",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "director",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433632"
+      }
+    ],
+    "createdAt": "2026-11-30T16:23:07.397Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2b9",
+    "name": "Ram Charan",
+    "slug": "ram-charan",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/twGqYUCR0Yh33j3TcgRTZRBRhTd.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Sitarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc2890200fa"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.897Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb305",
+    "name": "Ramajogayya Sastry",
+    "slug": "ramajogayya-sastry",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020146"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.970Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2c1",
+    "name": "Ray Stevenson",
+    "slug": "ray-stevenson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/msafbswGI6uisRuNvQ8a1wMF5Ca.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Scott Buxton",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020102"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.904Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fe7",
+    "name": "Reginald Rose",
+    "slug": "reginald-rose",
+    "roles": [
+      "writer",
       "producer"
     ],
     "profileUrl": "",
@@ -3333,18 +3023,832 @@
     "bio": "",
     "movies": [
       {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "writer",
+        "character": "",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a127"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.121Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145e3",
+    "name": "René Goscinny",
+    "slug": "ren-goscinny",
+    "roles": [
+      "director",
+      "writer",
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "director",
+        "character": "",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a06c"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.410Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201ad",
+    "name": "Rick Gonzalez",
+    "slug": "rick-gonzalez",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/pVHDPq1a2oCZktgI3VumMRzGBd3.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
         "movieId": "6b0c094bf6502dc2890201a1",
         "title": "Arrow",
         "slug": "arrow",
-        "role": "producer",
-        "character": "",
+        "role": "actor",
+        "character": "Rene Ramirez / Wild Dog",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201d2"
+        "_id": "6b0c094bf6502dc2890201ae"
       }
     ],
-    "createdAt": "2026-11-29T11:15:23.161Z",
-    "updatedAt": "2026-11-29T11:15:23.161Z",
+    "createdAt": "2026-11-29T11:15:23.127Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fd3",
+    "name": "Robert Webber",
+    "slug": "robert-webber",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/1RlhCcfCkaSz0cWRSowsj5FiKXg.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Juror 12",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a113"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.103Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145a7",
+    "name": "Roger Carel",
+    "slug": "roger-carel",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/nIibRj2FbvhGQqXMrLJJqAsG107.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Astérix / Caius Pupus / Idefix / Sénateur (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a030"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.339Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145bf",
+    "name": "Roger Lumont",
+    "slug": "roger-lumont",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/ziJQtP0tYua77eJdLRfoJ2lPPiB.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Cylindric le Germain (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a048"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.368Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fd7",
+    "name": "Rudy Bond",
+    "slug": "rudy-bond",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/bd3YONpGsvQrpz6MkhsqsiPSaOD.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Judge (uncredited)",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a117"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.106Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2f1",
+    "name": "S. S. Rajamouli",
+    "slug": "s-s-rajamouli",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "director",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020132"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.948Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2f5",
+    "name": "Sai Madhav Burra",
+    "slug": "sai-madhav-burra",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020136"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.953Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b154f3",
+    "name": "Saikumar",
+    "slug": "saikumar",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Prabhakaran Nair",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433602"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.138Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2d1",
+    "name": "Samuthirakani",
+    "slug": "samuthirakani",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/z8mU71yAUfVLgKWHorsTIsyQwnt.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Venkateshwarulu",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020112"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.919Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b154f7",
+    "name": "Sanusha Santhosh",
+    "slug": "sanusha-santhosh",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Anupama",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433606"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.143Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144b4",
+    "name": "Sarita Choudhury",
+    "slug": "sarita-choudhury",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kBONPmppdMUElp0PhCgCNgkeWit.jpg",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Preet",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c052"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.723Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144a4",
+    "name": "Sebastian Villada",
+    "slug": "sebastian-villada",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Gabriel",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c042"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.704Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092555e358cceffd6144d0",
+    "name": "Sekou Jackson",
+    "slug": "sekou-jackson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "Colombia, United States",
+    "language": "Spanish",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092555e358cceffd61449c",
+        "title": "Between Us",
+        "slug": "between-us",
+        "role": "actor",
+        "character": "Sekou",
+        "year": 2009,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+        "_id": "6b0953de00be653c6742c06e"
+      }
+    ],
+    "createdAt": "2026-11-27T06:38:13.752Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b15503",
+    "name": "Shamna Kasim",
+    "slug": "shamna-kasim",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Renuka",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433612"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.154Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2d9",
+    "name": "Shriya Saran",
+    "slug": "shriya-saran",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/ioOgKBSCJhOdKoZpg86ld7zANbf.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Alluri Sarojini",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902011a"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.926Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fe3",
+    "name": "Sidney Lumet",
+    "slug": "sidney-lumet",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "director",
+        "character": "",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a123"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.118Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0da352733b6ed923b15517",
+    "name": "Sija Rose",
+    "slug": "sija-rose",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg",
+    "country": "India",
+    "language": "Malayalam",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0da2eb733b6ed923b15453",
+        "title": "Mili",
+        "slug": "mili",
+        "role": "actor",
+        "character": "Raji",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+        "_id": "6b0dadeb53f2c2e1d6433626"
+      }
+    ],
+    "createdAt": "2026-11-30T16:24:50.172Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2f9",
+    "name": "Sirivennela Seetharama Sastry",
+    "slug": "sirivennela-seetharama-sastry",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "writer",
+        "character": "",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902013a"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.957Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092b6ae358cceffd6149c1",
+    "name": "Sonia Mazza",
+    "slug": "sonia-mazza",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/3yMC1mclioWCr4dNjG4Cop4kyDV.jpg",
+    "country": "France, Italy, United States",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092b6ae358cceffd6149a5",
+        "title": "Diabolik",
+        "slug": "diabolik",
+        "role": "actor",
+        "character": "Eva Kant (IT)",
+        "year": 2000,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+        "_id": "6b09490900be653c6742bf0e"
+      }
+    ],
+    "createdAt": "2026-11-27T07:04:10.058Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201a5",
+    "name": "Stephen Amell",
+    "slug": "stephen-amell",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/hyg78jsQLLaIVs4Je2znPysAUxj.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0c094bf6502dc2890201a1",
+        "title": "Arrow",
+        "slug": "arrow",
+        "role": "actor",
+        "character": "Oliver Queen / Green Arrow",
+        "year": 2012,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+        "_id": "6b0c094bf6502dc2890201a6"
+      }
+    ],
+    "createdAt": "2026-11-29T11:15:23.118Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b092676e358cceffd6145c3",
+    "name": "Stéphane Steeman",
+    "slug": "st-phane-steeman",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/7uD7gXhtWwqzhyHuJrDYp9IdJdZ.jpg",
+    "country": "France, United Kingdom",
+    "language": "French",
+    "industry": "European",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b092676e358cceffd6145a3",
+        "title": "The Twelve Tasks of Asterix",
+        "slug": "the-twelve-tasks-of-asterix",
+        "role": "actor",
+        "character": "Mannekenpix (voice)",
+        "year": 1976,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/7cZQZOYZFJcLjZnxWjO5PcUtmDZ.jpg",
+        "_id": "6b0944668f304bed2b31a04c"
+      }
+    ],
+    "createdAt": "2026-11-27T06:43:02.374Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab9c",
+    "name": "Thomas Tull",
+    "slug": "thomas-tull",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "producer",
+        "character": "",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb234"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.287Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab7c",
+    "name": "Timothée Chalamet",
+    "slug": "timoth-e-chalamet",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/dFxpwRpmzpVfP1zjluH68DeQhyj.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Tom (15 Yrs.)",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb214"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.268Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fdb",
+    "name": "Tom Gorman",
+    "slug": "tom-gorman",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b091efae358cceffd613fa3",
+        "title": "12 Angry Men",
+        "slug": "12-angry-men",
+        "role": "actor",
+        "character": "Stenographer (uncredited)",
+        "year": 1957,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+        "_id": "6b0944698f304bed2b31a11b"
+      }
+    ],
+    "createdAt": "2026-11-27T06:11:06.110Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab64",
+    "name": "Topher Grace",
+    "slug": "topher-grace",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/89sF57Br5lq8nrepS7HLzJ41QD1.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Getty",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb1fc"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.253Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2d5",
+    "name": "Twinkle Sharma",
+    "slug": "twinkle-sharma",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/xYGDBO8uE6SK8n1wqUcrBBYMmrX.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Malli",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc289020116"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.922Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2e9",
+    "name": "Varun Buddhadev",
+    "slug": "varun-buddhadev",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/u5TGHF81UZwCBuDrv7D3x3DPYuC.jpg",
+    "country": "India",
+    "language": "English",
+    "industry": "Bollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ab1c391cebe48177eb2ac",
+        "title": "RRR",
+        "slug": "rrr",
+        "role": "actor",
+        "character": "Young Alluri Sitarama Raju",
+        "year": 2022,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+        "_id": "6b0c0904f6502dc28902012a"
+      }
+    ],
+    "createdAt": "2026-11-28T10:49:39.941Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab60",
+    "name": "Wes Bentley",
+    "slug": "wes-bentley",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/voD93lzFZrr9xfAggwFcPRBi84i.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0aa2828c2a54e3b54bab48",
+        "title": "Interstellar",
+        "slug": "interstellar",
+        "role": "actor",
+        "character": "Doyle",
+        "year": 2014,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+        "_id": "6b0aaf5d91cebe48177eb1f8"
+      }
+    ],
+    "createdAt": "2026-11-28T09:44:34.249Z",
+    "updatedAt": "2026-11-30T17:19:00.886Z",
     "__v": 0
   }
 ]

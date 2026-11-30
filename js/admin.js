@@ -2720,13 +2720,7 @@ function initStreamModal() {
     $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
 
     const streamUrlInput = $('editor-stream-url');
-    const presetSelect = $('editor-stream-preset');
     if (streamUrlInput) streamUrlInput.value = currentEditingMovie.hlsUrl || '';
-
-    if (presetSelect) {
-      const match = [...presetSelect.options].find((opt) => opt.value === currentEditingMovie.hlsUrl);
-      presetSelect.value = match ? currentEditingMovie.hlsUrl : 'custom';
-    }
 
     renderModalServers();
     renderModalSubtitles();
@@ -2735,12 +2729,6 @@ function initStreamModal() {
 
   $('stream-modal-close')?.addEventListener('click', () => dialog.close());
   bindDialogBackdropClose(dialog, () => dialog.close());
-
-  $('editor-stream-preset')?.addEventListener('change', (e) => {
-    if (e.target.value !== 'custom' && $('editor-stream-url')) {
-      $('editor-stream-url').value = e.target.value;
-    }
-  });
 
   // Servers repeater inside modal
   $('editor-add-server-btn')?.addEventListener('click', () => {
@@ -2794,12 +2782,12 @@ function renderModalServers() {
     row.querySelector('.s-url').addEventListener('input', (e) => {
       const val = e.target.value.trim();
       s.url = val;
-      if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|\/embed\/)/i.test(val)) {
-        s.type = 'embed';
-        if (typeSel && typeSel.value !== 'embed') { typeSel.value = 'embed'; typeSel._glassSync?.(); }
-      } else if (/m3u8-proxy|\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
+      if (/^https?:\/\/[^/]+\/(?:w|videos\/watch|videos\/embed)\/[a-zA-Z0-9_-]{4,64}(?:\/|$)/i.test(val) || /m3u8-proxy|\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
         s.type = 'hls';
         if (typeSel && typeSel.value !== 'hls') { typeSel.value = 'hls'; typeSel._glassSync?.(); }
+      } else if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|\/embed\/)/i.test(val)) {
+        s.type = 'embed';
+        if (typeSel && typeSel.value !== 'embed') { typeSel.value = 'embed'; typeSel._glassSync?.(); }
       }
     });
     typeSel.addEventListener('change', (e) => { s.type = e.target.value; });
@@ -2868,7 +2856,7 @@ function initVisualEditorTopbar() {
       season: 1,
       episode: nextEpNum,
       title: `Episode ${nextEpNum}`,
-      hlsUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+      hlsUrl: '',
     });
     renderEditorEpisodes();
   });

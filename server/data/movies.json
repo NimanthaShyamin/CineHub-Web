@@ -1,153 +1,669 @@
 [
   {
-    "_id": "6b091efae358cceffd613fa3",
-    "title": "12 Angry Men",
-    "slug": "12-angry-men",
-    "imdbId": "tt0050083",
-    "year": 1957,
-    "rating": "9.0",
-    "duration": "1h 37m",
+    "_id": "6b0da2eb733b6ed923b15453",
+    "title": "Mili",
+    "slug": "mili",
+    "imdbId": "tt4279684",
+    "year": 2015,
+    "rating": "6.0",
+    "duration": "1h 54m",
     "quality": "4K",
     "genres": [
       "Drama"
     ],
     "cast": [
       {
-        "name": "Martin Balsam",
-        "character": "Juror 1",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/2q7xs6j6vGll3pc9Mm6TUEvvwBf.jpg"
+        "name": "Amala Paul",
+        "character": "Mili Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg"
       },
       {
-        "name": "John Fiedler",
-        "character": "Juror 2",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/27sXisLWQJQ49PD40j89miNhL73.jpg"
+        "name": "Nivin Pauly",
+        "character": "Naveen",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg"
       },
       {
-        "name": "Lee J. Cobb",
-        "character": "Juror 3",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/yxMxBvM0PZwu7YXQamG0kFwt9DZ.jpg"
+        "name": "Praveena",
+        "character": "Nancy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg"
       },
       {
-        "name": "E.G. Marshall",
-        "character": "Juror 4",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/psimeVoRk64DV7UNm4cLQylRFy2.jpg"
+        "name": "Saikumar",
+        "character": "Prabhakaran Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
       },
       {
-        "name": "Jack Klugman",
-        "character": "Juror 5",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/oJxveOxlunD8C9OczqKeryU0k6D.jpg"
+        "name": "Sanusha Santhosh",
+        "character": "Anupama",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg"
       },
       {
-        "name": "Edward Binns",
-        "character": "Juror 6",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/s3fk0d0fwuj6bDVP9AcPUXFsGmK.jpg"
+        "name": "Ambika",
+        "character": "Mercy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg"
       },
       {
-        "name": "Jack Warden",
-        "character": "Juror 7",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/hSShXiYMfRpMByaB5euZ59qCKN.jpg"
+        "name": "Idavela Babu",
+        "character": "Philip",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg"
       },
       {
-        "name": "Henry Fonda",
-        "character": "Juror 8",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/6wXWsqSXF3wCsGcwVqiszy6RX9X.jpg"
+        "name": "Shamna Kasim",
+        "character": "Renuka",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
       },
       {
-        "name": "Joseph Sweeney",
-        "character": "Juror 9",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/yUDYdj0yk9dvDAR4dKHvK9zRpDv.jpg"
+        "name": "Nandana Varma",
+        "character": "Young Mili",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg"
       },
       {
-        "name": "Ed Begley",
-        "character": "Juror 10",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/AuPwjGgPphtfQOShb8pTtp5W7Ft.jpg"
+        "name": "Bindu Panicker",
+        "character": "Ramani",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg"
       },
       {
-        "name": "George Voskovec",
-        "character": "Juror 11",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/nxW7pLtG8xLo4J3QHXzLxt8fd8P.jpg"
+        "name": "Anjali P Nair",
+        "character": "Anitha",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg"
       },
       {
-        "name": "Robert Webber",
-        "character": "Juror 12",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/1RlhCcfCkaSz0cWRSowsj5FiKXg.jpg"
+        "name": "Amol Parashar",
+        "character": "Arun Iyer",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg"
       },
       {
-        "name": "Rudy Bond",
-        "character": "Judge (uncredited)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/bd3YONpGsvQrpz6MkhsqsiPSaOD.jpg"
+        "name": "Sija Rose",
+        "character": "Raji",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg"
       },
       {
-        "name": "Tom Gorman",
-        "character": "Stenographer (uncredited)",
-        "profileUrl": ""
+        "name": "Poojappura Radhakrishnan",
+        "character": "Security guard",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg"
       },
       {
-        "name": "James Kelly",
-        "character": "Guard (uncredited)",
+        "name": "Ashraf Pezhumoodu",
+        "character": "Assication Member",
         "profileUrl": ""
       }
     ],
-    "synopsis": "The defense and the prosecution have rested and the jury is filing into the jury room to decide if a young Spanish-American is guilty or innocent of murdering his father. What begins as an open and shut case soon becomes a mini-drama of each of the jurors' prejudices and preconceptions about the trial, the accused, and each other.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/qqHQsStV6exghCM7zbObuYBiYxw.jpg",
+    "synopsis": "Mili is a motivational film about Mili, an introvert girl who is very depressed. But she finds it in herself to think of her nadir as but a stepping stone to success. She chooses to rise above the challenges and take back the reins of her life.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropPosition": "center 34%",
+    "backdropFlip": false,
+    "hlsUrl": "https://peertube.uno/videos/embed/uxQyqcubwtMjd1CHHcGah7",
+    "servers": [],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 6,
+    "lastViewedAt": "2026-11-30T16:47:05.323Z",
+    "tmdbId": "",
+    "contentType": "movie",
+    "episodes": [],
+    "director": "Rajesh Pillai",
+    "country": "India",
+    "language": "Malayalam",
+    "subtitleAuthor": "",
+    "trailerUrl": "",
+    "originalTitle": "മിലി",
+    "releaseDate": "2015-01-23",
+    "certification": "U",
+    "imdbVotes": "749",
+    "writers": [
+      "Mahesh Narayanan",
+      "B. K. Hari Narayanan"
+    ],
+    "producers": [],
+    "keywords": [
+      "suicide attempt",
+      "crush",
+      "daycare"
+    ],
+    "similarTitles": [
+      "Stay",
+      "Love Me If You Dare",
+      "Nairu Pidicha Pulivalu",
+      "Charlie Bartlett",
+      "Nawal the Jewel",
+      "Cast Away",
+      "Kendra and Beth",
+      "Viswasapoorvam Mansoor"
+    ],
+    "formatMedium": [
+      "Live-Action",
+      "Feature Film"
+    ],
+    "filmIndustry": "Mollywood",
+    "audienceRating": "G / U",
+    "productionScale": [
+      "Independent (Indie) Film",
+      "Theatrical Release"
+    ],
+    "subGenres": [
+      "Suicide Attempt",
+      "Crush",
+      "Daycare"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-30T16:23:07.332Z",
+    "updatedAt": "2026-11-30T17:10:03.485Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0c094bf6502dc2890201a1",
+    "title": "Arrow",
+    "slug": "arrow",
+    "imdbId": "tt2193021",
+    "year": 2012,
+    "rating": "7.5",
+    "duration": "42m",
+    "quality": "4K",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Action",
+      "Adventure"
+    ],
+    "cast": [
+      {
+        "name": "Stephen Amell",
+        "character": "Oliver Queen / Green Arrow",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/hyg78jsQLLaIVs4Je2znPysAUxj.jpg"
+      },
+      {
+        "name": "David Ramsey",
+        "character": "John Diggle / Spartan",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/bZWO7WfBYI8iojTFozzqN2X3RWL.jpg"
+      },
+      {
+        "name": "Rick Gonzalez",
+        "character": "Rene Ramirez / Wild Dog",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/pVHDPq1a2oCZktgI3VumMRzGBd3.jpg"
+      },
+      {
+        "name": "Juliana Harkavy",
+        "character": "Dinah Drake / Black Canary",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/mO8gTYhjrVO2N2dtjwWt1PEYjoo.jpg"
+      },
+      {
+        "name": "Katherine McNamara",
+        "character": "Mia Smoak / Blackstar",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/cuGVMcnpi6HjobaGADo1xtaDglR.jpg"
+      },
+      {
+        "name": "Ben Lewis",
+        "character": "Adult William Clayton",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/BRpbnTNVO5ZA2dyIaQXPXFAARg.jpg"
+      },
+      {
+        "name": "Joseph David-Jones",
+        "character": "Connor Hawke",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/qwX7ciIV8jwssmIqHv1eyzzqEvh.jpg"
+      },
+      {
+        "name": "Katie Cassidy",
+        "character": "Laurel Lance / Black Canary",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/v7cs7RFcfoiL8W1YRkZK5lBc57H.jpg"
+      }
+    ],
+    "synopsis": "Spoiled billionaire playboy Oliver Queen is missing and presumed dead when his yacht is lost at sea. He returns five years later a changed man, determined to clean up the city as a hooded vigilante armed with a bow.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/wAFuDJfZJrnh6a1wf1Vt7PqYBvR.jpg",
     "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "https://youtu.be/QOe1bL-isZY",
+    "hlsUrl": "vbdfbf",
+    "servers": [],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 0,
+    "lastViewedAt": null,
+    "tmdbId": "",
+    "contentType": "series",
+    "episodes": [],
+    "director": "Andrew Kreisberg, Greg Berlanti, Marc Guggenheim",
+    "country": "United States",
+    "language": "English",
+    "subtitleAuthor": "",
+    "trailerUrl": "https://www.youtube.com/watch?v=QLVHmovfMQI",
+    "originalTitle": "Arrow",
+    "releaseDate": "2012-10-10",
+    "certification": "TV-14",
+    "imdbVotes": "463,643",
+    "writers": [
+      "Greg Berlanti",
+      "Marc Guggenheim",
+      "Andrew Kreisberg"
+    ],
+    "producers": [
+      "Beth Schwartz",
+      "Greg Berlanti"
+    ],
+    "keywords": [
+      "superhero",
+      "based on comic",
+      "superhero team",
+      "masked vigilante"
+    ],
+    "similarTitles": [
+      "Ninja Sentai Kakuranger",
+      "Marvel's Agents of S.H.I.E.L.D.",
+      "Gourmet",
+      "The Fantastic Four",
+      "Spider-Man: The New Animated Series",
+      "SSSS.DYNAZENON",
+      "Dark Matter",
+      "Justice League"
+    ],
+    "formatMedium": [
+      "Live-Action"
+    ],
+    "filmIndustry": "Hollywood",
+    "audienceRating": "PG / PG-13 / UA",
+    "productionScale": [
+      "Streaming Original",
+      "Blockbuster / Studio Film"
+    ],
+    "subGenres": [
+      "Superhero",
+      "Vigilante",
+      "Based On Comic",
+      "Superhero Team",
+      "Masked Vigilante"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-29T11:15:23.097Z",
+    "updatedAt": "2026-11-29T11:15:23.097Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ab1c391cebe48177eb2ac",
+    "title": "RRR",
+    "slug": "rrr",
+    "imdbId": "tt8178634",
+    "year": 2022,
+    "rating": "7.8",
+    "duration": "3h 07m",
+    "quality": "4K",
+    "genres": [
+      "Action",
+      "History",
+      "Drama"
+    ],
+    "cast": [
+      {
+        "name": "N.T. Rama Rao Jr.",
+        "character": "Komaram Bheem",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/5ycQgZ3SPUa12bq0yn1jpToBq9X.jpg"
+      },
+      {
+        "name": "Ram Charan",
+        "character": "Alluri Sitarama Raju",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/twGqYUCR0Yh33j3TcgRTZRBRhTd.jpg"
+      },
+      {
+        "name": "Olivia Morris",
+        "character": "Jennifer 'Jenny' Buxton",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/iAzUTXzFWwEkRx6Ygudqnx4DmtW.jpg"
+      },
+      {
+        "name": "Ray Stevenson",
+        "character": "Scott Buxton",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/msafbswGI6uisRuNvQ8a1wMF5Ca.jpg"
+      },
+      {
+        "name": "Alison Doody",
+        "character": "Cassandra Buxton",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/q5CpMFAjLP40JHgwS6qWku6arSC.jpg"
+      },
+      {
+        "name": "Ajay Devgn",
+        "character": "Alluri Venkatarama Raju",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/vnHQQFzTjJ0sv14DGMIoKa3qTxN.jpg"
+      },
+      {
+        "name": "Alia Bhatt",
+        "character": "Sita",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lAgBZgHKTo6amIO9CfNxUbm1usH.jpg"
+      },
+      {
+        "name": "Samuthirakani",
+        "character": "Alluri Venkateshwarulu",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/z8mU71yAUfVLgKWHorsTIsyQwnt.jpg"
+      },
+      {
+        "name": "Twinkle Sharma",
+        "character": "Malli",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/xYGDBO8uE6SK8n1wqUcrBBYMmrX.jpg"
+      },
+      {
+        "name": "Shriya Saran",
+        "character": "Alluri Sarojini",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/ioOgKBSCJhOdKoZpg86ld7zANbf.jpg"
+      },
+      {
+        "name": "Chatrapathi Sekhar",
+        "character": "Jangu",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/sLP6V1McdVPwp3smHzEzuXs8ubM.jpg"
+      },
+      {
+        "name": "Makrand Deshpande",
+        "character": "Peddanna",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/aGA9mjohVWWTeTmutXikSSCYq9x.jpg"
+      },
+      {
+        "name": "Rahul Ramakrishna",
+        "character": "Lacchu",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg"
+      },
+      {
+        "name": "Varun Buddhadev",
+        "character": "Young Alluri Sitarama Raju",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/u5TGHF81UZwCBuDrv7D3x3DPYuC.jpg"
+      },
+      {
+        "name": "Edward Sonnenblick",
+        "character": "Edwards",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/8RAG0dhQp1L50zMpP0sh1rLP3tf.jpg"
+      }
+    ],
+    "synopsis": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/i0Y0wP8H6SRgjr6QmuwbtQbS24D.jpg",
+    "backdropPosition": "center 20%",
+    "backdropFlip": false,
+    "hlsUrl": "vbvx",
     "servers": [
       {
         "name": "Server 1",
-        "url": "https://tsvideo.sacdnssedge.com/video/ol_cbb7105aff706e1a1eaa7199ddf12175.mp4",
-        "type": "embed",
-        "_id": "6b092103e358cceffd6140e0"
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fpv%2F0KVPJG4R7WCNQJFHAVMO62TNUW.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
+        "type": "hls",
+        "_id": "6b0ab1c391cebe48177eb2ad"
+      },
+      {
+        "name": "Server 2",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fhs%2F1271325311.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2014_4_1)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.4.1%20Safari%2F605.1.15%22%7D",
+        "type": "hls",
+        "_id": "6b0ab1c391cebe48177eb2ae"
+      },
+      {
+        "name": "Server 3",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fhs%2F1271325311.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F124.0.0.0%20Safari%2F537.36%22%7D",
+        "type": "hls",
+        "_id": "6b0ab1c391cebe48177eb2af"
+      },
+      {
+        "name": "Server 4",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Fakm-cdn-play.hitv.ltd%2F5264ecd855154d7285bd84cb166cf99b%2F30862370bdee4db4a722b0ce13a5a0aa-f7a8eaaba0d084b6f02e081c12adb9df-sd.m3u8%3Fhdnts%3Dexp%3D1795865686_acl%3D%2F5264ecd855154d7285bd84cb166cf99b%2F*_hmac%3D3a6497c8673637e94925ed186681a7f177675ebaf0d306a576f7cb5d6f2d6d81%26sign%3DXAhDJ1gDr2Us6dszvdWNH2S%25252FT%25252Bt6WjljrlENEmm%25252B32P%25252BICO02t%25252FuTgSS8cLOTnvPlXUc7gXWTwlTxhZCBjefDOo0%25252BJti5Hae1mWeIIqfVTQGqjJ7jCKj01GAS95eoSCaSvmT2LVfxHD8f0mrrrdzBo5f1Kjl6Fj1QX2qyZLS5H2bOgTdRtNCDQ3omV7iL6ixYXRGeMBNapu%25252BFaVO7ikIV4K2Ms%25252BR5%25252BWNsuLNWQzK05vnpTAcw2c0rx5xCGton%25252BREWoY7zCMUCIH8Q76kfdy%25252BRMsbILzwDsuh2K2uan6cgDb3obiPKeE%25252FIckf%25252FgKv0CkKZ0PJ0CqupYrGghf5jWGWTOsKIAylgPdY94mv5E3Lxv%25252BcElAeJByUsO3mAct%25252FY3nAlDmMQGtWAyR0wE9zHxTTRA%25253D%25253D%26cp%3D0d4590d062d12aa8c99a0a7d49a1f9c529d4b1ae51f64be6cb5bd6ae5dd39b61&headers=%7B%22User-Agent%22%3A%22Mozilla%2F5.0%22%2C%22Referer%22%3A%22https%3A%2F%2Fapi3.devcorp.me%2F%22%7D",
+        "type": "hls",
+        "_id": "6b0ab1c391cebe48177eb2b0"
+      }
+    ],
+    "subtitles": [
+      {
+        "lang": "en",
+        "label": "English",
+        "url": "https://aapanel.devcorp.me/assets/b61e8cd1-bf3d-592a-95c5-bc37ad68dab3.vtt",
+        "_id": "6b0ab1c391cebe48177eb2b1"
+      }
+    ],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 3,
+    "lastViewedAt": "2026-11-30T06:54:53.506Z",
+    "tmdbId": "",
+    "contentType": "movie",
+    "episodes": [],
+    "director": "S. S. Rajamouli",
+    "country": "India",
+    "language": "English",
+    "subtitleAuthor": "",
+    "trailerUrl": "https://www.youtube.com/watch?v=i4pjiLGUTtk",
+    "originalTitle": "రౌద్రం రణం రుధిరం",
+    "releaseDate": "2022-03-24",
+    "certification": "NR",
+    "imdbVotes": "227,823",
+    "writers": [
+      "Sai Madhav Burra",
+      "Sirivennela Seetharama Sastry",
+      "Chandrabose",
+      "K. Shiva Dutta",
+      "Ramajogayya Sastry"
+    ],
+    "producers": [
+      "DVV Danayya"
+    ],
+    "keywords": [
+      "rescue",
+      "revolution",
+      "liberation",
+      "slavery",
+      "male friendship",
+      "freedom fighter",
+      "british empire",
+      "interracial romance",
+      "historical fiction",
+      "india"
+    ],
+    "similarTitles": [
+      "Apollo 13",
+      "Dogville",
+      "Troy",
+      "Ben-Hur",
+      "V for Vendetta",
+      "Gone with the Wind",
+      "Inés de Castro",
+      "Beverly Hills Cop III"
+    ],
+    "formatMedium": [
+      "Live-Action",
+      "Feature Film"
+    ],
+    "filmIndustry": "Bollywood",
+    "audienceRating": "PG / PG-13 / UA",
+    "productionScale": [
+      "Blockbuster / Studio Film",
+      "Theatrical Release"
+    ],
+    "subGenres": [
+      "Rescue",
+      "Revolution",
+      "Liberation",
+      "Slavery",
+      "Male Friendship",
+      "Freedom Fighter",
+      "British Empire",
+      "Interracial Romance",
+      "Historical Fiction",
+      "India"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-28T10:49:39.876Z",
+    "updatedAt": "2026-11-30T06:54:53.507Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0aa2828c2a54e3b54bab48",
+    "title": "Interstellar",
+    "slug": "interstellar",
+    "imdbId": "tt0816692",
+    "year": 2014,
+    "rating": "8.7",
+    "duration": "2h 49m",
+    "quality": "4K",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "cast": [
+      {
+        "name": "Matthew McConaughey",
+        "character": "Cooper",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lCySuYjhXix3FzQdS4oceDDrXKI.jpg"
+      },
+      {
+        "name": "Anne Hathaway",
+        "character": "Brand",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg"
+      },
+      {
+        "name": "Michael Caine",
+        "character": "Professor Brand",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg"
+      },
+      {
+        "name": "Jessica Chastain",
+        "character": "Murph",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg"
+      },
+      {
+        "name": "Casey Affleck",
+        "character": "Tom",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/304ilSygaCRWykoBWAL67TOw8g9.jpg"
+      },
+      {
+        "name": "Wes Bentley",
+        "character": "Doyle",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/voD93lzFZrr9xfAggwFcPRBi84i.jpg"
+      },
+      {
+        "name": "Topher Grace",
+        "character": "Getty",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/89sF57Br5lq8nrepS7HLzJ41QD1.jpg"
+      },
+      {
+        "name": "Mackenzie Foy",
+        "character": "Murph (10 Yrs.)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gW9BdiA9eooBWa5bzHWkV7rbTa8.jpg"
+      },
+      {
+        "name": "Ellen Burstyn",
+        "character": "Murph (older)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/zGihSIVRzwmCqilnA4PmNM4C2RT.jpg"
+      },
+      {
+        "name": "John Lithgow",
+        "character": "Donald",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/ajfuBSm1HuVqFJlbTmAlza62Xxr.jpg"
+      },
+      {
+        "name": "Bill Irwin",
+        "character": "TARS (voice)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/bAV5qsljgiHQkn3QluB5clVYC13.jpg"
+      },
+      {
+        "name": "David Gyasi",
+        "character": "Romilly",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/1382u2e4jiGhuDKgeK9UZtXXqfh.jpg"
+      },
+      {
+        "name": "Timothée Chalamet",
+        "character": "Tom (15 Yrs.)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/dFxpwRpmzpVfP1zjluH68DeQhyj.jpg"
+      },
+      {
+        "name": "Matt Damon",
+        "character": "Mann",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/aCvBXTAR9B1qRjIRzMBYhhbm1fR.jpg"
+      },
+      {
+        "name": "Josh Stewart",
+        "character": "CASE (voice)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/prgoT9fq5Z2ZCGmC1rrSZkq4wH9.jpg"
+      }
+    ],
+    "synopsis": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+    "backdropPosition": "center 20%",
+    "backdropFlip": false,
+    "hlsUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "servers": [
+      {
+        "name": "Server 1",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fnf%2F70305903.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
+        "type": "hls",
+        "_id": "6b0aa2d68c2a54e3b54babce"
+      },
+      {
+        "name": "Server 2",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fnf%2F70305903.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
+        "type": "hls",
+        "_id": "6b0aa2d68c2a54e3b54babcf"
+      },
+      {
+        "name": "Server 3",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fpv%2F0PUNMGZEWOMYFKR1XIGOLTL2YM.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2014_4_1)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.4.1%20Safari%2F605.1.15%22%7D",
+        "type": "hls",
+        "_id": "6b0aaf5d91cebe48177eb1da"
+      },
+      {
+        "name": "Server 4",
+        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Fakm-cdn-play.hitv.ltd%2Ff1697581475f4f669ee8271bbbe0e2ec%2F7f19989b1ba9405c9e6c7a5a5413330e-b1d5f88d8881ffc6badb358f99d836e1-sd.m3u8%3Fhdnts%3Dexp%3D1795860973_acl%3D%2Ff1697581475f4f669ee8271bbbe0e2ec%2F*_hmac%3D28e19eb81b85a22eec878a65ae141d739d09b9c932fc843078d43089ee45928a%26sign%3DLQ8mFqqYAx7fX4q6%25252F4jSHnac1roeQaO2t1inm3rtR9M5qbCXZqnyKCfWc%25252FlgM2ADlXUc7gXWTwlTxhZCBjefDOo0%25252BJti5Hae1mWeIIqfVTTCWbhY6xk%25252BpPxr1BHjiuIaWCRV4I5r7UySL9y9%25252FRWjuMnd2OIfmYAY3ohsXeyNvaiOSCuqbsnhoxFBmW0JJ2uHqhrWqquBAFsn8jUdMehV1p6yupP06kWpiwyWGBBXxUkQygnY7nd5YRpAr2RL8Zjtx59fXM8y25RwESTFzC0KPVh7%25252BtiHCPC3kmFAePOOXldTVuDd3hcOz%25252BUMDvsS84u34OoEqiQuoxz8LeGTRvSrZ7tKcNdqj9sSfipKfeehlXO0ERhvWKmUWb0qVz%25252B1PrXbiT1549wZ5FGLayeg%25252Bgj%25252BEw%25253D%25253D%26cp%3D33a23a937667e32bc559f28fe4cb5b89215f628044832905432ae77af7c40f2b&headers=%7B%22User-Agent%22%3A%22Mozilla%2F5.0%22%2C%22Referer%22%3A%22https%3A%2F%2Fapi3.devcorp.me%2F%22%7D",
+        "type": "hls",
+        "_id": "6b0aaf5d91cebe48177eb1db"
       }
     ],
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
     "views": 25,
-    "lastViewedAt": "2026-11-27T11:24:17.822Z",
+    "lastViewedAt": "2026-11-30T16:26:58.664Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
-    "director": "Sidney Lumet",
-    "country": "United States",
+    "director": "Christopher Nolan",
+    "country": "United Kingdom, United States",
     "language": "English",
     "subtitleAuthor": "",
-    "trailerUrl": "https://www.youtube.com/watch?v=TEN-2uTi2c0",
-    "originalTitle": "12 Angry Men",
-    "releaseDate": "1957-04-10",
-    "certification": "NR",
-    "imdbVotes": "1,006,606",
+    "trailerUrl": "https://www.youtube.com/watch?v=LY19rHKAaAg",
+    "originalTitle": "Interstellar",
+    "releaseDate": "2014-11-04",
+    "certification": "PG-13",
+    "imdbVotes": "2,617,722",
     "writers": [
-      "Reginald Rose"
+      "Jonathan Nolan",
+      "Christopher Nolan"
     ],
     "producers": [
-      "Henry Fonda",
-      "Reginald Rose"
+      "Christopher Nolan",
+      "Lynda Obst",
+      "Emma Thomas",
+      "Jake Myers",
+      "Thomas Tull"
     ],
     "keywords": [
-      "death penalty",
-      "anonymity",
-      "court case",
-      "judge",
-      "jurors",
-      "innocence",
-      "witness",
-      "knife",
-      "matter of life and death",
-      "based on play or musical"
+      "spacecraft",
+      "race against time",
+      "artificial intelligence (a.i.)",
+      "nasa",
+      "time warp",
+      "dystopia",
+      "expedition",
+      "time travel",
+      "space travel",
+      "wormhole"
     ],
     "similarTitles": [
-      "Lightning Bugs in a Jar",
-      "Pleasantville",
-      "The Bounty",
-      "Pierrot le Fou",
-      "Why Get Married the Day the World Ends?",
-      "Alleluia",
-      "Flying Colors",
-      "Meurtres au Mont-Saint-Michel"
+      "Apollo 13",
+      "The Experiment",
+      "Fight Club",
+      "Spider-Man 2",
+      "La Jetée",
+      "You Only Live Twice",
+      "On Her Majesty's Secret Service",
+      "V for Vendetta"
     ],
     "formatMedium": [
       "Live-Action",
@@ -160,175 +676,130 @@
       "Theatrical Release"
     ],
     "subGenres": [
-      "Death Penalty",
-      "Anonymity",
-      "Court Case",
-      "Judge",
-      "Jurors",
-      "Innocence",
-      "Witness",
-      "Knife",
-      "Matter Of Life And Death",
-      "Based On Play Or Musical"
+      "Time Travel",
+      "Space Opera",
+      "Spacecraft",
+      "Race Against Time",
+      "Nasa",
+      "Time Warp",
+      "Dystopia",
+      "Expedition",
+      "Space Travel",
+      "Wormhole"
     ],
     "downloads": [],
     "comments": [],
-    "createdAt": "2026-11-27T06:11:06.040Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "createdAt": "2026-11-28T09:44:34.187Z",
+    "updatedAt": "2026-11-30T16:26:58.664Z",
     "__v": 0
   },
   {
-    "_id": "6b092555e358cceffd61449c",
-    "title": "Between Us",
-    "slug": "between-us",
-    "imdbId": "tt1212456",
-    "year": 2009,
-    "rating": "7.3",
-    "duration": "1h 20m",
+    "_id": "6b092b6ae358cceffd6149a5",
+    "title": "Diabolik",
+    "slug": "diabolik",
+    "imdbId": "tt0466510",
+    "year": 2000,
+    "rating": "7.2",
+    "duration": "30m",
     "quality": "4K",
     "genres": [
-      "Drama"
+      "Animation"
     ],
     "cast": [
       {
-        "name": "Paola Mendoza",
-        "character": "Mariana",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/7rT1dqqEo9R5TvAn88Kdj2p0X9S.jpg"
+        "name": "Pierre-François Pistorio",
+        "character": "Diabolik (FR)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lT9SlOju52aNmtycrYo21p4U5Zi.jpg"
       },
       {
-        "name": "Sebastian Villada",
-        "character": "Gabriel",
+        "name": "Blanche Ravalec",
+        "character": "Eva Kant (FR)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/eT6LkwsgbHiPxluOwfzraJB4p0i.jpg"
+      },
+      {
+        "name": "Albert Augier",
+        "character": "Ginko (FR)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/qrh9HIvl7VK9dEYY0rpErpTFG6Q.jpg"
+      },
+      {
+        "name": "Bernard Woringer",
+        "character": "Dane (FR)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/rYWXarR1Z76Dj94Z6rSSnQPmZrQ.jpg"
+      },
+      {
+        "name": "Maik Darah",
+        "character": "Ravanalona (FR)",
         "profileUrl": ""
       },
       {
-        "name": "Laura Montana",
-        "character": "Andrea",
-        "profileUrl": ""
+        "name": "Claudio Moneta",
+        "character": "Diabolik (IT)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/ueVLARuwYeGIVd3jWHRlvxVr7iU.jpg"
       },
       {
-        "name": "Anthony Chisholm",
-        "character": "Joe",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/oQUte5zDXeKyY56mW69FF8msSvm.jpg"
+        "name": "Sonia Mazza",
+        "character": "Eva Kant (IT)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/3yMC1mclioWCr4dNjG4Cop4kyDV.jpg"
       },
       {
-        "name": "Andres Munar",
-        "character": "Antonio",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/e6xVn8Emwq9VKIgRNKlkSvcJpqs.jpg"
+        "name": "Marco Balbi",
+        "character": "Ginko (IT)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lZSnXeZvBK8cUsvZWZ6w8Dz6xda.jpg"
       },
       {
-        "name": "Sarita Choudhury",
-        "character": "Preet",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/kBONPmppdMUElp0PhCgCNgkeWit.jpg"
+        "name": "Marco Balzarotti",
+        "character": "Dane (IT)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/d2R9bmSXVFJybO7b3wkkwwBhrIg.jpg"
       },
       {
-        "name": "Isabel Sung",
-        "character": "Mi-Sun",
-        "profileUrl": ""
-      },
-      {
-        "name": "Farah Bala",
-        "character": "Gloria",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/e6oQ6WL7tJAs554yntn7v8peSyT.jpg"
-      },
-      {
-        "name": "Felipe Bonilla",
-        "character": "Manager",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/kXVneaPMvuSYnRihX76JpJgkJsL.jpg"
-      },
-      {
-        "name": "Jacqueline Duprey",
-        "character": "Rosa",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/3HK1MZXlScoB5ccCS499tJSi2kv.jpg"
-      },
-      {
-        "name": "Mi-Sun Choi",
-        "character": "Ms. Kwong",
-        "profileUrl": ""
-      },
-      {
-        "name": "Eddie Martinez",
-        "character": "Alejo",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/77nwrGFFTWa3otlKKfTBxAlMJom.jpg"
-      },
-      {
-        "name": "Sekou Jackson",
-        "character": "Sekou",
-        "profileUrl": ""
-      },
-      {
-        "name": "Annie Henk",
-        "character": "Attendant",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/pgksrdfvFYTFXX7une0X2ryYmMU.jpg"
-      },
-      {
-        "name": "Clem Cheung",
-        "character": "Mr. Kim",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/d9RxHEtiFwEOojDBXKY1ct1gvAn.jpg"
+        "name": "Elda Olivieri",
+        "character": "Naomi (IT)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/8nEahblamosCYpDQIwqcxewdUO0.jpg"
       }
     ],
-    "synopsis": "Abruptly abandoned by her husband in a country completely foreign to her, Colombian native Mariana struggles to take care of herself and her two young children on the unforgiving streets of New York City.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/qGJdKkoTzgmhbkKwulPwM10xE1I.jpg",
+    "synopsis": "Diabolik is an internationally co-produced animated television series, based on the Italian comic book series of the same name created by Angela and Luciana Giussani.  The series features master thief Diabolik and his companion Eva, as they fight and gradually expos criminal organization known as the Brotherhood and his leader Dane, while evading Inspector Ginko.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/u5H17BEOYHpoqm5K338a084QPQn.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6XhAq949a2vjrwsaEDKvipvm2F.jpg",
     "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "vbx",
+    "hlsUrl": "https://tsvideo.sacdnssedge.com/video/ol_cbb7105aff706e1a1eaa7199ddf12175.mp4",
     "servers": [],
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 9,
-    "lastViewedAt": "2026-11-27T11:46:17.519Z",
+    "views": 1,
+    "lastViewedAt": "2026-11-27T09:14:14.726Z",
     "tmdbId": "",
-    "contentType": "movie",
+    "contentType": "series",
     "episodes": [],
-    "director": "Paola Mendoza, Gloria La Morte",
-    "country": "Colombia, United States",
-    "language": "Spanish",
+    "director": "Jean Luc Ayach",
+    "country": "France, Italy, United States",
+    "language": "French",
     "subtitleAuthor": "",
-    "trailerUrl": "vzb",
-    "originalTitle": "Entre Nos",
-    "releaseDate": "2009-04-25",
-    "certification": "Not Rated",
-    "imdbVotes": "1,183",
-    "writers": [
-      "Gloria La Morte",
-      "Paola Mendoza"
-    ],
-    "producers": [
-      "Michael Skolnik",
-      "Joseph La Morte"
-    ],
-    "keywords": [
-      "woman director"
-    ],
-    "similarTitles": [
-      "Private Life",
-      "Nemesis",
-      "Saturday",
-      "Sunday and Monday",
-      "Tru Love",
-      "Foreign Bodies",
-      "Zero",
-      "F for Freaks",
-      "American Splendor"
-    ],
+    "trailerUrl": "https://www.youtube.com/watch?v=3YznVVoS-qk",
+    "originalTitle": "Diabolik",
+    "releaseDate": "2000-01-01",
+    "certification": "TV-Y7",
+    "imdbVotes": "507",
+    "writers": [],
+    "producers": [],
+    "keywords": [],
+    "similarTitles": [],
     "formatMedium": [
-      "Live-Action",
-      "Feature Film"
+      "Live-Action"
     ],
     "filmIndustry": "Hollywood",
-    "audienceRating": "PG / PG-13 / UA",
+    "audienceRating": "G / U",
     "productionScale": [
-      "Independent (Indie) Film",
-      "Theatrical Release"
+      "Streaming Original"
     ],
     "subGenres": [
-      "Woman Director"
+      "Heist"
     ],
     "downloads": [],
     "comments": [],
-    "createdAt": "2026-11-27T06:38:13.682Z",
+    "createdAt": "2026-11-27T07:04:10.026Z",
     "updatedAt": "2026-11-29T11:14:12.679Z",
     "__v": 0
   },
@@ -511,652 +982,336 @@
     "__v": 0
   },
   {
-    "_id": "6b092b6ae358cceffd6149a5",
-    "title": "Diabolik",
-    "slug": "diabolik",
-    "imdbId": "tt0466510",
-    "year": 2000,
-    "rating": "7.2",
-    "duration": "30m",
+    "_id": "6b092555e358cceffd61449c",
+    "title": "Between Us",
+    "slug": "between-us",
+    "imdbId": "tt1212456",
+    "year": 2009,
+    "rating": "7.3",
+    "duration": "1h 20m",
     "quality": "4K",
     "genres": [
-      "Animation"
-    ],
-    "cast": [
-      {
-        "name": "Pierre-François Pistorio",
-        "character": "Diabolik (FR)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/lT9SlOju52aNmtycrYo21p4U5Zi.jpg"
-      },
-      {
-        "name": "Blanche Ravalec",
-        "character": "Eva Kant (FR)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/eT6LkwsgbHiPxluOwfzraJB4p0i.jpg"
-      },
-      {
-        "name": "Albert Augier",
-        "character": "Ginko (FR)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/qrh9HIvl7VK9dEYY0rpErpTFG6Q.jpg"
-      },
-      {
-        "name": "Bernard Woringer",
-        "character": "Dane (FR)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/rYWXarR1Z76Dj94Z6rSSnQPmZrQ.jpg"
-      },
-      {
-        "name": "Maik Darah",
-        "character": "Ravanalona (FR)",
-        "profileUrl": ""
-      },
-      {
-        "name": "Claudio Moneta",
-        "character": "Diabolik (IT)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/ueVLARuwYeGIVd3jWHRlvxVr7iU.jpg"
-      },
-      {
-        "name": "Sonia Mazza",
-        "character": "Eva Kant (IT)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/3yMC1mclioWCr4dNjG4Cop4kyDV.jpg"
-      },
-      {
-        "name": "Marco Balbi",
-        "character": "Ginko (IT)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/lZSnXeZvBK8cUsvZWZ6w8Dz6xda.jpg"
-      },
-      {
-        "name": "Marco Balzarotti",
-        "character": "Dane (IT)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/d2R9bmSXVFJybO7b3wkkwwBhrIg.jpg"
-      },
-      {
-        "name": "Elda Olivieri",
-        "character": "Naomi (IT)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/8nEahblamosCYpDQIwqcxewdUO0.jpg"
-      }
-    ],
-    "synopsis": "Diabolik is an internationally co-produced animated television series, based on the Italian comic book series of the same name created by Angela and Luciana Giussani.  The series features master thief Diabolik and his companion Eva, as they fight and gradually expos criminal organization known as the Brotherhood and his leader Dane, while evading Inspector Ginko.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/u5H17BEOYHpoqm5K338a084QPQn.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6XhAq949a2vjrwsaEDKvipvm2F.jpg",
-    "backdropPosition": "center 20%",
-    "backdropFlip": false,
-    "hlsUrl": "https://tsvideo.sacdnssedge.com/video/ol_cbb7105aff706e1a1eaa7199ddf12175.mp4",
-    "servers": [],
-    "subtitles": [],
-    "section": "trending",
-    "isFeatured": false,
-    "views": 1,
-    "lastViewedAt": "2026-11-27T09:14:14.726Z",
-    "tmdbId": "",
-    "contentType": "series",
-    "episodes": [],
-    "director": "Jean Luc Ayach",
-    "country": "France, Italy, United States",
-    "language": "French",
-    "subtitleAuthor": "",
-    "trailerUrl": "https://www.youtube.com/watch?v=3YznVVoS-qk",
-    "originalTitle": "Diabolik",
-    "releaseDate": "2000-01-01",
-    "certification": "TV-Y7",
-    "imdbVotes": "507",
-    "writers": [],
-    "producers": [],
-    "keywords": [],
-    "similarTitles": [],
-    "formatMedium": [
-      "Live-Action"
-    ],
-    "filmIndustry": "Hollywood",
-    "audienceRating": "G / U",
-    "productionScale": [
-      "Streaming Original"
-    ],
-    "subGenres": [
-      "Heist"
-    ],
-    "downloads": [],
-    "comments": [],
-    "createdAt": "2026-11-27T07:04:10.026Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0aa2828c2a54e3b54bab48",
-    "title": "Interstellar",
-    "slug": "interstellar",
-    "imdbId": "tt0816692",
-    "year": 2014,
-    "rating": "8.7",
-    "duration": "2h 49m",
-    "quality": "4K",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Sci-Fi"
-    ],
-    "cast": [
-      {
-        "name": "Matthew McConaughey",
-        "character": "Cooper",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/lCySuYjhXix3FzQdS4oceDDrXKI.jpg"
-      },
-      {
-        "name": "Anne Hathaway",
-        "character": "Brand",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg"
-      },
-      {
-        "name": "Michael Caine",
-        "character": "Professor Brand",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg"
-      },
-      {
-        "name": "Jessica Chastain",
-        "character": "Murph",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg"
-      },
-      {
-        "name": "Casey Affleck",
-        "character": "Tom",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/304ilSygaCRWykoBWAL67TOw8g9.jpg"
-      },
-      {
-        "name": "Wes Bentley",
-        "character": "Doyle",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/voD93lzFZrr9xfAggwFcPRBi84i.jpg"
-      },
-      {
-        "name": "Topher Grace",
-        "character": "Getty",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/89sF57Br5lq8nrepS7HLzJ41QD1.jpg"
-      },
-      {
-        "name": "Mackenzie Foy",
-        "character": "Murph (10 Yrs.)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/gW9BdiA9eooBWa5bzHWkV7rbTa8.jpg"
-      },
-      {
-        "name": "Ellen Burstyn",
-        "character": "Murph (older)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/zGihSIVRzwmCqilnA4PmNM4C2RT.jpg"
-      },
-      {
-        "name": "John Lithgow",
-        "character": "Donald",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/ajfuBSm1HuVqFJlbTmAlza62Xxr.jpg"
-      },
-      {
-        "name": "Bill Irwin",
-        "character": "TARS (voice)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/bAV5qsljgiHQkn3QluB5clVYC13.jpg"
-      },
-      {
-        "name": "David Gyasi",
-        "character": "Romilly",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/1382u2e4jiGhuDKgeK9UZtXXqfh.jpg"
-      },
-      {
-        "name": "Timothée Chalamet",
-        "character": "Tom (15 Yrs.)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/dFxpwRpmzpVfP1zjluH68DeQhyj.jpg"
-      },
-      {
-        "name": "Matt Damon",
-        "character": "Mann",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/aCvBXTAR9B1qRjIRzMBYhhbm1fR.jpg"
-      },
-      {
-        "name": "Josh Stewart",
-        "character": "CASE (voice)",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/prgoT9fq5Z2ZCGmC1rrSZkq4wH9.jpg"
-      }
-    ],
-    "synopsis": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
-    "backdropPosition": "center 20%",
-    "backdropFlip": false,
-    "hlsUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-    "servers": [
-      {
-        "name": "Server 1",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fnf%2F70305903.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
-        "type": "hls",
-        "_id": "6b0aa2d68c2a54e3b54babce"
-      },
-      {
-        "name": "Server 2",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fnf%2F70305903.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
-        "type": "hls",
-        "_id": "6b0aa2d68c2a54e3b54babcf"
-      },
-      {
-        "name": "Server 3",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fpv%2F0PUNMGZEWOMYFKR1XIGOLTL2YM.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2014_4_1)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.4.1%20Safari%2F605.1.15%22%7D",
-        "type": "hls",
-        "_id": "6b0aaf5d91cebe48177eb1da"
-      },
-      {
-        "name": "Server 4",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Fakm-cdn-play.hitv.ltd%2Ff1697581475f4f669ee8271bbbe0e2ec%2F7f19989b1ba9405c9e6c7a5a5413330e-b1d5f88d8881ffc6badb358f99d836e1-sd.m3u8%3Fhdnts%3Dexp%3D1795860973_acl%3D%2Ff1697581475f4f669ee8271bbbe0e2ec%2F*_hmac%3D28e19eb81b85a22eec878a65ae141d739d09b9c932fc843078d43089ee45928a%26sign%3DLQ8mFqqYAx7fX4q6%25252F4jSHnac1roeQaO2t1inm3rtR9M5qbCXZqnyKCfWc%25252FlgM2ADlXUc7gXWTwlTxhZCBjefDOo0%25252BJti5Hae1mWeIIqfVTTCWbhY6xk%25252BpPxr1BHjiuIaWCRV4I5r7UySL9y9%25252FRWjuMnd2OIfmYAY3ohsXeyNvaiOSCuqbsnhoxFBmW0JJ2uHqhrWqquBAFsn8jUdMehV1p6yupP06kWpiwyWGBBXxUkQygnY7nd5YRpAr2RL8Zjtx59fXM8y25RwESTFzC0KPVh7%25252BtiHCPC3kmFAePOOXldTVuDd3hcOz%25252BUMDvsS84u34OoEqiQuoxz8LeGTRvSrZ7tKcNdqj9sSfipKfeehlXO0ERhvWKmUWb0qVz%25252B1PrXbiT1549wZ5FGLayeg%25252Bgj%25252BEw%25253D%25253D%26cp%3D33a23a937667e32bc559f28fe4cb5b89215f628044832905432ae77af7c40f2b&headers=%7B%22User-Agent%22%3A%22Mozilla%2F5.0%22%2C%22Referer%22%3A%22https%3A%2F%2Fapi3.devcorp.me%2F%22%7D",
-        "type": "hls",
-        "_id": "6b0aaf5d91cebe48177eb1db"
-      }
-    ],
-    "subtitles": [],
-    "section": "trending",
-    "isFeatured": false,
-    "views": 23,
-    "lastViewedAt": "2026-11-28T10:49:50.133Z",
-    "tmdbId": "",
-    "contentType": "movie",
-    "episodes": [],
-    "director": "Christopher Nolan",
-    "country": "United Kingdom, United States",
-    "language": "English",
-    "subtitleAuthor": "",
-    "trailerUrl": "https://www.youtube.com/watch?v=LY19rHKAaAg",
-    "originalTitle": "Interstellar",
-    "releaseDate": "2014-11-04",
-    "certification": "PG-13",
-    "imdbVotes": "2,617,722",
-    "writers": [
-      "Jonathan Nolan",
-      "Christopher Nolan"
-    ],
-    "producers": [
-      "Christopher Nolan",
-      "Lynda Obst",
-      "Emma Thomas",
-      "Jake Myers",
-      "Thomas Tull"
-    ],
-    "keywords": [
-      "spacecraft",
-      "race against time",
-      "artificial intelligence (a.i.)",
-      "nasa",
-      "time warp",
-      "dystopia",
-      "expedition",
-      "time travel",
-      "space travel",
-      "wormhole"
-    ],
-    "similarTitles": [
-      "Apollo 13",
-      "The Experiment",
-      "Fight Club",
-      "Spider-Man 2",
-      "La Jetée",
-      "You Only Live Twice",
-      "On Her Majesty's Secret Service",
-      "V for Vendetta"
-    ],
-    "formatMedium": [
-      "Live-Action",
-      "Feature Film"
-    ],
-    "filmIndustry": "Hollywood",
-    "audienceRating": "PG / PG-13 / UA",
-    "productionScale": [
-      "Blockbuster / Studio Film",
-      "Theatrical Release"
-    ],
-    "subGenres": [
-      "Time Travel",
-      "Space Opera",
-      "Spacecraft",
-      "Race Against Time",
-      "Nasa",
-      "Time Warp",
-      "Dystopia",
-      "Expedition",
-      "Space Travel",
-      "Wormhole"
-    ],
-    "downloads": [],
-    "comments": [],
-    "createdAt": "2026-11-28T09:44:34.187Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0ab1c391cebe48177eb2ac",
-    "title": "RRR",
-    "slug": "rrr",
-    "imdbId": "tt8178634",
-    "year": 2022,
-    "rating": "7.8",
-    "duration": "3h 07m",
-    "quality": "4K",
-    "genres": [
-      "Action",
-      "History",
       "Drama"
     ],
     "cast": [
       {
-        "name": "N.T. Rama Rao Jr.",
-        "character": "Komaram Bheem",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/5ycQgZ3SPUa12bq0yn1jpToBq9X.jpg"
+        "name": "Paola Mendoza",
+        "character": "Mariana",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/7rT1dqqEo9R5TvAn88Kdj2p0X9S.jpg"
       },
       {
-        "name": "Ram Charan",
-        "character": "Alluri Sitarama Raju",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/twGqYUCR0Yh33j3TcgRTZRBRhTd.jpg"
+        "name": "Sebastian Villada",
+        "character": "Gabriel",
+        "profileUrl": ""
       },
       {
-        "name": "Olivia Morris",
-        "character": "Jennifer 'Jenny' Buxton",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/iAzUTXzFWwEkRx6Ygudqnx4DmtW.jpg"
+        "name": "Laura Montana",
+        "character": "Andrea",
+        "profileUrl": ""
       },
       {
-        "name": "Ray Stevenson",
-        "character": "Scott Buxton",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/msafbswGI6uisRuNvQ8a1wMF5Ca.jpg"
+        "name": "Anthony Chisholm",
+        "character": "Joe",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/oQUte5zDXeKyY56mW69FF8msSvm.jpg"
       },
       {
-        "name": "Alison Doody",
-        "character": "Cassandra Buxton",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/q5CpMFAjLP40JHgwS6qWku6arSC.jpg"
+        "name": "Andres Munar",
+        "character": "Antonio",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/e6xVn8Emwq9VKIgRNKlkSvcJpqs.jpg"
       },
       {
-        "name": "Ajay Devgn",
-        "character": "Alluri Venkatarama Raju",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/vnHQQFzTjJ0sv14DGMIoKa3qTxN.jpg"
+        "name": "Sarita Choudhury",
+        "character": "Preet",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/kBONPmppdMUElp0PhCgCNgkeWit.jpg"
       },
       {
-        "name": "Alia Bhatt",
-        "character": "Sita",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/lAgBZgHKTo6amIO9CfNxUbm1usH.jpg"
+        "name": "Isabel Sung",
+        "character": "Mi-Sun",
+        "profileUrl": ""
       },
       {
-        "name": "Samuthirakani",
-        "character": "Alluri Venkateshwarulu",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/z8mU71yAUfVLgKWHorsTIsyQwnt.jpg"
+        "name": "Farah Bala",
+        "character": "Gloria",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/e6oQ6WL7tJAs554yntn7v8peSyT.jpg"
       },
       {
-        "name": "Twinkle Sharma",
-        "character": "Malli",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/xYGDBO8uE6SK8n1wqUcrBBYMmrX.jpg"
+        "name": "Felipe Bonilla",
+        "character": "Manager",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/kXVneaPMvuSYnRihX76JpJgkJsL.jpg"
       },
       {
-        "name": "Shriya Saran",
-        "character": "Alluri Sarojini",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/ioOgKBSCJhOdKoZpg86ld7zANbf.jpg"
+        "name": "Jacqueline Duprey",
+        "character": "Rosa",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/3HK1MZXlScoB5ccCS499tJSi2kv.jpg"
       },
       {
-        "name": "Chatrapathi Sekhar",
-        "character": "Jangu",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/sLP6V1McdVPwp3smHzEzuXs8ubM.jpg"
+        "name": "Mi-Sun Choi",
+        "character": "Ms. Kwong",
+        "profileUrl": ""
       },
       {
-        "name": "Makrand Deshpande",
-        "character": "Peddanna",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/aGA9mjohVWWTeTmutXikSSCYq9x.jpg"
+        "name": "Eddie Martinez",
+        "character": "Alejo",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/77nwrGFFTWa3otlKKfTBxAlMJom.jpg"
       },
       {
-        "name": "Rahul Ramakrishna",
-        "character": "Lacchu",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg"
+        "name": "Sekou Jackson",
+        "character": "Sekou",
+        "profileUrl": ""
       },
       {
-        "name": "Varun Buddhadev",
-        "character": "Young Alluri Sitarama Raju",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/u5TGHF81UZwCBuDrv7D3x3DPYuC.jpg"
+        "name": "Annie Henk",
+        "character": "Attendant",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/pgksrdfvFYTFXX7une0X2ryYmMU.jpg"
       },
       {
-        "name": "Edward Sonnenblick",
-        "character": "Edwards",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/8RAG0dhQp1L50zMpP0sh1rLP3tf.jpg"
+        "name": "Clem Cheung",
+        "character": "Mr. Kim",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/d9RxHEtiFwEOojDBXKY1ct1gvAn.jpg"
       }
     ],
-    "synopsis": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/i0Y0wP8H6SRgjr6QmuwbtQbS24D.jpg",
+    "synopsis": "Abruptly abandoned by her husband in a country completely foreign to her, Colombian native Mariana struggles to take care of herself and her two young children on the unforgiving streets of New York City.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/zcBswFQ4gocTG0CKvAuRboKkrJV.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/qGJdKkoTzgmhbkKwulPwM10xE1I.jpg",
     "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "vbvx",
-    "servers": [
-      {
-        "name": "Server 1",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fpv%2F0KVPJG4R7WCNQJFHAVMO62TNUW.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F122.0.0.0%20Safari%2F537.36%20Edg%2F122.0.0.0%22%7D",
-        "type": "hls",
-        "_id": "6b0ab1c391cebe48177eb2ad"
-      },
-      {
-        "name": "Server 2",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fhs%2F1271325311.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2014_4_1)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.4.1%20Safari%2F605.1.15%22%7D",
-        "type": "hls",
-        "_id": "6b0ab1c391cebe48177eb2ae"
-      },
-      {
-        "name": "Server 3",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Ftv.imgcdn.kim%2Fnewtv%2Fhls%2Fhs%2F1271325311.m3u8&headers=%7B%22Referer%22%3A%22https%3A%2F%2Fnet52.cc%22%2C%22User-Agent%22%3A%22Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F124.0.0.0%20Safari%2F537.36%22%7D",
-        "type": "hls",
-        "_id": "6b0ab1c391cebe48177eb2af"
-      },
-      {
-        "name": "Server 4",
-        "url": "http://localhost:8787/m3u8-proxy?url=https%3A%2F%2Fakm-cdn-play.hitv.ltd%2F5264ecd855154d7285bd84cb166cf99b%2F30862370bdee4db4a722b0ce13a5a0aa-f7a8eaaba0d084b6f02e081c12adb9df-sd.m3u8%3Fhdnts%3Dexp%3D1795865686_acl%3D%2F5264ecd855154d7285bd84cb166cf99b%2F*_hmac%3D3a6497c8673637e94925ed186681a7f177675ebaf0d306a576f7cb5d6f2d6d81%26sign%3DXAhDJ1gDr2Us6dszvdWNH2S%25252FT%25252Bt6WjljrlENEmm%25252B32P%25252BICO02t%25252FuTgSS8cLOTnvPlXUc7gXWTwlTxhZCBjefDOo0%25252BJti5Hae1mWeIIqfVTQGqjJ7jCKj01GAS95eoSCaSvmT2LVfxHD8f0mrrrdzBo5f1Kjl6Fj1QX2qyZLS5H2bOgTdRtNCDQ3omV7iL6ixYXRGeMBNapu%25252BFaVO7ikIV4K2Ms%25252BR5%25252BWNsuLNWQzK05vnpTAcw2c0rx5xCGton%25252BREWoY7zCMUCIH8Q76kfdy%25252BRMsbILzwDsuh2K2uan6cgDb3obiPKeE%25252FIckf%25252FgKv0CkKZ0PJ0CqupYrGghf5jWGWTOsKIAylgPdY94mv5E3Lxv%25252BcElAeJByUsO3mAct%25252FY3nAlDmMQGtWAyR0wE9zHxTTRA%25253D%25253D%26cp%3D0d4590d062d12aa8c99a0a7d49a1f9c529d4b1ae51f64be6cb5bd6ae5dd39b61&headers=%7B%22User-Agent%22%3A%22Mozilla%2F5.0%22%2C%22Referer%22%3A%22https%3A%2F%2Fapi3.devcorp.me%2F%22%7D",
-        "type": "hls",
-        "_id": "6b0ab1c391cebe48177eb2b0"
-      }
-    ],
-    "subtitles": [
-      {
-        "lang": "en",
-        "label": "English",
-        "url": "https://aapanel.devcorp.me/assets/b61e8cd1-bf3d-592a-95c5-bc37ad68dab3.vtt",
-        "_id": "6b0ab1c391cebe48177eb2b1"
-      }
-    ],
+    "hlsUrl": "vbx",
+    "servers": [],
+    "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 0,
-    "lastViewedAt": null,
+    "views": 9,
+    "lastViewedAt": "2026-11-27T11:46:17.519Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
-    "director": "S. S. Rajamouli",
-    "country": "India",
-    "language": "English",
+    "director": "Paola Mendoza, Gloria La Morte",
+    "country": "Colombia, United States",
+    "language": "Spanish",
     "subtitleAuthor": "",
-    "trailerUrl": "https://www.youtube.com/watch?v=i4pjiLGUTtk",
-    "originalTitle": "రౌద్రం రణం రుధిరం",
-    "releaseDate": "2022-03-24",
-    "certification": "NR",
-    "imdbVotes": "227,823",
+    "trailerUrl": "vzb",
+    "originalTitle": "Entre Nos",
+    "releaseDate": "2009-04-25",
+    "certification": "Not Rated",
+    "imdbVotes": "1,183",
     "writers": [
-      "Sai Madhav Burra",
-      "Sirivennela Seetharama Sastry",
-      "Chandrabose",
-      "K. Shiva Dutta",
-      "Ramajogayya Sastry"
+      "Gloria La Morte",
+      "Paola Mendoza"
     ],
     "producers": [
-      "DVV Danayya"
+      "Michael Skolnik",
+      "Joseph La Morte"
     ],
     "keywords": [
-      "rescue",
-      "revolution",
-      "liberation",
-      "slavery",
-      "male friendship",
-      "freedom fighter",
-      "british empire",
-      "interracial romance",
-      "historical fiction",
-      "india"
+      "woman director"
     ],
     "similarTitles": [
-      "Apollo 13",
-      "Dogville",
-      "Troy",
-      "Ben-Hur",
-      "V for Vendetta",
-      "Gone with the Wind",
-      "Inés de Castro",
-      "Beverly Hills Cop III"
+      "Private Life",
+      "Nemesis",
+      "Saturday",
+      "Sunday and Monday",
+      "Tru Love",
+      "Foreign Bodies",
+      "Zero",
+      "F for Freaks",
+      "American Splendor"
     ],
     "formatMedium": [
       "Live-Action",
       "Feature Film"
     ],
-    "filmIndustry": "Bollywood",
+    "filmIndustry": "Hollywood",
+    "audienceRating": "PG / PG-13 / UA",
+    "productionScale": [
+      "Independent (Indie) Film",
+      "Theatrical Release"
+    ],
+    "subGenres": [
+      "Woman Director"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-27T06:38:13.682Z",
+    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b091efae358cceffd613fa3",
+    "title": "12 Angry Men",
+    "slug": "12-angry-men",
+    "imdbId": "tt0050083",
+    "year": 1957,
+    "rating": "9.0",
+    "duration": "1h 37m",
+    "quality": "4K",
+    "genres": [
+      "Drama"
+    ],
+    "cast": [
+      {
+        "name": "Martin Balsam",
+        "character": "Juror 1",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2q7xs6j6vGll3pc9Mm6TUEvvwBf.jpg"
+      },
+      {
+        "name": "John Fiedler",
+        "character": "Juror 2",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/27sXisLWQJQ49PD40j89miNhL73.jpg"
+      },
+      {
+        "name": "Lee J. Cobb",
+        "character": "Juror 3",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/yxMxBvM0PZwu7YXQamG0kFwt9DZ.jpg"
+      },
+      {
+        "name": "E.G. Marshall",
+        "character": "Juror 4",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/psimeVoRk64DV7UNm4cLQylRFy2.jpg"
+      },
+      {
+        "name": "Jack Klugman",
+        "character": "Juror 5",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/oJxveOxlunD8C9OczqKeryU0k6D.jpg"
+      },
+      {
+        "name": "Edward Binns",
+        "character": "Juror 6",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/s3fk0d0fwuj6bDVP9AcPUXFsGmK.jpg"
+      },
+      {
+        "name": "Jack Warden",
+        "character": "Juror 7",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/hSShXiYMfRpMByaB5euZ59qCKN.jpg"
+      },
+      {
+        "name": "Henry Fonda",
+        "character": "Juror 8",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/6wXWsqSXF3wCsGcwVqiszy6RX9X.jpg"
+      },
+      {
+        "name": "Joseph Sweeney",
+        "character": "Juror 9",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/yUDYdj0yk9dvDAR4dKHvK9zRpDv.jpg"
+      },
+      {
+        "name": "Ed Begley",
+        "character": "Juror 10",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/AuPwjGgPphtfQOShb8pTtp5W7Ft.jpg"
+      },
+      {
+        "name": "George Voskovec",
+        "character": "Juror 11",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/nxW7pLtG8xLo4J3QHXzLxt8fd8P.jpg"
+      },
+      {
+        "name": "Robert Webber",
+        "character": "Juror 12",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/1RlhCcfCkaSz0cWRSowsj5FiKXg.jpg"
+      },
+      {
+        "name": "Rudy Bond",
+        "character": "Judge (uncredited)",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/bd3YONpGsvQrpz6MkhsqsiPSaOD.jpg"
+      },
+      {
+        "name": "Tom Gorman",
+        "character": "Stenographer (uncredited)",
+        "profileUrl": ""
+      },
+      {
+        "name": "James Kelly",
+        "character": "Guard (uncredited)",
+        "profileUrl": ""
+      }
+    ],
+    "synopsis": "The defense and the prosecution have rested and the jury is filing into the jury room to decide if a young Spanish-American is guilty or innocent of murdering his father. What begins as an open and shut case soon becomes a mini-drama of each of the jurors' prejudices and preconceptions about the trial, the accused, and each other.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/qqHQsStV6exghCM7zbObuYBiYxw.jpg",
+    "backdropPosition": "center 20%",
+    "backdropFlip": false,
+    "hlsUrl": "https://youtu.be/QOe1bL-isZY",
+    "servers": [
+      {
+        "name": "Server 1",
+        "url": "https://tsvideo.sacdnssedge.com/video/ol_cbb7105aff706e1a1eaa7199ddf12175.mp4",
+        "type": "embed",
+        "_id": "6b092103e358cceffd6140e0"
+      }
+    ],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 25,
+    "lastViewedAt": "2026-11-27T11:24:17.822Z",
+    "tmdbId": "",
+    "contentType": "movie",
+    "episodes": [],
+    "director": "Sidney Lumet",
+    "country": "United States",
+    "language": "English",
+    "subtitleAuthor": "",
+    "trailerUrl": "https://www.youtube.com/watch?v=TEN-2uTi2c0",
+    "originalTitle": "12 Angry Men",
+    "releaseDate": "1957-04-10",
+    "certification": "NR",
+    "imdbVotes": "1,006,606",
+    "writers": [
+      "Reginald Rose"
+    ],
+    "producers": [
+      "Henry Fonda",
+      "Reginald Rose"
+    ],
+    "keywords": [
+      "death penalty",
+      "anonymity",
+      "court case",
+      "judge",
+      "jurors",
+      "innocence",
+      "witness",
+      "knife",
+      "matter of life and death",
+      "based on play or musical"
+    ],
+    "similarTitles": [
+      "Lightning Bugs in a Jar",
+      "Pleasantville",
+      "The Bounty",
+      "Pierrot le Fou",
+      "Why Get Married the Day the World Ends?",
+      "Alleluia",
+      "Flying Colors",
+      "Meurtres au Mont-Saint-Michel"
+    ],
+    "formatMedium": [
+      "Live-Action",
+      "Feature Film"
+    ],
+    "filmIndustry": "Hollywood",
     "audienceRating": "PG / PG-13 / UA",
     "productionScale": [
       "Blockbuster / Studio Film",
       "Theatrical Release"
     ],
     "subGenres": [
-      "Rescue",
-      "Revolution",
-      "Liberation",
-      "Slavery",
-      "Male Friendship",
-      "Freedom Fighter",
-      "British Empire",
-      "Interracial Romance",
-      "Historical Fiction",
-      "India"
+      "Death Penalty",
+      "Anonymity",
+      "Court Case",
+      "Judge",
+      "Jurors",
+      "Innocence",
+      "Witness",
+      "Knife",
+      "Matter Of Life And Death",
+      "Based On Play Or Musical"
     ],
     "downloads": [],
     "comments": [],
-    "createdAt": "2026-11-28T10:49:39.876Z",
-    "updatedAt": "2026-11-29T11:14:12.934Z",
-    "__v": 0
-  },
-  {
-    "_id": "6b0c094bf6502dc2890201a1",
-    "title": "Arrow",
-    "slug": "arrow",
-    "imdbId": "tt2193021",
-    "year": 2012,
-    "rating": "7.5",
-    "duration": "42m",
-    "quality": "4K",
-    "genres": [
-      "Crime",
-      "Drama",
-      "Action",
-      "Adventure"
-    ],
-    "cast": [
-      {
-        "name": "Stephen Amell",
-        "character": "Oliver Queen / Green Arrow",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/hyg78jsQLLaIVs4Je2znPysAUxj.jpg"
-      },
-      {
-        "name": "David Ramsey",
-        "character": "John Diggle / Spartan",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/bZWO7WfBYI8iojTFozzqN2X3RWL.jpg"
-      },
-      {
-        "name": "Rick Gonzalez",
-        "character": "Rene Ramirez / Wild Dog",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/pVHDPq1a2oCZktgI3VumMRzGBd3.jpg"
-      },
-      {
-        "name": "Juliana Harkavy",
-        "character": "Dinah Drake / Black Canary",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/mO8gTYhjrVO2N2dtjwWt1PEYjoo.jpg"
-      },
-      {
-        "name": "Katherine McNamara",
-        "character": "Mia Smoak / Blackstar",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/cuGVMcnpi6HjobaGADo1xtaDglR.jpg"
-      },
-      {
-        "name": "Ben Lewis",
-        "character": "Adult William Clayton",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/BRpbnTNVO5ZA2dyIaQXPXFAARg.jpg"
-      },
-      {
-        "name": "Joseph David-Jones",
-        "character": "Connor Hawke",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/qwX7ciIV8jwssmIqHv1eyzzqEvh.jpg"
-      },
-      {
-        "name": "Katie Cassidy",
-        "character": "Laurel Lance / Black Canary",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/v7cs7RFcfoiL8W1YRkZK5lBc57H.jpg"
-      }
-    ],
-    "synopsis": "Spoiled billionaire playboy Oliver Queen is missing and presumed dead when his yacht is lost at sea. He returns five years later a changed man, determined to clean up the city as a hooded vigilante armed with a bow.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w1280/wAFuDJfZJrnh6a1wf1Vt7PqYBvR.jpg",
-    "backdropPosition": "center 20%",
-    "backdropFlip": false,
-    "hlsUrl": "vbdfbf",
-    "servers": [],
-    "subtitles": [],
-    "section": "trending",
-    "isFeatured": false,
-    "views": 0,
-    "lastViewedAt": null,
-    "tmdbId": "",
-    "contentType": "series",
-    "episodes": [],
-    "director": "Andrew Kreisberg, Greg Berlanti, Marc Guggenheim",
-    "country": "United States",
-    "language": "English",
-    "subtitleAuthor": "",
-    "trailerUrl": "https://www.youtube.com/watch?v=QLVHmovfMQI",
-    "originalTitle": "Arrow",
-    "releaseDate": "2012-10-10",
-    "certification": "TV-14",
-    "imdbVotes": "463,643",
-    "writers": [
-      "Greg Berlanti",
-      "Marc Guggenheim",
-      "Andrew Kreisberg"
-    ],
-    "producers": [
-      "Beth Schwartz",
-      "Greg Berlanti"
-    ],
-    "keywords": [
-      "superhero",
-      "based on comic",
-      "superhero team",
-      "masked vigilante"
-    ],
-    "similarTitles": [
-      "Ninja Sentai Kakuranger",
-      "Marvel's Agents of S.H.I.E.L.D.",
-      "Gourmet",
-      "The Fantastic Four",
-      "Spider-Man: The New Animated Series",
-      "SSSS.DYNAZENON",
-      "Dark Matter",
-      "Justice League"
-    ],
-    "formatMedium": [
-      "Live-Action"
-    ],
-    "filmIndustry": "Hollywood",
-    "audienceRating": "PG / PG-13 / UA",
-    "productionScale": [
-      "Streaming Original",
-      "Blockbuster / Studio Film"
-    ],
-    "subGenres": [
-      "Superhero",
-      "Vigilante",
-      "Based On Comic",
-      "Superhero Team",
-      "Masked Vigilante"
-    ],
-    "downloads": [],
-    "comments": [],
-    "createdAt": "2026-11-29T11:15:23.097Z",
-    "updatedAt": "2026-11-29T11:15:23.097Z",
+    "createdAt": "2026-11-27T06:11:06.040Z",
+    "updatedAt": "2026-11-29T11:14:12.679Z",
     "__v": 0
   }
 ]
