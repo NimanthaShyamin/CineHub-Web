@@ -1,23 +1,16 @@
 // server/routes/taxonomyRoutes.js
 import { Router } from 'express';
-import mongoose from 'mongoose';
-import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import TaxonomyConfig from '../models/TaxonomyConfig.js';
 import { requireApiKey } from '../middleware/auth.js';
+import { isDbConnected, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import { OFFICIAL_GENRES, FILM_INDUSTRIES, COMMON_MICRO_TAGS } from '../../js/taxonomy.js';
 
 const router = Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const JSON_TAXONOMY_PATH = path.join(__dirname, '../data/taxonomy-config.json');
-
-let taxWriteQueue = Promise.resolve();
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
 
 function emptyTaxonomyConfig() {
   return {
@@ -52,22 +45,12 @@ function normalizeTaxonomyDoc(raw) {
 }
 
 async function readJsonTaxonomy() {
-  try {
-    const raw = await fs.readFile(JSON_TAXONOMY_PATH, 'utf8');
-    return normalizeTaxonomyDoc(JSON.parse(raw));
-  } catch (err) {
-    if (err.code === 'ENOENT') return null;
-    throw err;
-  }
+  const parsed = await readJsonFileSafe(JSON_TAXONOMY_PATH, null, { throwOnParseOrIo: true });
+  return parsed ? normalizeTaxonomyDoc(parsed) : null;
 }
 
 function writeJsonTaxonomy(doc) {
-  const payload = JSON.stringify(doc, null, 2) + '\n';
-  taxWriteQueue = taxWriteQueue.then(async () => {
-    await fs.mkdir(path.dirname(JSON_TAXONOMY_PATH), { recursive: true });
-    await fs.writeFile(JSON_TAXONOMY_PATH, payload, 'utf8');
-  });
-  return taxWriteQueue;
+  return writeJsonFileAtomic(JSON_TAXONOMY_PATH, doc);
 }
 
 async function loadCurrentTaxonomy() {

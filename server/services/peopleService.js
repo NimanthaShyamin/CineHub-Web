@@ -1,29 +1,19 @@
 // server/services/peopleService.js
-import fs from 'fs/promises';
 import fsSync from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { fileURLToPath } from 'url';
 import Person from '../models/Person.js';
+import { isDbConnected, slugify as sharedSlugify, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PEOPLE_JSON_PATH = path.join(__dirname, '../data/people.json');
 const MOVIES_JSON_PATH = path.join(__dirname, '../data/movies.json');
 
-let writeQueue = Promise.resolve();
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
-
 export function slugify(text) {
-  return String(text || 'person')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+  return sharedSlugify(text, 'person');
 }
 
 /**
@@ -45,24 +35,15 @@ export function inferIndustry(country = '', language = '') {
 }
 
 export async function readJsonPeople() {
-  try {
-    const raw = await fs.readFile(PEOPLE_JSON_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    const valid = Array.isArray(parsed) ? parsed.filter((p) => p.name && p.name !== '[object Object]' && p.slug !== 'object-object') : [];
-    return valid;
-  } catch (err) {
-    if (err.code === 'ENOENT') return [];
-    throw err;
-  }
+  const parsed = await readJsonFileSafe(PEOPLE_JSON_PATH, [], { throwOnParseOrIo: true });
+  const valid = Array.isArray(parsed)
+    ? parsed.filter((p) => p.name && p.name !== '[object Object]' && p.slug !== 'object-object')
+    : [];
+  return valid;
 }
 
 export function writeJsonPeople(people) {
-  const payload = JSON.stringify(people, null, 2) + '\n';
-  writeQueue = writeQueue.then(async () => {
-    await fs.mkdir(path.dirname(PEOPLE_JSON_PATH), { recursive: true });
-    await fs.writeFile(PEOPLE_JSON_PATH, payload, 'utf8');
-  });
-  return writeQueue;
+  return writeJsonFileAtomic(PEOPLE_JSON_PATH, people);
 }
 
 export async function syncPeopleDbToJson() {
@@ -402,21 +383,22 @@ export async function updatePerson(idOrSlug, data = {}) {
   // Also update profileUrl in movies.json for consistency
   if (updateFields.profileUrl) {
     try {
-      const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-      const movies = JSON.parse(raw);
-      let changed = false;
-      movies.forEach((m) => {
-        if (Array.isArray(m.cast)) {
-          m.cast.forEach((c) => {
-            if (typeof c === 'object' && c !== null && (slugify(c.name) === targetSlug || c.name?.toLowerCase() === target.toLowerCase())) {
-              c.profileUrl = updateFields.profileUrl;
-              changed = true;
-            }
-          });
+      const movies = await readJsonFileSafe(MOVIES_JSON_PATH, null);
+      if (Array.isArray(movies)) {
+        let changed = false;
+        movies.forEach((m) => {
+          if (Array.isArray(m.cast)) {
+            m.cast.forEach((c) => {
+              if (typeof c === 'object' && c !== null && (slugify(c.name) === targetSlug || c.name?.toLowerCase() === target.toLowerCase())) {
+                c.profileUrl = updateFields.profileUrl;
+                changed = true;
+              }
+            });
+          }
+        });
+        if (changed) {
+          await writeJsonFileAtomic(MOVIES_JSON_PATH, movies);
         }
-      });
-      if (changed) {
-        await fs.writeFile(MOVIES_JSON_PATH, JSON.stringify(movies, null, 2) + '\n', 'utf8');
       }
     } catch {}
   }
@@ -530,10 +512,7 @@ export async function cleanupOrphanedPeople() {
     }
   } catch {}
   if (!activeMovies || !activeMovies.length) {
-    try {
-      const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-      activeMovies = JSON.parse(raw);
-    } catch {}
+    activeMovies = await readJsonFileSafe(MOVIES_JSON_PATH, []);
   }
 
   const movieIds = new Set((activeMovies || []).map((m) => String(m._id || m.id).toLowerCase()));

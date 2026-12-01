@@ -17,6 +17,7 @@ import Person from '../models/Person.js';
 import HomePageConfig from '../models/HomePageConfig.js';
 import { requireApiKey } from '../middleware/auth.js';
 import { persistHomePageConfigDoc } from './homepageRoutes.js';
+import { isDbConnected, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import { cloneDefaultHomePageConfig, normalizeHomePageConfig } from '../../js/homepage-defaults.js';
 
 const router = Router();
@@ -46,12 +47,7 @@ const backupUpload = multer({
   },
 });
 
-let configWriteQueue = Promise.resolve();
 let backupInFlight = false;
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
 
 function formatBackupTimestamp(date = new Date()) {
   const pad = (n) => String(n).padStart(2, '0');
@@ -83,31 +79,13 @@ export function normalizeBackupSettings(raw = {}, prev = {}) {
 }
 
 export async function readBackupSettings() {
-  try {
-    const raw = await fs.readFile(BACKUP_CONFIG_PATH, 'utf8');
-    return normalizeBackupSettings(JSON.parse(raw));
-  } catch {
-    return normalizeBackupSettings({});
-  }
+  const parsed = await readJsonFileSafe(BACKUP_CONFIG_PATH, {});
+  return normalizeBackupSettings(parsed);
 }
 
 export function writeBackupSettings(nextSettings) {
   const normalized = normalizeBackupSettings(nextSettings);
-  const payload = JSON.stringify(normalized, null, 2) + '\n';
-  configWriteQueue = configWriteQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(BACKUP_CONFIG_PATH, payload, 'utf8');
-  });
-  return configWriteQueue.then(() => normalized);
-}
-
-async function readJsonSafe(filePath, fallback) {
-  try {
-    const raw = await fs.readFile(filePath, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    return fallback;
-  }
+  return writeJsonFileAtomic(BACKUP_CONFIG_PATH, normalized).then(() => normalized);
 }
 
 async function collectUploadFiles(dir = UPLOADS_DIR, baseDir = UPLOADS_DIR) {
@@ -154,15 +132,15 @@ async function collectSiteSnapshot() {
   }
 
   if (!Array.isArray(movies)) {
-    const jsonMovies = await readJsonSafe(MOVIES_JSON_PATH, []);
+    const jsonMovies = await readJsonFileSafe(MOVIES_JSON_PATH, []);
     movies = Array.isArray(jsonMovies) ? jsonMovies : [];
   }
   if (!Array.isArray(people)) {
-    const jsonPeople = await readJsonSafe(PEOPLE_JSON_PATH, []);
+    const jsonPeople = await readJsonFileSafe(PEOPLE_JSON_PATH, []);
     people = Array.isArray(jsonPeople) ? jsonPeople : [];
   }
   if (!homepageConfig) {
-    const jsonHp = await readJsonSafe(HOMEPAGE_JSON_PATH, null);
+    const jsonHp = await readJsonFileSafe(HOMEPAGE_JSON_PATH, null);
     homepageConfig = jsonHp ? normalizeHomePageConfig(jsonHp) : cloneDefaultHomePageConfig();
   }
 
@@ -368,10 +346,10 @@ async function restoreFromZipFile(zipFilePath) {
   // Restore local JSON stores
   await fs.mkdir(DATA_DIR, { recursive: true });
   if (movies !== null) {
-    await fs.writeFile(MOVIES_JSON_PATH, JSON.stringify(movies, null, 2) + '\n', 'utf8');
+    await writeJsonFileAtomic(MOVIES_JSON_PATH, movies);
   }
   if (people !== null) {
-    await fs.writeFile(PEOPLE_JSON_PATH, JSON.stringify(people, null, 2) + '\n', 'utf8');
+    await writeJsonFileAtomic(PEOPLE_JSON_PATH, people);
   }
 
   // Restore MongoDB collections if connected

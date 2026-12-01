@@ -1,6 +1,6 @@
 # Cinehub — Project State & Architectural Blueprint
 
-> **Current Status**: PHASE 10 COMPLETED — Smart Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home People Discovery Ready  
+> **Current Status**: PHASE 11 IN PROGRESS — Codebase Restructuring, Deduplication & Lightweight Optimization (Steps 11.1, 11.2A & 11.2B Completed)  
 > **Last Updated**: 2026-12-01    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
@@ -93,14 +93,20 @@ Cinehub Website/
 │   ├── movie-page.css         # [COMPLETED] Full-width glassmorphic layout, specs grid, download cards & comments
 │   └── admin.css              # [COMPLETED] Glassmorphic Admin CMS layout & skeleton form styles
 ├── js/
-│   ├── app.js                 # [COMPLETED] Central application initialization & module coordinator
-│   ├── movie-page.js          # [COMPLETED] Dedicated movie page controller, HLS player, server switcher & community comments
+│   ├── app.js                 # [COMPLETED] Central application initialization, Home & Movie SPA coordinator
 │   ├── admin.js               # [COMPLETED] Admin CMS CRUD, API key gate, metadata lookup & live preview
 │   ├── data-mode.js           # [COMPLETED] Low Data vs. Normal Data toggle + localStorage + GPU manager
-│   ├── adblock.js             # [COMPLETED] Dual-vector adblock detection & first-party proxy abstraction
+│   ├── client-guard.js        # [COMPLETED] Dual-vector client integrity / proxy abstraction helpers
 │   ├── search.js              # [COMPLETED] Fuse.js fuzzy search with 250ms debouncer
-│   ├── player.js              # [COMPLETED] HLS.js video player controller & bitrate adapter
-│   └── catalog.js             # [COMPLETED] Live API catalog fetcher + curated cinema fallback dataset
+│   ├── player.js              # [COMPLETED] HLS.js + PeerTube MP4 fallback player controller & progress persistence
+│   ├── catalog.js             # [COMPLETED] Live API catalog fetcher + curated cinema fallback dataset
+│   ├── taxonomy.js            # [COMPLETED] Unified categories, genres, industries, ratings & stream quality tags
+│   ├── validation.js          # [COMPLETED] Shared movie payload & comment validation rules (client & server)
+│   ├── countries.js           # [COMPLETED] Country/origin lookup helpers
+│   ├── glass-select.js        # [COMPLETED] Glassmorphic custom select component
+│   ├── homepage-defaults.js   # [COMPLETED] Default Hero/rows/social/footer config & auto-fill helpers (shared)
+│   ├── ui-utils.js            # [COMPLETED] Shared pure UI helpers (escapeHtml, formatDate, slugify, atomicSwapChildren)
+│   └── ui-scroll.js           # [COMPLETED] Shared horizontal rail drag/inertia & edge auto-scroll helpers
 ├── media/                     # Transcoded HLS video directories (gitignored / mounted)
 └── assets/
     └── icons/                 # SVG icon definitions (or modular inline sprites)
@@ -108,7 +114,7 @@ Cinehub Website/
     ├── package.json           # [COMPLETED] Node.js dependencies & scripts
     ├── .env.example           # [COMPLETED] Environment variable template
     ├── .env                   # [COMPLETED] Local environment config (gitignored)
-    ├── server.js              # [COMPLETED] Express entry, static hosting, proxy route & SPA fallback
+    ├── server.js              # [COMPLETED] Express entry, static hosting, SSRF-guarded /api/v1/proxy & SPA fallback
     ├── seed.js                # [COMPLETED] MongoDB & JSON catalog seeder from catalog.js
     ├── scripts/
     │   └── convert-to-hls.js  # [COMPLETED] FFmpeg multi-bitrate (360p/720p/1080p) HLS transcoder
@@ -117,11 +123,30 @@ Cinehub Website/
     ├── config/
     │   └── db.js              # [COMPLETED] Mongoose connection with error resilience (no process.exit)
     ├── models/
-    │   └── Movie.js           # [COMPLETED] Full Mongoose schema with auto-slug generation
+    │   ├── Movie.js           # [COMPLETED] Full Mongoose schema with auto-slug generation
+    │   ├── Person.js          # [COMPLETED] Cast/crew directory schema
+    │   ├── HomePageConfig.js  # [COMPLETED] Dynamic Home Page layout schema
+    │   ├── TaxonomyConfig.js  # [COMPLETED] Dynamic taxonomy config schema
+    │   └── AdminAuth.js       # [COMPLETED] Admin password, sessions, OTP & recovery schema
     ├── routes/
-    │   └── movieRoutes.js     # [COMPLETED] Hybrid MongoDB/JSON REST API, bulk wipe/reset & metadata lookup
+    │   ├── movieRoutes.js     # [COMPLETED] Hybrid MongoDB/JSON movie CRUD, stats, comments & lookup endpoints
+    │   ├── homepageRoutes.js  # [COMPLETED] Dynamic Home Page configuration API
+    │   ├── taxonomyRoutes.js  # [COMPLETED] Custom genre/industry/sub-genre API
+    │   ├── peopleRoutes.js    # [COMPLETED] Cast/crew directory & filmography API
+    │   ├── imageRoutes.js     # [COMPLETED] Image optimization upload/rehost endpoints
+    │   ├── authRoutes.js      # [COMPLETED] Admin session, password, OTP & recovery routes
+    │   ├── backupRoutes.js    # [COMPLETED] Scheduled/manual zip backup & restore API
+    │   ├── m3u8ProxyRoutes.js # [COMPLETED] SSRF-guarded HLS manifest rewriter & Range segment proxy
+    │   └── peertubeRoutes.js  # [COMPLETED] PeerTube metadata & stream resolver
+    ├── services/
+    │   ├── metadataService.js # [COMPLETED] Dual TMDB/OMDb, dictionary, TVMaze & IMDb/iTunes metadata lookup
+    │   ├── peopleService.js   # [COMPLETED] Hybrid MongoDB/JSON people sync & cleanup service
+    │   ├── imageService.js    # [COMPLETED] Sharp WebP re-encoding + Cloudflare R2 / local upload storage
+    │   └── authService.js     # [COMPLETED] Scrypt password hashing, session cookies & email OTP service
+    ├── utils/
+    │   └── dbHelpers.js       # [COMPLETED] Shared isDbConnected(), slugify(), readJsonFileSafe() & writeJsonFileAtomic()
     └── middleware/
-        └── auth.js            # [COMPLETED] x-api-key admin protection
+        └── auth.js            # [COMPLETED] Cookie session + x-api-key admin protection
 ```
 
 ---
@@ -1462,6 +1487,25 @@ Cinehub Website/
 - `manifest.json`, `assets/icons/icon-192.png`, & `assets/icons/icon-512.png` — Added crisp `192x192`/`512x512` PNG app icons (`purpose: "any"`) and clean standalone manifest metadata for Chromium desktop & mobile installability.
 - `index.html`, `movie.html`, `css/layout.css`, & `js/app.js` — Implemented single-row `36px` mobile header controls (`Data Saver + dot`, `♥`, `↓`), desktop `Install` pill aligned beside Watchlist, Low Data Mode matte fallback, standalone-only hiding, and `#pwa-install-popover` fallback guide.
 - `sw.js` & `project_state.md` — Cached PNG PWA icons, bumped SW cache to `cinehub-v1.55.0`, and logged Part 60 (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 11: Codebase Restructuring, Deduplication & Lightweight Optimization [IN PROGRESS]
+
+> **Last Updated**: 2026-12-01  
+
+| Step | Scope & Changes | Status |
+|---|---|---|
+| 11.1 | Read-Only Codebase Audit & Baseline Blueprint (`REFACTOR_MAP.md`: exact file weights/line counts, duplicated JS & server logic map, dependency lock list, and phased refactor roadmap) | [x] DONE |
+| 11.2A | Frontend JS Orphan Removal, Shared Utils & Continue Watching Fix (`js/movie-page.js` removed, `js/ui-utils.js` & `js/ui-scroll.js` extracted, shared helpers wired into `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js`, SW cache bumped to `cinehub-v1.56.0`; followed by Continue Watching close-race regression fix snapshotting `currentMovie` metadata on player close and preventing `atomicSwapChildren` race, bumping SW cache to `cinehub-v1.57.0`) | [x] DONE |
+| 11.2B | Backend Deduplication, Metadata Extraction & SSRF Proxy Guard (`server/utils/dbHelpers.js` extracted for shared `isDbConnected()`, `slugify()`, `readJsonFileSafe()`, and serialized atomic `writeJsonFileAtomic()` across 7 backend modules; `METADATA_DICTIONARY` & `fetchExternalMetadata()` moved from `server/routes/movieRoutes.js` into `server/services/metadataService.js`; duplicate `formatDurationMinutes()` & `slugify()` removed; `assertSafeUpstreamUrl()` + redirect validation enforced on `GET /api/v1/proxy` in `server/server.js`) | [x] DONE |
+| 11.3+ | CSS/HTML structural slimming & final verification pass | [ ] PENDING |
+
+**Files added/modified in Phase 11 (Steps 11.1–11.2B):**
+- `REFACTOR_MAP.md`, `js/ui-utils.js`, & `js/ui-scroll.js` — Documented refactor baseline and extracted shared pure DOM/string helpers + rail scrolling utilities while removing orphan `js/movie-page.js`.
+- `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js`, & `sw.js` — Rewired shared frontend utilities, fixed Continue Watching close persistence race, and bumped SW cache to `cinehub-v1.57.0`.
+- `server/utils/dbHelpers.js` & `server/services/metadataService.js` — Added shared DB/JSON/slug persistence module and centralized built-in `METADATA_DICTIONARY` + `fetchExternalMetadata()` lookup logic.
+- `server/server.js`, `server/routes/movieRoutes.js`, `server/routes/backupRoutes.js`, `server/routes/homepageRoutes.js`, `server/routes/imageRoutes.js`, `server/routes/taxonomyRoutes.js`, `server/services/authService.js`, `server/services/peopleService.js`, & `project_state.md` — Rewired all 7 backend storage modules to shared helpers, enforced `assertSafeUpstreamUrl()` SSRF protection on `/api/v1/proxy`, and updated Phase 11 architecture status (`Last Updated: 2026-12-01`).
 
 
 

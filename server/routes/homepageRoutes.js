@@ -1,7 +1,5 @@
 // server/routes/homepageRoutes.js
 import { Router } from 'express';
-import mongoose from 'mongoose';
-import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import HomePageConfig from '../models/HomePageConfig.js';
@@ -9,6 +7,7 @@ import Movie from '../models/Movie.js';
 import Person from '../models/Person.js';
 import { requireApiKey } from '../middleware/auth.js';
 import { readJsonPeople } from '../services/peopleService.js';
+import { isDbConnected, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import {
   cloneDefaultHomePageConfig,
   normalizeHomePageConfig,
@@ -21,20 +20,9 @@ const __dirname = path.dirname(__filename);
 const JSON_CONFIG_PATH = path.join(__dirname, '../data/homepage-config.json');
 const MOVIES_JSON_PATH = path.join(__dirname, '../data/movies.json');
 
-let configWriteQueue = Promise.resolve();
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
-
 async function readJsonCatalogForSync() {
-  try {
-    const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  const parsed = await readJsonFileSafe(MOVIES_JSON_PATH, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function loadCurrentConfigDoc() {
@@ -62,8 +50,7 @@ async function clearAllMovieHeroFlags() {
     }
   }
   try {
-    const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
+    const parsed = await readJsonFileSafe(MOVIES_JSON_PATH, null);
     if (Array.isArray(parsed)) {
       let modified = false;
       parsed.forEach((m) => {
@@ -73,7 +60,7 @@ async function clearAllMovieHeroFlags() {
         }
       });
       if (modified) {
-        await fs.writeFile(MOVIES_JSON_PATH, JSON.stringify(parsed, null, 2) + '\n', 'utf8');
+        await writeJsonFileAtomic(MOVIES_JSON_PATH, parsed);
       }
     }
   } catch {}
@@ -143,23 +130,12 @@ export async function syncHomePageConfigAutoFill(explicitMovies = null, explicit
 }
 
 async function readJsonConfig() {
-  try {
-    const raw = await fs.readFile(JSON_CONFIG_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return normalizeHomePageConfig(parsed);
-  } catch (err) {
-    if (err.code === 'ENOENT') return null;
-    throw err;
-  }
+  const parsed = await readJsonFileSafe(JSON_CONFIG_PATH, null, { throwOnParseOrIo: true });
+  return parsed ? normalizeHomePageConfig(parsed) : null;
 }
 
 function writeJsonConfig(cfg) {
-  const payload = JSON.stringify(cfg, null, 2) + '\n';
-  configWriteQueue = configWriteQueue.then(async () => {
-    await fs.mkdir(path.dirname(JSON_CONFIG_PATH), { recursive: true });
-    await fs.writeFile(JSON_CONFIG_PATH, payload, 'utf8');
-  });
-  return configWriteQueue;
+  return writeJsonFileAtomic(JSON_CONFIG_PATH, cfg);
 }
 
 // ─── GET /api/v1/homepage-config ─────────────────────────────────────────────

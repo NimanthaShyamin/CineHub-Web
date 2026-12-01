@@ -1,11 +1,10 @@
 // server/services/authService.js
 import crypto from 'crypto';
-import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import mongoose from 'mongoose';
 import nodemailer from 'nodemailer';
 import AdminAuth from '../models/AdminAuth.js';
+import { isDbConnected, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,12 +16,6 @@ export const TRUSTED_TTL_MS   = 90 * 24 * 60 * 60 * 1000; // 90 days
 export const OTP_TTL_MS       = 10 * 60 * 1000;           // 10 minutes
 export const OTP_MAX_ATTEMPTS = 5;
 const MAX_ACTIVE_SESSIONS     = 25;
-
-let jsonWriteQueue = Promise.resolve();
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
 
 // ─── Cryptography Helpers ───────────────────────────────────────────────────
 export function hashSecret(plainText) {
@@ -129,23 +122,12 @@ export function parseDeviceInfo(req) {
 
 // ─── Persistent Storage Abstraction (MongoDB + JSON Fallback) ───────────────
 async function readJsonAuth() {
-  try {
-    const raw = await fs.readFile(JSON_AUTH_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : null;
-  } catch (err) {
-    if (err.code === 'ENOENT') return null;
-    throw err;
-  }
+  const parsed = await readJsonFileSafe(JSON_AUTH_PATH, null, { throwOnParseOrIo: true });
+  return parsed && typeof parsed === 'object' ? parsed : null;
 }
 
 function writeJsonAuth(docObj) {
-  const payload = JSON.stringify(docObj, null, 2) + '\n';
-  jsonWriteQueue = jsonWriteQueue.then(async () => {
-    await fs.mkdir(path.dirname(JSON_AUTH_PATH), { recursive: true });
-    await fs.writeFile(JSON_AUTH_PATH, payload, 'utf8');
-  });
-  return jsonWriteQueue;
+  return writeJsonFileAtomic(JSON_AUTH_PATH, docObj);
 }
 
 function pruneExpiredSessions(sessions = []) {

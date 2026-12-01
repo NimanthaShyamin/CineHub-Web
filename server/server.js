@@ -27,7 +27,7 @@ import peopleRoutes from './routes/peopleRoutes.js';
 import imageRoutes from './routes/imageRoutes.js';
 import homepageRoutes from './routes/homepageRoutes.js';
 import taxonomyRoutes from './routes/taxonomyRoutes.js';
-import m3u8ProxyRoutes from './routes/m3u8ProxyRoutes.js';
+import m3u8ProxyRoutes, { assertSafeUpstreamUrl } from './routes/m3u8ProxyRoutes.js';
 import peertubeRoutes from './routes/peertubeRoutes.js';
 import backupRoutes, { startBackupScheduler } from './routes/backupRoutes.js';
 
@@ -79,18 +79,39 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── First-Party Proxy Route (Rule 2) ───────────────────────────────────────
+// ─── First-Party Proxy Route (Rule 2 + SSRF Guard) ────────────────────────────
 // GET /api/v1/proxy?url=<encoded-url>
-// Keeps all outbound requests same-origin so adblock network probes don't trigger.
+// Keeps all outbound requests same-origin while blocking loopback/private network targets.
 app.get('/api/v1/proxy', async (req, res) => {
-  const targetUrl = req.query.url;
+  const targetUrl = String(req.query.url || '').trim();
   if (!targetUrl) return res.status(400).json({ error: 'Missing ?url= parameter.' });
 
+  let parsedUrl;
   try {
-    const upstream = await fetch(targetUrl, {
-      signal: AbortSignal.timeout(8000),
-      headers: { 'User-Agent': 'CinehubProxy/1.0' },
-    });
+    parsedUrl = new URL(targetUrl);
+  } catch {
+    return res.status(400).json({ error: 'Malformed target URL.' });
+  }
+
+  try {
+    let currentUrl = parsedUrl;
+    let upstream = null;
+    for (let hop = 0; hop <= 5; hop++) {
+      await assertSafeUpstreamUrl(currentUrl);
+      upstream = await fetch(currentUrl.toString(), {
+        signal: AbortSignal.timeout(8000),
+        redirect: 'manual',
+        headers: { 'User-Agent': 'CinehubProxy/1.0' },
+      });
+      if (upstream.status >= 300 && upstream.status < 400) {
+        const location = upstream.headers.get('location');
+        if (!location || hop === 5) break;
+        await upstream.body?.cancel?.().catch(() => {});
+        currentUrl = new URL(location, currentUrl);
+        continue;
+      }
+      break;
+    }
 
     res.status(upstream.status);
     // Forward content-type
@@ -100,7 +121,7 @@ app.get('/api/v1/proxy', async (req, res) => {
     const body = await upstream.arrayBuffer();
     res.send(Buffer.from(body));
   } catch (err) {
-    res.status(502).json({ error: `Proxy error: ${err.message}` });
+    res.status(err.statusCode || 502).json({ error: err.statusCode ? err.message : `Proxy error: ${err.message}` });
   }
 });
 

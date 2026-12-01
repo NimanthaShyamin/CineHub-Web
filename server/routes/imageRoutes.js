@@ -2,11 +2,11 @@
 import { Router } from 'express';
 import { optimizeAndRehost, isR2Configured } from '../services/imageService.js';
 import { requireApiKey } from '../middleware/auth.js';
-import { readJsonPeople, writeJsonPeople, slugify } from '../services/peopleService.js';
+import { readJsonPeople, writeJsonPeople } from '../services/peopleService.js';
+import { isDbConnected, slugify, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import Person from '../models/Person.js';
 import Movie from '../models/Movie.js';
 import mongoose from 'mongoose';
-import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -14,10 +14,6 @@ const router = Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const MOVIES_JSON_PATH = path.join(__dirname, '../data/movies.json');
-
-function isDbConnected() {
-  return mongoose.connection.readyState === 1;
-}
 
 // ─── GET /api/v1/images/status (Inspect image service storage configuration) ──
 router.get('/status', (req, res) => {
@@ -73,21 +69,22 @@ router.post('/optimize-rehost', requireApiKey, async (req, res) => {
 
         // 2. Also update profileUrl for this actor inside movies.json if applicable
         try {
-          const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-          const movies = JSON.parse(raw);
-          let modified = false;
-          movies.forEach((m) => {
-            if (Array.isArray(m.cast)) {
-              m.cast.forEach((c) => {
-                if (typeof c === 'object' && c !== null && slugify(c.name) === targetSlug) {
-                  c.profileUrl = newUrl;
-                  modified = true;
-                }
-              });
+          const movies = await readJsonFileSafe(MOVIES_JSON_PATH, null, { throwOnParseOrIo: true });
+          if (Array.isArray(movies)) {
+            let modified = false;
+            movies.forEach((m) => {
+              if (Array.isArray(m.cast)) {
+                m.cast.forEach((c) => {
+                  if (typeof c === 'object' && c !== null && slugify(c.name) === targetSlug) {
+                    c.profileUrl = newUrl;
+                    modified = true;
+                  }
+                });
+              }
+            });
+            if (modified) {
+              await writeJsonFileAtomic(MOVIES_JSON_PATH, movies);
             }
-          });
-          if (modified) {
-            await fs.writeFile(MOVIES_JSON_PATH, JSON.stringify(movies, null, 2) + '\n', 'utf8');
           }
         } catch {}
       } else if (entityType === 'movie') {
@@ -100,12 +97,13 @@ router.post('/optimize-rehost', requireApiKey, async (req, res) => {
           await Movie.findOneAndUpdate(query, { $set: update });
         }
         try {
-          const raw = await fs.readFile(MOVIES_JSON_PATH, 'utf8');
-          const movies = JSON.parse(raw);
-          const mIdx = movies.findIndex((m) => m._id === targetId || m.id === targetId || m.slug === targetId);
-          if (mIdx !== -1) {
-            movies[mIdx][targetField] = newUrl;
-            await fs.writeFile(MOVIES_JSON_PATH, JSON.stringify(movies, null, 2) + '\n', 'utf8');
+          const movies = await readJsonFileSafe(MOVIES_JSON_PATH, null, { throwOnParseOrIo: true });
+          if (Array.isArray(movies)) {
+            const mIdx = movies.findIndex((m) => m._id === targetId || m.id === targetId || m.slug === targetId);
+            if (mIdx !== -1) {
+              movies[mIdx][targetField] = newUrl;
+              await writeJsonFileAtomic(MOVIES_JSON_PATH, movies);
+            }
           }
         } catch {}
       }
