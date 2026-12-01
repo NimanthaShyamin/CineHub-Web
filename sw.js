@@ -9,13 +9,12 @@
  * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.58.0';
+const CACHE_VERSION = 'cinehub-v1.59.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/movie.html',
   '/manifest.json',
   '/css/variables.css',
   '/css/layout.css',
@@ -85,10 +84,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Document & JS Modules -> Network-First with Cache Fallback
-  const isDocOrScript =
+  // 2. Document & JS Modules -> Network-First with Cache Fallback (+ Unified SPA Route Mapping)
+  const isSpaShellRoute =
     event.request.mode === 'navigate' ||
     url.pathname === '/' ||
+    url.pathname === '/index.html' ||
+    url.pathname === '/movie.html' ||
+    url.pathname === '/movie' ||
+    url.pathname.startsWith('/movie/') ||
+    url.pathname.startsWith('/watch/');
+
+  const isDocOrScript =
+    isSpaShellRoute ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.js');
 
@@ -102,7 +109,15 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() =>
+          caches.match(event.request).then((cached) => {
+            if (cached) return cached;
+            if (isSpaShellRoute) {
+              return caches.match('/index.html').then((idx) => idx || caches.match('/'));
+            }
+            return undefined;
+          })
+        )
     );
     return;
   }

@@ -24,7 +24,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.912Z",
-    "updatedAt": "2026-12-01T14:35:46.080Z",
+    "updatedAt": "2026-12-01T13:43:11.101Z",
     "__v": 0
   },
   {
@@ -52,7 +52,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.044Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.564Z",
     "__v": 0
   },
   {
@@ -82,7 +82,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.414Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.203Z",
     "__v": 0
   },
   {
@@ -110,7 +110,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.915Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.106Z",
     "__v": 0
   },
   {
@@ -138,7 +138,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.908Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.096Z",
     "__v": 0
   },
   {
@@ -162,11 +162,11 @@
         "character": "Mili Nair",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746d5"
+        "_id": "6b0eec3fbdffb1ea5f1e312e"
       }
     ],
     "createdAt": "2026-11-30T16:23:07.390Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.907Z",
     "__v": 0
   },
   {
@@ -190,11 +190,11 @@
         "character": "Mercy",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746e9"
+        "_id": "6b0eec3fbdffb1ea5f1e3142"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.147Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.941Z",
     "__v": 0
   },
   {
@@ -218,11 +218,11 @@
         "character": "Arun Iyer",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874701"
+        "_id": "6b0eec40bdffb1ea5f1e315a"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.168Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.003Z",
     "__v": 0
   },
   {
@@ -250,7 +250,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.719Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.637Z",
     "__v": 0
   },
   {
@@ -279,7 +279,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.151Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.456Z",
     "__v": 0
   },
   {
@@ -303,11 +303,11 @@
         "character": "Anitha",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746fd"
+        "_id": "6b0eec3fbdffb1ea5f1e3156"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.165Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.992Z",
     "__v": 0
   },
   {
@@ -335,7 +335,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.232Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.747Z",
     "__v": 0
   },
   {
@@ -363,7 +363,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.755Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.695Z",
     "__v": 0
   },
   {
@@ -391,7 +391,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.713Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.631Z",
     "__v": 0
   },
   {
@@ -415,11 +415,11 @@
         "character": "Assication Member",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd87470d"
+        "_id": "6b0eec40bdffb1ea5f1e3166"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.179Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.039Z",
     "__v": 0
   },
   {
@@ -443,11 +443,11 @@
         "character": "",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874719"
+        "_id": "6b0eec40bdffb1ea5f1e3172"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.196Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.067Z",
     "__v": 0
   },
   {
@@ -475,7 +475,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.137Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.441Z",
     "__v": 0
   },
   {
@@ -503,7 +503,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.048Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.568Z",
     "__v": 0
   },
   {
@@ -531,7 +531,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.161Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.471Z",
     "__v": 0
   },
   {
@@ -559,7 +559,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.265Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.802Z",
     "__v": 0
   },
   {
@@ -583,11 +583,11 @@
         "character": "Ramani",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746f9"
+        "_id": "6b0eec3fbdffb1ea5f1e3152"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.161Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.983Z",
     "__v": 0
   },
   {
@@ -615,7 +615,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.040Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.560Z",
     "__v": 0
   },
   {
@@ -643,7 +643,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.246Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.761Z",
     "__v": 0
   },
   {
@@ -671,7 +671,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.962Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.160Z",
     "__v": 0
   },
   {
@@ -699,7 +699,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.930Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.127Z",
     "__v": 0
   },
   {
@@ -729,7 +729,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.277Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.853Z",
     "__v": 0
   },
   {
@@ -757,7 +757,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.055Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.585Z",
     "__v": 0
   },
   {
@@ -785,7 +785,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.759Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.700Z",
     "__v": 0
   },
   {
@@ -809,11 +809,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f4f"
+        "_id": "6b0eec49bdffb1ea5f1e325c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.602Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.389Z",
     "__v": 0
   },
   {
@@ -841,7 +841,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.974Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.176Z",
     "__v": 0
   },
   {
@@ -865,11 +865,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f4b"
+        "_id": "6b0eec49bdffb1ea5f1e3258"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.598Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.384Z",
     "__v": 0
   },
   {
@@ -897,7 +897,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.266Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.810Z",
     "__v": 0
   },
   {
@@ -921,11 +921,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f5f"
+        "_id": "6b0eec49bdffb1ea5f1e326c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.620Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.411Z",
     "__v": 0
   },
   {
@@ -953,7 +953,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.123Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.419Z",
     "__v": 0
   },
   {
@@ -977,11 +977,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f63"
+        "_id": "6b0eec49bdffb1ea5f1e3270"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.624Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.414Z",
     "__v": 0
   },
   {
@@ -1009,7 +1009,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.070Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.071Z",
     "__v": 0
   },
   {
@@ -1037,7 +1037,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.095Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.098Z",
     "__v": 0
   },
   {
@@ -1065,7 +1065,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.747Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.682Z",
     "__v": 0
   },
   {
@@ -1093,7 +1093,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.077Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.079Z",
     "__v": 0
   },
   {
@@ -1121,7 +1121,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.945Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.144Z",
     "__v": 0
   },
   {
@@ -1149,7 +1149,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.069Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.615Z",
     "__v": 0
   },
   {
@@ -1177,7 +1177,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.257Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.786Z",
     "__v": 0
   },
   {
@@ -1201,11 +1201,11 @@
         "character": "Daenerys Targaryen",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f23"
+        "_id": "6b0eec49bdffb1ea5f1e3230"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.548Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.332Z",
     "__v": 0
   },
   {
@@ -1233,7 +1233,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.283Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.946Z",
     "__v": 0
   },
   {
@@ -1257,11 +1257,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f57"
+        "_id": "6b0eec49bdffb1ea5f1e3264"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.611Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.400Z",
     "__v": 0
   },
   {
@@ -1289,7 +1289,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.730Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.655Z",
     "__v": 0
   },
   {
@@ -1317,7 +1317,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.736Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.662Z",
     "__v": 0
   },
   {
@@ -1341,11 +1341,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f5b"
+        "_id": "6b0eec49bdffb1ea5f1e3268"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.615Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.404Z",
     "__v": 0
   },
   {
@@ -1373,7 +1373,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.099Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.104Z",
     "__v": 0
   },
   {
@@ -1401,7 +1401,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.391Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.177Z",
     "__v": 0
   },
   {
@@ -1429,7 +1429,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.419Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.209Z",
     "__v": 0
   },
   {
@@ -1458,7 +1458,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.763Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.705Z",
     "__v": 0
   },
   {
@@ -1488,7 +1488,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.154Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.462Z",
     "__v": 0
   },
   {
@@ -1512,11 +1512,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f6f"
+        "_id": "6b0eec49bdffb1ea5f1e327c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.638Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.430Z",
     "__v": 0
   },
   {
@@ -1540,11 +1540,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f53"
+        "_id": "6b0eec49bdffb1ea5f1e3260"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.607Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.394Z",
     "__v": 0
   },
   {
@@ -1568,11 +1568,11 @@
         "character": "Brienne of Tarth",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f43"
+        "_id": "6b0eec49bdffb1ea5f1e3250"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.587Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.374Z",
     "__v": 0
   },
   {
@@ -1600,7 +1600,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.379Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.161Z",
     "__v": 0
   },
   {
@@ -1628,7 +1628,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.383Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.165Z",
     "__v": 0
   },
   {
@@ -1656,7 +1656,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.355Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.132Z",
     "__v": 0
   },
   {
@@ -1685,7 +1685,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.087Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.091Z",
     "__v": 0
   },
   {
@@ -1709,11 +1709,11 @@
         "character": "Philip",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746ed"
+        "_id": "6b0eec3fbdffb1ea5f1e3146"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.150Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.949Z",
     "__v": 0
   },
   {
@@ -1737,11 +1737,11 @@
         "character": "Brandon 'Bran' Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f2f"
+        "_id": "6b0eec49bdffb1ea5f1e323c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.563Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.347Z",
     "__v": 0
   },
   {
@@ -1769,7 +1769,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.727Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.649Z",
     "__v": 0
   },
   {
@@ -1797,7 +1797,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.074Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.075Z",
     "__v": 0
   },
   {
@@ -1825,7 +1825,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.082Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.085Z",
     "__v": 0
   },
   {
@@ -1849,11 +1849,11 @@
         "character": "Grey Worm",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f47"
+        "_id": "6b0eec49bdffb1ea5f1e3254"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.593Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.378Z",
     "__v": 0
   },
   {
@@ -1881,7 +1881,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.740Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.668Z",
     "__v": 0
   },
   {
@@ -1909,7 +1909,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.400Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.187Z",
     "__v": 0
   },
   {
@@ -1937,7 +1937,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.345Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.124Z",
     "__v": 0
   },
   {
@@ -1965,7 +1965,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.286Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.955Z",
     "__v": 0
   },
   {
@@ -1993,7 +1993,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.114Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.128Z",
     "__v": 0
   },
   {
@@ -2021,7 +2021,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.073Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.625Z",
     "__v": 0
   },
   {
@@ -2049,7 +2049,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.349Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.128Z",
     "__v": 0
   },
   {
@@ -2077,7 +2077,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.242Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.755Z",
     "__v": 0
   },
   {
@@ -2101,11 +2101,11 @@
         "character": "Gendry",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f3f"
+        "_id": "6b0eec49bdffb1ea5f1e324c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.583Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.369Z",
     "__v": 0
   },
   {
@@ -2129,11 +2129,11 @@
         "character": "Samwell 'Sam' Tarly",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f37"
+        "_id": "6b0eec49bdffb1ea5f1e3244"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.574Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.357Z",
     "__v": 0
   },
   {
@@ -2161,7 +2161,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.061Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.061Z",
     "__v": 0
   },
   {
@@ -2189,7 +2189,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.260Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.793Z",
     "__v": 0
   },
   {
@@ -2217,7 +2217,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.279Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.879Z",
     "__v": 0
   },
   {
@@ -2245,7 +2245,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.142Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.446Z",
     "__v": 0
   },
   {
@@ -2273,7 +2273,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.771Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.714Z",
     "__v": 0
   },
   {
@@ -2301,7 +2301,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.091Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.094Z",
     "__v": 0
   },
   {
@@ -2329,7 +2329,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.274Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.835Z",
     "__v": 0
   },
   {
@@ -2357,7 +2357,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.130Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.430Z",
     "__v": 0
   },
   {
@@ -2385,7 +2385,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.965Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.163Z",
     "__v": 0
   },
   {
@@ -2413,7 +2413,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.134Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.436Z",
     "__v": 0
   },
   {
@@ -2441,7 +2441,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.146Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.451Z",
     "__v": 0
   },
   {
@@ -2465,11 +2465,11 @@
         "character": "Jon Snow",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f17"
+        "_id": "6b0eec49bdffb1ea5f1e3224"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.526Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.316Z",
     "__v": 0
   },
   {
@@ -2497,7 +2497,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.708Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.626Z",
     "__v": 0
   },
   {
@@ -2525,7 +2525,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.065Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.066Z",
     "__v": 0
   },
   {
@@ -2549,11 +2549,11 @@
         "character": "Cersei Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f1f"
+        "_id": "6b0eec49bdffb1ea5f1e322c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.541Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.327Z",
     "__v": 0
   },
   {
@@ -2577,11 +2577,11 @@
         "character": "Davos Seaworth",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f27"
+        "_id": "6b0eec49bdffb1ea5f1e3234"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.553Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.336Z",
     "__v": 0
   },
   {
@@ -2605,11 +2605,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f6b"
+        "_id": "6b0eec49bdffb1ea5f1e3278"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.634Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.426Z",
     "__v": 0
   },
   {
@@ -2637,7 +2637,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.281Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.908Z",
     "__v": 0
   },
   {
@@ -2665,7 +2665,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.255Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.778Z",
     "__v": 0
   },
   {
@@ -2689,11 +2689,11 @@
         "character": "",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874715"
+        "_id": "6b0eec40bdffb1ea5f1e316e"
       }
     ],
     "createdAt": "2026-11-30T16:23:07.400Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.058Z",
     "__v": 0
   },
   {
@@ -2721,7 +2721,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.051Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.576Z",
     "__v": 0
   },
   {
@@ -2745,11 +2745,11 @@
         "character": "Arya Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f2b"
+        "_id": "6b0eec49bdffb1ea5f1e3238"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.558Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.342Z",
     "__v": 0
   },
   {
@@ -2777,7 +2777,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.933Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.131Z",
     "__v": 0
   },
   {
@@ -2806,7 +2806,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.158Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.467Z",
     "__v": 0
   },
   {
@@ -2834,7 +2834,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.061Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.603Z",
     "__v": 0
   },
   {
@@ -2862,7 +2862,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.065Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.610Z",
     "__v": 0
   },
   {
@@ -2890,7 +2890,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.056Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.057Z",
     "__v": 0
   },
   {
@@ -2918,7 +2918,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.271Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.825Z",
     "__v": 0
   },
   {
@@ -2946,7 +2946,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.219Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.740Z",
     "__v": 0
   },
   {
@@ -2974,7 +2974,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.743Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.675Z",
     "__v": 0
   },
   {
@@ -3002,7 +3002,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.236Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.752Z",
     "__v": 0
   },
   {
@@ -3030,7 +3030,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.766Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.710Z",
     "__v": 0
   },
   {
@@ -3058,7 +3058,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.360Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.138Z",
     "__v": 0
   },
   {
@@ -3082,11 +3082,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f67"
+        "_id": "6b0eec49bdffb1ea5f1e3274"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.629Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.420Z",
     "__v": 0
   },
   {
@@ -3114,7 +3114,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.892Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.078Z",
     "__v": 0
   },
   {
@@ -3138,11 +3138,11 @@
         "character": "Young Mili",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746f5"
+        "_id": "6b0eec3fbdffb1ea5f1e314e"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.158Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.972Z",
     "__v": 0
   },
   {
@@ -3170,7 +3170,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.396Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.182Z",
     "__v": 0
   },
   {
@@ -3194,11 +3194,11 @@
         "character": "Sir Jaime 'Kingslayer' Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f1b"
+        "_id": "6b0eec49bdffb1ea5f1e3228"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.534Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.321Z",
     "__v": 0
   },
   {
@@ -3222,11 +3222,11 @@
         "character": "Naveen",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746d9"
+        "_id": "6b0eec3fbdffb1ea5f1e3132"
       }
     ],
     "createdAt": "2026-11-30T16:23:07.372Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.919Z",
     "__v": 0
   },
   {
@@ -3254,7 +3254,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.405Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.194Z",
     "__v": 0
   },
   {
@@ -3282,7 +3282,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.900Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.088Z",
     "__v": 0
   },
   {
@@ -3312,7 +3312,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.698Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.613Z",
     "__v": 0
   },
   {
@@ -3336,11 +3336,11 @@
         "character": "Tyrion 'The Halfman' Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f13"
+        "_id": "6b0eec49bdffb1ea5f1e3220"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.502Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.307Z",
     "__v": 0
   },
   {
@@ -3369,7 +3369,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.386Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.169Z",
     "__v": 0
   },
   {
@@ -3397,7 +3397,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.364Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.143Z",
     "__v": 0
   },
   {
@@ -3425,7 +3425,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.036Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.552Z",
     "__v": 0
   },
   {
@@ -3449,11 +3449,11 @@
         "character": "Security guard",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874709"
+        "_id": "6b0eec40bdffb1ea5f1e3162"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.175Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.025Z",
     "__v": 0
   },
   {
@@ -3477,11 +3477,11 @@
         "character": "Nancy",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746dd"
+        "_id": "6b0eec3fbdffb1ea5f1e3136"
       }
     ],
     "createdAt": "2026-11-30T16:23:07.394Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.924Z",
     "__v": 0
   },
   {
@@ -3509,7 +3509,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.937Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.134Z",
     "__v": 0
   },
   {
@@ -3533,11 +3533,11 @@
         "character": "",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874711"
+        "_id": "6b0eec40bdffb1ea5f1e316a"
       }
     ],
     "createdAt": "2026-11-30T16:23:07.397Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.050Z",
     "__v": 0
   },
   {
@@ -3565,7 +3565,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.897Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.083Z",
     "__v": 0
   },
   {
@@ -3593,7 +3593,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.970Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.168Z",
     "__v": 0
   },
   {
@@ -3621,7 +3621,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.904Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.092Z",
     "__v": 0
   },
   {
@@ -3650,7 +3650,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.121Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.143Z",
     "__v": 0
   },
   {
@@ -3680,7 +3680,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.410Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.199Z",
     "__v": 0
   },
   {
@@ -3708,7 +3708,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.127Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.425Z",
     "__v": 0
   },
   {
@@ -3736,7 +3736,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.103Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.108Z",
     "__v": 0
   },
   {
@@ -3764,7 +3764,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.339Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.117Z",
     "__v": 0
   },
   {
@@ -3792,7 +3792,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.368Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.149Z",
     "__v": 0
   },
   {
@@ -3816,11 +3816,11 @@
         "character": "Sandor 'The Hound' Clegane",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f3b"
+        "_id": "6b0eec49bdffb1ea5f1e3248"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.578Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.362Z",
     "__v": 0
   },
   {
@@ -3848,7 +3848,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.106Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.113Z",
     "__v": 0
   },
   {
@@ -3876,7 +3876,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.948Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.148Z",
     "__v": 0
   },
   {
@@ -3904,7 +3904,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.953Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.151Z",
     "__v": 0
   },
   {
@@ -3928,11 +3928,11 @@
         "character": "Prabhakaran Nair",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746e1"
+        "_id": "6b0eec3fbdffb1ea5f1e313a"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.138Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.930Z",
     "__v": 0
   },
   {
@@ -3960,7 +3960,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.919Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.111Z",
     "__v": 0
   },
   {
@@ -3984,11 +3984,11 @@
         "character": "Anupama",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746e5"
+        "_id": "6b0eec3fbdffb1ea5f1e313e"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.143Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.936Z",
     "__v": 0
   },
   {
@@ -4016,7 +4016,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.723Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.643Z",
     "__v": 0
   },
   {
@@ -4044,7 +4044,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.704Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.620Z",
     "__v": 0
   },
   {
@@ -4072,7 +4072,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.752Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:56:46.689Z",
     "__v": 0
   },
   {
@@ -4096,11 +4096,11 @@
         "character": "Renuka",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd8746f1"
+        "_id": "6b0eec3fbdffb1ea5f1e314a"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.154Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:15.960Z",
     "__v": 0
   },
   {
@@ -4128,7 +4128,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.926Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.122Z",
     "__v": 0
   },
   {
@@ -4156,7 +4156,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.118Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.136Z",
     "__v": 0
   },
   {
@@ -4180,11 +4180,11 @@
         "character": "Raji",
         "year": 2015,
         "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-        "_id": "6b0e6ff8f2dfe04cbd874705"
+        "_id": "6b0eec40bdffb1ea5f1e315e"
       }
     ],
     "createdAt": "2026-11-30T16:24:50.172Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:16.013Z",
     "__v": 0
   },
   {
@@ -4212,7 +4212,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.957Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.154Z",
     "__v": 0
   },
   {
@@ -4240,7 +4240,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.058Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T09:10:33.593Z",
     "__v": 0
   },
   {
@@ -4264,11 +4264,11 @@
         "character": "Sansa Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0ed49b615854117c685f33"
+        "_id": "6b0eec49bdffb1ea5f1e3240"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.569Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T15:48:25.352Z",
     "__v": 0
   },
   {
@@ -4296,7 +4296,7 @@
       }
     ],
     "createdAt": "2026-11-29T11:15:23.118Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:42:07.405Z",
     "__v": 0
   },
   {
@@ -4324,7 +4324,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.374Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:46.155Z",
     "__v": 0
   },
   {
@@ -4352,7 +4352,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.287Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.970Z",
     "__v": 0
   },
   {
@@ -4380,7 +4380,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.268Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.818Z",
     "__v": 0
   },
   {
@@ -4408,7 +4408,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.110Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-27T08:50:49.120Z",
     "__v": 0
   },
   {
@@ -4436,7 +4436,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.253Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.771Z",
     "__v": 0
   },
   {
@@ -4464,7 +4464,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.922Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.117Z",
     "__v": 0
   },
   {
@@ -4492,7 +4492,7 @@
       }
     ],
     "createdAt": "2026-11-28T10:49:39.941Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-12-01T13:43:11.140Z",
     "__v": 0
   },
   {
@@ -4520,7 +4520,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.249Z",
-    "updatedAt": "2026-12-01T14:35:46.081Z",
+    "updatedAt": "2026-11-28T10:39:25.767Z",
     "__v": 0
   }
 ]

@@ -1,5 +1,165 @@
 [
   {
+    "_id": "6b0da2eb733b6ed923b15453",
+    "title": "Mili",
+    "slug": "mili",
+    "imdbId": "tt4279684",
+    "year": 2015,
+    "rating": "6.0",
+    "duration": "1h 54m",
+    "quality": "1080p • TC Re-encode",
+    "genres": [
+      "Drama"
+    ],
+    "cast": [
+      {
+        "name": "Amala Paul",
+        "character": "Mili Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg"
+      },
+      {
+        "name": "Nivin Pauly",
+        "character": "Naveen",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg"
+      },
+      {
+        "name": "Praveena",
+        "character": "Nancy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg"
+      },
+      {
+        "name": "Saikumar",
+        "character": "Prabhakaran Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
+      },
+      {
+        "name": "Sanusha Santhosh",
+        "character": "Anupama",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg"
+      },
+      {
+        "name": "Ambika",
+        "character": "Mercy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg"
+      },
+      {
+        "name": "Idavela Babu",
+        "character": "Philip",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg"
+      },
+      {
+        "name": "Shamna Kasim",
+        "character": "Renuka",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
+      },
+      {
+        "name": "Nandana Varma",
+        "character": "Young Mili",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg"
+      },
+      {
+        "name": "Bindu Panicker",
+        "character": "Ramani",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg"
+      },
+      {
+        "name": "Anjali P Nair",
+        "character": "Anitha",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg"
+      },
+      {
+        "name": "Amol Parashar",
+        "character": "Arun Iyer",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg"
+      },
+      {
+        "name": "Sija Rose",
+        "character": "Raji",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg"
+      },
+      {
+        "name": "Poojappura Radhakrishnan",
+        "character": "Security guard",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg"
+      },
+      {
+        "name": "Ashraf Pezhumoodu",
+        "character": "Assication Member",
+        "profileUrl": ""
+      }
+    ],
+    "synopsis": "Mili is a motivational film about Mili, an introvert girl who is very depressed. But she finds it in herself to think of her nadir as but a stepping stone to success. She chooses to rise above the challenges and take back the reins of her life.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropPosition": "center 34%",
+    "backdropFlip": false,
+    "hlsUrl": "https://peertube.uno/videos/embed/uxQyqcubwtMjd1CHHcGah7",
+    "servers": [],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 90,
+    "lastViewedAt": "2026-12-01T15:43:46.481Z",
+    "tmdbId": "",
+    "contentType": "movie",
+    "episodes": [],
+    "director": "Rajesh Pillai",
+    "country": "India",
+    "language": "Malayalam",
+    "subtitleAuthor": "",
+    "trailerUrl": "",
+    "originalTitle": "മിലി",
+    "releaseDate": "2015-01-23",
+    "certification": "U",
+    "imdbVotes": "749",
+    "writers": [
+      "Mahesh Narayanan",
+      "B. K. Hari Narayanan"
+    ],
+    "producers": [],
+    "keywords": [
+      "suicide attempt",
+      "crush",
+      "daycare"
+    ],
+    "similarTitles": [
+      "Stay",
+      "Love Me If You Dare",
+      "Nairu Pidicha Pulivalu",
+      "Charlie Bartlett",
+      "Nawal the Jewel",
+      "Cast Away",
+      "Kendra and Beth",
+      "Viswasapoorvam Mansoor"
+    ],
+    "formatMedium": [
+      "Live-Action",
+      "Feature Film"
+    ],
+    "filmIndustry": "Mollywood",
+    "audienceRating": "G / U (All Ages / Family)",
+    "productionScale": [
+      "Independent (Indie) Film",
+      "Theatrical Release"
+    ],
+    "subGenres": [
+      "Suicide Attempt",
+      "Crush",
+      "Daycare"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-30T16:23:07.332Z",
+    "updatedAt": "2026-12-01T15:48:15.859Z",
+    "__v": 0,
+    "effectiveSource": "TC Re-encode",
+    "isReencoded": true,
+    "resolution": "1080p (Full HD)",
+    "techTags": [],
+    "videoSource": "TC / Telecine"
+  },
+  {
     "_id": "6b0ece6c615854117c685966",
     "title": "Game of Thrones",
     "slug": "game-of-thrones",
@@ -127,9 +287,9 @@
     ],
     "subtitles": [],
     "section": "trending",
-    "isFeatured": true,
-    "views": 5,
-    "lastViewedAt": "2026-12-01T14:05:33.274Z",
+    "isFeatured": false,
+    "views": 12,
+    "lastViewedAt": "2026-12-01T15:33:32.106Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [
@@ -411,168 +571,8 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-12-01T13:41:00.475Z",
-    "updatedAt": "2026-12-01T14:07:23.641Z",
+    "updatedAt": "2026-12-01T15:48:25.269Z",
     "__v": 0
-  },
-  {
-    "_id": "6b0da2eb733b6ed923b15453",
-    "title": "Mili",
-    "slug": "mili",
-    "imdbId": "tt4279684",
-    "year": 2015,
-    "rating": "6.0",
-    "duration": "1h 54m",
-    "quality": "1080p • TC Re-encode",
-    "genres": [
-      "Drama"
-    ],
-    "cast": [
-      {
-        "name": "Amala Paul",
-        "character": "Mili Nair",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg"
-      },
-      {
-        "name": "Nivin Pauly",
-        "character": "Naveen",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg"
-      },
-      {
-        "name": "Praveena",
-        "character": "Nancy",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg"
-      },
-      {
-        "name": "Saikumar",
-        "character": "Prabhakaran Nair",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
-      },
-      {
-        "name": "Sanusha Santhosh",
-        "character": "Anupama",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg"
-      },
-      {
-        "name": "Ambika",
-        "character": "Mercy",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg"
-      },
-      {
-        "name": "Idavela Babu",
-        "character": "Philip",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg"
-      },
-      {
-        "name": "Shamna Kasim",
-        "character": "Renuka",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
-      },
-      {
-        "name": "Nandana Varma",
-        "character": "Young Mili",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg"
-      },
-      {
-        "name": "Bindu Panicker",
-        "character": "Ramani",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg"
-      },
-      {
-        "name": "Anjali P Nair",
-        "character": "Anitha",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg"
-      },
-      {
-        "name": "Amol Parashar",
-        "character": "Arun Iyer",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg"
-      },
-      {
-        "name": "Sija Rose",
-        "character": "Raji",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg"
-      },
-      {
-        "name": "Poojappura Radhakrishnan",
-        "character": "Security guard",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg"
-      },
-      {
-        "name": "Ashraf Pezhumoodu",
-        "character": "Assication Member",
-        "profileUrl": ""
-      }
-    ],
-    "synopsis": "Mili is a motivational film about Mili, an introvert girl who is very depressed. But she finds it in herself to think of her nadir as but a stepping stone to success. She chooses to rise above the challenges and take back the reins of her life.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "backdropPosition": "center 34%",
-    "backdropFlip": false,
-    "hlsUrl": "https://peertube.uno/videos/embed/uxQyqcubwtMjd1CHHcGah7",
-    "servers": [],
-    "subtitles": [],
-    "section": "trending",
-    "isFeatured": false,
-    "views": 70,
-    "lastViewedAt": "2026-12-01T13:55:26.550Z",
-    "tmdbId": "",
-    "contentType": "movie",
-    "episodes": [],
-    "director": "Rajesh Pillai",
-    "country": "India",
-    "language": "Malayalam",
-    "subtitleAuthor": "",
-    "trailerUrl": "",
-    "originalTitle": "മിലി",
-    "releaseDate": "2015-01-23",
-    "certification": "U",
-    "imdbVotes": "749",
-    "writers": [
-      "Mahesh Narayanan",
-      "B. K. Hari Narayanan"
-    ],
-    "producers": [],
-    "keywords": [
-      "suicide attempt",
-      "crush",
-      "daycare"
-    ],
-    "similarTitles": [
-      "Stay",
-      "Love Me If You Dare",
-      "Nairu Pidicha Pulivalu",
-      "Charlie Bartlett",
-      "Nawal the Jewel",
-      "Cast Away",
-      "Kendra and Beth",
-      "Viswasapoorvam Mansoor"
-    ],
-    "formatMedium": [
-      "Live-Action",
-      "Feature Film"
-    ],
-    "filmIndustry": "Mollywood",
-    "audienceRating": "G / U (All Ages / Family)",
-    "productionScale": [
-      "Independent (Indie) Film",
-      "Theatrical Release"
-    ],
-    "subGenres": [
-      "Suicide Attempt",
-      "Crush",
-      "Daycare"
-    ],
-    "downloads": [],
-    "comments": [],
-    "createdAt": "2026-11-30T16:23:07.332Z",
-    "updatedAt": "2026-12-01T13:55:26.551Z",
-    "__v": 0,
-    "effectiveSource": "TC Re-encode",
-    "isReencoded": true,
-    "resolution": "1080p (Full HD)",
-    "techTags": [],
-    "videoSource": "TC / Telecine"
   },
   {
     "_id": "6b0c094bf6502dc2890201a1",
@@ -842,8 +842,8 @@
     ],
     "section": "trending",
     "isFeatured": false,
-    "views": 10,
-    "lastViewedAt": "2026-12-01T14:01:10.651Z",
+    "views": 19,
+    "lastViewedAt": "2026-12-01T15:47:49.976Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -913,7 +913,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T10:49:39.876Z",
-    "updatedAt": "2026-12-01T14:01:10.651Z",
+    "updatedAt": "2026-12-01T15:47:49.977Z",
     "__v": 0,
     "effectiveSource": "HDTS Re-encode",
     "isReencoded": true,
@@ -1048,8 +1048,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 49,
-    "lastViewedAt": "2026-12-01T07:36:06.912Z",
+    "views": 52,
+    "lastViewedAt": "2026-12-01T15:43:47.322Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -1120,7 +1120,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T09:44:34.187Z",
-    "updatedAt": "2026-12-01T13:48:34.505Z",
+    "updatedAt": "2026-12-01T15:43:47.322Z",
     "__v": 0
   },
   {
@@ -1198,8 +1198,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 5,
-    "lastViewedAt": "2026-12-01T13:44:21.405Z",
+    "views": 6,
+    "lastViewedAt": "2026-12-01T14:12:59.451Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [],
@@ -1230,7 +1230,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T07:04:10.026Z",
-    "updatedAt": "2026-12-01T13:48:34.505Z",
+    "updatedAt": "2026-12-01T14:12:59.451Z",
     "__v": 0
   },
   {
@@ -1673,8 +1673,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 29,
-    "lastViewedAt": "2026-12-01T13:41:04.278Z",
+    "views": 30,
+    "lastViewedAt": "2026-12-01T15:47:54.840Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -1741,7 +1741,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T06:11:06.040Z",
-    "updatedAt": "2026-12-01T13:48:34.505Z",
+    "updatedAt": "2026-12-01T15:47:54.840Z",
     "__v": 0
   }
 ]

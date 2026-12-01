@@ -172,14 +172,12 @@
     }
   ],
   "heroSpotlight": {
-    "mode": "manual",
+    "mode": "automatic",
     "maxItems": 3,
     "intervalSeconds": 3,
     "categoryKey": "storyGenre",
-    "categoryValue": "Comedy",
-    "manualIds": [
-      "6b0ece6c615854117c685966"
-    ]
+    "categoryValue": "",
+    "manualIds": []
   },
   "genrePills": [
     {

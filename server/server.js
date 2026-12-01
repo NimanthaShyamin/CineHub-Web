@@ -65,8 +65,11 @@ const apiLimiter = rateLimit({
 });
 app.use('/api/', apiLimiter);
 
-// ─── Static Frontend (serves from project root, one level up from server/) ──
+// ─── Static Frontend & Unified Public SPA Routes (serves from project root) ──
 const frontendRoot = path.join(__dirname, '..');
+app.get(['/movie.html', '/movie', '/movie/:id', '/watch/:id'], (req, res) => {
+  res.sendFile(path.join(frontendRoot, 'index.html'));
+});
 app.use(express.static(frontendRoot));
 
 // Custom MIME types for HLS segments served locally
@@ -150,11 +153,6 @@ app.get('/ads/prebid-ads.js', (req, res) => {
 // ─── Admin CMS Direct Routes ─────────────────────────────────────────────────
 app.get(['/admin', '/admin/'], (req, res) => {
   res.sendFile(path.join(frontendRoot, 'admin.html'));
-});
-
-// ─── Dedicated Movie Page Direct Routes ──────────────────────────────────────
-app.get(['/movie', '/movie/:id', '/watch/:id'], (req, res) => {
-  res.sendFile(path.join(frontendRoot, 'movie.html'));
 });
 
 // ─── SPA Fallback — serve index.html for any non-API, non-asset route ───────
