@@ -83,8 +83,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 0,
-    "lastViewedAt": null,
+    "views": 6,
+    "lastViewedAt": "2026-12-01T17:30:27.007Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [
@@ -217,7 +217,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-12-01T17:02:51.243Z",
-    "updatedAt": "2026-12-01T17:02:51.243Z",
+    "updatedAt": "2026-12-01T17:30:27.008Z",
     "__v": 0
   },
   {
@@ -325,32 +325,32 @@
         "name": "Server 1",
         "url": "vsbvs",
         "type": "hls",
-        "_id": "6b0ed48d615854117c685e15"
+        "_id": "6b0f07d6da7065caf8139aeb"
       },
       {
         "name": "Server 2",
         "url": "sbsbs",
         "type": "hls",
-        "_id": "6b0ed48d615854117c685e16"
+        "_id": "6b0f07d6da7065caf8139aec"
       },
       {
         "name": "Server 3",
         "url": "sbss",
         "type": "hls",
-        "_id": "6b0ed48d615854117c685e17"
+        "_id": "6b0f07d6da7065caf8139aed"
       },
       {
         "name": "Server 4",
         "url": "sfbsbs",
         "type": "hls",
-        "_id": "6b0ed48d615854117c685e18"
+        "_id": "6b0f07d6da7065caf8139aee"
       }
     ],
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 14,
-    "lastViewedAt": "2026-12-01T16:59:59.135Z",
+    "views": 18,
+    "lastViewedAt": "2026-12-01T17:11:56.728Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [
@@ -358,8 +358,8 @@
         "season": 1,
         "episode": 1,
         "title": "Episode 1",
-        "streamUrl": "vz",
-        "hlsUrl": "vz",
+        "streamUrl": "bs",
+        "hlsUrl": "bs",
         "resolution": "",
         "videoSource": "",
         "effectiveSource": "",
@@ -367,7 +367,97 @@
         "servers": [],
         "subtitles": [],
         "downloads": [],
-        "_id": "6b0efcf14a005b3767ad1976"
+        "_id": "6b0f07d6da7065caf8139aef"
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Episode 2",
+        "streamUrl": "sb",
+        "hlsUrl": "sb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af0"
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Episode 3",
+        "streamUrl": "bsb",
+        "hlsUrl": "bsb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af1"
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Episode 1",
+        "streamUrl": "bsb",
+        "hlsUrl": "bsb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af2"
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Episode 2",
+        "streamUrl": "sb",
+        "hlsUrl": "sb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af3"
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Episode 3",
+        "streamUrl": "sb",
+        "hlsUrl": "sb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af4"
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Episode 4",
+        "streamUrl": "sb",
+        "hlsUrl": "sb",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0f07d6da7065caf8139af5"
       }
     ],
     "director": "David Benioff, D.B. Weiss",
@@ -430,7 +520,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-12-01T13:41:00.475Z",
-    "updatedAt": "2026-12-01T16:59:59.135Z",
+    "updatedAt": "2026-12-01T17:45:58.987Z",
     "__v": 0
   },
   {
@@ -533,8 +623,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 98,
-    "lastViewedAt": "2026-12-01T17:00:55.408Z",
+    "views": 110,
+    "lastViewedAt": "2026-12-01T17:23:10.518Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -582,10 +672,19 @@
       "Crush",
       "Daycare"
     ],
-    "downloads": [],
+    "downloads": [
+      {
+        "platform": "direct",
+        "label": "",
+        "quality": "1080p BluRay",
+        "size": "2.4 GB",
+        "url": "https://cinehub.stream/downloads/sample.mkv",
+        "_id": "6b0f002b4a005b3767ad1b61"
+      }
+    ],
     "comments": [],
     "createdAt": "2026-11-30T16:23:07.332Z",
-    "updatedAt": "2026-12-01T17:00:55.408Z",
+    "updatedAt": "2026-12-01T17:23:10.518Z",
     "__v": 0,
     "effectiveSource": "TC Re-encode",
     "isReencoded": true,
@@ -861,8 +960,8 @@
     ],
     "section": "trending",
     "isFeatured": false,
-    "views": 19,
-    "lastViewedAt": "2026-12-01T15:47:49.976Z",
+    "views": 22,
+    "lastViewedAt": "2026-12-01T17:43:40.866Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -932,7 +1031,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T10:49:39.876Z",
-    "updatedAt": "2026-12-01T15:47:49.977Z",
+    "updatedAt": "2026-12-01T17:43:40.868Z",
     "__v": 0,
     "effectiveSource": "HDTS Re-encode",
     "isReencoded": true,
@@ -1067,8 +1166,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 55,
-    "lastViewedAt": "2026-12-01T16:58:30.761Z",
+    "views": 56,
+    "lastViewedAt": "2026-12-01T17:29:14.828Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -1139,7 +1238,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T09:44:34.187Z",
-    "updatedAt": "2026-12-01T16:58:30.763Z",
+    "updatedAt": "2026-12-01T17:29:14.829Z",
     "__v": 0
   },
   {

@@ -15,6 +15,8 @@ const API_BASE = (typeof window !== 'undefined' && (window.location.protocol ===
 export const LOW_DATA_POSTER_PLACEHOLDER =
   'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20450%22%20width%3D%22300%22%20height%3D%22450%22%3E%3Crect%20width%3D%22300%22%20height%3D%22450%22%20fill%3D%22%23121622%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fb9202%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22600%22%3ECINEHUB%20%5BLOW%20DATA%5D%3C%2Ftext%3E%3C%2Fsvg%3E';
 
+export const CATALOG_SNAPSHOT_KEY = 'cinehub_catalog_snapshot_v1';
+
 /**
  * Generates a bandwidth-efficient low-resolution variant of a 16:9 backdrop
  * while preserving the EXACT same framing and aspect ratio (never swaps with a portrait poster).
@@ -68,6 +70,58 @@ export function getLowResPoster(normalUrl, lowUrl) {
     return target.replace(/\/original_untouched\//i, '/medium_portrait/');
   }
   return target;
+}
+
+/**
+ * Returns canonical normal + low-res poster pair so every UI surface derives
+ * identical URLs for the same movie title.
+ */
+export function getCanonicalPosterPair(movie) {
+  const posterNormal = String(movie?.posterNormal || '').trim() || LOW_DATA_POSTER_PLACEHOLDER;
+  const posterLow = String(movie?.posterLow || '').trim() || getLowResPoster(posterNormal, '');
+  return { posterNormal, posterLow };
+}
+
+/**
+ * Returns the single canonical poster URL string for a movie across all rails & search.
+ */
+export function getCanonicalMoviePoster(movie, isLowData = false) {
+  const { posterNormal, posterLow } = getCanonicalPosterPair(movie);
+  return isLowData ? posterLow : posterNormal;
+}
+
+export function getCachedCatalogSnapshot() {
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const rawStr = localStorage.getItem(CATALOG_SNAPSHOT_KEY);
+    if (!rawStr) return null;
+    const parsed = JSON.parse(rawStr);
+    const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.data) ? parsed.data : null);
+    if (!rawList) return null;
+    const movies = rawList.map(normalizeMovie).filter(Boolean);
+    if (!_catalogFetchState.resolved) {
+      _activeCatalog = movies;
+    }
+    return {
+      movies,
+      ok: Boolean(Array.isArray(parsed) ? movies.length > 0 : parsed?.ok),
+      updatedAt: Number(parsed?.updatedAt || 0),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCatalogSnapshot(rawMovies) {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(
+      CATALOG_SNAPSHOT_KEY,
+      JSON.stringify({ updatedAt: Date.now(), ok: true, data: rawMovies })
+    );
+  } catch {
+    // Ignore localStorage quota/private mode errors cleanly
+  }
 }
 
 export const MOVIES_CATALOG = [];
@@ -369,6 +423,7 @@ export async function fetchMoviesCatalog() {
 
     const json = await response.json();
     const rawMovies = Array.isArray(json.data) ? json.data : [];
+    saveCatalogSnapshot(rawMovies);
     const movies = rawMovies.map(normalizeMovie).filter(Boolean);
     _activeCatalog = movies;
     _catalogFetchState = { resolved: true, ok: true, count: movies.length };

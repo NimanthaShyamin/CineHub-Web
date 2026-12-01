@@ -4121,3 +4121,226 @@ dialog.editor-modal::backdrop,
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
 }
+
+/* Phase 12 Step 12.2: Season-by-Season Episode Builder, Inline Drawers & Series Stream Note */
+.editor-optional-tag {
+  margin-left: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-accent);
+  opacity: 0.9;
+}
+
+.editor-stream-series-note {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 146, 2, 0.1);
+  border: 1px solid rgba(251, 146, 2, 0.32);
+  color: #fde68a;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.editor-season-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.season-empty-notice,
+.ep-drawer__empty {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(14, 18, 28, 0.45);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.season-card {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 20, 32, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 14px 16px;
+  overflow: visible;
+  transition: border-color var(--transition-fast);
+}
+
+.season-card:hover {
+  border-color: rgba(251, 146, 2, 0.35);
+}
+
+.season-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.season-card__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.season-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 146, 2, 0.14);
+  border: 1px solid rgba(251, 146, 2, 0.38);
+  color: var(--primary-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.season-num-badge .season-num-input {
+  width: 56px;
+  min-width: 52px;
+  padding: 2px 6px;
+  height: 26px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.season-ep-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.season-card__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.season-card__episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ep-item {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+  background: rgba(18, 22, 34, 0.6);
+  overflow: visible;
+}
+
+.ep-item.is-open {
+  border-color: rgba(251, 146, 2, 0.42);
+}
+
+.ep-item > .ep-row {
+  border: none;
+  background: transparent;
+}
+
+.ep-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ep-num-badge .admin-input.ep-episode {
+  width: 48px;
+  height: 28px;
+  padding: 2px 4px;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ep-drawer-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ep-counts-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 146, 2, 0.15);
+  color: var(--primary-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ep-drawer {
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 13, 22, 0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ep-drawer[hidden] {
+  display: none;
+}
+
+.ep-drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ep-drawer__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+.ep-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editor-download-row .glass-select {
+  flex-shrink: 0;
+}
+
+html.low-data-mode .season-card,
+body.low-data-mode .season-card,
+[data-low-data="true"] .season-card,
+html.low-data-mode .ep-drawer,
+body.low-data-mode .ep-drawer,
+[data-low-data="true"] .ep-drawer,
+html.low-data-mode .editor-stream-series-note,
+body.low-data-mode .editor-stream-series-note,
+[data-low-data="true"] .editor-stream-series-note {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #121622 !important;
+}

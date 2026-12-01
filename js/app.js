@@ -30,6 +30,9 @@ import {
   fetchMoviesCatalog,
   getActiveCatalog,
   getCatalogFetchState,
+  getCachedCatalogSnapshot,
+  getCanonicalMoviePoster,
+  getCanonicalPosterPair,
   normalizeMovie,
   dedupeCastEntries,
   getLowResBackdrop,
@@ -68,6 +71,9 @@ import {
 } from './homepage-defaults.js';
 import {
   atomicSwapChildren,
+  decodedImageCache,
+  loadAndDecodeImage,
+  syncImageDecodedState,
   formatDate,
   slugify,
   populateSelectWithOptions
@@ -340,27 +346,33 @@ function renderMovieDetailsView(movie) {
   const highBackdrop = movie.backdropUrl || '';
   const lowBackdrop = movie.backdropLow || getLowResBackdrop(highBackdrop);
   const backdropSrc = low ? lowBackdrop : highBackdrop;
-  const posterNormal = movie.posterNormal || LOW_DATA_POSTER_PLACEHOLDER;
-  const posterLow = movie.posterLow || getLowResPoster(movie.posterNormal, movie.posterLow);
-  const posterSrc = low ? posterLow : posterNormal;
+  const { posterNormal, posterLow } = getCanonicalPosterPair(movie);
+  const posterSrc = getCanonicalMoviePoster(movie, low);
 
   if (backdropImg) {
     const picSource = backdropImg.parentElement?.querySelector('source');
     if (picSource) picSource.srcset = backdropSrc || '';
     backdropImg.src = backdropSrc || '';
+    backdropImg.decoding = 'async';
+    backdropImg.setAttribute('fetchpriority', 'high');
     backdropImg.setAttribute('data-src-normal', highBackdrop || '');
     backdropImg.setAttribute('data-src-low', lowBackdrop || '');
     backdropImg.style.objectPosition = movie.backdropPosition || 'center 20%';
     backdropImg.style.transform = movie.backdropFlip ? 'scaleX(-1)' : '';
     backdropImg.alt = `${movie.title} Backdrop`;
+    syncImageDecodedState(backdropImg);
   }
   if (posterImg) {
     if (posterSrc) {
       posterImg.src = posterSrc;
+      posterImg.decoding = 'async';
+      posterImg.loading = 'eager';
+      posterImg.setAttribute('fetchpriority', 'high');
       posterImg.setAttribute('data-src-normal', posterNormal);
       posterImg.setAttribute('data-src-low', posterLow);
       posterImg.alt = `${movie.title} Poster`;
       posterImg.hidden = false;
+      syncImageDecodedState(posterImg, LOW_DATA_POSTER_PLACEHOLDER);
     } else {
       posterImg.hidden = true;
     }
@@ -970,7 +982,7 @@ function renderRelatedMoviesRail(movie) {
 
   rail.innerHTML = '';
   const fragment = document.createDocumentFragment();
-  related.forEach((m) => fragment.appendChild(buildMovieCard(m)));
+  related.forEach((m, idx) => fragment.appendChild(buildMovieCard(m, { eager: idx < 8, highPriority: idx < 4 })));
   rail.appendChild(fragment);
 }
 
@@ -1045,6 +1057,7 @@ export async function navigateToPerson(personNameOrSlug, pushHistory = true) {
           c.title.toLowerCase() === pm.title.toLowerCase() ||
           c.slug === pm.slug
         );
+        const { posterNormal, posterLow } = getCanonicalPosterPair(pm);
         return found || {
           id: pm.movieId,
           title: pm.title,
@@ -1052,8 +1065,8 @@ export async function navigateToPerson(personNameOrSlug, pushHistory = true) {
           year: pm.year,
           quality: 'HD',
           rating: '8.0',
-          posterNormal: pm.posterNormal,
-          posterLow: pm.posterNormal,
+          posterNormal,
+          posterLow,
           genres: ['Feature'],
         };
       });
@@ -1977,10 +1990,10 @@ function syncAllCardWatchlistButtons() {
 }
 
 // ─── Home Page Rails & Hero Carousel ─────────────────────────────────────────
-function buildMovieCard(movie) {
+function buildMovieCard(movie, { eager = false, highPriority = false } = {}) {
   const isLow = isLowDataMode();
-  const posterNormal = movie.posterNormal || LOW_DATA_POSTER_PLACEHOLDER;
-  const posterLow = movie.posterLow || getLowResPoster(movie.posterNormal, movie.posterLow);
+  const { posterNormal, posterLow } = getCanonicalPosterPair(movie);
+  const posterSrc = getCanonicalMoviePoster(movie, isLow);
   const genres = Array.isArray(movie.genres) ? movie.genres : [];
 
   const article = document.createElement('article');
@@ -1992,12 +2005,15 @@ function buildMovieCard(movie) {
   media.className = 'movie-card__media';
 
   const img = document.createElement('img');
-  img.src = isLow ? posterLow : posterNormal;
+  img.src = posterSrc;
   img.setAttribute('data-src-normal', posterNormal);
   img.setAttribute('data-src-low', posterLow);
   img.alt = `${movie.title} movie poster`;
   img.className = 'movie-card__poster';
-  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.loading = eager ? 'eager' : 'lazy';
+  if (highPriority) img.setAttribute('fetchpriority', 'high');
+  syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
 
   const overlay = document.createElement('div');
   overlay.className = 'movie-card__overlay';
@@ -2090,7 +2106,7 @@ function renderRail(railOrId, movies) {
 
   const initialMovies = movies.slice(0, initialBatchSize);
   const fragment = document.createDocumentFragment();
-  initialMovies.forEach((m) => fragment.appendChild(buildMovieCard(m)));
+  initialMovies.forEach((m, idx) => fragment.appendChild(buildMovieCard(m, { eager: idx < 8, highPriority: idx < 4 })));
   atomicSwapChildren(rail, fragment, { preserveHeight: true, fade: true });
   applyDataModeToImages(rail);
   rail._lazyQueue = movies.slice(initialBatchSize);
@@ -2314,7 +2330,7 @@ function renderAllCatalogGrid(railEl, rawMovies) {
 
   railEl._lazyAllQueue = uniqueMovies.slice(initialCount);
   const initFrag = document.createDocumentFragment();
-  uniqueMovies.slice(0, initialCount).forEach((m) => initFrag.appendChild(buildMovieCard(m)));
+  uniqueMovies.slice(0, initialCount).forEach((m, idx) => initFrag.appendChild(buildMovieCard(m, { eager: idx < 8, highPriority: idx < 4 })));
   atomicSwapChildren(railEl, initFrag, { preserveHeight: true, fade: true });
   positionAllGridCards(railEl, computeAllGridCols(railEl));
   applyDataModeToImages(railEl);
@@ -3569,8 +3585,13 @@ function setupHeroCarousel(movies, config = activeHomePageConfig) {
       const lowSrc = img.getAttribute('data-src-low') || normalSrc;
       const targetSrc = low ? lowSrc : normalSrc;
       if (targetSrc) {
+        img.loading = 'eager';
+        img.decoding = 'async';
+        if (i === activeTIdx) img.setAttribute('fetchpriority', 'high');
         if (img.getAttribute('src') !== targetSrc) img.src = targetSrc;
         img.hidden = false;
+        syncImageDecodedState(img);
+        if (i === activeTIdx) loadAndDecodeImage(targetSrc);
       } else {
         img.removeAttribute('src');
         img.hidden = true;
@@ -3975,40 +3996,60 @@ function renderContinueWatchingRail() {
     return;
   }
 
-  const tpl = document.createElement('template');
-  tpl.innerHTML = cwMovies.map(({ movie: m, progress: p }) => {
+  const frag = document.createDocumentFragment();
+  const low = isLowDataMode();
+  cwMovies.forEach(({ movie: m, progress: p }, idx) => {
     const pct = Math.round((p.currentTime / p.duration) * 100);
-    const low = isLowDataMode();
-    const poster = low ? (m.posterLow || m.posterNormal) : (m.posterNormal || m.posterLow);
-    return `
-      <article class="movie-card" data-movie-id="${m.id || m._id}" tabindex="0" role="button">
-        <div class="movie-card__media">
-          <img src="${poster}" alt="${m.title}" class="movie-card__poster" loading="lazy">
-          <div class="movie-card__progress-bar" style="width:${pct}%"></div>
-          <div class="movie-card__overlay">
-            <span class="movie-card__play-btn">▶</span>
-          </div>
-        </div>
-        <div class="movie-card__info">
-          <h3 class="movie-card__title">${m.title}</h3>
-        </div>
-      </article>
-    `;
-  }).join('');
+    const { posterNormal, posterLow } = getCanonicalPosterPair(m);
+    const posterSrc = getCanonicalMoviePoster(m, low);
 
-  tpl.content.querySelectorAll('.movie-card').forEach((card, idx) => {
-    const movie = cwMovies[idx]?.movie;
-    if (movie) {
-      card.querySelector('.movie-card__media')?.appendChild(createCardWatchlistButton(movie));
-    }
-    card.onclick = (e) => {
+    const article = document.createElement('article');
+    article.className = 'movie-card';
+    article.dataset.movieId = String(m.id || m._id);
+    article.tabIndex = 0;
+    article.setAttribute('role', 'button');
+
+    const media = document.createElement('div');
+    media.className = 'movie-card__media';
+
+    const img = document.createElement('img');
+    img.src = posterSrc;
+    img.setAttribute('data-src-normal', posterNormal);
+    img.setAttribute('data-src-low', posterLow);
+    img.alt = m.title || 'Movie poster';
+    img.className = 'movie-card__poster';
+    img.decoding = 'async';
+    img.loading = idx < 8 ? 'eager' : 'lazy';
+    if (idx < 4) img.setAttribute('fetchpriority', 'high');
+    syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
+
+    const progressBar = document.createElement('div');
+    progressBar.className = 'movie-card__progress-bar';
+    progressBar.style.width = `${pct}%`;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'movie-card__overlay';
+    overlay.innerHTML = '<span class="movie-card__play-btn">▶</span>';
+
+    media.append(img, progressBar, overlay, createCardWatchlistButton(m));
+
+    const info = document.createElement('div');
+    info.className = 'movie-card__info';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'movie-card__title';
+    titleEl.textContent = m.title || '';
+    info.appendChild(titleEl);
+
+    article.append(media, info);
+    article.onclick = (e) => {
       if (e.target.closest('.card-watchlist-btn')) return;
       e.preventDefault();
-      navigateToMovie(card.dataset.movieId);
+      navigateToMovie(article.dataset.movieId);
     };
+    frag.appendChild(article);
   });
 
-  atomicSwapChildren(rail, tpl.content, { preserveHeight: true, fade: true });
+  atomicSwapChildren(rail, frag, { preserveHeight: true, fade: true });
   enableModernRailScrolling(rail);
   section.hidden = false;
   syncHomeSocialBarPlacement(activeHomePageConfig);
@@ -4066,22 +4107,22 @@ function renderWatchlistNavbar() {
   const isLow = isLowDataMode();
   const fragment = document.createDocumentFragment();
 
-  items.forEach(({ rawId, movie }) => {
+  items.forEach(({ rawId, movie }, idx) => {
     const li = document.createElement('li');
     li.className = 'watchlist-popover-item';
     li.setAttribute('tabindex', '0');
     li.setAttribute('role', 'button');
 
-    const posterNormal = movie.posterNormal || LOW_DATA_POSTER_PLACEHOLDER;
-    const posterLow = movie.posterLow || getLowResPoster(movie.posterNormal, movie.posterLow);
-
+    const { posterNormal, posterLow } = getCanonicalPosterPair(movie);
     const img = document.createElement('img');
     img.className = 'watchlist-popover-item__thumb';
-    img.src = isLow ? posterLow : posterNormal;
+    img.src = getCanonicalMoviePoster(movie, isLow);
     img.setAttribute('data-src-normal', posterNormal);
     img.setAttribute('data-src-low', posterLow);
     img.alt = `${movie.title} poster`;
-    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.loading = idx < 8 ? 'eager' : 'lazy';
+    syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
 
     const info = document.createElement('div');
     info.className = 'watchlist-popover-item__info';
@@ -4639,6 +4680,87 @@ function renderPublicWelcomePopup(config = activeHomePageConfig) {
   overlay.querySelector('#welcome-cta-btn')?.focus();
 }
 
+const HOME_CONFIG_SNAPSHOT_KEY = 'cinehub_homeconfig_snapshot_v1';
+
+function getCachedHomeConfigSnapshot() {
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(HOME_CONFIG_SNAPSHOT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const data = parsed?.data || parsed;
+    if (!data || typeof data !== 'object') return null;
+    return normalizeHomePageConfig(data);
+  } catch {
+    return null;
+  }
+}
+
+function saveHomeConfigSnapshot(rawConfig) {
+  if (typeof localStorage === 'undefined' || !rawConfig || typeof rawConfig !== 'object') return;
+  try {
+    localStorage.setItem(HOME_CONFIG_SNAPSHOT_KEY, JSON.stringify({ updatedAt: Date.now(), data: rawConfig }));
+  } catch {
+    // Ignore storage quota/private browsing failures cleanly
+  }
+}
+
+function buildCatalogSignature(movies = []) {
+  if (!Array.isArray(movies)) return '';
+  return movies
+    .map((m) => [
+      m.id || m._id || '',
+      m.updatedAt || '',
+      m.title || '',
+      m.posterNormal || '',
+      m.backdropUrl || '',
+      m.backdropPosition || '',
+      m.backdropFlip ? '1' : '0',
+      m.quality || '',
+      m.contentType || '',
+      m.isFeatured ? '1' : '0',
+      m.section || '',
+      m.trendingScore ?? '',
+      (m.genres || []).join(','),
+      Array.isArray(m.episodes) ? m.episodes.length : 0,
+    ].join('~'))
+    .join('|');
+}
+
+function buildHomeConfigSignature(config) {
+  try {
+    return JSON.stringify(config || {});
+  } catch {
+    return '';
+  }
+}
+
+function warmInitialVisibleImages(movies = [], config = activeHomePageConfig) {
+  if (!Array.isArray(movies) || !movies.length) return;
+  const low = isLowDataMode();
+  const heroResolved = resolveHeroSpotlightMovies(movies, config);
+  const firstHero = heroResolved?.items?.[0];
+  if (firstHero?.backdropUrl) {
+    const heroSrc = low ? (firstHero.backdropLow || getLowResBackdrop(firstHero.backdropUrl)) : firstHero.backdropUrl;
+    loadAndDecodeImage(heroSrc);
+  }
+  const cwIds = Object.values(getWatchProgress() || {})
+    .filter((p) => Number.isFinite(p?.currentTime) && Number.isFinite(p?.duration) && p.duration > 0 && p.currentTime > 10 && (p.currentTime / p.duration) < 0.95)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .slice(0, 4)
+    .map((p) => movies.find((m) => (m.id && m.id === p.movieId) || (m._id && m._id === p.movieId)))
+    .filter(Boolean);
+  const priorityMovies = [...cwIds, ...movies.slice(0, 4)];
+  const seen = new Set();
+  priorityMovies.forEach((m) => {
+    const src = getCanonicalMoviePoster(m, low);
+    if (src && !seen.has(src)) {
+      seen.add(src);
+      loadAndDecodeImage(src);
+    }
+  });
+}
+
 async function initApp() {
   initDataMode();
   enhanceAllGlassSelects(document);
@@ -4654,13 +4776,107 @@ async function initApp() {
   // Initialize Smart Search early so catalogloaded and input events are caught immediately
   initSearch();
 
-  // Re-hydrate Hero & rows cleanly whenever live catalog finishes loading (prevents race/empty flash)
+  const runSafeStep = (label, fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(`[Cinehub] Home render step "${label}" failed:`, err);
+    }
+  };
+
+  let lastRenderedCatalogSig = '';
+  let lastRenderedConfigSig = '';
+
+  const renderHomeFromState = (moviesList, configObj, { allowEmptyHero = false } = {}) => {
+    moviesList.forEach(cacheMovie);
+    warmInitialVisibleImages(moviesList, configObj);
+    runSafeStep('populateHomeFilterSelects', () => populateHomeFilterSelects(moviesList, publicPeopleList));
+    runSafeStep('populateImdbExplorerSelects', () => populateImdbExplorerSelects(moviesList));
+    runSafeStep('applyNavbarConfig', () => applyNavbarConfig(configObj));
+    runSafeStep('renderNavLanguageCards', () => renderNavLanguageCards(moviesList, configObj, publicPeopleList));
+    runSafeStep('renderConfiguredFooter', () => renderConfiguredFooter(configObj));
+    runSafeStep('renderHeroSpotlight', () => renderHeroSpotlight({
+      movies: moviesList,
+      config: configObj,
+      forceAllowEmpty: allowEmptyHero,
+    }));
+    runSafeStep('applyHeroElementsConfig', () => applyHeroElementsConfig(configObj));
+    runSafeStep('renderHomeGenrePills', () => renderHomeGenrePills(configObj, moviesList));
+    runSafeStep('renderConfiguredHomeRows', () => renderConfiguredHomeRows(moviesList));
+    runSafeStep('renderWatchlistNavbar', () => renderWatchlistNavbar());
+    runSafeStep('enhanceAllGlassSelects', () => enhanceAllGlassSelects(document));
+    applyDataModeToImages(document);
+  };
+
+  const applyInitialRoute = (moviesList, { skipUnknownMovie = false } = {}) => {
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get('id') || params.get('slug');
+    const targetPerson = params.get('person');
+    const targetView = params.get('view');
+    const targetType = params.get('type');
+
+    if (targetView === 'people') {
+      navigateToPeopleDirectory(false);
+    } else if (targetPerson) {
+      navigateToPerson(targetPerson, false);
+    } else if (targetId) {
+      if (skipUnknownMovie) {
+        const lowerTarget = String(targetId).toLowerCase();
+        const existsInSnap = moviesList.some((m) =>
+          String(m.id || '').toLowerCase() === lowerTarget ||
+          String(m._id || '').toLowerCase() === lowerTarget ||
+          String(m.slug || '').toLowerCase() === lowerTarget
+        );
+        if (!existsInSnap) return false;
+      }
+      navigateToMovie(targetId, false);
+    } else if (window.location.pathname.endsWith('movie.html') && moviesList.length) {
+      navigateToMovie(moviesList[0].id, false);
+    } else {
+      navigateToHome(false);
+      if (targetType === 'movie' || targetType === 'series') {
+        applyContentTypeFilter(targetType);
+      }
+    }
+    return true;
+  };
+
+  // Phase A: Instant (0ms) Stale-While-Revalidate Snapshot Hydration
+  const catalogSnap = getCachedCatalogSnapshot();
+  const configSnap = getCachedHomeConfigSnapshot();
+  let hydratedFromSnapshot = false;
+  let routeAppliedFromSnapshot = false;
+
+  if (configSnap) {
+    activeHomePageConfig = configSnap;
+  }
+
+  if (catalogSnap && (catalogSnap.movies.length > 0 || (catalogSnap.ok && configSnap))) {
+    const snapMovies = catalogSnap.movies;
+    hydratedFromSnapshot = true;
+    heroHydrationState.moviesResolved = true;
+    heroHydrationState.moviesOk = Boolean(catalogSnap.ok);
+    heroHydrationState.configResolved = Boolean(configSnap);
+    lastRenderedCatalogSig = buildCatalogSignature(snapMovies);
+    lastRenderedConfigSig = buildHomeConfigSignature(activeHomePageConfig);
+    renderHomeFromState(snapMovies, activeHomePageConfig, {
+      allowEmptyHero: Boolean(catalogSnap.ok && snapMovies.length === 0),
+    });
+    routeAppliedFromSnapshot = applyInitialRoute(snapMovies, { skipUnknownMovie: true });
+    runSafeStep('restorePersistentPlayerStateSnap', () => restorePersistentPlayerState(snapMovies));
+  }
+
+  // Re-hydrate Hero cleanly whenever live catalog finishes loading (skip redundant rebuild if snapshot matched)
   window.addEventListener('cinehub:catalogloaded', (e) => {
     const loadedMovies = Array.isArray(e?.detail?.movies) ? e.detail.movies : getActiveCatalog();
     const fetchState = getCatalogFetchState();
     heroHydrationState.moviesResolved = true;
     heroHydrationState.moviesOk = Boolean(e?.detail?.ok ?? fetchState.ok);
     loadedMovies.forEach(cacheMovie);
+    const nextSig = buildCatalogSignature(loadedMovies);
+    if (hydratedFromSnapshot && nextSig === lastRenderedCatalogSig && heroHydrationState.renderedNonEmptyHero) {
+      return;
+    }
     if (loadedMovies.length || (heroHydrationState.moviesOk && heroHydrationState.configResolved)) {
       renderHeroSpotlight({
         movies: loadedMovies,
@@ -4670,16 +4886,19 @@ async function initApp() {
     }
   });
 
-  // Load catalog data, Home Page config, & Custom Taxonomy in parallel
+  // Phase B: Load live catalog, Home Page config, Custom Taxonomy, & People Pool in parallel
   const fetchHomeConfig = async () => {
     try {
       const resp = await fetch(`${API_BASE}/api/v1/homepage-config?t=${Date.now()}`, { cache: 'no-store' });
       if (resp.ok) {
         const json = await resp.json();
-        if (json?.data) return normalizeHomePageConfig(json.data);
+        if (json?.data) {
+          saveHomeConfigSnapshot(json.data);
+          return normalizeHomePageConfig(json.data);
+        }
       }
     } catch {}
-    return cloneDefaultHomePageConfig();
+    return configSnap || cloneDefaultHomePageConfig();
   };
 
   const fetchCustomTax = async () => {
@@ -4712,8 +4931,10 @@ async function initApp() {
     fetchPeoplePool(),
   ]);
 
+  let taxMerged = false;
   if (customTaxResult.status === 'fulfilled' && customTaxResult.value) {
     mergeCustomTaxonomy(customTaxResult.value);
+    taxMerged = true;
   }
 
   const catalogFetchState = getCatalogFetchState();
@@ -4722,6 +4943,8 @@ async function initApp() {
 
   if (catalogResult.status === 'fulfilled' && Array.isArray(catalogResult.value)) {
     movies = catalogResult.value;
+  } else if (hydratedFromSnapshot && catalogSnap) {
+    movies = catalogSnap.movies;
   } else {
     movies = MOVIES_CATALOG.map(normalizeMovie).filter(Boolean);
   }
@@ -4751,51 +4974,42 @@ async function initApp() {
     renderPublicWelcomePopup(activeHomePageConfig);
   }
 
-  const runSafeStep = (label, fn) => {
-    try {
-      fn();
-    } catch (err) {
-      console.error(`[Cinehub] Home render step "${label}" failed:`, err);
+  const nextCatalogSig = buildCatalogSignature(movies);
+  const nextConfigSig = buildHomeConfigSignature(activeHomePageConfig);
+  const snapshotDiffDetected =
+    !hydratedFromSnapshot ||
+    nextCatalogSig !== lastRenderedCatalogSig ||
+    nextConfigSig !== lastRenderedConfigSig;
+
+  if (snapshotDiffDetected) {
+    lastRenderedCatalogSig = nextCatalogSig;
+    lastRenderedConfigSig = nextConfigSig;
+    renderHomeFromState(movies, activeHomePageConfig, {
+      allowEmptyHero: heroHydrationState.moviesOk && movies.length === 0,
+    });
+  } else {
+    if (taxMerged) {
+      runSafeStep('populateHomeFilterSelectsTax', () => populateHomeFilterSelects(movies, publicPeopleList));
     }
-  };
-
-  // Cache all movies in memory
-  movies.forEach(cacheMovie);
-  runSafeStep('populateHomeFilterSelects', () => populateHomeFilterSelects(movies, publicPeopleList));
-  runSafeStep('populateImdbExplorerSelects', () => populateImdbExplorerSelects(movies));
-
-  // Populate Home Quick-Filter Pills, Navbar, Footer, Language Hover Cards, & Dynamic Configured Rows
-  runSafeStep('applyNavbarConfig', () => applyNavbarConfig(activeHomePageConfig));
-  runSafeStep('renderNavLanguageCards', () => renderNavLanguageCards(movies, activeHomePageConfig, publicPeopleList));
-  runSafeStep('renderConfiguredFooter', () => renderConfiguredFooter(activeHomePageConfig));
-  runSafeStep('renderHeroSpotlight', () => renderHeroSpotlight({
-    movies,
-    config: activeHomePageConfig,
-    forceAllowEmpty: heroHydrationState.moviesOk && movies.length === 0,
-  }));
-  runSafeStep('applyHeroElementsConfig', () => applyHeroElementsConfig(activeHomePageConfig));
-  runSafeStep('renderHomeGenrePills', () => renderHomeGenrePills(activeHomePageConfig, movies));
-  runSafeStep('renderConfiguredHomeRows', () => renderConfiguredHomeRows(movies));
-  runSafeStep('renderWatchlistNavbar', () => renderWatchlistNavbar());
-  runSafeStep('enhanceAllGlassSelects', () => enhanceAllGlassSelects(document));
+    if (publicPeopleList.length) {
+      runSafeStep('refreshPeopleSoft', () => {
+        populateHomeFilterSelects(movies, publicPeopleList);
+        renderNavLanguageCards(movies, activeHomePageConfig, publicPeopleList);
+        initPeopleDiscoveryRail();
+      });
+    }
+  }
 
   // Self-heal if initial catalog fetch failed during server cold start
   if (!heroHydrationState.moviesOk && !movies.length) {
     setTimeout(async () => {
       const retryMovies = await fetchMoviesCatalog();
       if (Array.isArray(retryMovies) && retryMovies.length) {
-        retryMovies.forEach(cacheMovie);
-        runSafeStep('populateHomeFilterSelectsRetry', () => populateHomeFilterSelects(retryMovies, publicPeopleList));
-        runSafeStep('renderNavLanguageCardsRetry', () => renderNavLanguageCards(retryMovies, activeHomePageConfig, publicPeopleList));
-        runSafeStep('renderHeroSpotlightRetry', () => renderHeroSpotlight({ movies: retryMovies, config: activeHomePageConfig }));
-        runSafeStep('renderHomeGenrePillsRetry', () => renderHomeGenrePills(activeHomePageConfig, retryMovies));
-        runSafeStep('renderConfiguredHomeRowsRetry', () => renderConfiguredHomeRows(retryMovies));
+        lastRenderedCatalogSig = buildCatalogSignature(retryMovies);
+        renderHomeFromState(retryMovies, activeHomePageConfig, { allowEmptyHero: false });
       }
     }, 1500);
   }
-
-  // Apply Low Data Mode to all freshly rendered cards & banners
-  applyDataModeToImages(document);
 
   // Listen for Low Data Mode toggle events to adjust attached backdrops across Home & Movie views
   window.addEventListener('cinehub:datamodechange', (e) => {
@@ -4803,40 +5017,30 @@ async function initApp() {
     document.querySelectorAll('#hero-track .hero__backdrop').forEach((img) => {
       if (!img.getAttribute('src')) return;
       const target = isLow ? img.getAttribute('data-src-low') : img.getAttribute('data-src-normal');
-      if (target) img.src = target;
+      if (target) {
+        img.src = target;
+        syncImageDecodedState(img);
+      }
     });
     const movieBackdrop = $('movie-hero-backdrop');
     if (movieBackdrop) {
       const target = isLow ? movieBackdrop.getAttribute('data-src-low') : movieBackdrop.getAttribute('data-src-normal');
-      if (target) movieBackdrop.src = target;
+      if (target) {
+        movieBackdrop.src = target;
+        syncImageDecodedState(movieBackdrop);
+      }
     }
   });
 
-  // Check URL query parameters for deep-linking on initial load
-  const params = new URLSearchParams(window.location.search);
-  const targetId = params.get('id') || params.get('slug');
-  const targetPerson = params.get('person');
-  const targetView = params.get('view');
-  const targetType = params.get('type');
-
-  // If URL has person, id, view=people, or if opened as /movie.html?id=..., boot directly to corresponding view
-  if (targetView === 'people') {
-    navigateToPeopleDirectory(false);
-  } else if (targetPerson) {
-    navigateToPerson(targetPerson, false);
-  } else if (targetId) {
-    navigateToMovie(targetId, false);
-  } else if (window.location.pathname.endsWith('movie.html') && movies.length) {
-    navigateToMovie(movies[0].id, false);
-  } else {
-    navigateToHome(false);
-    if (targetType === 'movie' || targetType === 'series') {
-      applyContentTypeFilter(targetType);
+  if (!routeAppliedFromSnapshot) {
+    applyInitialRoute(movies, { skipUnknownMovie: false });
+    runSafeStep('restorePersistentPlayerState', () => restorePersistentPlayerState(movies));
+  } else if (snapshotDiffDetected && currentViewedMovie) {
+    const refreshedView = findWatchlistMovie(movies, currentViewedMovie.id || currentViewedMovie._id);
+    if (refreshedView && refreshedView.updatedAt !== currentViewedMovie.updatedAt) {
+      renderMovieDetailsView(refreshedView);
     }
   }
-
-  // Auto-restore persistent floating player state after F5 refresh or reload
-  runSafeStep('restorePersistentPlayerState', () => restorePersistentPlayerState(movies));
 
   // Post-boot Hero Spotlight health check (150ms): heal empty/dimmed Hero if catalog is populated
   setTimeout(() => {
@@ -4971,13 +5175,12 @@ function renderImdbExplorerResults() {
 
   const isLow = isLowDataMode();
   const fragment = document.createDocumentFragment();
-  matched.forEach((m) => {
+  matched.forEach((m, idx) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'imdb-explorer-card';
-    const posterNormal = m.posterNormal || LOW_DATA_POSTER_PLACEHOLDER;
-    const posterLow = m.posterLow || getLowResPoster(m.posterNormal, m.posterLow);
-    const poster = isLow ? posterLow : posterNormal;
+    const { posterNormal, posterLow } = getCanonicalPosterPair(m);
+    const poster = getCanonicalMoviePoster(m, isLow);
     const ratingVal = m.rating && String(m.rating).trim() ? String(m.rating).trim() : 'NR';
     const typeLabel = m.contentType === 'series' ? 'TV Series' : 'Movie';
 
@@ -4985,8 +5188,12 @@ function renderImdbExplorerResults() {
     media.className = 'imdb-explorer-card__media';
     const img = document.createElement('img');
     img.src = poster;
+    img.setAttribute('data-src-normal', posterNormal);
+    img.setAttribute('data-src-low', posterLow);
     img.alt = m.title || 'Poster';
-    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.loading = idx < 8 ? 'eager' : 'lazy';
+    syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
     const rBadge = document.createElement('span');
     rBadge.className = 'imdb-explorer-card__rating';
     rBadge.textContent = `★ IMDB ${ratingVal}`;

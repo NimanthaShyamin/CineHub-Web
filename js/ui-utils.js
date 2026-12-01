@@ -144,3 +144,115 @@ export function populateSelectWithOptions(
   }
   selectEl._glassSync?.();
 }
+
+// ─── Shared Decoded Image Cache & Cross-Rail Visibility Sync ─────────────────
+export const decodedImageCache = new Set();
+const failedImageUrls = new Set();
+const inFlightImageDecodes = new Map();
+
+/**
+ * Marks every matching <img> across all rails/containers as loaded and eager-bound
+ * so horizontal overflow-x carousels reuse Chromium's decoded bitmap instantly.
+ */
+export function markImagesLoadedByUrl(url) {
+  const cleanUrl = String(url || '').trim();
+  if (!cleanUrl) return;
+  failedImageUrls.delete(cleanUrl);
+  decodedImageCache.add(cleanUrl);
+
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll('img').forEach((img) => {
+    const rawAttr = String(img.getAttribute('src') || '').trim();
+    if (rawAttr === cleanUrl || img.currentSrc === cleanUrl || img.src === cleanUrl) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      img.classList.add('is-loaded');
+      img.dataset.imgLoaded = 'true';
+      if (img.style.opacity === '0') img.style.opacity = '';
+    }
+  });
+}
+
+function applyImageFallback(img, fallbackUrl = '') {
+  if (!img) return;
+  const cleanFallback = String(fallbackUrl || '').trim();
+  if (cleanFallback && img.getAttribute('src') !== cleanFallback) {
+    img.setAttribute('src', cleanFallback);
+  }
+  img.classList.add('is-loaded');
+  img.dataset.imgLoaded = cleanFallback ? 'fallback' : 'error';
+  if (img.style.opacity === '0') img.style.opacity = '';
+}
+
+/**
+ * Pre-fetches and decodes an image URL once, sharing a single in-flight promise
+ * and syncing all matching DOM <img> nodes on completion.
+ */
+export function loadAndDecodeImage(url) {
+  const cleanUrl = String(url || '').trim();
+  if (!cleanUrl) return Promise.resolve(false);
+  if (decodedImageCache.has(cleanUrl)) {
+    markImagesLoadedByUrl(cleanUrl);
+    return Promise.resolve(true);
+  }
+  if (failedImageUrls.has(cleanUrl)) return Promise.resolve(false);
+  if (typeof Image === 'undefined') return Promise.resolve(false);
+  if (inFlightImageDecodes.has(cleanUrl)) return inFlightImageDecodes.get(cleanUrl);
+
+  const task = new Promise((resolve) => {
+    const loader = new Image();
+    loader.decoding = 'async';
+    loader.onload = () => {
+      const done = () => {
+        markImagesLoadedByUrl(cleanUrl);
+        inFlightImageDecodes.delete(cleanUrl);
+        resolve(true);
+      };
+      if (typeof loader.decode === 'function') {
+        loader.decode().catch(() => {}).finally(done);
+      } else {
+        done();
+      }
+    };
+    loader.onerror = () => {
+      failedImageUrls.add(cleanUrl);
+      inFlightImageDecodes.delete(cleanUrl);
+      resolve(false);
+    };
+    loader.src = cleanUrl;
+  });
+
+  inFlightImageDecodes.set(cleanUrl, task);
+  return task;
+}
+
+/**
+ * Synchronizes an <img> element with decodedImageCache and attaches safe
+ * load/error handlers so cached or cross-rail URLs never stall or hide at opacity 0.
+ */
+export function syncImageDecodedState(img, fallbackUrl = '') {
+  if (!img || typeof document === 'undefined') return;
+  const src = String(img.getAttribute('src') || '').trim();
+  if (!src) return;
+
+  if (decodedImageCache.has(src) || (img.complete && img.naturalWidth > 0)) {
+    markImagesLoadedByUrl(src);
+    return;
+  }
+  if (failedImageUrls.has(src) || (img.complete && img.naturalWidth === 0 && img.dataset.imgManagedSrc === src)) {
+    applyImageFallback(img, fallbackUrl);
+    return;
+  }
+
+  if (img.dataset.imgManagedSrc === src) return;
+  img.dataset.imgManagedSrc = src;
+
+  img.addEventListener('load', () => {
+    const currentSrc = String(img.getAttribute('src') || src).trim();
+    markImagesLoadedByUrl(currentSrc);
+  }, { once: true });
+
+  img.addEventListener('error', () => {
+    failedImageUrls.add(src);
+    applyImageFallback(img, fallbackUrl);
+  }, { once: true });
+}

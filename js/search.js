@@ -7,9 +7,16 @@
  * Phase 2: listens for cinehub:catalogloaded to sync Fuse with live API data.
  */
 
-import { MOVIES_CATALOG, getActiveCatalog } from './catalog.js';
+import {
+  MOVIES_CATALOG,
+  getActiveCatalog,
+  getCanonicalMoviePoster,
+  getCanonicalPosterPair,
+  LOW_DATA_POSTER_PLACEHOLDER,
+} from './catalog.js';
 import { isLowDataMode } from './data-mode.js';
 import { isInWatchlist, toggleWatchlist } from './player.js';
+import { syncImageDecodedState } from './ui-utils.js';
 
 /**
  * 250ms debounce utility to prevent CPU thrashing during typing
@@ -169,7 +176,8 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
     }
     movies.forEach((movie) => {
       const idx = globalIndex++;
-      const posterSrc = isLow ? movie.posterLow : movie.posterNormal;
+      const { posterNormal, posterLow } = getCanonicalPosterPair(movie);
+      const posterSrc = getCanonicalMoviePoster(movie, isLow);
       const metaParts = [];
       if (movie.year && String(movie.year).trim() && String(movie.year).trim() !== '0') {
         metaParts.push(String(movie.year).trim());
@@ -192,11 +200,10 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
         ? `<div class="search-item__thumb search-item__thumb-fallback" aria-hidden="true">${movieInitial}</div>`
         : `<img 
             src="${posterSrc}" 
-            data-src-normal="${movie.posterNormal}" 
-            data-src-low="${movie.posterLow}" 
+            data-src-normal="${posterNormal}" 
+            data-src-low="${posterLow}" 
             alt="${movie.title}" 
             class="search-item__thumb" 
-            loading="lazy" 
             decoding="async"
             width="36"
             height="52"
@@ -236,6 +243,9 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
   const tpl = document.createElement('template');
   tpl.innerHTML = html;
   resultsList.replaceChildren(tpl.content);
+  resultsList.querySelectorAll('img.search-item__thumb').forEach((img) => {
+    syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
+  });
   resultsContainer.hidden = false;
 }
 

@@ -25,6 +25,7 @@ import {
   transformVideoSourceForReencode,
   computeStreamQualityInfo
 } from './taxonomy.js';
+import { inferDownloadPlatform } from './catalog.js';
 import { validateMovieStreamSelection } from './validation.js';
 import { enhanceAllGlassSelects } from './glass-select.js';
 import {
@@ -764,6 +765,8 @@ function confirmAction(title, message) {
 
 let currentEditingMovie = null;
 let editorPushedHistory = false;
+let editorTrackedSeasons = new Set();
+let expandedEpisodeSet = new WeakSet();
 
 function getDefaultMoviePayload() {
   return {
@@ -864,6 +867,59 @@ function openVisualEditor(movie = null, fromPopState = false) {
   if (!Array.isArray(currentEditingMovie.subtitles)) currentEditingMovie.subtitles = [];
   if (!Array.isArray(currentEditingMovie.downloads)) currentEditingMovie.downloads = [];
   if (!Array.isArray(currentEditingMovie.episodes)) currentEditingMovie.episodes = [];
+
+  currentEditingMovie.downloads = currentEditingMovie.downloads.map((d) => ({
+    platform: inferDownloadPlatform(d?.platform, d?.url),
+    label: String(d?.label || '').trim(),
+    quality: String(d?.quality || '').trim(),
+    size: String(d?.size || '').trim(),
+    url: String(d?.url || '').trim(),
+    _manualPlatform: Boolean(d?.platform),
+  }));
+
+  editorTrackedSeasons = new Set();
+  expandedEpisodeSet = new WeakSet();
+  currentEditingMovie.episodes = currentEditingMovie.episodes.map((ep, idx) => {
+    const seasonNum = Math.max(1, parseInt(ep?.season, 10) || 1);
+    const epNum = Math.max(1, parseInt(ep?.episode, 10) || idx + 1);
+    const primaryUrl = String(ep?.streamUrl || ep?.hlsUrl || '').trim();
+    editorTrackedSeasons.add(seasonNum);
+    return {
+      season: seasonNum,
+      episode: epNum,
+      title: String(ep?.title || '').trim(),
+      streamUrl: primaryUrl,
+      hlsUrl: primaryUrl,
+      resolution: String(ep?.resolution || '').trim(),
+      videoSource: String(ep?.videoSource || '').trim(),
+      effectiveSource: String(ep?.effectiveSource || '').trim(),
+      isReencoded: Boolean(ep?.isReencoded),
+      servers: Array.isArray(ep?.servers)
+        ? ep.servers.map((s) => ({
+            name: String(s?.name || '').trim(),
+            url: String(s?.url || '').trim(),
+            type: s?.type === 'embed' ? 'embed' : 'hls',
+          }))
+        : [],
+      subtitles: Array.isArray(ep?.subtitles)
+        ? ep.subtitles.map((sub) => ({
+            lang: String(sub?.lang || 'en').trim(),
+            label: String(sub?.label || 'English').trim(),
+            url: String(sub?.url || '').trim(),
+          }))
+        : [],
+      downloads: Array.isArray(ep?.downloads)
+        ? ep.downloads.map((d) => ({
+            platform: inferDownloadPlatform(d?.platform, d?.url),
+            label: String(d?.label || '').trim(),
+            quality: String(d?.quality || '').trim(),
+            size: String(d?.size || '').trim(),
+            url: String(d?.url || '').trim(),
+            _manualPlatform: Boolean(d?.platform),
+          }))
+        : [],
+    };
+  });
   if (!Array.isArray(currentEditingMovie.formatMedium)) currentEditingMovie.formatMedium = [];
   if (!Array.isArray(currentEditingMovie.productionScale)) currentEditingMovie.productionScale = [];
   if (!Array.isArray(currentEditingMovie.subGenres)) currentEditingMovie.subGenres = [];
@@ -1143,13 +1199,16 @@ function renderVisualEditorCanvas() {
   // Action Buttons Status
   const streamStatusText = $('editor-stream-status-text');
   if (streamStatusText) {
-    const streamReady = Boolean(m.hlsUrl?.trim() && m.resolution?.trim() && m.videoSource?.trim());
-    const legacyStreamReady = Boolean(m.hlsUrl?.trim() && !streamReady);
+    const isSeries = m.contentType === 'series';
+    const streamReady = Boolean((isSeries || m.hlsUrl?.trim()) && m.resolution?.trim() && m.videoSource?.trim());
+    const legacyStreamReady = Boolean(!isSeries && m.hlsUrl?.trim() && !streamReady);
     streamStatusText.textContent = streamReady
       ? `▶ ${computeStreamQualityInfo(m).cardBadge} (Click to edit)`
       : legacyStreamReady
         ? '⚙️ Set Resolution & Source *'
-        : '⚙️ Configure Video Stream (Required)';
+        : isSeries
+          ? '⚙️ Set Quality & Source (Required)'
+          : '⚙️ Configure Video Stream (Required)';
   }
   const trailerStatusText = $('editor-trailer-status-text');
   if (trailerStatusText) {
@@ -1928,39 +1987,534 @@ function renderEditorCast() {
   container.appendChild(addBtn);
 }
 
-// ─── TV Episodes Component ──────────────────────────────────────────────────
+// ─── Shared Stream Source, Subtitle & Download Row Builders ─────────────────
+const DOWNLOAD_PLATFORM_OPTIONS = [
+  { value: 'telegram', label: 'Telegram' },
+  { value: 'gdrive', label: 'Google Drive' },
+  { value: 'mega', label: 'Mega' },
+  { value: 'usersdrive', label: 'UsersDrive' },
+  { value: 'mediafire', label: 'MediaFire' },
+  { value: 'direct', label: 'Direct / Custom' },
+];
+const EPISODE_PRESET_PLATFORMS = ['telegram', 'gdrive', 'mega'];
+
+function createDownloadSlot(platform = 'direct', quality = '') {
+  return {
+    platform: inferDownloadPlatform(platform, ''),
+    label: '',
+    quality: String(quality || currentEditingMovie?.resolution || '1080p').trim(),
+    size: '',
+    url: '',
+    _manualPlatform: false,
+  };
+}
+
+function collectDownloads(rawDownloads = currentEditingMovie?.downloads || []) {
+  if (!Array.isArray(rawDownloads)) return [];
+  return rawDownloads
+    .map((dl) => {
+      const url = String(dl?.url || '').trim();
+      if (!url) return null;
+      return {
+        platform: inferDownloadPlatform(dl?.platform, url),
+        label: String(dl?.label || '').trim(),
+        quality: String(dl?.quality || '1080p').trim() || '1080p',
+        size: String(dl?.size || '').trim(),
+        url,
+      };
+    })
+    .filter(Boolean);
+}
+
+function collectCleanServers(rawServers = []) {
+  if (!Array.isArray(rawServers)) return [];
+  return rawServers
+    .map((s) => {
+      const url = String(s?.url || '').trim();
+      if (!url) return null;
+      return {
+        name: String(s?.name || '').trim() || 'Mirror',
+        type: String(s?.type || 'hls').trim() === 'embed' ? 'embed' : 'hls',
+        url,
+      };
+    })
+    .filter(Boolean);
+}
+
+function collectCleanSubtitles(rawSubtitles = []) {
+  if (!Array.isArray(rawSubtitles)) return [];
+  return rawSubtitles
+    .map((sub) => {
+      const url = String(sub?.url || '').trim();
+      if (!url) return null;
+      return {
+        lang: String(sub?.lang || 'en').trim() || 'en',
+        label: String(sub?.label || 'English').trim() || 'English',
+        url,
+      };
+    })
+    .filter(Boolean);
+}
+
+function collectCleanEpisodes(rawEpisodes = currentEditingMovie?.episodes || []) {
+  if (!Array.isArray(rawEpisodes)) return [];
+  return rawEpisodes
+    .map((ep, idx) => {
+      const season = Math.max(1, parseInt(ep?.season, 10) || 1);
+      const episode = Math.max(1, parseInt(ep?.episode, 10) || idx + 1);
+      const primaryUrl = String(ep?.streamUrl || ep?.hlsUrl || '').trim();
+      return {
+        season,
+        episode,
+        title: String(ep?.title || '').trim(),
+        streamUrl: primaryUrl,
+        hlsUrl: primaryUrl,
+        resolution: String(ep?.resolution || '').trim(),
+        videoSource: String(ep?.videoSource || '').trim(),
+        effectiveSource: String(ep?.effectiveSource || '').trim(),
+        isReencoded: Boolean(ep?.isReencoded),
+        servers: collectCleanServers(ep?.servers),
+        subtitles: collectCleanSubtitles(ep?.subtitles),
+        downloads: collectDownloads(ep?.downloads),
+      };
+    })
+    .sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
+}
+
+function createDownloadRowElement(dl, { onRemove, onUrlChange } = {}) {
+  const row = document.createElement('div');
+  row.className = 'editor-repeating-row editor-download-row';
+  const currentPlat = inferDownloadPlatform(dl?.platform, dl?.url);
+  const optionsHtml = DOWNLOAD_PLATFORM_OPTIONS.map((opt) => (
+    `<option value="${opt.value}"${currentPlat === opt.value ? ' selected' : ''}>${escapeHtml(opt.label)}</option>`
+  )).join('') + (currentPlat === 'custom' ? '<option value="custom" selected>Custom Mirror</option>' : '');
+
+  row.innerHTML = `
+    <select class="admin-select dl-platform" aria-label="Download platform" style="width:142px">${optionsHtml}</select>
+    <input type="text" class="admin-input dl-quality" placeholder="Quality (e.g. 1080p WEB-DL)" value="${escapeHtml(dl?.quality || '')}" style="width:145px">
+    <input type="text" class="admin-input dl-size" placeholder="Size (e.g. 1.4 GB)" value="${escapeHtml(dl?.size || '')}" style="width:110px">
+    <input type="text" inputmode="url" class="admin-input dl-url" placeholder="Download URL (https://...)" value="${escapeHtml(dl?.url || '')}" style="flex:1">
+    <button type="button" class="btn btn--danger btn--sm remove-dl-btn" title="Remove download link">✕</button>
+  `;
+
+  const platSel = row.querySelector('.dl-platform');
+  platSel.addEventListener('change', (e) => {
+    dl.platform = e.target.value;
+    dl._manualPlatform = true;
+  });
+  row.querySelector('.dl-quality').addEventListener('input', (e) => { dl.quality = e.target.value.trim(); });
+  row.querySelector('.dl-size').addEventListener('input', (e) => { dl.size = e.target.value.trim(); });
+  row.querySelector('.dl-url').addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    dl.url = val;
+    if (!dl._manualPlatform && val) {
+      const inferred = inferDownloadPlatform('', val);
+      if (inferred && inferred !== 'direct' && inferred !== dl.platform) {
+        dl.platform = inferred;
+        platSel.value = inferred;
+        platSel._glassSync?.();
+      }
+    }
+    onUrlChange?.();
+  });
+  row.querySelector('.remove-dl-btn').addEventListener('click', () => onRemove?.());
+  return row;
+}
+
+function createServerRowElement(s, { onRemove, onUrlChange } = {}) {
+  const row = document.createElement('div');
+  row.className = 'editor-repeating-row';
+  row.innerHTML = `
+    <input type="text" class="admin-input s-name" placeholder="Name" value="${escapeHtml(s?.name || '')}" style="width:120px">
+    <input type="text" inputmode="url" class="admin-input s-url" placeholder=".m3u8, .mp4, or YouTube/Embed URL" value="${escapeHtml(s?.url || '')}" style="flex:1">
+    <select class="admin-select s-type" style="width:122px">
+      <option value="hls"${(s?.type || 'hls') === 'hls' ? ' selected' : ''}>HLS / MP4</option>
+      <option value="embed"${s?.type === 'embed' ? ' selected' : ''}>YouTube / Embed</option>
+    </select>
+    <button type="button" class="btn btn--danger btn--sm remove-s-btn" title="Remove mirror server">✕</button>
+  `;
+
+  const typeSel = row.querySelector('.s-type');
+  row.querySelector('.s-name').addEventListener('input', (e) => { s.name = e.target.value.trim(); });
+  row.querySelector('.s-url').addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    s.url = val;
+    if (/^https?:\/\/[^/]+\/(?:w|videos\/watch|videos\/embed)\/[a-zA-Z0-9_-]{4,64}(?:\/|$)/i.test(val) || /m3u8-proxy|\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
+      s.type = 'hls';
+      if (typeSel && typeSel.value !== 'hls') { typeSel.value = 'hls'; typeSel._glassSync?.(); }
+    } else if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|\/embed\/)/i.test(val)) {
+      s.type = 'embed';
+      if (typeSel && typeSel.value !== 'embed') { typeSel.value = 'embed'; typeSel._glassSync?.(); }
+    }
+    onUrlChange?.();
+  });
+  typeSel.addEventListener('change', (e) => { s.type = e.target.value; });
+  row.querySelector('.remove-s-btn').addEventListener('click', () => onRemove?.());
+  return row;
+}
+
+function createSubtitleRowElement(sub, { onRemove, onUrlChange } = {}) {
+  const row = document.createElement('div');
+  row.className = 'editor-repeating-row';
+  row.innerHTML = `
+    <input type="text" class="admin-input sub-lang" placeholder="Lang" value="${escapeHtml(sub?.lang || 'en')}" style="width:70px">
+    <input type="text" class="admin-input sub-label" placeholder="Label" value="${escapeHtml(sub?.label || 'English')}" style="width:110px">
+    <input type="text" inputmode="url" class="admin-input sub-url" placeholder="WebVTT (.vtt) URL" value="${escapeHtml(sub?.url || '')}" style="flex:1">
+    <button type="button" class="btn btn--danger btn--sm remove-sub-btn" title="Remove subtitle track">✕</button>
+  `;
+
+  row.querySelector('.sub-lang').addEventListener('input', (e) => { sub.lang = e.target.value.trim(); });
+  row.querySelector('.sub-label').addEventListener('input', (e) => { sub.label = e.target.value.trim(); });
+  row.querySelector('.sub-url').addEventListener('input', (e) => {
+    sub.url = e.target.value.trim();
+    onUrlChange?.();
+  });
+  row.querySelector('.remove-sub-btn').addEventListener('click', () => onRemove?.());
+  return row;
+}
+
+function formatEpisodeSourcesLabel(ep) {
+  const dlCount = Array.isArray(ep?.downloads) ? ep.downloads.filter((d) => String(d?.url || '').trim()).length : 0;
+  const srvCount = Array.isArray(ep?.servers) ? ep.servers.filter((s) => String(s?.url || '').trim()).length : 0;
+  const subCount = Array.isArray(ep?.subtitles) ? ep.subtitles.filter((sub) => String(sub?.url || '').trim()).length : 0;
+  return `⬇ ${dlCount} • 🌐 ${srvCount}${subCount ? ` • 💬 ${subCount}` : ''}`;
+}
+
+function renderEpisodeDrawerLists(ep, drawerEl, onCountsChange) {
+  if (!Array.isArray(ep.downloads)) ep.downloads = [];
+  if (!Array.isArray(ep.servers)) ep.servers = [];
+  if (!Array.isArray(ep.subtitles)) ep.subtitles = [];
+
+  drawerEl.innerHTML = `
+    <div class="ep-drawer__section">
+      <div class="section-header-row">
+        <span class="ep-drawer__title">⬇ Episode Download Options</span>
+        <button type="button" class="btn btn--glass btn--sm ep-add-dl-btn">+ Add Download Option</button>
+      </div>
+      <div class="ep-drawer__list ep-downloads-list"></div>
+    </div>
+    <div class="ep-drawer__section">
+      <div class="section-header-row">
+        <span class="ep-drawer__title">🌐 Episode Mirror Servers</span>
+        <button type="button" class="btn btn--glass btn--sm ep-add-srv-btn">+ Add Mirror Server</button>
+      </div>
+      <div class="ep-drawer__list ep-servers-list"></div>
+    </div>
+    <div class="ep-drawer__section">
+      <div class="section-header-row">
+        <span class="ep-drawer__title">💬 Episode WebVTT Subtitles</span>
+        <button type="button" class="btn btn--glass btn--sm ep-add-sub-btn">+ Add Subtitle (.vtt)</button>
+      </div>
+      <div class="ep-drawer__list ep-subtitles-list"></div>
+    </div>
+  `;
+
+  const dlListEl = drawerEl.querySelector('.ep-downloads-list');
+  const srvListEl = drawerEl.querySelector('.ep-servers-list');
+  const subListEl = drawerEl.querySelector('.ep-subtitles-list');
+
+  const syncDownloads = () => {
+    dlListEl.innerHTML = '';
+    if (!ep.downloads.length) {
+      dlListEl.innerHTML = '<div class="ep-drawer__empty">No download options yet. Empty URL rows are skipped on save.</div>';
+    } else {
+      ep.downloads.forEach((dl, idx) => {
+        dlListEl.appendChild(createDownloadRowElement(dl, {
+          onRemove: () => {
+            ep.downloads.splice(idx, 1);
+            syncDownloads();
+            onCountsChange?.();
+          },
+          onUrlChange: onCountsChange,
+        }));
+      });
+    }
+    enhanceAllGlassSelects(dlListEl);
+  };
+
+  const syncServers = () => {
+    srvListEl.innerHTML = '';
+    if (!ep.servers.length) {
+      srvListEl.innerHTML = '<div class="ep-drawer__empty">No mirror servers yet (primary episode stream URL is used by default).</div>';
+    } else {
+      ep.servers.forEach((srv, idx) => {
+        srvListEl.appendChild(createServerRowElement(srv, {
+          onRemove: () => {
+            ep.servers.splice(idx, 1);
+            syncServers();
+            onCountsChange?.();
+          },
+          onUrlChange: onCountsChange,
+        }));
+      });
+    }
+    enhanceAllGlassSelects(srvListEl);
+  };
+
+  const syncSubtitles = () => {
+    subListEl.innerHTML = '';
+    if (!ep.subtitles.length) {
+      subListEl.innerHTML = '<div class="ep-drawer__empty">No WebVTT subtitle tracks configured for this episode.</div>';
+    } else {
+      ep.subtitles.forEach((sub, idx) => {
+        subListEl.appendChild(createSubtitleRowElement(sub, {
+          onRemove: () => {
+            ep.subtitles.splice(idx, 1);
+            syncSubtitles();
+            onCountsChange?.();
+          },
+          onUrlChange: onCountsChange,
+        }));
+      });
+    }
+    enhanceAllGlassSelects(subListEl);
+  };
+
+  drawerEl.querySelector('.ep-add-dl-btn').addEventListener('click', () => {
+    addDownloadRow(ep.downloads, () => {
+      syncDownloads();
+      onCountsChange?.();
+    });
+  });
+
+  drawerEl.querySelector('.ep-add-srv-btn').addEventListener('click', () => {
+    ep.servers.push({ name: `Server ${ep.servers.length + 1}`, url: '', type: 'hls' });
+    syncServers();
+    onCountsChange?.();
+  });
+
+  drawerEl.querySelector('.ep-add-sub-btn').addEventListener('click', () => {
+    ep.subtitles.push({ lang: 'en', label: 'English', url: '' });
+    syncSubtitles();
+    onCountsChange?.();
+  });
+
+  syncDownloads();
+  syncServers();
+  syncSubtitles();
+}
+
+// ─── Season-by-Season TV Episodes Component ─────────────────────────────────
+function addSeasonGroup() {
+  if (!currentEditingMovie) return;
+  if (!Array.isArray(currentEditingMovie.episodes)) currentEditingMovie.episodes = [];
+  const allSeasonNums = [
+    ...Array.from(editorTrackedSeasons),
+    ...currentEditingMovie.episodes.map((ep) => Math.max(1, parseInt(ep?.season, 10) || 1)),
+  ];
+  const nextSeason = allSeasonNums.length ? Math.max(...allSeasonNums) + 1 : 1;
+  editorTrackedSeasons.add(nextSeason);
+  renderEditorEpisodes();
+}
+
+function addEpisodeToSeason(seasonNum) {
+  if (!currentEditingMovie) return;
+  if (!Array.isArray(currentEditingMovie.episodes)) currentEditingMovie.episodes = [];
+  const cleanSeason = Math.max(1, parseInt(seasonNum, 10) || 1);
+  editorTrackedSeasons.add(cleanSeason);
+
+  const maxEpInSeason = currentEditingMovie.episodes
+    .filter((ep) => Math.max(1, parseInt(ep?.season, 10) || 1) === cleanSeason)
+    .reduce((mx, ep) => Math.max(mx, parseInt(ep?.episode, 10) || 0), 0);
+  const nextEpNum = maxEpInSeason + 1;
+
+  currentEditingMovie.episodes.push({
+    season: cleanSeason,
+    episode: nextEpNum,
+    title: `Episode ${nextEpNum}`,
+    streamUrl: '',
+    hlsUrl: '',
+    resolution: '',
+    videoSource: '',
+    effectiveSource: '',
+    isReencoded: false,
+    servers: [],
+    subtitles: [],
+    downloads: EPISODE_PRESET_PLATFORMS.map((plat) => createDownloadSlot(plat)),
+  });
+  $('editor-episodes-panel')?.classList.remove('is-invalid-field');
+  renderEditorEpisodes();
+}
+
 function renderEditorEpisodes() {
   const list = $('editor-episodes-list');
   if (!list || !currentEditingMovie) return;
   list.innerHTML = '';
 
-  const episodes = currentEditingMovie.episodes || [];
-  episodes.forEach((ep, idx) => {
-    const row = document.createElement('div');
-    row.className = 'editor-repeating-row';
-    row.innerHTML = `
-      <input type="number" class="admin-input ep-season" placeholder="S#" min="1" value="${ep.season || 1}" style="width:60px">
-      <input type="number" class="admin-input ep-episode" placeholder="E#" min="1" value="${ep.episode || 1}" style="width:60px">
-      <input type="text" class="admin-input ep-title" placeholder="Episode Title" value="${ep.title || ''}" style="flex:1">
-      <input type="text" class="admin-input ep-url" placeholder="Episode .m3u8 Stream URL" value="${ep.hlsUrl || ''}" style="flex:2">
-      <button type="button" class="btn btn--danger btn--sm remove-ep-btn" title="Remove episode">✕</button>
+  const episodes = Array.isArray(currentEditingMovie.episodes) ? currentEditingMovie.episodes : [];
+  const grouped = new Map();
+
+  for (const sNum of editorTrackedSeasons) {
+    const clean = Math.max(1, parseInt(sNum, 10) || 1);
+    if (!grouped.has(clean)) grouped.set(clean, []);
+  }
+  episodes.forEach((ep) => {
+    const clean = Math.max(1, parseInt(ep?.season, 10) || 1);
+    editorTrackedSeasons.add(clean);
+    if (!grouped.has(clean)) grouped.set(clean, []);
+    grouped.get(clean).push(ep);
+  });
+
+  const sortedSeasons = Array.from(grouped.keys()).sort((a, b) => a - b);
+  const summaryEl = $('editor-seasons-summary');
+  if (summaryEl) {
+    summaryEl.textContent = `${sortedSeasons.length} ${sortedSeasons.length === 1 ? 'Season' : 'Seasons'} • ${episodes.length} ${episodes.length === 1 ? 'Episode' : 'Episodes'}`;
+  }
+
+  if (!sortedSeasons.length) {
+    list.innerHTML = '<div class="season-empty-notice">No seasons added yet. Click <strong>+ Add Season</strong> above to start Season 1.</div>';
+    return;
+  }
+
+  sortedSeasons.forEach((seasonNum) => {
+    const seasonEps = [...grouped.get(seasonNum)].sort((a, b) => (Number(a.episode) || 1) - (Number(b.episode) || 1));
+    const card = document.createElement('div');
+    card.className = 'season-card';
+    card.dataset.season = String(seasonNum);
+    card.innerHTML = `
+      <div class="season-card__header">
+        <div class="season-card__identity">
+          <label class="season-num-badge">
+            <span>Season</span>
+            <input type="number" class="admin-input season-num-input" min="1" value="${seasonNum}" aria-label="Season number">
+          </label>
+          <span class="season-ep-count">${seasonEps.length} ${seasonEps.length === 1 ? 'Episode' : 'Episodes'}</span>
+        </div>
+        <div class="season-card__actions">
+          <button type="button" class="btn btn--secondary btn--sm season-add-ep-btn">+ Add Episode</button>
+          <button type="button" class="btn btn--danger btn--sm season-remove-btn" title="Remove Season">✕</button>
+        </div>
+      </div>
+      <div class="season-card__episodes"></div>
     `;
 
-    row.querySelector('.ep-season').addEventListener('input', (e) => { ep.season = Number(e.target.value) || 1; });
-    row.querySelector('.ep-episode').addEventListener('input', (e) => { ep.episode = Number(e.target.value) || 1; });
-    row.querySelector('.ep-title').addEventListener('input', (e) => { ep.title = e.target.value.trim(); });
-    row.querySelector('.ep-url').addEventListener('input', (e) => { ep.hlsUrl = e.target.value.trim(); });
-    row.querySelector('.remove-ep-btn').addEventListener('click', () => {
-      currentEditingMovie.episodes.splice(idx, 1);
+    const seasonNumInput = card.querySelector('.season-num-input');
+    const commitSeasonRename = () => {
+      const nextSeason = Math.max(1, parseInt(seasonNumInput.value, 10) || seasonNum);
+      seasonNumInput.value = String(nextSeason);
+      if (nextSeason === seasonNum) return;
+      currentEditingMovie.episodes.forEach((ep) => {
+        if ((parseInt(ep.season, 10) || 1) === seasonNum) ep.season = nextSeason;
+      });
+      editorTrackedSeasons.delete(seasonNum);
+      editorTrackedSeasons.add(nextSeason);
+      renderEditorEpisodes();
+    };
+    seasonNumInput.addEventListener('change', commitSeasonRename);
+    seasonNumInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitSeasonRename();
+      }
+    });
+
+    card.querySelector('.season-add-ep-btn').addEventListener('click', () => addEpisodeToSeason(seasonNum));
+    card.querySelector('.season-remove-btn').addEventListener('click', () => {
+      if (seasonEps.length > 0 && !confirm(`Remove Season ${seasonNum} and all ${seasonEps.length} episode(s)?`)) {
+        return;
+      }
+      currentEditingMovie.episodes = currentEditingMovie.episodes.filter((ep) => (parseInt(ep.season, 10) || 1) !== seasonNum);
+      editorTrackedSeasons.delete(seasonNum);
       renderEditorEpisodes();
     });
 
-    list.appendChild(row);
+    const epListEl = card.querySelector('.season-card__episodes');
+    if (!seasonEps.length) {
+      epListEl.innerHTML = `<div class="season-empty-notice">Season ${seasonNum} has no episodes yet. Click <strong>+ Add Episode</strong> to add Episode 1.</div>`;
+    } else {
+      seasonEps.forEach((ep) => {
+        const isOpen = expandedEpisodeSet.has(ep);
+        const epWrap = document.createElement('div');
+        epWrap.className = `ep-item${isOpen ? ' is-open' : ''}`;
+        const primaryUrl = String(ep.streamUrl || ep.hlsUrl || '').trim();
+
+        epWrap.innerHTML = `
+          <div class="editor-repeating-row ep-row">
+            <label class="ep-num-badge" title="Episode number">
+              <span>E</span>
+              <input type="number" class="admin-input ep-episode" placeholder="#" min="1" value="${ep.episode || 1}">
+            </label>
+            <input type="text" class="admin-input ep-title" placeholder="Episode Title" value="${escapeHtml(ep.title || '')}" style="flex:1">
+            <input type="text" inputmode="url" class="admin-input ep-url" placeholder="Primary Stream URL (.m3u8, PeerTube, .mp4, or YouTube URL)" value="${escapeHtml(primaryUrl)}" style="flex:2">
+            <button type="button" class="btn btn--glass btn--sm ep-drawer-toggle-btn" aria-expanded="${String(isOpen)}">
+              <span>Downloads &amp; Sources</span>
+              <span class="ep-counts-pill">${formatEpisodeSourcesLabel(ep)}</span>
+            </button>
+            <button type="button" class="btn btn--danger btn--sm remove-ep-btn" title="Remove episode">✕</button>
+          </div>
+          <div class="ep-drawer" ${isOpen ? '' : 'hidden'}></div>
+        `;
+
+        const epInput = epWrap.querySelector('.ep-episode');
+        const epUrlInput = epWrap.querySelector('.ep-url');
+        const toggleBtn = epWrap.querySelector('.ep-drawer-toggle-btn');
+        const countsPill = epWrap.querySelector('.ep-counts-pill');
+        const drawerEl = epWrap.querySelector('.ep-drawer');
+
+        const refreshCounts = () => {
+          countsPill.textContent = formatEpisodeSourcesLabel(ep);
+        };
+
+        epInput.addEventListener('input', (e) => {
+          ep.episode = Math.max(1, parseInt(e.target.value, 10) || 1);
+        });
+        epInput.addEventListener('change', () => renderEditorEpisodes());
+        epWrap.querySelector('.ep-title').addEventListener('input', (e) => { ep.title = e.target.value.trim(); });
+        epUrlInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          ep.streamUrl = val;
+          ep.hlsUrl = val;
+          epUrlInput.classList.remove('is-invalid-field');
+          if (val) $('editor-episodes-panel')?.classList.remove('is-invalid-field');
+        });
+
+        let drawerBuilt = false;
+        if (isOpen) {
+          renderEpisodeDrawerLists(ep, drawerEl, refreshCounts);
+          drawerBuilt = true;
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          const willOpen = !expandedEpisodeSet.has(ep);
+          if (willOpen) {
+            expandedEpisodeSet.add(ep);
+            if (!drawerBuilt) {
+              renderEpisodeDrawerLists(ep, drawerEl, refreshCounts);
+              drawerBuilt = true;
+            }
+          } else {
+            expandedEpisodeSet.delete(ep);
+          }
+          drawerEl.hidden = !willOpen;
+          epWrap.classList.toggle('is-open', willOpen);
+          toggleBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        epWrap.querySelector('.remove-ep-btn').addEventListener('click', () => {
+          const idx = currentEditingMovie.episodes.indexOf(ep);
+          if (idx >= 0) currentEditingMovie.episodes.splice(idx, 1);
+          expandedEpisodeSet.delete(ep);
+          renderEditorEpisodes();
+        });
+
+        epListEl.appendChild(epWrap);
+      });
+    }
+
+    list.appendChild(card);
   });
   enhanceAllGlassSelects(list);
 }
 
-// ─── Downloads Component ────────────────────────────────────────────────────
+// ─── Movie-Level Downloads Component ────────────────────────────────────────
+function addDownloadRow(targetDownloads = currentEditingMovie?.downloads, onRender = renderEditorDownloads) {
+  if (!Array.isArray(targetDownloads)) return;
+  const presetCycle = ['telegram', 'gdrive', 'mega', 'usersdrive', 'mediafire', 'direct'];
+  const defaultPlat = presetCycle[targetDownloads.length] || 'direct';
+  targetDownloads.push(createDownloadSlot(defaultPlat));
+  onRender?.();
+}
+
 function renderEditorDownloads() {
   const list = $('editor-downloads-list');
   if (!list || !currentEditingMovie) return;
@@ -1968,24 +2522,12 @@ function renderEditorDownloads() {
 
   const downloads = currentEditingMovie.downloads || [];
   downloads.forEach((dl, idx) => {
-    const row = document.createElement('div');
-    row.className = 'editor-repeating-row';
-    row.innerHTML = `
-      <input type="text" class="admin-input dl-quality" placeholder="Quality (e.g. 1080p BluRay)" value="${dl.quality || ''}" style="width:140px">
-      <input type="text" class="admin-input dl-size" placeholder="Size (e.g. 2.4 GB)" value="${dl.size || ''}" style="width:110px">
-      <input type="text" class="admin-input dl-url" placeholder="Download URL (https://...)" value="${dl.url || ''}" style="flex:1">
-      <button type="button" class="btn btn--danger btn--sm remove-dl-btn" title="Remove link">✕</button>
-    `;
-
-    row.querySelector('.dl-quality').addEventListener('input', (e) => { dl.quality = e.target.value.trim(); });
-    row.querySelector('.dl-size').addEventListener('input', (e) => { dl.size = e.target.value.trim(); });
-    row.querySelector('.dl-url').addEventListener('input', (e) => { dl.url = e.target.value.trim(); });
-    row.querySelector('.remove-dl-btn').addEventListener('click', () => {
-      currentEditingMovie.downloads.splice(idx, 1);
-      renderEditorDownloads();
-    });
-
-    list.appendChild(row);
+    list.appendChild(createDownloadRowElement(dl, {
+      onRemove: () => {
+        currentEditingMovie.downloads.splice(idx, 1);
+        renderEditorDownloads();
+      },
+    }));
   });
   enhanceAllGlassSelects(list);
 }
@@ -2758,11 +3300,18 @@ function openEditorStreamModal({ highlightMissing = false } = {}) {
   if (!dialog || !currentEditingMovie) return;
   $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
 
+  const isSeries = currentEditingMovie.contentType === 'series';
   const streamUrlInput = $('editor-stream-url');
   const resSelect = $('editor-stream-resolution');
   const srcSelect = $('editor-stream-source');
 
-  if (streamUrlInput) streamUrlInput.value = currentEditingMovie.hlsUrl || '';
+  if (streamUrlInput) {
+    streamUrlInput.value = currentEditingMovie.hlsUrl || '';
+    streamUrlInput.required = !isSeries;
+  }
+  if ($('editor-stream-url-req')) $('editor-stream-url-req').hidden = isSeries;
+  if ($('editor-stream-url-optional')) $('editor-stream-url-optional').hidden = !isSeries;
+  if ($('editor-stream-series-note')) $('editor-stream-series-note').hidden = !isSeries;
 
   if (resSelect) {
     resSelect.innerHTML = '<option value="">Select Resolution...</option>';
@@ -2799,6 +3348,7 @@ function openEditorStreamModal({ highlightMissing = false } = {}) {
       hlsUrl: streamUrlInput?.value || '',
       resolution: resSelect?.value || '',
       videoSource: srcSelect?.value || '',
+      contentType: currentEditingMovie.contentType || 'movie',
     });
     if (!check.valid) highlightMissingStreamModalFields(check.errors);
   }
@@ -2855,7 +3405,12 @@ function initStreamModal() {
     const resolution = ($('editor-stream-resolution')?.value || '').trim();
     const videoSource = ($('editor-stream-source')?.value || '').trim();
 
-    const check = validateMovieStreamSelection({ hlsUrl, resolution, videoSource });
+    const check = validateMovieStreamSelection({
+      hlsUrl,
+      resolution,
+      videoSource,
+      contentType: currentEditingMovie.contentType || 'movie',
+    });
     if (!check.valid) {
       highlightMissingStreamModalFields(check.errors);
       showToast(`Please select ${check.missing.join(' & ')} before applying.`, true);
@@ -2892,38 +3447,12 @@ function renderModalServers() {
   list.innerHTML = '';
 
   currentEditingMovie.servers.forEach((s, idx) => {
-    const row = document.createElement('div');
-    row.className = 'editor-repeating-row';
-    row.innerHTML = `
-      <input type="text" class="admin-input s-name" placeholder="Name" value="${s.name || ''}" style="width:120px">
-      <input type="text" class="admin-input s-url" placeholder=".m3u8, .mp4, or YouTube/Embed URL" value="${s.url || ''}" style="flex:1">
-      <select class="admin-select s-type" style="width:105px">
-        <option value="hls"${(s.type || 'hls') === 'hls' ? ' selected' : ''}>HLS / MP4</option>
-        <option value="embed"${s.type === 'embed' ? ' selected' : ''}>YouTube / Embed</option>
-      </select>
-      <button type="button" class="btn btn--danger btn--sm remove-s-btn">✕</button>
-    `;
-
-    const typeSel = row.querySelector('.s-type');
-    row.querySelector('.s-name').addEventListener('input', (e) => { s.name = e.target.value.trim(); });
-    row.querySelector('.s-url').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      s.url = val;
-      if (/^https?:\/\/[^/]+\/(?:w|videos\/watch|videos\/embed)\/[a-zA-Z0-9_-]{4,64}(?:\/|$)/i.test(val) || /m3u8-proxy|\.(m3u8|mp4|webm|mov)(\?|#|$)/i.test(val)) {
-        s.type = 'hls';
-        if (typeSel && typeSel.value !== 'hls') { typeSel.value = 'hls'; typeSel._glassSync?.(); }
-      } else if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|\/embed\/)/i.test(val)) {
-        s.type = 'embed';
-        if (typeSel && typeSel.value !== 'embed') { typeSel.value = 'embed'; typeSel._glassSync?.(); }
-      }
-    });
-    typeSel.addEventListener('change', (e) => { s.type = e.target.value; });
-    row.querySelector('.remove-s-btn').addEventListener('click', () => {
-      currentEditingMovie.servers.splice(idx, 1);
-      renderModalServers();
-    });
-
-    list.appendChild(row);
+    list.appendChild(createServerRowElement(s, {
+      onRemove: () => {
+        currentEditingMovie.servers.splice(idx, 1);
+        renderModalServers();
+      },
+    }));
   });
   enhanceAllGlassSelects(list);
 }
@@ -2934,24 +3463,12 @@ function renderModalSubtitles() {
   list.innerHTML = '';
 
   currentEditingMovie.subtitles.forEach((sub, idx) => {
-    const row = document.createElement('div');
-    row.className = 'editor-repeating-row';
-    row.innerHTML = `
-      <input type="text" class="admin-input sub-lang" placeholder="Lang" value="${sub.lang || 'en'}" style="width:70px">
-      <input type="text" class="admin-input sub-label" placeholder="Label" value="${sub.label || 'English'}" style="width:110px">
-      <input type="text" class="admin-input sub-url" placeholder="WebVTT (.vtt) URL" value="${sub.url || ''}" style="flex:1">
-      <button type="button" class="btn btn--danger btn--sm remove-sub-btn">✕</button>
-    `;
-
-    row.querySelector('.sub-lang').addEventListener('input', (e) => { sub.lang = e.target.value.trim(); });
-    row.querySelector('.sub-label').addEventListener('input', (e) => { sub.label = e.target.value.trim(); });
-    row.querySelector('.sub-url').addEventListener('input', (e) => { sub.url = e.target.value.trim(); });
-    row.querySelector('.remove-sub-btn').addEventListener('click', () => {
-      currentEditingMovie.subtitles.splice(idx, 1);
-      renderModalSubtitles();
-    });
-
-    list.appendChild(row);
+    list.appendChild(createSubtitleRowElement(sub, {
+      onRemove: () => {
+        currentEditingMovie.subtitles.splice(idx, 1);
+        renderModalSubtitles();
+      },
+    }));
   });
   enhanceAllGlassSelects(list);
 }
@@ -2975,28 +3492,13 @@ function initVisualEditorTopbar() {
     renderVisualEditorCanvas();
   });
 
-  // Add TV Series Episode
-  $('editor-add-episode-btn')?.addEventListener('click', () => {
-    if (!currentEditingMovie) return;
-    const nextEpNum = (currentEditingMovie.episodes?.length || 0) + 1;
-    currentEditingMovie.episodes.push({
-      season: 1,
-      episode: nextEpNum,
-      title: `Episode ${nextEpNum}`,
-      hlsUrl: '',
-    });
-    renderEditorEpisodes();
-  });
+  // Add TV Series Season Card
+  $('editor-add-season-btn')?.addEventListener('click', () => addSeasonGroup());
 
   // Add Download Link
   $('editor-add-download-btn')?.addEventListener('click', () => {
     if (!currentEditingMovie) return;
-    currentEditingMovie.downloads.push({
-      quality: '1080p BluRay',
-      size: '2.4 GB',
-      url: 'https://cinehub.stream/downloads/sample.mkv',
-    });
-    renderEditorDownloads();
+    addDownloadRow(currentEditingMovie.downloads, renderEditorDownloads);
   });
 
   // Auto-Fetch Handler
@@ -3166,34 +3668,61 @@ function initVisualEditorTopbar() {
       }
     }
 
-    const streamCheck = validateMovieStreamSelection({ hlsUrl, resolution, videoSource });
+    const cleanEpisodes = collectCleanEpisodes(currentEditingMovie.episodes);
+    const streamCheck = validateMovieStreamSelection({
+      hlsUrl,
+      resolution,
+      videoSource,
+      contentType: contentType || 'movie',
+      episodes: cleanEpisodes,
+      requireEpisodesForSeries: contentType === 'series',
+    });
     if (!streamCheck.valid) {
       missingFields.push(...streamCheck.missing);
-      const btn = $('editor-config-stream-btn');
-      const badgeEl = $('editor-badge-quality');
-      if (btn) {
-        btn.classList.add('is-invalid-field');
-        if (!firstInvalidEl) firstInvalidEl = btn;
+      const modalInvalid = Boolean(streamCheck.errors.hlsUrl || streamCheck.errors.resolution || streamCheck.errors.videoSource);
+      if (modalInvalid) {
+        const btn = $('editor-config-stream-btn');
+        const badgeEl = $('editor-badge-quality');
+        if (btn) {
+          btn.classList.add('is-invalid-field');
+          if (!firstInvalidEl) firstInvalidEl = btn;
+        }
+        if (badgeEl) badgeEl.classList.add('is-invalid-field');
       }
-      if (badgeEl) badgeEl.classList.add('is-invalid-field');
+      if (streamCheck.errors.episodes) {
+        const epPanel = $('editor-episodes-panel');
+        if (epPanel) {
+          epPanel.classList.add('is-invalid-field');
+          if (!firstInvalidEl) firstInvalidEl = epPanel;
+        }
+        document.querySelectorAll('#editor-episodes-list .ep-url').forEach((inp) => {
+          if (!inp.value.trim()) inp.classList.add('is-invalid-field');
+        });
+      }
     }
 
     if (missingFields.length > 0) {
-      if (!streamCheck.valid) {
+      const needsModal = Boolean(streamCheck.errors.hlsUrl || streamCheck.errors.resolution || streamCheck.errors.videoSource);
+      const needsEp = Boolean(streamCheck.errors.episodes);
+      if (!title || !posterNormal || !contentType) {
+        showToast(`Please fill required fields: ${missingFields.join(', ')}`, true);
+        firstInvalidEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (needsModal) {
         showToast(`Please select ${streamCheck.missing.join(' & ')} in Configure Video Stream & Sources.`, true);
-        if (!title || !posterNormal || !contentType) {
-          firstInvalidEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          openEditorStreamModal({ highlightMissing: true });
-        }
+        openEditorStreamModal({ highlightMissing: true });
+      } else if (needsEp) {
+        showToast(streamCheck.errors.episodes, true);
+        $('editor-episodes-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         showToast(`Please fill required fields: ${missingFields.join(', ')}`, true);
-        if (firstInvalidEl) {
-          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        firstInvalidEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       return;
     }
+
+    const cleanDownloads = collectDownloads(currentEditingMovie.downloads);
+    const cleanServers = collectCleanServers(currentEditingMovie.servers);
+    const cleanSubtitles = collectCleanSubtitles(currentEditingMovie.subtitles);
 
     const payload = {
       ...currentEditingMovie,
@@ -3209,6 +3738,10 @@ function initVisualEditorTopbar() {
       quality,
       section,
       isFeatured: Boolean(currentEditingMovie.isFeatured),
+      downloads: cleanDownloads,
+      episodes: cleanEpisodes,
+      servers: cleanServers,
+      subtitles: cleanSubtitles,
     };
 
     // Strip _id when creating new entry so backend creates a clean ID

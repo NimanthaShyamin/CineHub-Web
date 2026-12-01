@@ -30,8 +30,8 @@ const MovieSchema = new mongoose.Schema(
     backdropPosition: { type: String, default: 'center 20%' }, // Spotlight / Hero vertical focal point
     backdropFlip: { type: Boolean, default: false },  // Horizontal mirror toggle for Hero backdrop
 
-    // Streaming
-    hlsUrl:       { type: String, required: true },   // HLS .m3u8 manifest URL
+    // Streaming (mandatory for movies via API validation; optional top-level for TV series)
+    hlsUrl:       { type: String, default: '', trim: true },   // HLS .m3u8 manifest URL
     servers: [{
       name: { type: String, default: '' },
       url:  { type: String, default: '' },

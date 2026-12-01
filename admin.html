@@ -889,10 +889,13 @@
         <!-- TV Series Season & Episode Panel (Toggled when Content Type is 'series') -->
         <section class="episode-panel glass-panel" id="editor-episodes-panel" aria-label="Episodes and Seasons" hidden>
           <div class="section-header-row">
-            <h2 class="section-subheading">📺 TV Series Episodes</h2>
-            <button type="button" id="editor-add-episode-btn" class="btn btn--secondary btn--sm">+ Add Episode</button>
+            <div class="downloads-header-title">
+              <h2 class="section-subheading">📺 TV Series Episodes</h2>
+              <span id="editor-seasons-summary" class="badge badge--meta">0 Seasons • 0 Episodes</span>
+            </div>
+            <button type="button" id="editor-add-season-btn" class="btn btn--secondary btn--sm">+ Add Season</button>
           </div>
-          <div id="editor-episodes-list" class="editor-repeating-list"></div>
+          <div id="editor-episodes-list" class="editor-season-groups"></div>
         </section>
 
         <!-- Direct Download Links Panel -->
@@ -900,7 +903,7 @@
           <div class="section-header-row">
             <div class="downloads-header-title">
               <h2 class="section-subheading">💾 High-Speed Direct Downloads</h2>
-              <span class="badge badge--quality">Direct HTTP Links</span>
+              <span class="badge badge--quality">Multi-Platform Mirrors</span>
             </div>
             <button type="button" id="editor-add-download-btn" class="btn btn--secondary btn--sm">+ Add Download
               Link</button>
@@ -928,8 +931,9 @@
         <!-- Primary Stream -->
         <div class="form-field">
           <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, proxied link, PeerTube, .mp4, or YouTube URL) <span
-              class="req">*</span></label>
+              id="editor-stream-url-req" class="req">*</span><span id="editor-stream-url-optional" class="editor-optional-tag" hidden>(Optional)</span></label>
           <input type="text" inputmode="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8, https://peertube.../w/..., /api/v1/m3u8-proxy?url=..., or YouTube URL" required>
+          <p id="editor-stream-series-note" class="editor-stream-series-note" hidden>TV Series streams &amp; downloads are managed per episode in the TV Series Episodes section below.</p>
         </div>
 
         <!-- Mandatory Video Resolution & Source -->

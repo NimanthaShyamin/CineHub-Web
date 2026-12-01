@@ -327,22 +327,15 @@ function normTrendingKey(str = '') {
     .trim();
 }
 
-async function getCachedTmdbTrendingMap() {
-  const now = Date.now();
-  if (tmdbTrendingCache.fetchedAt && now - tmdbTrendingCache.fetchedAt < TMDB_TRENDING_TTL_MS) {
-    return tmdbTrendingCache;
-  }
-
+function triggerBackgroundTmdbTrendingRefresh() {
   const tmdbKey = process.env.TMDB_API_KEY;
-  if (!tmdbKey) return tmdbTrendingCache;
-
-  if (tmdbTrendingInFlight) return tmdbTrendingInFlight;
+  if (!tmdbKey || tmdbTrendingInFlight) return;
 
   tmdbTrendingInFlight = (async () => {
     try {
       const url = `https://api.themoviedb.org/3/trending/all/week?api_key=${encodeURIComponent(tmdbKey)}`;
       const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
-      if (!res.ok) return tmdbTrendingCache;
+      if (!res.ok) return;
 
       const data = await res.json();
       const results = Array.isArray(data.results) ? data.results : [];
@@ -376,10 +369,15 @@ async function getCachedTmdbTrendingMap() {
     } finally {
       tmdbTrendingInFlight = null;
     }
-    return tmdbTrendingCache;
   })();
+}
 
-  return tmdbTrendingInFlight;
+function getCachedTmdbTrendingMapNonBlocking() {
+  const now = Date.now();
+  if (!tmdbTrendingCache.fetchedAt || now - tmdbTrendingCache.fetchedAt >= TMDB_TRENDING_TTL_MS) {
+    triggerBackgroundTmdbTrendingRefresh();
+  }
+  return tmdbTrendingCache;
 }
 
 function computeHybridTrending(movie, tmdbCache) {
@@ -427,8 +425,8 @@ function computeHybridTrending(movie, tmdbCache) {
   };
 }
 
-async function enrichWithHybridTrending(movies = []) {
-  const tmdbCache = await getCachedTmdbTrendingMap();
+function enrichWithHybridTrending(movies = []) {
+  const tmdbCache = getCachedTmdbTrendingMapNonBlocking();
   return movies.map((m) => computeHybridTrending(m, tmdbCache));
 }
 
@@ -441,12 +439,12 @@ router.get('/', async (req, res) => {
       if (req.query.featured) filter.isFeatured = req.query.featured === 'true';
 
       const rawMovies = await Movie.find(filter).sort({ isFeatured: -1, createdAt: -1 }).lean();
-      const movies = await enrichWithHybridTrending(rawMovies);
+      const movies = enrichWithHybridTrending(rawMovies);
       return res.json({ count: movies.length, source: 'mongodb', data: movies });
     }
 
     const allJson = await readJsonCatalog();
-    const filtered = await enrichWithHybridTrending(filterJsonMovies(allJson, req.query));
+    const filtered = enrichWithHybridTrending(filterJsonMovies(allJson, req.query));
     return res.json({ count: filtered.length, source: 'json', data: filtered });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -475,6 +473,27 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+function validateSubmittedStreamPayload(payload) {
+  const streamCheck = validateMovieStreamSelection({
+    ...payload,
+    requireEpisodesForSeries: payload.contentType === 'series',
+  });
+  if (streamCheck.valid) return null;
+  return {
+    error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
+    fieldErrors: streamCheck.errors,
+  };
+}
+
+function shouldValidatePutStream(body, payload) {
+  return (
+    body?.hlsUrl !== undefined ||
+    body?.resolution !== undefined ||
+    body?.videoSource !== undefined ||
+    (payload.contentType === 'series' && body?.episodes !== undefined)
+  );
+}
+
 // ─── POST /api/v1/movies  (admin) ───────────────────────────────────────────
 router.post('/', requireApiKey, async (req, res) => {
   try {
@@ -482,12 +501,9 @@ router.post('/', requireApiKey, async (req, res) => {
     if (!payload.title) {
       return res.status(400).json({ error: 'Title is required.' });
     }
-    const streamCheck = validateMovieStreamSelection(payload);
-    if (!streamCheck.valid) {
-      return res.status(400).json({
-        error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
-        fieldErrors: streamCheck.errors,
-      });
+    const streamError = validateSubmittedStreamPayload(payload);
+    if (streamError) {
+      return res.status(400).json(streamError);
     }
 
     if (isDbConnected()) {
@@ -536,15 +552,9 @@ router.put('/:id', requireApiKey, async (req, res) => {
       if (!existing) return res.status(404).json({ error: 'Movie not found.' });
 
       const payload = normalizePayload(req.body, existing);
-      const streamFieldsSubmitted = req.body?.hlsUrl !== undefined || req.body?.resolution !== undefined || req.body?.videoSource !== undefined;
-      if (streamFieldsSubmitted) {
-        const streamCheck = validateMovieStreamSelection(payload);
-        if (!streamCheck.valid) {
-          return res.status(400).json({
-            error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
-            fieldErrors: streamCheck.errors,
-          });
-        }
+      if (shouldValidatePutStream(req.body, payload)) {
+        const streamError = validateSubmittedStreamPayload(payload);
+        if (streamError) return res.status(400).json(streamError);
       }
       if (req.body?.resetOthersHero && payload.isFeatured) {
         await Movie.updateMany({ _id: { $ne: existing._id } }, { $set: { isFeatured: false } });
@@ -565,15 +575,9 @@ router.put('/:id', requireApiKey, async (req, res) => {
     if (idx === -1) return res.status(404).json({ error: 'Movie not found.' });
 
     const payload = normalizePayload(req.body, allJson[idx]);
-    const streamFieldsSubmitted = req.body?.hlsUrl !== undefined || req.body?.resolution !== undefined || req.body?.videoSource !== undefined;
-    if (streamFieldsSubmitted) {
-      const streamCheck = validateMovieStreamSelection(payload);
-      if (!streamCheck.valid) {
-        return res.status(400).json({
-          error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
-          fieldErrors: streamCheck.errors,
-        });
-      }
+    if (shouldValidatePutStream(req.body, payload)) {
+      const streamError = validateSubmittedStreamPayload(payload);
+      if (streamError) return res.status(400).json(streamError);
     }
     if (req.body?.resetOthersHero && payload.isFeatured) {
       allJson.forEach((m, i) => {

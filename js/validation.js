@@ -53,16 +53,26 @@ export function validateCommentFields({ name = '', email = '', comment = '' } = 
 
 /**
  * Validates mandatory Video Stream URL, Resolution, and Source fields.
+ * For TV Series (contentType === 'series'), movie-level Primary Stream URL is optional,
+ * while Resolution, Source, and (when requireEpisodesForSeries is true) at least 1 valid episode stream are required.
  */
-export function validateMovieStreamSelection({ hlsUrl = '', resolution = '', videoSource = '' } = {}) {
+export function validateMovieStreamSelection({
+  hlsUrl = '',
+  resolution = '',
+  videoSource = '',
+  contentType = 'movie',
+  episodes = null,
+  requireEpisodesForSeries = false,
+} = {}) {
   const cleanUrl = String(hlsUrl || '').trim();
   const cleanRes = String(resolution || '').trim();
   const cleanSrc = String(videoSource || '').trim();
+  const isSeries = String(contentType || '').trim().toLowerCase() === 'series';
 
   const errors = {};
   const missing = [];
 
-  if (!cleanUrl) {
+  if (!isSeries && !cleanUrl) {
     errors.hlsUrl = 'Primary Stream URL is required.';
     missing.push('Video Stream URL');
   }
@@ -73,6 +83,15 @@ export function validateMovieStreamSelection({ hlsUrl = '', resolution = '', vid
   if (!cleanSrc) {
     errors.videoSource = 'Video Source is required.';
     missing.push('Video Source');
+  }
+  if (isSeries && requireEpisodesForSeries) {
+    const hasEpisodeStream = Array.isArray(episodes) && episodes.some((ep) => Boolean(
+      String(ep?.streamUrl || ep?.hlsUrl || ep?.videoUrl || ep?.servers?.[0]?.url || '').trim()
+    ));
+    if (!hasEpisodeStream) {
+      errors.episodes = 'At least 1 episode must have a valid Stream URL.';
+      missing.push('At least 1 Episode Stream URL');
+    }
   }
 
   return {

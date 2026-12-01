@@ -5,6 +5,9 @@
  * image poster resolution swapping, and CSS backdrop-filter GPU shedding.
  */
 
+import { syncImageDecodedState } from './ui-utils.js';
+import { getCanonicalMoviePoster } from './catalog.js';
+
 const STORAGE_KEY = 'cinehub_low_data_mode';
 let currentLowDataState = false;
 
@@ -18,19 +21,25 @@ export function isLowDataMode() {
 
 /**
  * Swaps poster image sources between high-res and low-res / SVG placeholders
- * without disturbing native loading="lazy" mechanics.
+ * using the canonical poster helper while syncing decodedImageCache state.
  * @param {Document|HTMLElement} root
  */
 export function applyDataModeToImages(root = document) {
   const images = root.querySelectorAll('img[data-src-normal][data-src-low]');
   images.forEach((img) => {
-    const targetSrc = currentLowDataState
-      ? img.getAttribute('data-src-low')
-      : img.getAttribute('data-src-normal');
+    if (img.classList.contains('hero__backdrop') && img.hidden) return;
+    const targetSrc = getCanonicalMoviePoster(
+      {
+        posterNormal: img.getAttribute('data-src-normal'),
+        posterLow: img.getAttribute('data-src-low'),
+      },
+      currentLowDataState
+    );
 
     if (targetSrc && img.getAttribute('src') !== targetSrc) {
       img.src = targetSrc;
     }
+    syncImageDecodedState(img);
   });
 }
 
