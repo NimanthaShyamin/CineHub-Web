@@ -11,6 +11,7 @@ import {
   movieMatchesQuickFilter,
   inferMovieTaxonomy,
 } from './taxonomy.js';
+import { escapeHtml } from './ui-utils.js';
 
 export const QUICK_FILTER_SLOT_LIMIT = 7;
 export const NAV_LANGUAGE_SLOT_LIMIT = 9;
@@ -437,17 +438,10 @@ export function normalizeWelcomePopupConfig(raw) {
   };
 }
 
-export function escapeWelcomeHtml(text = '') {
-  return String(text || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+export { escapeHtml as escapeWelcomeHtml };
 
 export function formatWelcomeMessageHtml(raw = '') {
-  const safe = escapeWelcomeHtml(raw);
+  const safe = escapeHtml(raw);
   return safe
     .replace(/\*\*([^*]+)\*\*/g, '<span class="welcome-highlight">$1</span>')
     .replace(/\r?\n/g, '<br>');

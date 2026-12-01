@@ -66,6 +66,18 @@ import {
   normalizeWelcomePopupConfig,
   formatWelcomeMessageHtml
 } from './homepage-defaults.js';
+import {
+  atomicSwapChildren,
+  formatDate,
+  slugify,
+  populateSelectWithOptions
+} from './ui-utils.js';
+import {
+  enableModernRailScrolling,
+  enableVerticalEdgeAutoScroll
+} from './ui-scroll.js';
+
+export { enableModernRailScrolling, enableVerticalEdgeAutoScroll };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const COMMENTER_KEY = 'cinehub_commenter_info';
@@ -118,57 +130,6 @@ function isContentFiltered() {
 
 const $ = (id) => document.getElementById(id);
 
-/**
- * Zero-CLS Atomic Container Swap: locks rendered height before swapping
- * off-DOM DocumentFragment nodes via replaceChildren(), then releases on next rAF.
- */
-function atomicSwapChildren(container, content, { preserveHeight = true, fade = true } = {}) {
-  if (!container) return;
-  if (container._clsRaf1) cancelAnimationFrame(container._clsRaf1);
-  if (container._clsRaf2) cancelAnimationFrame(container._clsRaf2);
-  container._clsRaf1 = null;
-  container._clsRaf2 = null;
-
-  if (preserveHeight && container.isConnected) {
-    const currentH = container.offsetHeight;
-    container.style.minHeight = currentH > 0 ? `${currentH}px` : '';
-  } else {
-    container.style.minHeight = '';
-  }
-
-  const nodes = [];
-  if (content instanceof DocumentFragment) {
-    nodes.push(...Array.from(content.childNodes));
-    container.replaceChildren(content);
-  } else if (Array.isArray(content)) {
-    nodes.push(...content);
-    container.replaceChildren(...content);
-  } else if (content) {
-    nodes.push(content);
-    container.replaceChildren(content);
-  } else {
-    container.replaceChildren();
-  }
-
-  if (fade && !isLowDataMode()) {
-    nodes.forEach((n) => {
-      if (n && n.nodeType === 1) n.classList.add('cls-swap-enter');
-    });
-  }
-
-  if (preserveHeight && container.style.minHeight) {
-    container._clsRaf1 = requestAnimationFrame(() => {
-      container._clsRaf1 = null;
-      container._clsRaf2 = requestAnimationFrame(() => {
-        container._clsRaf2 = null;
-        container.style.minHeight = '';
-      });
-    });
-  } else {
-    container.style.minHeight = '';
-  }
-}
-
 function buildPersonSkeletonFragment(count = 6, isDirectory = false) {
   const frag = document.createDocumentFragment();
   for (let i = 0; i < count; i++) {
@@ -202,16 +163,6 @@ function createSvgIcon(width, height, pathD) {
   );
   svg.appendChild(path);
   return svg;
-}
-
-function formatDate(dateString) {
-  try {
-    const d = new Date(dateString);
-    if (isNaN(d.getTime())) return 'Recently';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-  } catch {
-    return 'Recently';
-  }
 }
 
 // ─── Zero-Reload Soft Navigation Router ─────────────────────────────────────
@@ -1024,14 +975,6 @@ function renderRelatedMoviesRail(movie) {
 }
 
 // ─── Person Profile View Controller (Phase 9 Milestone G2) ───────────────────
-function slugify(text) {
-  return String(text || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
 export async function navigateToPerson(personNameOrSlug, pushHistory = true) {
   if (!personNameOrSlug) return;
   const personView = $('view-person');
@@ -2180,172 +2123,6 @@ function renderRail(railOrId, movies) {
   enableModernRailScrolling(rail);
 }
 
-export function enableModernRailScrolling(rail) {
-  if (!rail || rail._modernScrollEnabled) return;
-  rail._modernScrollEnabled = true;
-
-  let isDown = false;
-  let startX = 0;
-  let scrollLeft = 0;
-  let hasDragged = false;
-  let hoverSpeed = 0;
-  let animId = null;
-
-  // Momentum / Inertia state
-  let lastX = 0;
-  let lastTime = 0;
-  let velocity = 0;
-  let inertiaId = null;
-
-  const stopInertia = () => {
-    velocity = 0;
-    if (inertiaId) {
-      cancelAnimationFrame(inertiaId);
-      inertiaId = null;
-    }
-  };
-
-  const startInertia = (initialVel) => {
-    stopInertia();
-    velocity = initialVel;
-    let prevTime = performance.now();
-    rail.style.scrollBehavior = 'auto';
-
-    const step = (now) => {
-      const dt = Math.max(1, Math.min(48, now - prevTime));
-      prevTime = now;
-
-      const factor = dt / 16.667;
-      rail.scrollLeft += velocity * factor;
-      velocity *= Math.pow(0.94, factor);
-
-      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const hitStart = velocity < 0 && rail.scrollLeft <= 0;
-      const hitEnd = velocity > 0 && rail.scrollLeft >= maxScroll - 0.5;
-
-      if (Math.abs(velocity) < 0.2 || hitStart || hitEnd) {
-        stopInertia();
-        return;
-      }
-      inertiaId = requestAnimationFrame(step);
-    };
-
-    inertiaId = requestAnimationFrame(step);
-  };
-
-  const onMouseDown = (e) => {
-    if (e.button !== 0) return;
-    stopInertia();
-    stopHoverLoop();
-    isDown = true;
-    hasDragged = false;
-    startX = e.clientX;
-    lastX = e.clientX;
-    lastTime = performance.now();
-    scrollLeft = rail.scrollLeft;
-    velocity = 0;
-    rail.style.scrollBehavior = 'auto';
-  };
-
-  const onMouseMove = (e) => {
-    const rect = rail.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-
-    if (isDown) {
-      const now = performance.now();
-      const walk = e.clientX - startX;
-      if (Math.abs(walk) > 5) {
-        hasDragged = true;
-        rail.classList.add('is-rail-dragging');
-      }
-      if (hasDragged) {
-        rail.scrollLeft = scrollLeft - walk;
-        const dt = Math.max(1, now - lastTime);
-        const dx = e.clientX - lastX;
-        const instVel = Math.max(-65, Math.min(65, (-dx / dt) * 16.667));
-        velocity = velocity * 0.4 + instVel * 0.6;
-        lastX = e.clientX;
-        lastTime = now;
-      }
-      return;
-    }
-
-    // Edge-hover auto-scrolling (2x zone width, capped for narrow viewports)
-    const edgeZone = Math.min(160, rect.width * 0.3);
-    if (mouseX >= 0 && mouseX < edgeZone) {
-      stopInertia();
-      const factor = (edgeZone - mouseX) / edgeZone;
-      hoverSpeed = -Math.round(factor * 16);
-      startHoverLoop();
-    } else if (mouseX <= rect.width && mouseX > rect.width - edgeZone) {
-      stopInertia();
-      const factor = (mouseX - (rect.width - edgeZone)) / edgeZone;
-      hoverSpeed = Math.round(factor * 16);
-      startHoverLoop();
-    } else {
-      stopHoverLoop();
-    }
-  };
-
-  const stopDrag = () => {
-    if (!isDown) return;
-    isDown = false;
-    const idleMs = performance.now() - lastTime;
-    const launchVel = idleMs > 85 ? 0 : velocity;
-
-    if (hasDragged) {
-      const preventClick = (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        window.removeEventListener('click', preventClick, true);
-      };
-      window.addEventListener('click', preventClick, true);
-      setTimeout(() => {
-        window.removeEventListener('click', preventClick, true);
-        rail.classList.remove('is-rail-dragging');
-      }, 60);
-      hasDragged = false;
-
-      if (Math.abs(launchVel) > 0.6) {
-        startInertia(launchVel);
-      }
-    } else {
-      rail.classList.remove('is-rail-dragging');
-    }
-  };
-
-  const startHoverLoop = () => {
-    if (animId) return;
-    rail.style.scrollBehavior = 'auto';
-    const step = () => {
-      if (hoverSpeed !== 0) {
-        rail.scrollLeft += hoverSpeed;
-        animId = requestAnimationFrame(step);
-      } else {
-        animId = null;
-      }
-    };
-    animId = requestAnimationFrame(step);
-  };
-
-  const stopHoverLoop = () => {
-    hoverSpeed = 0;
-    if (animId) {
-      cancelAnimationFrame(animId);
-      animId = null;
-    }
-  };
-
-  rail.addEventListener('mousedown', onMouseDown);
-  rail.addEventListener('mousemove', onMouseMove);
-  window.addEventListener('mouseup', stopDrag);
-  rail.addEventListener('wheel', stopInertia, { passive: true });
-  rail.addEventListener('touchstart', stopInertia, { passive: true });
-  rail.addEventListener('mouseleave', () => {
-    stopHoverLoop();
-  });
-}
-
 function collectCatalogLanguages(movies = getActiveCatalog()) {
   return collectCatalogFilterPools(movies).languages;
 }
@@ -2418,64 +2195,28 @@ function updateHomeFiltersUI() {
   });
 }
 
-function populateSelectWithOptions(selectEl, defaultLabel, defaultValue, values, labelFormatter = null) {
-  if (!selectEl) return;
-  const currentVal = selectEl.value;
-  const frag = document.createDocumentFragment();
-  const defOpt = document.createElement('option');
-  defOpt.value = defaultValue;
-  defOpt.textContent = defaultLabel;
-  frag.appendChild(defOpt);
-
-  values.forEach((val) => {
-    const opt = document.createElement('option');
-    opt.value = val;
-    opt.textContent = typeof labelFormatter === 'function' ? labelFormatter(val) : val;
-    frag.appendChild(opt);
-  });
-
-  selectEl.replaceChildren(frag);
-  if (currentVal && Array.from(selectEl.options).some((o) => o.value === currentVal)) {
-    selectEl.value = currentVal;
-  }
-  selectEl._glassSync?.();
-}
-
 function populateHomeFilterSelects(movies = getActiveCatalog(), people = publicPeopleList) {
   const pools = collectCatalogFilterPools(movies);
 
-  populateSelectWithOptions($('home-filter-genre'), 'All Genres', 'all', pools.genres);
-  populateSelectWithOptions($('home-filter-format'), 'All Formats', '', pools.formatMediums);
-  populateSelectWithOptions($('home-filter-industry'), 'All Industries', '', pools.filmIndustries);
-  populateSelectWithOptions($('home-filter-rating'), 'All Ratings', '', pools.audienceRatings, formatAgeRatingLabel);
-  populateSelectWithOptions($('home-filter-scale'), 'All Scales', '', pools.productionScales);
-  populateSelectWithOptions($('home-filter-subgenre'), 'All Sub-Genres', '', pools.subGenres);
-  populateSelectWithOptions($('home-filter-language'), 'All Languages', '', pools.languages);
-  populateSelectWithOptions($('home-filter-year'), 'All Years', '', pools.years);
-  populateSelectWithOptions($('home-filter-resolution'), 'All Resolutions', '', pools.resolutions);
-  populateSelectWithOptions($('home-filter-source'), 'All Sources', '', pools.videoSources);
+  populateSelectWithOptions($('home-filter-genre'), pools.genres, 'All Genres', undefined, { defaultValue: 'all' });
+  populateSelectWithOptions($('home-filter-format'), pools.formatMediums, 'All Formats');
+  populateSelectWithOptions($('home-filter-industry'), pools.filmIndustries, 'All Industries');
+  populateSelectWithOptions($('home-filter-rating'), pools.audienceRatings, 'All Ratings', undefined, { labelFormatter: formatAgeRatingLabel });
+  populateSelectWithOptions($('home-filter-scale'), pools.productionScales, 'All Scales');
+  populateSelectWithOptions($('home-filter-subgenre'), pools.subGenres, 'All Sub-Genres');
+  populateSelectWithOptions($('home-filter-language'), pools.languages, 'All Languages');
+  populateSelectWithOptions($('home-filter-year'), pools.years, 'All Years');
+  populateSelectWithOptions($('home-filter-resolution'), pools.resolutions, 'All Resolutions');
+  populateSelectWithOptions($('home-filter-source'), pools.videoSources, 'All Sources');
   populatePeopleDirectoryFilterSelects(people);
   updateHomeFiltersUI();
 }
 
 function populatePeopleDirectoryFilterSelects(people = publicPeopleList) {
   const peoplePools = collectPeoplePools(people);
-  const roleSelect = $('dir-role-select');
-  if (roleSelect) {
-    const currentRole = roleSelect.value;
-    roleSelect.innerHTML = '<option value="">All Roles</option>';
-    peoplePools.roles.forEach((r) => {
-      const opt = document.createElement('option');
-      opt.value = r.value;
-      opt.textContent = r.label;
-      roleSelect.appendChild(opt);
-    });
-    if (currentRole && Array.from(roleSelect.options).some((o) => o.value === currentRole)) {
-      roleSelect.value = currentRole;
-    }
-  }
-  populateSelectWithOptions($('dir-industry-select'), 'All Industries', '', peoplePools.industries);
-  populateSelectWithOptions($('dir-language-select'), 'All Languages', '', peoplePools.languages);
+  populateSelectWithOptions($('dir-role-select'), peoplePools.roles, 'All Roles');
+  populateSelectWithOptions($('dir-industry-select'), peoplePools.industries, 'All Industries');
+  populateSelectWithOptions($('dir-language-select'), peoplePools.languages, 'All Languages');
 }
 
 function computeLocalHybridTrendingScore(movie) {
@@ -3396,140 +3137,6 @@ export function resetHomeView() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-export function enableVerticalEdgeAutoScroll() {
-  if (window._verticalEdgeScrollEnabled) return;
-  window._verticalEdgeScrollEnabled = true;
-
-  let hoverSpeed = 0;
-  let animId = null;
-
-  const TOP_EDGE_ZONE = 112;
-  const BOTTOM_EDGE_ZONE = 128;
-  const MAX_SPEED = 16;
-
-  const INTERACTIVE_SELECTOR = [
-    'a',
-    'button',
-    'input',
-    'select',
-    'textarea',
-    'label',
-    'summary',
-    '[role="button"]',
-    '[role="link"]',
-    '[role="switch"]',
-    '[role="listbox"]',
-    '[role="option"]',
-    '[contenteditable="true"]',
-    '.search-dropdown',
-    '#search-results',
-    '.watchlist-popover',
-    '#watchlist-popover',
-    '#watchlist-nav-wrap',
-    '.filters-popover',
-    '#home-filters-popover',
-    '#home-filters-wrap',
-    '.glass-select',
-    '.glass-select__trigger',
-    '.glass-select__menu',
-    '.glass-select__option',
-    '#cinehub-floating-player',
-    '.floating-player',
-    'dialog',
-    '.glass-dialog',
-    '.editor-modal',
-    '.adblock-dialog',
-    '.server-dropdown-menu',
-    '.hero__carousel-nav'
-  ].join(', ');
-
-  const stopHoverLoop = () => {
-    hoverSpeed = 0;
-    if (animId) {
-      cancelAnimationFrame(animId);
-      animId = null;
-    }
-    if (document.documentElement.style.scrollBehavior === 'auto') {
-      document.documentElement.style.scrollBehavior = '';
-    }
-  };
-
-  const canScrollInDirection = (speed) => {
-    if (speed < 0) return window.scrollY > 0;
-    if (speed > 0) {
-      return window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1;
-    }
-    return false;
-  };
-
-  const startHoverLoop = () => {
-    if (animId) return;
-    document.documentElement.style.scrollBehavior = 'auto';
-    const step = () => {
-      if (hoverSpeed !== 0 && canScrollInDirection(hoverSpeed)) {
-        window.scrollBy({ top: hoverSpeed, left: 0, behavior: 'instant' });
-        animId = requestAnimationFrame(step);
-      } else {
-        stopHoverLoop();
-      }
-    };
-    animId = requestAnimationFrame(step);
-  };
-
-  const shouldPause = (e) => {
-    if (e.pointerType && e.pointerType !== 'mouse') return true;
-    if (e.buttons !== 0) return true;
-    if (document.querySelector('.is-rail-dragging, .is-dragging, dialog[open]')) return true;
-    const target = e.target instanceof Element ? e.target : null;
-    if (target && target.closest(INTERACTIVE_SELECTOR)) return true;
-    const searchDropdown = $('search-results');
-    if (searchDropdown && !searchDropdown.hidden && target && target.closest('#search-wrapper')) return true;
-    return false;
-  };
-
-  const onPointerMove = (e) => {
-    if (shouldPause(e)) {
-      stopHoverLoop();
-      return;
-    }
-
-    const vh = window.innerHeight;
-    if (vh < 200) {
-      stopHoverLoop();
-      return;
-    }
-
-    const y = e.clientY;
-    let nextSpeed = 0;
-
-    if (y >= 0 && y < TOP_EDGE_ZONE) {
-      const factor = (TOP_EDGE_ZONE - y) / TOP_EDGE_ZONE;
-      nextSpeed = -Math.max(1, Math.round(factor * MAX_SPEED));
-    } else if (y <= vh && y > vh - BOTTOM_EDGE_ZONE) {
-      const factor = (y - (vh - BOTTOM_EDGE_ZONE)) / BOTTOM_EDGE_ZONE;
-      nextSpeed = Math.max(1, Math.round(factor * MAX_SPEED));
-    }
-
-    if (nextSpeed !== 0 && canScrollInDirection(nextSpeed)) {
-      hoverSpeed = nextSpeed;
-      startHoverLoop();
-    } else {
-      stopHoverLoop();
-    }
-  };
-
-  document.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.addEventListener('pointerdown', stopHoverLoop, { passive: true });
-  document.documentElement.addEventListener('mouseleave', stopHoverLoop);
-  window.addEventListener('mouseout', (e) => {
-    if (!e.relatedTarget && !e.toElement) stopHoverLoop();
-  });
-  window.addEventListener('blur', stopHoverLoop);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopHoverLoop();
-  });
-}
-
 function applyGenreFilter(genre, category = 'storyGenre') {
   homeFilters.genre = 'all';
   homeFilters.formatMedium = '';
@@ -4357,7 +3964,7 @@ function renderContinueWatchingRail() {
   const catalog = getActiveCatalog();
   const progress = getWatchProgress();
   const cwMovies = Object.values(progress)
-    .filter((p) => p.currentTime > 10 && (p.currentTime / p.duration) < 0.95)
+    .filter((p) => Number.isFinite(p?.currentTime) && Number.isFinite(p?.duration) && p.duration > 0 && p.currentTime > 10 && (p.currentTime / p.duration) < 0.95)
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .map((p) => ({ movie: catalog.find((m) => (m.id && m.id === p.movieId) || (m._id && m._id === p.movieId)), progress: p }))
     .filter((x) => x.movie);
@@ -4402,6 +4009,7 @@ function renderContinueWatchingRail() {
   });
 
   atomicSwapChildren(rail, tpl.content, { preserveHeight: true, fade: true });
+  enableModernRailScrolling(rail);
   section.hidden = false;
   syncHomeSocialBarPlacement(activeHomePageConfig);
 }
@@ -4689,7 +4297,27 @@ function initNavigationEvents() {
   document.querySelectorAll('.movie-carousel, .people-carousel, .genre-rail__container, .people-filter-pills, .related-rail-scroll').forEach(enableModernRailScrolling);
 
   // Initialize Viewport Vertical Edge-Hover Auto-Scrolling
-  enableVerticalEdgeAutoScroll();
+  enableVerticalEdgeAutoScroll({
+    extraInteractiveSelectors: [
+      '.search-dropdown',
+      '#search-results',
+      '.watchlist-popover',
+      '#watchlist-popover',
+      '#watchlist-nav-wrap',
+      '#home-filters-popover',
+      '#home-filters-wrap',
+      '.pwa-install-popover',
+      '#pwa-install-wrap',
+      '#cinehub-floating-player',
+      '.floating-player',
+      '.server-dropdown-menu',
+      '.hero__carousel-nav',
+    ],
+    pauseWhen: (_e, target) => {
+      const searchDropdown = $('search-results');
+      return Boolean(searchDropdown && !searchDropdown.hidden && target && target.closest('#search-wrapper'));
+    },
+  });
 
   // Window popstate event (Browser Back / Forward)
   window.addEventListener('popstate', handlePopState);
@@ -5244,14 +4872,14 @@ const imdbExplorerFilters = {
 function populateImdbExplorerSelects(movies = getActiveCatalog()) {
   const pools = collectCatalogFilterPools(Array.isArray(movies) ? movies : []);
 
-  populateSelectWithOptions($('imdb-filter-genre'), 'All Genres', 'all', pools.genres);
-  populateSelectWithOptions($('imdb-filter-format'), 'All Formats', '', pools.formatMediums);
-  populateSelectWithOptions($('imdb-filter-industry'), 'All Industries', '', pools.filmIndustries);
-  populateSelectWithOptions($('imdb-filter-rating'), 'All Ratings', '', pools.audienceRatings, formatAgeRatingLabel);
-  populateSelectWithOptions($('imdb-filter-scale'), 'All Scales', '', pools.productionScales);
-  populateSelectWithOptions($('imdb-filter-subgenre'), 'All Micro-Tags', '', pools.subGenres);
-  populateSelectWithOptions($('imdb-filter-resolution'), 'All Resolutions', '', pools.resolutions);
-  populateSelectWithOptions($('imdb-filter-source'), 'All Sources', '', pools.videoSources);
+  populateSelectWithOptions($('imdb-filter-genre'), pools.genres, 'All Genres', undefined, { defaultValue: 'all' });
+  populateSelectWithOptions($('imdb-filter-format'), pools.formatMediums, 'All Formats');
+  populateSelectWithOptions($('imdb-filter-industry'), pools.filmIndustries, 'All Industries');
+  populateSelectWithOptions($('imdb-filter-rating'), pools.audienceRatings, 'All Ratings', undefined, { labelFormatter: formatAgeRatingLabel });
+  populateSelectWithOptions($('imdb-filter-scale'), pools.productionScales, 'All Scales');
+  populateSelectWithOptions($('imdb-filter-subgenre'), pools.subGenres, 'All Micro-Tags');
+  populateSelectWithOptions($('imdb-filter-resolution'), pools.resolutions, 'All Resolutions');
+  populateSelectWithOptions($('imdb-filter-source'), pools.videoSources, 'All Sources');
 }
 
 function updateImdbExplorerControlsUI() {

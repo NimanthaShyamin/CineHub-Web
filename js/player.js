@@ -142,14 +142,47 @@ export function showPlayerOsd(text) {
 }
 
 // ─── Continue Watching (localStorage) ────────────────────────────────────────
+let lastTrackedMediaMeta = { movieId: '', duration: 0, currentTime: 0 };
+
 export function getWatchProgress() {
   try { return JSON.parse(localStorage.getItem(CW_KEY) || '{}'); } catch { return {}; }
 }
 
 export function saveWatchProgress(movieId, currentTime, duration) {
-  if (!movieId || !duration || duration < 1) return;
+  if (!movieId) return;
+  const cleanTime = Number(currentTime);
+  let cleanDur = Number(duration);
+  if (!Number.isFinite(cleanTime) || cleanTime <= 2) return;
+
+  // Fallback to tracked full stream duration if MSE teardown truncated video.duration
+  if (
+    lastTrackedMediaMeta.movieId === String(movieId) &&
+    Number.isFinite(lastTrackedMediaMeta.duration) &&
+    lastTrackedMediaMeta.duration > 1 &&
+    (!Number.isFinite(cleanDur) || cleanDur < 1 || lastTrackedMediaMeta.duration > cleanDur * 1.25)
+  ) {
+    cleanDur = lastTrackedMediaMeta.duration;
+  }
+
+  if (!Number.isFinite(cleanDur) || cleanDur < 1) return;
+
   const all = getWatchProgress();
-  all[movieId] = { movieId, currentTime, duration, updatedAt: Date.now() };
+  const prev = all[movieId];
+  // Never let a teardown reset overwrite a meaningfully larger saved position or shrink true movie duration
+  if (prev && Number.isFinite(prev.currentTime) && prev.currentTime > 10 && cleanTime < 2) {
+    return;
+  }
+  const safeDuration =
+    prev && Number.isFinite(prev.duration) && prev.duration > cleanDur * 1.25
+      ? prev.duration
+      : cleanDur;
+
+  all[movieId] = {
+    movieId,
+    currentTime: cleanTime,
+    duration: safeDuration,
+    updatedAt: Date.now(),
+  };
   localStorage.setItem(CW_KEY, JSON.stringify(all));
   window.dispatchEvent(new CustomEvent('cinehub:progressupdate', { detail: { movieId } }));
 }
@@ -617,6 +650,18 @@ function resolveStreamPlayback(url = '', explicitType = '') {
 
 function stopVideoElement(saveProgressFlag = false) {
   const video = $('floating-video');
+  // Snapshot valid movie/time/duration BEFORE destroying HLS/MediaSource or clearing video.src
+  const activeId = currentMovie ? (currentMovie.id || currentMovie._id || '') : '';
+  const hasSrc = Boolean(video && (video.currentSrc || video.getAttribute('src') || video.src));
+  const snapTime = (video && hasSrc && Number.isFinite(video.currentTime)) ? video.currentTime : 0;
+  const snapDur = (video && hasSrc && Number.isFinite(video.duration) && video.duration >= 1)
+    ? video.duration
+    : (lastTrackedMediaMeta.movieId === String(activeId) ? lastTrackedMediaMeta.duration : 0);
+
+  if (saveProgressFlag && activeId && snapTime > 2 && snapDur >= 1) {
+    saveWatchProgress(activeId, snapTime, snapDur);
+  }
+
   activeMp4Qualities = [];
   activeMp4QualityIdx = -1;
   mp4SwitchSeq++;
@@ -627,9 +672,6 @@ function stopVideoElement(saveProgressFlag = false) {
   if (video) {
     try {
       if (!video.paused) video.pause();
-      if (saveProgressFlag && currentMovie && video.currentTime > 2) {
-        saveWatchProgress(currentMovie.id || currentMovie._id, video.currentTime, video.duration);
-      }
       video.playbackRate = 1;
       video.removeAttribute('src');
       video.load();
@@ -1320,6 +1362,11 @@ export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options
   isTrailerActive = false;
   isEmbedActive = false;
   setScreenLocked(false);
+  lastTrackedMediaMeta = {
+    movieId: String(movie.id || movie._id || ''),
+    duration: 0,
+    currentTime: 0,
+  };
 
   // Unhide player
   root.hidden = false;
@@ -1441,6 +1488,17 @@ export function closeFloatingPlayer(options = {}) {
   const video = $('floating-video');
   const trailerIframe = $('floating-trailer-iframe');
 
+  // Snapshot valid playback progress BEFORE mutating active state or tearing down HLS/MediaSource
+  const snapMovieId = currentMovie ? (currentMovie.id || currentMovie._id || '') : '';
+  const hasMediaSrc = Boolean(video && (video.currentSrc || video.getAttribute('src') || video.src));
+  const rawTime = (video && hasMediaSrc && Number.isFinite(video.currentTime)) ? video.currentTime : 0;
+  const rawDur = (video && hasMediaSrc && Number.isFinite(video.duration) && video.duration >= 1) ? video.duration : 0;
+  const snapTime = rawTime > 2 ? rawTime : (lastTrackedMediaMeta.movieId === String(snapMovieId) ? lastTrackedMediaMeta.currentTime : 0);
+  const snapDur = (lastTrackedMediaMeta.movieId === String(snapMovieId) && lastTrackedMediaMeta.duration > Math.max(1, rawDur))
+    ? lastTrackedMediaMeta.duration
+    : rawDur;
+  const shouldSaveOnClose = Boolean(isPlayerActive && !isTrailerActive && snapMovieId && snapTime > 2 && snapDur >= 1);
+
   streamActivationSeq++;
   isPlayerActive = false;
   isTrailerActive = false;
@@ -1493,8 +1551,11 @@ export function closeFloatingPlayer(options = {}) {
     controls.style.display = '';
   }
 
-  // STEP 2 & 4: Safely stop & clean video playback + HLS instance
-  stopVideoElement(Boolean(currentMovie && video && video.currentTime > 2));
+  // STEP 2 & 4: Commit pre-teardown watch progress, then safely tear down video + HLS instance
+  if (shouldSaveOnClose) {
+    saveWatchProgress(snapMovieId, snapTime, snapDur);
+  }
+  stopVideoElement(false);
   syncPlayIcons(true);
   window.dispatchEvent(new CustomEvent('cinehub:playervisibility', { detail: { open: false, isTrailer: false } }));
 
@@ -1503,6 +1564,7 @@ export function closeFloatingPlayer(options = {}) {
 
   currentMovie = null;
   currentServerUrl = null;
+  lastTrackedMediaMeta = { movieId: '', duration: 0, currentTime: 0 };
 }
 
 export function restorePersistentPlayerState(catalog = []) {
@@ -2207,10 +2269,28 @@ export function initFloatingPlayer() {
     syncPlayIcons(false);
     resetIdleTimer();
   });
+  video.addEventListener('loadedmetadata', () => {
+    video.playbackRate = basePlaybackRate || 1;
+    syncSeekBarVisual(video);
+    updateLiveResolutionBadge(video.videoHeight);
+    if (isPlayerActive && !isTrailerActive && currentMovie && Number.isFinite(video.duration) && video.duration >= 1) {
+      const mid = String(currentMovie.id || currentMovie._id || '');
+      lastTrackedMediaMeta = {
+        movieId: mid,
+        duration: Math.max(video.duration, lastTrackedMediaMeta.movieId === mid ? lastTrackedMediaMeta.duration : 0),
+        currentTime: Number.isFinite(video.currentTime) ? video.currentTime : 0,
+      };
+    }
+  });
   video.addEventListener('pause', () => {
     syncPlayIcons(true);
     clearIdleTimer();
     persistPlayerState();
+    const mid = currentMovie ? String(currentMovie.id || currentMovie._id || '') : '';
+    const hasSrc = Boolean(video.currentSrc || video.getAttribute('src') || video.src);
+    if (isPlayerActive && !isTrailerActive && mid && hasSrc && Number.isFinite(video.currentTime) && video.currentTime > 5 && Number.isFinite(video.duration) && video.duration >= 1) {
+      saveWatchProgress(mid, video.currentTime, video.duration);
+    }
   });
   video.addEventListener('ended', () => {
     syncPlayIcons(true);
@@ -2218,17 +2298,22 @@ export function initFloatingPlayer() {
     persistPlayerState();
   });
   video.addEventListener('loadeddata', () => syncPlayIcons(video.paused));
-  video.addEventListener('loadedmetadata', () => {
-    video.playbackRate = basePlaybackRate || 1;
-    syncSeekBarVisual(video);
-    updateLiveResolutionBadge(video.videoHeight);
-  });
   video.addEventListener('resize', () => updateLiveResolutionBadge(video.videoHeight));
   video.addEventListener('volumechange', () => persistPlayerState());
   video.addEventListener('ratechange', () => persistPlayerState());
 
   // Time Updates & Liquid-Glass Seek Fill (also self-heals play/pause SVG state)
   video.addEventListener('timeupdate', () => {
+    if (isPlayerActive && !isTrailerActive && currentMovie && Number.isFinite(video.duration) && video.duration >= 1 && Number.isFinite(video.currentTime)) {
+      const mid = String(currentMovie.id || currentMovie._id || '');
+      if (lastTrackedMediaMeta.movieId === mid || !lastTrackedMediaMeta.movieId) {
+        lastTrackedMediaMeta = {
+          movieId: mid,
+          duration: Math.max(video.duration, lastTrackedMediaMeta.duration || 0),
+          currentTime: Math.max(video.currentTime, lastTrackedMediaMeta.currentTime || 0),
+        };
+      }
+    }
     if (root.classList.contains('is-paused') !== Boolean(video.paused)) {
       syncPlayIcons(Boolean(video.paused));
     }

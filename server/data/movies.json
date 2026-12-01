@@ -1,5 +1,420 @@
 [
   {
+    "_id": "6b0ece6c615854117c685966",
+    "title": "Game of Thrones",
+    "slug": "game-of-thrones",
+    "imdbId": "tt0944947",
+    "year": 2011,
+    "rating": "9.2",
+    "duration": "57m",
+    "quality": "480p • TC",
+    "resolution": "480p (SD)",
+    "videoSource": "TC / Telecine",
+    "effectiveSource": "TC / Telecine",
+    "isReencoded": false,
+    "techTags": [],
+    "genres": [
+      "Sci-Fi",
+      "Fantasy",
+      "Drama",
+      "Action",
+      "Adventure"
+    ],
+    "cast": [
+      {
+        "name": "Peter Dinklage",
+        "character": "Tyrion 'The Halfman' Lannister",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/9CAd7wr8QZyIN0E7nm8v1B6WkGn.jpg"
+      },
+      {
+        "name": "Kit Harington",
+        "character": "Jon Snow",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/iGXlJbExWwZmo9sUDsYuzf4Sv4y.jpg"
+      },
+      {
+        "name": "Nikolaj Coster-Waldau",
+        "character": "Sir Jaime 'Kingslayer' Lannister",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/rpFOERbHkj7GWxkinUNiQ76sSGk.jpg"
+      },
+      {
+        "name": "Lena Headey",
+        "character": "Cersei Lannister",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/cDyZLf8ddz0EgoUjpv4jjzy7qxA.jpg"
+      },
+      {
+        "name": "Emilia Clarke",
+        "character": "Daenerys Targaryen",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/iFY6t7Ux9r70WB7Sp0TTVz6eGtm.jpg"
+      },
+      {
+        "name": "Liam Cunningham",
+        "character": "Davos Seaworth",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/y27shwpEYGq4vhdEajcmqucuq9x.jpg"
+      },
+      {
+        "name": "Maisie Williams",
+        "character": "Arya Stark",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/zk1rlBVci2fmnFhMezaPpa4kwZF.jpg"
+      },
+      {
+        "name": "Isaac Hempstead Wright",
+        "character": "Brandon 'Bran' Stark",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/g6ZreLmGrrOzaUCGVFRNPAWfcso.jpg"
+      },
+      {
+        "name": "Sophie Turner",
+        "character": "Sansa Stark",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/8ur4aHFakVCinWk0cvrGO8qAUhv.jpg"
+      },
+      {
+        "name": "John Bradley",
+        "character": "Samwell 'Sam' Tarly",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/lQuxVtH8GkSLSZQhpmSdIi88DSF.jpg"
+      },
+      {
+        "name": "Rory McCann",
+        "character": "Sandor 'The Hound' Clegane",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/meEHyiCRXTTCiYQMzP4VEdvEuD0.jpg"
+      },
+      {
+        "name": "Joe Dempsie",
+        "character": "Gendry",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/47XNLVxbLsEBFgGYgbHAIYE5ja9.jpg"
+      },
+      {
+        "name": "Gwendoline Christie",
+        "character": "Brienne of Tarth",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/kmlv5i02n3zKryBr2W3kSeWVKTD.jpg"
+      },
+      {
+        "name": "Jacob Anderson",
+        "character": "Grey Worm",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/pyF5Zzt1PeumURQwBFcRtJPIwOF.jpg"
+      }
+    ],
+    "synopsis": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night's Watch, is all that stands between the realms of men and icy horrors beyond.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "backdropUrl": "/uploads/backdrop_dfb38d7061_mx4qvo0m.webp",
+    "backdropPosition": "center 100%",
+    "backdropFlip": false,
+    "hlsUrl": "vsf",
+    "servers": [
+      {
+        "name": "Server 1",
+        "url": "vsbvs",
+        "type": "hls",
+        "_id": "6b0ed48d615854117c685e15"
+      },
+      {
+        "name": "Server 2",
+        "url": "sbsbs",
+        "type": "hls",
+        "_id": "6b0ed48d615854117c685e16"
+      },
+      {
+        "name": "Server 3",
+        "url": "sbss",
+        "type": "hls",
+        "_id": "6b0ed48d615854117c685e17"
+      },
+      {
+        "name": "Server 4",
+        "url": "sfbsbs",
+        "type": "hls",
+        "_id": "6b0ed48d615854117c685e18"
+      }
+    ],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": true,
+    "views": 5,
+    "lastViewedAt": "2026-12-01T14:05:33.274Z",
+    "tmdbId": "",
+    "contentType": "series",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Episode 1",
+        "hlsUrl": "vz",
+        "_id": "6b0ed053615854117c685c3d"
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Episode 2",
+        "hlsUrl": "vsvs",
+        "_id": "6b0ed053615854117c685c3e"
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Episode 3",
+        "hlsUrl": "vzvz",
+        "_id": "6b0ed053615854117c685c3f"
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Episode 4",
+        "hlsUrl": "",
+        "_id": "6b0ed424615854117c685d61"
+      },
+      {
+        "season": 3,
+        "episode": 5,
+        "title": "Episode 5",
+        "hlsUrl": "",
+        "_id": "6b0ed424615854117c685d62"
+      },
+      {
+        "season": 2,
+        "episode": 6,
+        "title": "Episode 6",
+        "hlsUrl": "",
+        "_id": "6b0ed424615854117c685d63"
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Episode 7",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed3"
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Episode 8",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed4"
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "title": "Episode 9",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed5"
+      },
+      {
+        "season": 1,
+        "episode": 10,
+        "title": "Episode 10",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed6"
+      },
+      {
+        "season": 1,
+        "episode": 11,
+        "title": "Episode 11",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed7"
+      },
+      {
+        "season": 1,
+        "episode": 12,
+        "title": "Episode 12",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed8"
+      },
+      {
+        "season": 1,
+        "episode": 13,
+        "title": "Episode 13",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ed9"
+      },
+      {
+        "season": 1,
+        "episode": 14,
+        "title": "Episode 14",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685eda"
+      },
+      {
+        "season": 1,
+        "episode": 15,
+        "title": "Episode 15",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685edb"
+      },
+      {
+        "season": 1,
+        "episode": 16,
+        "title": "Episode 16",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685edc"
+      },
+      {
+        "season": 1,
+        "episode": 17,
+        "title": "Episode 17",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685edd"
+      },
+      {
+        "season": 1,
+        "episode": 18,
+        "title": "Episode 18",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ede"
+      },
+      {
+        "season": 1,
+        "episode": 19,
+        "title": "Episode 19",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685edf"
+      },
+      {
+        "season": 1,
+        "episode": 20,
+        "title": "Episode 20",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee0"
+      },
+      {
+        "season": 1,
+        "episode": 21,
+        "title": "Episode 21",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee1"
+      },
+      {
+        "season": 1,
+        "episode": 22,
+        "title": "Episode 22",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee2"
+      },
+      {
+        "season": 1,
+        "episode": 23,
+        "title": "Episode 23",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee3"
+      },
+      {
+        "season": 1,
+        "episode": 24,
+        "title": "Episode 24",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee4"
+      },
+      {
+        "season": 1,
+        "episode": 25,
+        "title": "Episode 25",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee5"
+      },
+      {
+        "season": 1,
+        "episode": 26,
+        "title": "Episode 26",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee6"
+      },
+      {
+        "season": 1,
+        "episode": 27,
+        "title": "Episode 27",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee7"
+      },
+      {
+        "season": 1,
+        "episode": 28,
+        "title": "Episode 28",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee8"
+      },
+      {
+        "season": 1,
+        "episode": 29,
+        "title": "Episode 29",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685ee9"
+      },
+      {
+        "season": 1,
+        "episode": 30,
+        "title": "Episode 30",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685eea"
+      },
+      {
+        "season": 1,
+        "episode": 31,
+        "title": "Episode 31",
+        "hlsUrl": "",
+        "_id": "6b0ed49b615854117c685eeb"
+      }
+    ],
+    "director": "David Benioff, D.B. Weiss",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "subtitleAuthor": "",
+    "trailerUrl": "https://www.youtube.com/watch?v=KPLWWIOCOOQ",
+    "originalTitle": "Game of Thrones",
+    "releaseDate": "2011-04-17",
+    "certification": "TV-MA",
+    "imdbVotes": "2,671,155",
+    "writers": [
+      "Gursimran Sandhu",
+      "Ethan J. Antonucci",
+      "George R.R. Martin"
+    ],
+    "producers": [
+      "David Nutter",
+      "Duncan Muggoch",
+      "Miguel Sapochnik",
+      "Lisa McAtackney",
+      "Greg Spence"
+    ],
+    "keywords": [
+      "based on novel or book",
+      "kingdom",
+      "dragon",
+      "king",
+      "intrigue",
+      "fantasy world"
+    ],
+    "similarTitles": [
+      "The Midnight Gospel",
+      "The Weakest Tamer Began a Journey to Pick Up Trash",
+      "Zhao Shi Lu",
+      "Home to Harmony",
+      "Lost in Oz",
+      "The Dragon Heroes",
+      "My Beautiful Teacher",
+      "Huckleberry no Bōken"
+    ],
+    "formatMedium": [
+      "Live-Action"
+    ],
+    "filmIndustry": "Hollywood",
+    "audienceRating": "R / NC-17 / A (18+ Adults Only)",
+    "productionScale": [
+      "Streaming Original",
+      "Blockbuster / Studio Film"
+    ],
+    "subGenres": [
+      "Fantasy Epic",
+      "Based On Novel Or Book",
+      "Kingdom",
+      "Dragon",
+      "King",
+      "Intrigue",
+      "Fantasy World"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-12-01T13:41:00.475Z",
+    "updatedAt": "2026-12-01T14:07:23.641Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0da2eb733b6ed923b15453",
     "title": "Mili",
     "slug": "mili",
@@ -99,8 +514,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 28,
-    "lastViewedAt": "2026-12-01T06:57:30.438Z",
+    "views": 70,
+    "lastViewedAt": "2026-12-01T13:55:26.550Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -151,7 +566,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-30T16:23:07.332Z",
-    "updatedAt": "2026-12-01T06:58:00.384Z",
+    "updatedAt": "2026-12-01T13:55:26.551Z",
     "__v": 0,
     "effectiveSource": "TC Re-encode",
     "isReencoded": true,
@@ -167,7 +582,7 @@
     "year": 2012,
     "rating": "7.5",
     "duration": "42m",
-    "quality": "4K",
+    "quality": "480p • TS",
     "genres": [
       "Crime",
       "Drama",
@@ -222,13 +637,13 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/wAFuDJfZJrnh6a1wf1Vt7PqYBvR.jpg",
     "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "vbdfbf",
+    "hlsUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
     "servers": [],
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 0,
-    "lastViewedAt": null,
+    "views": 1,
+    "lastViewedAt": "2026-12-01T13:41:37.466Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [],
@@ -270,7 +685,7 @@
       "Live-Action"
     ],
     "filmIndustry": "Hollywood",
-    "audienceRating": "PG / PG-13 / UA",
+    "audienceRating": "PG / PG-13 / UA (Parental Guidance / 13+)",
     "productionScale": [
       "Streaming Original",
       "Blockbuster / Studio Film"
@@ -285,8 +700,13 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-29T11:15:23.097Z",
-    "updatedAt": "2026-11-29T11:15:23.097Z",
-    "__v": 0
+    "updatedAt": "2026-12-01T13:48:34.505Z",
+    "__v": 0,
+    "effectiveSource": "TS / Telesync",
+    "isReencoded": false,
+    "resolution": "480p (SD)",
+    "techTags": [],
+    "videoSource": "TS / Telesync"
   },
   {
     "_id": "6b0ab1c391cebe48177eb2ac",
@@ -296,7 +716,7 @@
     "year": 2022,
     "rating": "7.8",
     "duration": "3h 07m",
-    "quality": "4K",
+    "quality": "480p • HDTS Re-encode",
     "genres": [
       "Action",
       "History",
@@ -385,7 +805,7 @@
     "backdropUrl": "https://image.tmdb.org/t/p/w1280/i0Y0wP8H6SRgjr6QmuwbtQbS24D.jpg",
     "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "vbvx",
+    "hlsUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
     "servers": [
       {
         "name": "Server 1",
@@ -422,8 +842,8 @@
     ],
     "section": "trending",
     "isFeatured": false,
-    "views": 3,
-    "lastViewedAt": "2026-11-30T06:54:53.506Z",
+    "views": 10,
+    "lastViewedAt": "2026-12-01T14:01:10.651Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -473,7 +893,7 @@
       "Feature Film"
     ],
     "filmIndustry": "Bollywood",
-    "audienceRating": "PG / PG-13 / UA",
+    "audienceRating": "PG / PG-13 / UA (Parental Guidance / 13+)",
     "productionScale": [
       "Blockbuster / Studio Film",
       "Theatrical Release"
@@ -493,8 +913,13 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T10:49:39.876Z",
-    "updatedAt": "2026-11-30T06:54:53.507Z",
-    "__v": 0
+    "updatedAt": "2026-12-01T14:01:10.651Z",
+    "__v": 0,
+    "effectiveSource": "HDTS Re-encode",
+    "isReencoded": true,
+    "resolution": "480p (SD)",
+    "techTags": [],
+    "videoSource": "HDTS / HD CAM"
   },
   {
     "_id": "6b0aa2828c2a54e3b54bab48",
@@ -623,8 +1048,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 26,
-    "lastViewedAt": "2026-12-01T06:24:18.900Z",
+    "views": 49,
+    "lastViewedAt": "2026-12-01T07:36:06.912Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -695,7 +1120,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T09:44:34.187Z",
-    "updatedAt": "2026-12-01T06:24:18.900Z",
+    "updatedAt": "2026-12-01T13:48:34.505Z",
     "__v": 0
   },
   {
@@ -773,8 +1198,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 1,
-    "lastViewedAt": "2026-11-27T09:14:14.726Z",
+    "views": 5,
+    "lastViewedAt": "2026-12-01T13:44:21.405Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [],
@@ -805,7 +1230,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T07:04:10.026Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "updatedAt": "2026-12-01T13:48:34.505Z",
     "__v": 0
   },
   {
@@ -911,8 +1336,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 7,
-    "lastViewedAt": "2026-11-27T11:16:02.789Z",
+    "views": 8,
+    "lastViewedAt": "2026-12-01T13:41:13.939Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -983,7 +1408,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T06:43:02.326Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "updatedAt": "2026-12-01T13:48:34.505Z",
     "__v": 0
   },
   {
@@ -1138,7 +1563,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T06:38:13.682Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "updatedAt": "2026-12-01T13:48:34.505Z",
     "__v": 0
   },
   {
@@ -1248,8 +1673,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 25,
-    "lastViewedAt": "2026-11-27T11:24:17.822Z",
+    "views": 29,
+    "lastViewedAt": "2026-12-01T13:41:04.278Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -1316,7 +1741,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-27T06:11:06.040Z",
-    "updatedAt": "2026-11-29T11:14:12.679Z",
+    "updatedAt": "2026-12-01T13:48:34.505Z",
     "__v": 0
   }
 ]

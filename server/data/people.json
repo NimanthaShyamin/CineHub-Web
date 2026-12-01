@@ -20,11 +20,11 @@
         "character": "Alluri Venkatarama Raju",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902010a"
+        "_id": "6b0eceef615854117c685ace"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.912Z",
-    "updatedAt": "2026-12-01T10:29:39.755Z",
+    "updatedAt": "2026-12-01T13:43:11.101Z",
     "__v": 0
   },
   {
@@ -52,7 +52,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.044Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.564Z",
     "__v": 0
   },
   {
@@ -82,7 +82,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.414Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.203Z",
     "__v": 0
   },
   {
@@ -106,11 +106,11 @@
         "character": "Sita",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902010e"
+        "_id": "6b0eceef615854117c685ad2"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.915Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.106Z",
     "__v": 0
   },
   {
@@ -134,11 +134,11 @@
         "character": "Cassandra Buxton",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020106"
+        "_id": "6b0eceef615854117c685aca"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.908Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.096Z",
     "__v": 0
   },
   {
@@ -166,7 +166,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:23:07.390Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.399Z",
     "__v": 0
   },
   {
@@ -194,7 +194,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.147Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.425Z",
     "__v": 0
   },
   {
@@ -222,7 +222,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.168Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.458Z",
     "__v": 0
   },
   {
@@ -250,7 +250,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.719Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.637Z",
     "__v": 0
   },
   {
@@ -275,11 +275,11 @@
         "character": "",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201c6"
+        "_id": "6b0eceaf615854117c685a39"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.151Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.456Z",
     "__v": 0
   },
   {
@@ -307,7 +307,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.165Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.454Z",
     "__v": 0
   },
   {
@@ -335,7 +335,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.232Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.747Z",
     "__v": 0
   },
   {
@@ -363,7 +363,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.755Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.695Z",
     "__v": 0
   },
   {
@@ -391,7 +391,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.713Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.631Z",
     "__v": 0
   },
   {
@@ -419,7 +419,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.179Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.476Z",
     "__v": 0
   },
   {
@@ -447,7 +447,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.196Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.494Z",
     "__v": 0
   },
   {
@@ -471,11 +471,11 @@
         "character": "Adult William Clayton",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ba"
+        "_id": "6b0eceaf615854117c685a2d"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.137Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.441Z",
     "__v": 0
   },
   {
@@ -503,7 +503,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.048Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.568Z",
     "__v": 0
   },
   {
@@ -527,11 +527,11 @@
         "character": "",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201d2"
+        "_id": "6b0eceaf615854117c685a45"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.161Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.471Z",
     "__v": 0
   },
   {
@@ -559,7 +559,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.265Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.802Z",
     "__v": 0
   },
   {
@@ -587,7 +587,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.161Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.448Z",
     "__v": 0
   },
   {
@@ -615,7 +615,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.040Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.560Z",
     "__v": 0
   },
   {
@@ -643,7 +643,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.246Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.761Z",
     "__v": 0
   },
   {
@@ -667,11 +667,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902013e"
+        "_id": "6b0eceef615854117c685b02"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.962Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.160Z",
     "__v": 0
   },
   {
@@ -695,11 +695,11 @@
         "character": "Jangu",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902011e"
+        "_id": "6b0eceef615854117c685ae2"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.930Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.127Z",
     "__v": 0
   },
   {
@@ -729,7 +729,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.277Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.853Z",
     "__v": 0
   },
   {
@@ -757,7 +757,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.055Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.585Z",
     "__v": 0
   },
   {
@@ -785,7 +785,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.759Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.700Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859a6",
+    "name": "D.B. Weiss",
+    "slug": "d-b-weiss",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "director",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f4f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.602Z",
+    "updatedAt": "2026-12-01T14:07:23.770Z",
     "__v": 0
   },
   {
@@ -809,11 +837,39 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902014a"
+        "_id": "6b0eceef615854117c685b0e"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.974Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.176Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859a2",
+    "name": "David Benioff",
+    "slug": "david-benioff",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "director",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f4b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.598Z",
+    "updatedAt": "2026-12-01T14:07:23.763Z",
     "__v": 0
   },
   {
@@ -841,7 +897,35 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.266Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.810Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859b6",
+    "name": "David Nutter",
+    "slug": "david-nutter",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f5f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.620Z",
+    "updatedAt": "2026-12-01T14:07:23.810Z",
     "__v": 0
   },
   {
@@ -865,11 +949,39 @@
         "character": "John Diggle / Spartan",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201aa"
+        "_id": "6b0eceaf615854117c685a1d"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.123Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.419Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859ba",
+    "name": "Duncan Muggoch",
+    "slug": "duncan-muggoch",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f63"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.624Z",
+    "updatedAt": "2026-12-01T14:07:23.819Z",
     "__v": 0
   },
   {
@@ -897,7 +1009,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.070Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.071Z",
     "__v": 0
   },
   {
@@ -925,7 +1037,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.095Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.098Z",
     "__v": 0
   },
   {
@@ -953,7 +1065,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.747Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.682Z",
     "__v": 0
   },
   {
@@ -981,7 +1093,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.077Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.079Z",
     "__v": 0
   },
   {
@@ -1005,11 +1117,11 @@
         "character": "Edwards",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902012e"
+        "_id": "6b0eceef615854117c685af2"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.945Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.144Z",
     "__v": 0
   },
   {
@@ -1037,7 +1149,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.069Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.615Z",
     "__v": 0
   },
   {
@@ -1065,7 +1177,35 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.257Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.786Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68597a",
+    "name": "Emilia Clarke",
+    "slug": "emilia-clarke",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/iFY6t7Ux9r70WB7Sp0TTVz6eGtm.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Daenerys Targaryen",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f23"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.548Z",
+    "updatedAt": "2026-12-01T14:07:23.706Z",
     "__v": 0
   },
   {
@@ -1093,7 +1233,35 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.283Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.946Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859ae",
+    "name": "Ethan J. Antonucci",
+    "slug": "ethan-j-antonucci",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "writer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f57"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.611Z",
+    "updatedAt": "2026-12-01T14:07:23.790Z",
     "__v": 0
   },
   {
@@ -1121,7 +1289,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.730Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.655Z",
     "__v": 0
   },
   {
@@ -1149,7 +1317,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.736Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.662Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859b2",
+    "name": "George R.R. Martin",
+    "slug": "george-r-r-martin",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "writer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f5b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.615Z",
+    "updatedAt": "2026-12-01T14:07:23.799Z",
     "__v": 0
   },
   {
@@ -1177,7 +1373,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.099Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.104Z",
     "__v": 0
   },
   {
@@ -1205,7 +1401,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.391Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.177Z",
     "__v": 0
   },
   {
@@ -1233,7 +1429,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.419Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.209Z",
     "__v": 0
   },
   {
@@ -1262,7 +1458,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.763Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.705Z",
     "__v": 0
   },
   {
@@ -1288,11 +1484,95 @@
         "character": "",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ca"
+        "_id": "6b0eceaf615854117c685a3d"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.154Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.462Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859c6",
+    "name": "Greg Spence",
+    "slug": "greg-spence",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f6f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.638Z",
+    "updatedAt": "2026-12-01T14:07:23.847Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859aa",
+    "name": "Gursimran Sandhu",
+    "slug": "gursimran-sandhu",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "writer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f53"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.607Z",
+    "updatedAt": "2026-12-01T14:07:23.779Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68599a",
+    "name": "Gwendoline Christie",
+    "slug": "gwendoline-christie",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kmlv5i02n3zKryBr2W3kSeWVKTD.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Brienne of Tarth",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f43"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.587Z",
+    "updatedAt": "2026-12-01T14:07:23.742Z",
     "__v": 0
   },
   {
@@ -1320,7 +1600,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.379Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.161Z",
     "__v": 0
   },
   {
@@ -1348,7 +1628,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.383Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.165Z",
     "__v": 0
   },
   {
@@ -1376,7 +1656,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.355Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.132Z",
     "__v": 0
   },
   {
@@ -1405,7 +1685,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.087Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.091Z",
     "__v": 0
   },
   {
@@ -1433,7 +1713,35 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.150Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.430Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685986",
+    "name": "Isaac Hempstead Wright",
+    "slug": "isaac-hempstead-wright",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/g6ZreLmGrrOzaUCGVFRNPAWfcso.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Brandon 'Bran' Stark",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f2f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.563Z",
+    "updatedAt": "2026-12-01T14:07:23.723Z",
     "__v": 0
   },
   {
@@ -1461,7 +1769,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.727Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.649Z",
     "__v": 0
   },
   {
@@ -1489,7 +1797,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.074Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.075Z",
     "__v": 0
   },
   {
@@ -1517,7 +1825,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.082Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.085Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68599e",
+    "name": "Jacob Anderson",
+    "slug": "jacob-anderson",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/pyF5Zzt1PeumURQwBFcRtJPIwOF.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Grey Worm",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f47"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.593Z",
+    "updatedAt": "2026-12-01T14:07:23.757Z",
     "__v": 0
   },
   {
@@ -1545,7 +1881,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.740Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.668Z",
     "__v": 0
   },
   {
@@ -1573,7 +1909,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.400Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.187Z",
     "__v": 0
   },
   {
@@ -1601,7 +1937,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.345Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.124Z",
     "__v": 0
   },
   {
@@ -1629,7 +1965,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.286Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.955Z",
     "__v": 0
   },
   {
@@ -1657,7 +1993,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.114Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.128Z",
     "__v": 0
   },
   {
@@ -1685,7 +2021,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.073Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.625Z",
     "__v": 0
   },
   {
@@ -1713,7 +2049,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.349Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.128Z",
     "__v": 0
   },
   {
@@ -1741,7 +2077,63 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.242Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.755Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685996",
+    "name": "Joe Dempsie",
+    "slug": "joe-dempsie",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/47XNLVxbLsEBFgGYgbHAIYE5ja9.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Gendry",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f3f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.583Z",
+    "updatedAt": "2026-12-01T14:07:23.737Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68598e",
+    "name": "John Bradley",
+    "slug": "john-bradley",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/lQuxVtH8GkSLSZQhpmSdIi88DSF.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Samwell 'Sam' Tarly",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f37"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.574Z",
+    "updatedAt": "2026-12-01T14:07:23.730Z",
     "__v": 0
   },
   {
@@ -1769,7 +2161,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.061Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.061Z",
     "__v": 0
   },
   {
@@ -1797,7 +2189,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.260Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.793Z",
     "__v": 0
   },
   {
@@ -1825,7 +2217,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.279Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.879Z",
     "__v": 0
   },
   {
@@ -1849,11 +2241,11 @@
         "character": "Connor Hawke",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201be"
+        "_id": "6b0eceaf615854117c685a31"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.142Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.446Z",
     "__v": 0
   },
   {
@@ -1881,7 +2273,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.771Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.714Z",
     "__v": 0
   },
   {
@@ -1909,7 +2301,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.091Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.094Z",
     "__v": 0
   },
   {
@@ -1937,7 +2329,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.274Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.835Z",
     "__v": 0
   },
   {
@@ -1961,11 +2353,11 @@
         "character": "Dinah Drake / Black Canary",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201b2"
+        "_id": "6b0eceaf615854117c685a25"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.130Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.430Z",
     "__v": 0
   },
   {
@@ -1989,11 +2381,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020142"
+        "_id": "6b0eceef615854117c685b06"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.965Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.163Z",
     "__v": 0
   },
   {
@@ -2017,11 +2409,11 @@
         "character": "Mia Smoak / Blackstar",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201b6"
+        "_id": "6b0eceaf615854117c685a29"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.134Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.436Z",
     "__v": 0
   },
   {
@@ -2045,11 +2437,39 @@
         "character": "Laurel Lance / Black Canary",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201c2"
+        "_id": "6b0eceaf615854117c685a35"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.146Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.451Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68596e",
+    "name": "Kit Harington",
+    "slug": "kit-harington",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/iGXlJbExWwZmo9sUDsYuzf4Sv4y.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Jon Snow",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f17"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.526Z",
+    "updatedAt": "2026-12-01T14:07:23.684Z",
     "__v": 0
   },
   {
@@ -2077,7 +2497,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.708Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.626Z",
     "__v": 0
   },
   {
@@ -2105,7 +2525,91 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.065Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.066Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685976",
+    "name": "Lena Headey",
+    "slug": "lena-headey",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/cDyZLf8ddz0EgoUjpv4jjzy7qxA.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Cersei Lannister",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f1f"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.541Z",
+    "updatedAt": "2026-12-01T14:07:23.700Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68597e",
+    "name": "Liam Cunningham",
+    "slug": "liam-cunningham",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/y27shwpEYGq4vhdEajcmqucuq9x.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Davos Seaworth",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f27"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.553Z",
+    "updatedAt": "2026-12-01T14:07:23.713Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859c2",
+    "name": "Lisa McAtackney",
+    "slug": "lisa-mcatackney",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f6b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.634Z",
+    "updatedAt": "2026-12-01T14:07:23.838Z",
     "__v": 0
   },
   {
@@ -2133,7 +2637,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.281Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.908Z",
     "__v": 0
   },
   {
@@ -2161,7 +2665,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.255Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.778Z",
     "__v": 0
   },
   {
@@ -2189,7 +2693,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:23:07.400Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.489Z",
     "__v": 0
   },
   {
@@ -2217,7 +2721,35 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.051Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685982",
+    "name": "Maisie Williams",
+    "slug": "maisie-williams",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/zk1rlBVci2fmnFhMezaPpa4kwZF.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Arya Stark",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f2b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.558Z",
+    "updatedAt": "2026-12-01T14:07:23.718Z",
     "__v": 0
   },
   {
@@ -2241,11 +2773,11 @@
         "character": "Peddanna",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020122"
+        "_id": "6b0eceef615854117c685ae6"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.933Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.131Z",
     "__v": 0
   },
   {
@@ -2270,11 +2802,11 @@
         "character": "",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ce"
+        "_id": "6b0eceaf615854117c685a41"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.158Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.467Z",
     "__v": 0
   },
   {
@@ -2302,7 +2834,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.061Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.603Z",
     "__v": 0
   },
   {
@@ -2330,7 +2862,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.065Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.610Z",
     "__v": 0
   },
   {
@@ -2358,7 +2890,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.056Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.057Z",
     "__v": 0
   },
   {
@@ -2386,7 +2918,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.271Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.825Z",
     "__v": 0
   },
   {
@@ -2414,7 +2946,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.219Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.740Z",
     "__v": 0
   },
   {
@@ -2442,7 +2974,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.743Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.675Z",
     "__v": 0
   },
   {
@@ -2470,7 +3002,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.236Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.752Z",
     "__v": 0
   },
   {
@@ -2498,7 +3030,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.766Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.710Z",
     "__v": 0
   },
   {
@@ -2526,7 +3058,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.360Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.138Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c6859be",
+    "name": "Miguel Sapochnik",
+    "slug": "miguel-sapochnik",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "producer",
+        "character": "",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f67"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.629Z",
+    "updatedAt": "2026-12-01T14:07:23.828Z",
     "__v": 0
   },
   {
@@ -2550,11 +3110,11 @@
         "character": "Komaram Bheem",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200f6"
+        "_id": "6b0eceef615854117c685aba"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.892Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.078Z",
     "__v": 0
   },
   {
@@ -2582,7 +3142,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.158Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.443Z",
     "__v": 0
   },
   {
@@ -2610,7 +3170,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.396Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.182Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685972",
+    "name": "Nikolaj Coster-Waldau",
+    "slug": "nikolaj-coster-waldau",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/rpFOERbHkj7GWxkinUNiQ76sSGk.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Sir Jaime 'Kingslayer' Lannister",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f1b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.534Z",
+    "updatedAt": "2026-12-01T14:07:23.692Z",
     "__v": 0
   },
   {
@@ -2638,7 +3226,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:23:07.372Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.405Z",
     "__v": 0
   },
   {
@@ -2666,7 +3254,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.405Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.194Z",
     "__v": 0
   },
   {
@@ -2690,11 +3278,11 @@
         "character": "Jennifer 'Jenny' Buxton",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200fe"
+        "_id": "6b0eceef615854117c685ac2"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.900Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.088Z",
     "__v": 0
   },
   {
@@ -2724,7 +3312,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.698Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.613Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68596a",
+    "name": "Peter Dinklage",
+    "slug": "peter-dinklage",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/9CAd7wr8QZyIN0E7nm8v1B6WkGn.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Tyrion 'The Halfman' Lannister",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f13"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.502Z",
+    "updatedAt": "2026-12-01T14:07:23.676Z",
     "__v": 0
   },
   {
@@ -2753,7 +3369,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.386Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.169Z",
     "__v": 0
   },
   {
@@ -2781,7 +3397,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.364Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.143Z",
     "__v": 0
   },
   {
@@ -2809,7 +3425,7 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.036Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.552Z",
     "__v": 0
   },
   {
@@ -2837,7 +3453,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.175Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.471Z",
     "__v": 0
   },
   {
@@ -2865,7 +3481,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:23:07.394Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.410Z",
     "__v": 0
   },
   {
@@ -2889,11 +3505,11 @@
         "character": "Lacchu",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020126"
+        "_id": "6b0eceef615854117c685aea"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.937Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.134Z",
     "__v": 0
   },
   {
@@ -2921,7 +3537,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:23:07.397Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.481Z",
     "__v": 0
   },
   {
@@ -2945,11 +3561,11 @@
         "character": "Alluri Sitarama Raju",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc2890200fa"
+        "_id": "6b0eceef615854117c685abe"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.897Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.083Z",
     "__v": 0
   },
   {
@@ -2973,11 +3589,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020146"
+        "_id": "6b0eceef615854117c685b0a"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.970Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.168Z",
     "__v": 0
   },
   {
@@ -3001,11 +3617,11 @@
         "character": "Scott Buxton",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020102"
+        "_id": "6b0eceef615854117c685ac6"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.904Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.092Z",
     "__v": 0
   },
   {
@@ -3034,7 +3650,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.121Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.143Z",
     "__v": 0
   },
   {
@@ -3064,7 +3680,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.410Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.199Z",
     "__v": 0
   },
   {
@@ -3088,11 +3704,11 @@
         "character": "Rene Ramirez / Wild Dog",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201ae"
+        "_id": "6b0eceaf615854117c685a21"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.127Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.425Z",
     "__v": 0
   },
   {
@@ -3120,7 +3736,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.103Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.108Z",
     "__v": 0
   },
   {
@@ -3148,7 +3764,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.339Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.117Z",
     "__v": 0
   },
   {
@@ -3176,7 +3792,35 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.368Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.149Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c685992",
+    "name": "Rory McCann",
+    "slug": "rory-mccann",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/meEHyiCRXTTCiYQMzP4VEdvEuD0.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Sandor 'The Hound' Clegane",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f3b"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.578Z",
+    "updatedAt": "2026-12-01T14:07:23.734Z",
     "__v": 0
   },
   {
@@ -3204,7 +3848,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.106Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.113Z",
     "__v": 0
   },
   {
@@ -3228,11 +3872,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020132"
+        "_id": "6b0eceef615854117c685af6"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.948Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.148Z",
     "__v": 0
   },
   {
@@ -3256,11 +3900,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020136"
+        "_id": "6b0eceef615854117c685afa"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.953Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.151Z",
     "__v": 0
   },
   {
@@ -3288,7 +3932,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.138Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.414Z",
     "__v": 0
   },
   {
@@ -3312,11 +3956,11 @@
         "character": "Alluri Venkateshwarulu",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020112"
+        "_id": "6b0eceef615854117c685ad6"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.919Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.111Z",
     "__v": 0
   },
   {
@@ -3344,7 +3988,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.143Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.421Z",
     "__v": 0
   },
   {
@@ -3372,7 +4016,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.723Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.643Z",
     "__v": 0
   },
   {
@@ -3400,7 +4044,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.704Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.620Z",
     "__v": 0
   },
   {
@@ -3428,7 +4072,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:38:13.752Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:56:46.689Z",
     "__v": 0
   },
   {
@@ -3456,7 +4100,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.154Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.436Z",
     "__v": 0
   },
   {
@@ -3480,11 +4124,11 @@
         "character": "Alluri Sarojini",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902011a"
+        "_id": "6b0eceef615854117c685ade"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.926Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.122Z",
     "__v": 0
   },
   {
@@ -3512,7 +4156,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.118Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.136Z",
     "__v": 0
   },
   {
@@ -3540,7 +4184,7 @@
       }
     ],
     "createdAt": "2026-11-30T16:24:50.172Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T06:58:00.464Z",
     "__v": 0
   },
   {
@@ -3564,11 +4208,11 @@
         "character": "",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902013a"
+        "_id": "6b0eceef615854117c685afe"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.957Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.154Z",
     "__v": 0
   },
   {
@@ -3596,7 +4240,35 @@
       }
     ],
     "createdAt": "2026-11-27T07:04:10.058Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T09:10:33.593Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0ece6c615854117c68598a",
+    "name": "Sophie Turner",
+    "slug": "sophie-turner",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/8ur4aHFakVCinWk0cvrGO8qAUhv.jpg",
+    "country": "United Kingdom, United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0ece6c615854117c685966",
+        "title": "Game of Thrones",
+        "slug": "game-of-thrones",
+        "role": "actor",
+        "character": "Sansa Stark",
+        "year": 2011,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+        "_id": "6b0ed49b615854117c685f33"
+      }
+    ],
+    "createdAt": "2026-12-01T13:41:00.569Z",
+    "updatedAt": "2026-12-01T14:07:23.727Z",
     "__v": 0
   },
   {
@@ -3620,11 +4292,11 @@
         "character": "Oliver Queen / Green Arrow",
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
-        "_id": "6b0c094bf6502dc2890201a6"
+        "_id": "6b0eceaf615854117c685a19"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.118Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:42:07.405Z",
     "__v": 0
   },
   {
@@ -3652,7 +4324,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:43:02.374Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:46.155Z",
     "__v": 0
   },
   {
@@ -3680,7 +4352,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.287Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.970Z",
     "__v": 0
   },
   {
@@ -3708,7 +4380,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.268Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.818Z",
     "__v": 0
   },
   {
@@ -3736,7 +4408,7 @@
       }
     ],
     "createdAt": "2026-11-27T06:11:06.110Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-27T08:50:49.120Z",
     "__v": 0
   },
   {
@@ -3764,7 +4436,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.253Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.771Z",
     "__v": 0
   },
   {
@@ -3788,11 +4460,11 @@
         "character": "Malli",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc289020116"
+        "_id": "6b0eceef615854117c685ada"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.922Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.117Z",
     "__v": 0
   },
   {
@@ -3816,11 +4488,11 @@
         "character": "Young Alluri Sitarama Raju",
         "year": 2022,
         "posterNormal": "https://image.tmdb.org/t/p/w780/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
-        "_id": "6b0c0904f6502dc28902012a"
+        "_id": "6b0eceef615854117c685aee"
       }
     ],
     "createdAt": "2026-11-28T10:49:39.941Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-12-01T13:43:11.140Z",
     "__v": 0
   },
   {
@@ -3848,7 +4520,7 @@
       }
     ],
     "createdAt": "2026-11-28T09:44:34.249Z",
-    "updatedAt": "2026-12-01T10:29:39.756Z",
+    "updatedAt": "2026-11-28T10:39:25.767Z",
     "__v": 0
   }
 ]

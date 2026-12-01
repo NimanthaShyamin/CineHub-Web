@@ -9,6 +9,7 @@
 
 import { MOVIES_CATALOG, getActiveCatalog } from './catalog.js';
 import { isLowDataMode } from './data-mode.js';
+import { isInWatchlist, toggleWatchlist } from './player.js';
 
 /**
  * 250ms debounce utility to prevent CPU thrashing during typing
@@ -24,33 +25,6 @@ function debounce(fn, delay = 250) {
 let fuseInstance = null;
 let currentResults = [];
 let selectedIndex = -1;
-const WL_KEY = 'cinehub_watchlist';
-
-function getSearchWatchlist() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(WL_KEY) || '[]');
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function isInSearchWatchlist(movieId) {
-  return Boolean(movieId) && getSearchWatchlist().includes(movieId);
-}
-
-function toggleSearchWatchlist(movieId) {
-  if (!movieId) return false;
-  let list = getSearchWatchlist();
-  if (list.includes(movieId)) {
-    list = list.filter((id) => id !== movieId);
-  } else {
-    list.push(movieId);
-  }
-  localStorage.setItem(WL_KEY, JSON.stringify(list));
-  window.dispatchEvent(new CustomEvent('cinehub:watchlistchange', { detail: { movieId } }));
-  return list.includes(movieId);
-}
 // Live catalog reference — synced with getActiveCatalog() or catalogloaded event
 let _liveCatalog = MOVIES_CATALOG;
 
@@ -211,7 +185,7 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
       const metaHtml = metaParts.length ? `<div class="search-item__meta">${metaParts.join(' • ')}</div>` : '';
 
       const movieId = String(movie.id || movie._id || '');
-      const inList = isInSearchWatchlist(movieId);
+      const inList = Boolean(movieId) && isInWatchlist(movieId);
       const safeTitle = String(movie.title || 'title').replace(/"/g, '&quot;');
       const movieInitial = (String(movie.title || '?').trim().charAt(0) || '?').toUpperCase();
       const posterThumbHtml = isLow
@@ -464,7 +438,7 @@ export function initSearch() {
     if (wlBtn) {
       e.preventDefault();
       e.stopPropagation();
-      toggleSearchWatchlist(wlBtn.dataset.watchlistId);
+      if (wlBtn.dataset.watchlistId) toggleWatchlist(wlBtn.dataset.watchlistId);
       return;
     }
 

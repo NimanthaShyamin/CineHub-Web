@@ -55,41 +55,12 @@ import {
   normalizeWelcomePopupConfig,
   formatWelcomeMessageHtml
 } from './homepage-defaults.js';
-
-function atomicSwapChildrenAdmin(container, content, { preserveHeight = true } = {}) {
-  if (!container) return;
-  if (container._clsRaf1) cancelAnimationFrame(container._clsRaf1);
-  if (container._clsRaf2) cancelAnimationFrame(container._clsRaf2);
-  container._clsRaf1 = null;
-  container._clsRaf2 = null;
-
-  if (preserveHeight && container.isConnected) {
-    const h = container.offsetHeight;
-    container.style.minHeight = h > 0 ? `${h}px` : '';
-  } else {
-    container.style.minHeight = '';
-  }
-  if (content instanceof DocumentFragment) {
-    container.replaceChildren(content);
-  } else if (Array.isArray(content)) {
-    container.replaceChildren(...content);
-  } else if (content) {
-    container.replaceChildren(content);
-  } else {
-    container.replaceChildren();
-  }
-  if (preserveHeight && container.style.minHeight) {
-    container._clsRaf1 = requestAnimationFrame(() => {
-      container._clsRaf1 = null;
-      container._clsRaf2 = requestAnimationFrame(() => {
-        container._clsRaf2 = null;
-        container.style.minHeight = '';
-      });
-    });
-  } else {
-    container.style.minHeight = '';
-  }
-}
+import {
+  atomicSwapChildren,
+  escapeHtml,
+  populateSelectWithOptions
+} from './ui-utils.js';
+import { enableVerticalEdgeAutoScroll } from './ui-scroll.js';
 
 function isWebpOptimizedUrl(url) {
   const clean = String(url || '').trim();
@@ -145,15 +116,6 @@ const adminFilters = {
 
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
 const $ = (id) => document.getElementById(id);
-
-function escapeHtml(str = '') {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 function showToast(message, isError = false) {
   const toast = $('admin-toast');
@@ -1411,34 +1373,13 @@ function toggleInlineCustomWrap(btnEl, wrapEl, placeholder, onCommit) {
 }
 
 function populateIndustrySelectOptions(selectEl, defaultLabel = 'Auto / Unset', allowCreateNew = false, createLabel = '+ Add Custom...') {
-  if (!selectEl) return;
-  const prev = selectEl.value;
-  selectEl.innerHTML = '';
-
-  const defOpt = document.createElement('option');
-  defOpt.value = '';
-  defOpt.textContent = defaultLabel;
-  selectEl.appendChild(defOpt);
-
-  if (allowCreateNew) {
-    const createOpt = document.createElement('option');
-    createOpt.value = '__create_new__';
-    createOpt.textContent = createLabel;
-    selectEl.appendChild(createOpt);
-  }
-
-  getCombinedIndustriesList().forEach((ind) => {
-    const opt = document.createElement('option');
-    opt.value = ind;
-    opt.textContent = ind;
-    selectEl.appendChild(opt);
-  });
-
-  if (prev && prev !== '__create_new__' && Array.from(selectEl.options).some((o) => o.value === prev)) {
-    selectEl.value = prev;
-  } else {
-    selectEl.selectedIndex = 0;
-  }
+  populateSelectWithOptions(
+    selectEl,
+    getCombinedIndustriesList(),
+    defaultLabel,
+    undefined,
+    { createLabel: allowCreateNew ? createLabel : '' }
+  );
 }
 
 function refreshAllTaxonomyDropdowns() {
@@ -1446,34 +1387,8 @@ function refreshAllTaxonomyDropdowns() {
 
   // Person Manager filter selects strictly DB-driven
   const peoplePools = collectPeoplePools(adminAllPeoplePool);
-  const pplRoleSelect = $('people-role-select');
-  if (pplRoleSelect) {
-    const prevR = pplRoleSelect.value;
-    pplRoleSelect.innerHTML = '<option value="">All Roles</option>';
-    peoplePools.roles.forEach((r) => {
-      const opt = document.createElement('option');
-      opt.value = r.value;
-      opt.textContent = r.label;
-      pplRoleSelect.appendChild(opt);
-    });
-    if (prevR && Array.from(pplRoleSelect.options).some((o) => o.value === prevR)) {
-      pplRoleSelect.value = prevR;
-    }
-  }
-  const pplIndSelect = $('people-industry-select');
-  if (pplIndSelect) {
-    const prevI = pplIndSelect.value;
-    pplIndSelect.innerHTML = '<option value="">All Industries</option>';
-    peoplePools.industries.forEach((ind) => {
-      const opt = document.createElement('option');
-      opt.value = ind;
-      opt.textContent = ind;
-      pplIndSelect.appendChild(opt);
-    });
-    if (prevI && Array.from(pplIndSelect.options).some((o) => o.value === prevI)) {
-      pplIndSelect.value = prevI;
-    }
-  }
+  populateSelectWithOptions($('people-role-select'), peoplePools.roles, 'All Roles');
+  populateSelectWithOptions($('people-industry-select'), peoplePools.industries, 'All Industries');
 
   const personEditInd = $('person-edit-industry-select');
   if (personEditInd) {
@@ -3388,43 +3303,18 @@ function updateAdminFiltersUI() {
   btn?.classList.toggle('has-active', count > 0);
 }
 
-function populateAdminFilterSelect(selectEl, defaultLabel, defaultValue, values, createLabel = '') {
-  if (!selectEl) return;
-  const prev = selectEl.value;
-  selectEl.innerHTML = '';
-  const def = document.createElement('option');
-  def.value = defaultValue;
-  def.textContent = defaultLabel;
-  selectEl.appendChild(def);
-  if (createLabel) {
-    const createOpt = document.createElement('option');
-    createOpt.value = '__create_new__';
-    createOpt.textContent = createLabel;
-    selectEl.appendChild(createOpt);
-  }
-  values.forEach((v) => {
-    const opt = document.createElement('option');
-    opt.value = v;
-    opt.textContent = v;
-    selectEl.appendChild(opt);
-  });
-  if (prev && prev !== '__create_new__' && Array.from(selectEl.options).some((o) => o.value === prev)) {
-    selectEl.value = prev;
-  }
-}
-
 function populateAdminFilterSelects(movies = catalogMovies) {
   const pools = collectCatalogFilterPools(movies || []);
-  populateAdminFilterSelect($('admin-filter-genre'), 'All Genres', 'all', pools.genres);
-  populateAdminFilterSelect($('admin-filter-format'), 'All Formats', '', pools.formatMediums);
-  populateAdminFilterSelect($('admin-filter-industry'), 'All Industries', '', pools.filmIndustries);
-  populateAdminFilterSelect($('admin-filter-rating'), 'All Ratings', '', pools.audienceRatings);
-  populateAdminFilterSelect($('admin-filter-scale'), 'All Scales', '', pools.productionScales);
-  populateAdminFilterSelect($('admin-filter-subgenre'), 'All Micro-Tags', '', pools.subGenres);
-  populateAdminFilterSelect($('admin-filter-year'), 'All Years', '', pools.years);
-  populateAdminFilterSelect($('admin-filter-language'), 'All Languages', '', pools.languages);
-  populateAdminFilterSelect($('admin-filter-resolution'), 'All Resolutions', '', pools.resolutions);
-  populateAdminFilterSelect($('admin-filter-source'), 'All Sources', '', pools.videoSources);
+  populateSelectWithOptions($('admin-filter-genre'), pools.genres, 'All Genres', undefined, { defaultValue: 'all' });
+  populateSelectWithOptions($('admin-filter-format'), pools.formatMediums, 'All Formats');
+  populateSelectWithOptions($('admin-filter-industry'), pools.filmIndustries, 'All Industries');
+  populateSelectWithOptions($('admin-filter-rating'), pools.audienceRatings, 'All Ratings');
+  populateSelectWithOptions($('admin-filter-scale'), pools.productionScales, 'All Scales');
+  populateSelectWithOptions($('admin-filter-subgenre'), pools.subGenres, 'All Micro-Tags');
+  populateSelectWithOptions($('admin-filter-year'), pools.years, 'All Years');
+  populateSelectWithOptions($('admin-filter-language'), pools.languages, 'All Languages');
+  populateSelectWithOptions($('admin-filter-resolution'), pools.resolutions, 'All Resolutions');
+  populateSelectWithOptions($('admin-filter-source'), pools.videoSources, 'All Sources');
   updateAdminFiltersUI();
 }
 
@@ -3546,7 +3436,7 @@ function renderCatalogTable() {
       ? 'No matching movies found for your filter.'
       : 'Catalog is empty. Click "+ Import to Movie Catalog" above to add releases.';
     tr.appendChild(td);
-    atomicSwapChildrenAdmin(tbody, [tr]);
+    atomicSwapChildren(tbody, [tr]);
     return;
   }
 
@@ -3634,7 +3524,7 @@ function renderCatalogTable() {
     fragment.appendChild(tr);
   });
 
-  atomicSwapChildrenAdmin(tbody, fragment);
+  atomicSwapChildren(tbody, fragment);
 }
 
 async function loadCatalog() {
@@ -5747,7 +5637,7 @@ function renderSpotlightManualLists() {
       selFrag.appendChild(row);
     });
   }
-  atomicSwapChildrenAdmin(selectedEl, selFrag, { preserveHeight: false });
+  atomicSwapChildren(selectedEl, selFrag, { preserveHeight: false });
 
   const filteredCatalog = catalogMovies.filter((m) => {
     if (!searchVal) return true;
@@ -5810,7 +5700,7 @@ function renderSpotlightManualLists() {
       catFrag.appendChild(row);
     });
   }
-  atomicSwapChildrenAdmin(catalogEl, catFrag, { preserveHeight: false });
+  atomicSwapChildren(catalogEl, catFrag, { preserveHeight: false });
 }
 
 function renderSpotlightPreviewStrip() {
@@ -5878,7 +5768,7 @@ function renderSpotlightPreviewStrip() {
       frag.appendChild(chip);
     });
   }
-  atomicSwapChildrenAdmin(strip, frag, { preserveHeight: false });
+  atomicSwapChildren(strip, frag, { preserveHeight: false });
 }
 
 function renderManageSpotlightsModalBody() {
@@ -6343,7 +6233,7 @@ function buildAdminPeopleSkeletonRows(count = 6) {
 async function loadPeople() {
   const tableBody = $('people-table-body');
   if (tableBody) {
-    atomicSwapChildrenAdmin(tableBody, buildAdminPeopleSkeletonRows(6));
+    atomicSwapChildren(tableBody, buildAdminPeopleSkeletonRows(6));
   }
 
   const q = $('people-search-input')?.value.trim() || '';
@@ -6386,7 +6276,7 @@ async function loadPeople() {
       td.style.cssText = 'text-align:center; padding:24px; color:var(--accent-red);';
       td.textContent = `Failed to load people: ${err.message}`;
       tr.appendChild(td);
-      atomicSwapChildrenAdmin(tableBody, [tr]);
+      atomicSwapChildren(tableBody, [tr]);
     }
   }
 }
@@ -6402,7 +6292,7 @@ function renderPeopleTable() {
     td.style.cssText = 'text-align:center; padding:24px; color:var(--text-muted);';
     td.textContent = 'No people match the selected criteria.';
     tr.appendChild(td);
-    atomicSwapChildrenAdmin(tableBody, [tr]);
+    atomicSwapChildren(tableBody, [tr]);
     return;
   }
 
@@ -6536,7 +6426,7 @@ function renderPeopleTable() {
     });
   });
 
-  atomicSwapChildrenAdmin(tableBody, tpl.content);
+  atomicSwapChildren(tableBody, tpl.content);
 }
 
 function openPersonModal(person) {
@@ -7228,7 +7118,30 @@ function initAdmin() {
   initAdminTaxonomyControls();
   initAdminFiltersPopover();
   enhanceAllGlassSelects(document);
-  enableAdminVerticalEdgeAutoScroll();
+  enableVerticalEdgeAutoScroll({
+    guardKey: '_adminVerticalEdgeScrollEnabled',
+    dragOrModalSelector: '.is-dragging, dialog[open], .country-picker__menu',
+    extraInteractiveSelectors: [
+      '.is-editing',
+      '.skeleton-dropdown-badge',
+      '.skeleton-dropdown-menu',
+      '.editor-lookup',
+      '.editor-toggle-switch',
+      '#admin-filters-popover',
+      '#admin-filters-wrap',
+    ],
+    getScrollContainer: () => {
+      if (document.body.classList.contains('editor-open')) {
+        const overlay = $('skeleton-editor-overlay');
+        if (overlay && !overlay.hidden) return overlay;
+      }
+      return null;
+    },
+    pauseWhen: () => {
+      const loginOverlay = $('admin-login-overlay');
+      return Boolean(loginOverlay && !loginOverlay.classList.contains('is-hidden') && !loginOverlay.hidden);
+    },
+  });
 
   // Browser Back / Forward navigation inside Admin CMS (stays on Admin Dashboard)
   window.addEventListener('popstate', () => {
@@ -7275,159 +7188,6 @@ function initAdmin() {
       btn.disabled = false;
       btn.textContent = '↻ Re-Sync Database';
     }
-  });
-}
-
-// ─── Admin CMS Vertical Edge-Hover Auto-Scroll (Dashboard, People & Editor) ───
-function enableAdminVerticalEdgeAutoScroll() {
-  if (window._adminVerticalEdgeScrollEnabled) return;
-  window._adminVerticalEdgeScrollEnabled = true;
-
-  let hoverSpeed = 0;
-  let animId = null;
-
-  const TOP_EDGE_ZONE = 112;
-  const BOTTOM_EDGE_ZONE = 128;
-  const MAX_SPEED = 16;
-
-  const INTERACTIVE_SELECTOR = [
-    'a',
-    'button',
-    'input',
-    'select',
-    'textarea',
-    'label',
-    'summary',
-    '[contenteditable="true"]',
-    '[role="button"]',
-    '[role="link"]',
-    '[role="combobox"]',
-    '[role="listbox"]',
-    '[role="option"]',
-    '.is-editing',
-    '.skeleton-dropdown-badge',
-    '.skeleton-dropdown-menu',
-    '.editor-lookup',
-    '.editor-toggle-switch',
-    '.filters-popover',
-    '#admin-filters-popover',
-    '#admin-filters-wrap',
-    '.glass-select',
-    '.glass-select__trigger',
-    '.glass-select__menu',
-    '.glass-select__option',
-    '.country-picker',
-    '.country-picker__menu',
-    'dialog',
-    '.glass-dialog',
-    '.editor-modal',
-    '.adblock-dialog'
-  ].join(', ');
-
-  const getActiveContainer = () => {
-    if (document.body.classList.contains('editor-open')) {
-      const overlay = $('skeleton-editor-overlay');
-      if (overlay && !overlay.hidden) return overlay;
-    }
-    return null;
-  };
-
-  const canScroll = (container, speed) => {
-    if (container) {
-      if (speed < 0) return container.scrollTop > 0;
-      if (speed > 0) return container.scrollTop + container.clientHeight < container.scrollHeight - 1;
-      return false;
-    }
-    if (speed < 0) return window.scrollY > 0;
-    if (speed > 0) return window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1;
-    return false;
-  };
-
-  const stopHoverLoop = () => {
-    hoverSpeed = 0;
-    if (animId) {
-      cancelAnimationFrame(animId);
-      animId = null;
-    }
-    if (document.documentElement.style.scrollBehavior === 'auto') {
-      document.documentElement.style.scrollBehavior = '';
-    }
-    const overlay = $('skeleton-editor-overlay');
-    if (overlay && overlay.style.scrollBehavior === 'auto') {
-      overlay.style.scrollBehavior = '';
-    }
-  };
-
-  const startHoverLoop = () => {
-    if (animId) return;
-    const step = () => {
-      const container = getActiveContainer();
-      if (hoverSpeed !== 0 && canScroll(container, hoverSpeed)) {
-        if (container) {
-          container.style.scrollBehavior = 'auto';
-          container.scrollTop += hoverSpeed;
-        } else {
-          document.documentElement.style.scrollBehavior = 'auto';
-          window.scrollBy({ top: hoverSpeed, left: 0, behavior: 'instant' });
-        }
-        animId = requestAnimationFrame(step);
-      } else {
-        stopHoverLoop();
-      }
-    };
-    animId = requestAnimationFrame(step);
-  };
-
-  const shouldPause = (e) => {
-    if (e.pointerType && e.pointerType !== 'mouse') return true;
-    if (e.buttons !== 0) return true;
-    const loginOverlay = $('admin-login-overlay');
-    if (loginOverlay && !loginOverlay.classList.contains('is-hidden') && !loginOverlay.hidden) return true;
-    if (document.querySelector('.is-dragging, dialog[open], .country-picker__menu')) return true;
-    const target = e.target instanceof Element ? e.target : null;
-    if (target && target.closest(INTERACTIVE_SELECTOR)) return true;
-    return false;
-  };
-
-  document.addEventListener('pointermove', (e) => {
-    if (shouldPause(e)) {
-      stopHoverLoop();
-      return;
-    }
-
-    const vh = window.innerHeight;
-    if (vh < 200) {
-      stopHoverLoop();
-      return;
-    }
-
-    const y = e.clientY;
-    let nextSpeed = 0;
-    if (y >= 0 && y < TOP_EDGE_ZONE) {
-      const factor = (TOP_EDGE_ZONE - y) / TOP_EDGE_ZONE;
-      nextSpeed = -Math.max(1, Math.round(factor * MAX_SPEED));
-    } else if (y <= vh && y > vh - BOTTOM_EDGE_ZONE) {
-      const factor = (y - (vh - BOTTOM_EDGE_ZONE)) / BOTTOM_EDGE_ZONE;
-      nextSpeed = Math.max(1, Math.round(factor * MAX_SPEED));
-    }
-
-    const container = getActiveContainer();
-    if (nextSpeed !== 0 && canScroll(container, nextSpeed)) {
-      hoverSpeed = nextSpeed;
-      startHoverLoop();
-    } else {
-      stopHoverLoop();
-    }
-  }, { passive: true });
-
-  document.addEventListener('pointerdown', stopHoverLoop, { passive: true });
-  document.documentElement.addEventListener('mouseleave', stopHoverLoop);
-  window.addEventListener('mouseout', (e) => {
-    if (!e.relatedTarget && !e.toElement) stopHoverLoop();
-  });
-  window.addEventListener('blur', stopHoverLoop);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopHoverLoop();
   });
 }
 
