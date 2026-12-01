@@ -3,13 +3,17 @@
    Rule 6 Premium Dark Theme with Rule 1 Low Data / GPU Fallbacks
    ========================================================================== */
 
-/* Standard Frosted Glass Panel */
-.glass-panel {
+/* Standard Frosted Glass Panels & Cards */
+.glass-panel,
+.glass-card {
   background-color: var(--bg-card);
+  border: var(--glass-card-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel {
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid rgba(var(--primary-accent-rgb), 0.24);
-  box-shadow: var(--glass-shadow);
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
   backface-visibility: hidden;
@@ -17,7 +21,7 @@
   transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-.glass-panel:not(.header):not(.search-dropdown):not(.watchlist-popover):not(.filters-popover) {
+.glass-panel:not(.header):not(.search-dropdown):not(.watchlist-popover):not(.filters-popover):not(.pwa-install-popover) {
   contain: paint;
 }
 
@@ -31,8 +35,7 @@
 }
 
 /* Glass Interactive Dialog Modal */
-.glass-dialog,
-.glass-modal {
+.glass-dialog {
   background-color: rgba(18, 22, 34, 0.88);
   -webkit-backdrop-filter: blur(var(--glass-blur-lg));
   backdrop-filter: blur(var(--glass-blur-lg));
@@ -40,42 +43,31 @@
   box-shadow: var(--glass-shadow-lg);
 }
 
-/* Glass Search Dropdown & Shared Floating Surface */
-.glass-dropdown {
-  background-color: var(--surface-dropdown-bg);
-  -webkit-backdrop-filter: var(--surface-dropdown-blur);
-  backdrop-filter: var(--surface-dropdown-blur);
-  border: var(--surface-dropdown-border);
-  border-radius: var(--surface-dropdown-radius);
-  box-shadow: var(--surface-dropdown-shadow);
-}
-
-/* Glass Pill (Filter Buttons & Badges) */
-.glass-pill {
-  background-color: var(--bg-glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  backdrop-filter: blur(var(--glass-blur-sm));
-  border: 1px solid var(--border-glass);
-  transition: all var(--transition-smooth);
-}
-
-.glass-pill:hover {
-  background-color: var(--bg-glass-hover);
-  border-color: var(--border-glass-light);
-}
-
 /* Glass Movie Card Surface */
 .glass-card {
-  background-color: var(--bg-card);
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   backdrop-filter: blur(var(--glass-blur-sm));
-  border: 1px solid rgba(var(--primary-accent-rgb), 0.24);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
 }
 
-/* Glass Glowing Active States */
-.glass-panel--active,
+/* Unified Floating Dropdown & Popover Surfaces (after .glass-panel for cascade priority) */
+.glass-dropdown,
+.search-dropdown,
+.watchlist-popover,
+.pwa-install-popover,
+.filters-popover,
+.nav-lang-card,
+.floating-lang-picker,
+.server-dropdown-menu {
+  background: var(--surface-dropdown-bg) !important;
+  -webkit-backdrop-filter: var(--surface-dropdown-blur) !important;
+  backdrop-filter: var(--surface-dropdown-blur) !important;
+  border: var(--surface-dropdown-border) !important;
+  border-radius: var(--surface-dropdown-radius);
+  box-shadow: var(--surface-dropdown-shadow) !important;
+}
+
+/* Glass Glowing Active State */
 .glass-panel:focus-within {
   border-color: var(--primary-accent);
   box-shadow: 0 0 22px var(--primary-accent-glow);
@@ -89,56 +81,93 @@
 html.low-data-mode .glass-panel,
 html.low-data-mode .glass-header,
 html.low-data-mode .glass-dialog,
-html.low-data-mode .glass-modal,
 html.low-data-mode .glass-dropdown,
-html.low-data-mode .glass-pill,
 html.low-data-mode .glass-card,
+html.low-data-mode .search-dropdown,
+html.low-data-mode .watchlist-popover,
+html.low-data-mode .pwa-install-popover,
+html.low-data-mode .filters-popover,
+html.low-data-mode .nav-lang-card,
+html.low-data-mode .floating-lang-picker,
+html.low-data-mode .server-dropdown-menu,
 body.low-data-mode .glass-panel,
 body.low-data-mode .glass-header,
 body.low-data-mode .glass-dialog,
-body.low-data-mode .glass-modal,
 body.low-data-mode .glass-dropdown,
-body.low-data-mode .glass-pill,
 body.low-data-mode .glass-card,
+body.low-data-mode .search-dropdown,
+body.low-data-mode .watchlist-popover,
+body.low-data-mode .pwa-install-popover,
+body.low-data-mode .filters-popover,
+body.low-data-mode .nav-lang-card,
+body.low-data-mode .floating-lang-picker,
+body.low-data-mode .server-dropdown-menu,
 [data-low-data="true"] .glass-panel,
 [data-low-data="true"] .glass-header,
 [data-low-data="true"] .glass-dialog,
-[data-low-data="true"] .glass-modal,
 [data-low-data="true"] .glass-dropdown,
-[data-low-data="true"] .glass-pill,
-[data-low-data="true"] .glass-card {
+[data-low-data="true"] .glass-card,
+[data-low-data="true"] .search-dropdown,
+[data-low-data="true"] .watchlist-popover,
+[data-low-data="true"] .pwa-install-popover,
+[data-low-data="true"] .filters-popover,
+[data-low-data="true"] .nav-lang-card,
+[data-low-data="true"] .floating-lang-picker,
+[data-low-data="true"] .server-dropdown-menu {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   animation: none !important;
   transition: none !important;
 }
 
-body.low-data-mode .glass-panel {
+html.low-data-mode .glass-panel,
+body.low-data-mode .glass-panel,
+[data-low-data="true"] .glass-panel {
   background-color: var(--bg-card-solid) !important;
   transform: none !important;
   -webkit-transform: none !important;
   contain: none !important;
 }
 
-body.low-data-mode .glass-header {
+html.low-data-mode .glass-header,
+body.low-data-mode .glass-header,
+[data-low-data="true"] .glass-header {
   background-color: #0d111a !important;
 }
 
+html.low-data-mode .glass-dialog,
 body.low-data-mode .glass-dialog,
-body.low-data-mode .glass-modal {
+[data-low-data="true"] .glass-dialog {
   background-color: #10141c !important;
 }
 
 html.low-data-mode .glass-dropdown,
+html.low-data-mode .search-dropdown,
+html.low-data-mode .watchlist-popover,
+html.low-data-mode .pwa-install-popover,
+html.low-data-mode .filters-popover,
+html.low-data-mode .nav-lang-card,
+html.low-data-mode .floating-lang-picker,
+html.low-data-mode .server-dropdown-menu,
 body.low-data-mode .glass-dropdown,
-[data-low-data="true"] .glass-dropdown {
-  background-color: var(--surface-dropdown-bg) !important;
+body.low-data-mode .search-dropdown,
+body.low-data-mode .watchlist-popover,
+body.low-data-mode .pwa-install-popover,
+body.low-data-mode .filters-popover,
+body.low-data-mode .nav-lang-card,
+body.low-data-mode .floating-lang-picker,
+body.low-data-mode .server-dropdown-menu,
+[data-low-data="true"] .glass-dropdown,
+[data-low-data="true"] .search-dropdown,
+[data-low-data="true"] .watchlist-popover,
+[data-low-data="true"] .pwa-install-popover,
+[data-low-data="true"] .filters-popover,
+[data-low-data="true"] .nav-lang-card,
+[data-low-data="true"] .floating-lang-picker,
+[data-low-data="true"] .server-dropdown-menu {
+  background: var(--surface-dropdown-bg) !important;
   border: var(--surface-dropdown-border) !important;
   box-shadow: var(--surface-dropdown-shadow) !important;
-}
-
-body.low-data-mode .glass-pill {
-  background-color: #161c2b !important;
 }
 
 /* ==========================================================================
@@ -205,18 +234,7 @@ body.low-data-mode .skeleton-person-card__line {
 }
 
 /* Lightweight Person Carousel & Directory Skeleton Cards (Zero network overhead) */
-.skeleton-person-card {
-  flex: 0 0 150px;
-  min-height: 214px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 12px;
-  border-radius: var(--radius-lg);
-  background: rgba(18, 22, 34, 0.65);
-  border: 1px solid var(--border-glass);
-}
-
+.skeleton-person-card,
 .skeleton-person-dir-card {
   min-height: 244px;
   display: flex;
@@ -226,6 +244,12 @@ body.low-data-mode .skeleton-person-card__line {
   border-radius: var(--radius-lg);
   background: rgba(18, 22, 34, 0.65);
   border: 1px solid var(--border-glass);
+}
+
+.skeleton-person-card {
+  flex: 0 0 150px;
+  min-height: 214px;
+  padding: 16px 12px;
 }
 
 .skeleton-person-card__avatar {
@@ -615,7 +639,6 @@ body.low-data-mode .glass-select__menu,
   gap: 5px;
   max-height: 62px;
   overflow-y: auto;
-  scrollbar-width: none;
 }
 
 .country-picker__selected-bar[hidden] {
@@ -656,7 +679,6 @@ body.low-data-mode .glass-select__menu,
   gap: 2px;
   overflow-y: auto;
   max-height: 200px;
-  scrollbar-width: none;
 }
 
 .country-picker__option-text {

@@ -356,8 +356,7 @@
   opacity: 1;
 }
 
-/* Strict Auto-Hiding for empty sections */
-[hidden],
+/* Strict Auto-Hiding for empty sections (bare [hidden] handled globally by style.css) */
 .episode-panel[hidden],
 .downloads-panel[hidden],
 #episode-selector[hidden],
@@ -508,14 +507,6 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.cast-carousel::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
 }
 
 .cast-portrait-card {
@@ -611,6 +602,7 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   white-space: normal;
   word-break: break-word;
@@ -633,14 +625,6 @@ body.low-data-mode .cast-portrait-card:hover {
   gap: 10px;
   overflow-x: auto;
   padding-bottom: 6px;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.season-tabs::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
 }
 
 .season-tab {
@@ -837,22 +821,6 @@ body.low-data-mode .cast-portrait-card:hover {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.related-rail-scroll::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
-.related-rail-scroll::-webkit-scrollbar-track {
-  display: none !important;
-}
-
-.related-rail-scroll::-webkit-scrollbar-thumb {
-  display: none !important;
 }
 
 .related-card {
@@ -1134,21 +1102,43 @@ body.low-data-mode .cast-portrait-card:hover {
 }
 
 /* ─── GPU Optimization: Low Data Mode Overrides (Rule 1) ──────────────────── */
+html.low-data-mode .movie-content-container::before,
+html.low-data-mode .movie-content-container::after,
 body.low-data-mode .movie-content-container::before,
-body.low-data-mode .movie-content-container::after {
+body.low-data-mode .movie-content-container::after,
+[data-low-data="true"] .movie-content-container::before,
+[data-low-data="true"] .movie-content-container::after {
   display: none !important;
 }
 
-body.low-data-mode .movie-hero__backdrop {
+html.low-data-mode .movie-hero__backdrop,
+body.low-data-mode .movie-hero__backdrop,
+[data-low-data="true"] .movie-hero__backdrop {
   filter: brightness(0.5) !important;
   transition: none !important;
 }
 
+html.low-data-mode .bento-card,
+html.low-data-mode .episode-panel,
+html.low-data-mode .downloads-panel,
+html.low-data-mode .related-panel,
+html.low-data-mode .comments-panel,
+html.low-data-mode .person-hero-card,
+html.low-data-mode .person-filmography-section,
 body.low-data-mode .bento-card,
 body.low-data-mode .episode-panel,
 body.low-data-mode .downloads-panel,
 body.low-data-mode .related-panel,
-body.low-data-mode .comments-panel {
+body.low-data-mode .comments-panel,
+body.low-data-mode .person-hero-card,
+body.low-data-mode .person-filmography-section,
+[data-low-data="true"] .bento-card,
+[data-low-data="true"] .episode-panel,
+[data-low-data="true"] .downloads-panel,
+[data-low-data="true"] .related-panel,
+[data-low-data="true"] .comments-panel,
+[data-low-data="true"] .person-hero-card,
+[data-low-data="true"] .person-filmography-section {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   background: #121622 !important;
@@ -1239,21 +1229,25 @@ body.low-data-mode .btn-download-action:hover {
   cursor: pointer;
 }
 
-.person-hero-card {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+.person-hero-card,
+.person-filmography-section {
   padding: 32px;
   border-radius: var(--radius-xl);
   background: rgba(14, 18, 28, 0.85);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: var(--shadow-card);
+  display: flex;
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
   backface-visibility: hidden;
   contain: paint;
+}
+
+.person-hero-card {
+  align-items: center;
+  gap: 28px;
+  box-shadow: var(--shadow-card);
 }
 
 .person-avatar-wrap {
@@ -1370,19 +1364,8 @@ body.low-data-mode .btn-download-action:hover {
 }
 
 .person-filmography-section {
-  padding: 32px;
-  border-radius: var(--radius-xl);
-  background: rgba(14, 18, 28, 0.85);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
   flex-direction: column;
   gap: 24px;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  backface-visibility: hidden;
-  contain: paint;
 }
 
 /* ─── Filmography Chronological Year Groups & Compact Grid ───────────────── */

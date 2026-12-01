@@ -24,15 +24,11 @@ html {
 }
 
 /* Hide native browser scrollbars globally while preserving wheel, trackpad & touch scroll */
-html,
-body,
 * {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
 *::-webkit-scrollbar {
   width: 0 !important;
   height: 0 !important;
@@ -60,8 +56,7 @@ body {
 
 /* Reset search inputs to prevent ugly rectangular focus outlines */
 input[type="search"],
-.search-form__input,
-.search-bar input {
+.search-form__input {
   outline: none !important;
   box-shadow: none !important;
   border: none !important;
@@ -71,9 +66,7 @@ input[type="search"],
 input[type="search"]:focus,
 input[type="search"]:focus-visible,
 .search-form__input:focus,
-.search-form__input:focus-visible,
-.search-bar input:focus,
-.search-bar input:focus-visible {
+.search-form__input:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }

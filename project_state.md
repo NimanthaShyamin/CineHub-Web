@@ -1,6 +1,6 @@
 # Cinehub — Project State & Architectural Blueprint
 
-> **Current Status**: PHASE 11 IN PROGRESS — Codebase Restructuring, Deduplication & Lightweight Optimization (Steps 11.1, 11.2A & 11.2B Completed)  
+> **Current Status**: PHASE 11 IN PROGRESS — Codebase Restructuring, Deduplication & Lightweight Optimization (Steps 11.1–11.3 Completed)  
 > **Last Updated**: 2026-12-01    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
@@ -1499,11 +1499,14 @@ Cinehub Website/
 | 11.1 | Read-Only Codebase Audit & Baseline Blueprint (`REFACTOR_MAP.md`: exact file weights/line counts, duplicated JS & server logic map, dependency lock list, and phased refactor roadmap) | [x] DONE |
 | 11.2A | Frontend JS Orphan Removal, Shared Utils & Continue Watching Fix (`js/movie-page.js` removed, `js/ui-utils.js` & `js/ui-scroll.js` extracted, shared helpers wired into `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js`, SW cache bumped to `cinehub-v1.56.0`; followed by Continue Watching close-race regression fix snapshotting `currentMovie` metadata on player close and preventing `atomicSwapChildren` race, bumping SW cache to `cinehub-v1.57.0`) | [x] DONE |
 | 11.2B | Backend Deduplication, Metadata Extraction & SSRF Proxy Guard (`server/utils/dbHelpers.js` extracted for shared `isDbConnected()`, `slugify()`, `readJsonFileSafe()`, and serialized atomic `writeJsonFileAtomic()` across 7 backend modules; `METADATA_DICTIONARY` & `fetchExternalMetadata()` moved from `server/routes/movieRoutes.js` into `server/services/metadataService.js`; duplicate `formatDurationMinutes()` & `slugify()` removed; `assertSafeUpstreamUrl()` + redirect validation enforced on `GET /api/v1/proxy` in `server/server.js`) | [x] DONE |
-| 11.3+ | CSS/HTML structural slimming & final verification pass | [ ] PENDING |
+| 11.3 | CSS Consolidation, Dead-Rule Removal & `line-clamp` Fix (Removed dead pre-skeleton legacy classes, `.repeating-list/.repeating-row`, `.people-grid/.movie-grid/.catalog-grid`, `.social-pill--x/--threads`, `.glass-modal/.glass-pill/.glass-panel--active`, `.floating-player__unlock-btn/.gesture-indicator--*`, `.search-bar input`, and redundant scrollbar/Low-Data blocks across `css/*.css`; consolidated shared glass/dropdown/modal rules via `--surface-dropdown-*`, `--surface-modal-*`, and `--glass-card-border` while preserving triple Low Data selectors, `contain: paint` exclusions, GPU transforms, mobile single-row header, Admin 2D layout, and IMDb Explorer height; added matching standard `line-clamp` declarations at `layout.css:1467`, `layout.css:2651`, and `movie-page.css:604`; total CSS reduced from `12,039 lines / 274,049 bytes` to `11,344 lines / 260,147 bytes` (`-695 lines / -13,902 bytes`)) | [x] DONE |
+| 11.4+ | HTML shell unification & final verification pass | [ ] PENDING |
 
-**Files added/modified in Phase 11 (Steps 11.1–11.2B):**
+**Files added/modified in Phase 11 (Steps 11.1–11.3):**
 - `REFACTOR_MAP.md`, `js/ui-utils.js`, & `js/ui-scroll.js` — Documented refactor baseline and extracted shared pure DOM/string helpers + rail scrolling utilities while removing orphan `js/movie-page.js`.
-- `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js`, & `sw.js` — Rewired shared frontend utilities, fixed Continue Watching close persistence race, and bumped SW cache to `cinehub-v1.57.0`.
+- `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js` — Rewired shared frontend utilities and fixed Continue Watching close persistence race.
+- `css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/admin.css`, `css/movie-page.css`, `css/player.css`, & `css/style.css` — Consolidated glass/dropdown/modal tokens & rules, removed dead/duplicate CSS, added standard `line-clamp` properties, and reduced CSS footprint by `695 lines / 13,902 bytes`.
+- `sw.js` — Cached new JS utilities and bumped SW cache through `cinehub-v1.58.0`.
 - `server/utils/dbHelpers.js` & `server/services/metadataService.js` — Added shared DB/JSON/slug persistence module and centralized built-in `METADATA_DICTIONARY` + `fetchExternalMetadata()` lookup logic.
 - `server/server.js`, `server/routes/movieRoutes.js`, `server/routes/backupRoutes.js`, `server/routes/homepageRoutes.js`, `server/routes/imageRoutes.js`, `server/routes/taxonomyRoutes.js`, `server/services/authService.js`, `server/services/peopleService.js`, & `project_state.md` — Rewired all 7 backend storage modules to shared helpers, enforced `assertSafeUpstreamUrl()` SSRF protection on `/api/v1/proxy`, and updated Phase 11 architecture status (`Last Updated: 2026-12-01`).
 
