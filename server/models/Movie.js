@@ -12,7 +12,12 @@ const MovieSchema = new mongoose.Schema(
     year:         { type: Number },
     rating:       { type: String, default: 'NR' },   // e.g. "PG-13", "R", "8.4/10"
     duration:     { type: String, default: '' },      // e.g. "2h 28m"
-    quality:      { type: String, enum: ['HD', '4K', 'SD', '1080p', '720p'], default: 'HD' },
+    quality:      { type: String, default: '', trim: true },
+    resolution:   { type: String, default: '', trim: true },
+    videoSource:  { type: String, default: '', trim: true },
+    effectiveSource: { type: String, default: '', trim: true },
+    isReencoded:  { type: Boolean, default: false },
+    techTags:     [{ type: String, trim: true }],
     genres:       [{ type: String, trim: true }],
     // Cast: supports both plain strings and structured objects { name, character, profileUrl }
     cast:         [{ type: mongoose.Schema.Types.Mixed }],

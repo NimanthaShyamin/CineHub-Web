@@ -50,3 +50,34 @@ export function validateCommentFields({ name = '', email = '', comment = '' } = 
     },
   };
 }
+
+/**
+ * Validates mandatory Video Stream URL, Resolution, and Source fields.
+ */
+export function validateMovieStreamSelection({ hlsUrl = '', resolution = '', videoSource = '' } = {}) {
+  const cleanUrl = String(hlsUrl || '').trim();
+  const cleanRes = String(resolution || '').trim();
+  const cleanSrc = String(videoSource || '').trim();
+
+  const errors = {};
+  const missing = [];
+
+  if (!cleanUrl) {
+    errors.hlsUrl = 'Primary Stream URL is required.';
+    missing.push('Video Stream URL');
+  }
+  if (!cleanRes) {
+    errors.resolution = 'Video Resolution is required.';
+    missing.push('Video Resolution');
+  }
+  if (!cleanSrc) {
+    errors.videoSource = 'Video Source is required.';
+    missing.push('Video Source');
+  }
+
+  return {
+    valid: missing.length === 0,
+    errors,
+    missing,
+  };
+}

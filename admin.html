@@ -404,6 +404,14 @@
                     <span class="filter-field__label">Language</span>
                     <select id="admin-filter-language" class="filter-select" aria-label="Language"><option value="">All Languages</option></select>
                   </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Resolution</span>
+                    <select id="admin-filter-resolution" class="filter-select" aria-label="Resolution"><option value="">All Resolutions</option></select>
+                  </div>
+                  <div class="filter-field">
+                    <span class="filter-field__label">Source</span>
+                    <select id="admin-filter-source" class="filter-select" aria-label="Source"><option value="">All Sources</option></select>
+                  </div>
                 </div>
               </div>
             </div>
@@ -605,20 +613,11 @@
                   </div>
                 </div>
 
-                <!-- Quality Dropdown Badge -->
-                <div class="skeleton-dropdown-wrap">
-                  <button type="button" class="badge badge--quality skeleton-dropdown-badge" id="editor-badge-quality"
-                    title="Click to choose Quality">
-                    Select Quality ▾
-                  </button>
-                  <div class="editor-badge-dropdown" id="dropdown-quality" hidden>
-                    <button type="button" class="editor-badge-option" data-val="4K">4K ULTRA HD</button>
-                    <button type="button" class="editor-badge-option" data-val="1080p">1080p FULL HD</button>
-                    <button type="button" class="editor-badge-option" data-val="720p">720p HD</button>
-                    <button type="button" class="editor-badge-option" data-val="HD">Standard HD</button>
-                    <button type="button" class="editor-badge-option" data-val="SD">SD</button>
-                  </div>
-                </div>
+                <!-- Resolution & Source Status Pill (Opens Stream Config Modal) -->
+                <button type="button" class="badge badge--quality skeleton-dropdown-badge badge--quality-unset" id="editor-badge-quality"
+                  title="Click to configure Video Resolution &amp; Source in Stream Modal">
+                  Set Resolution &amp; Source *
+                </button>
 
                 <!-- Rating Badge (Click to edit) -->
                 <span class="badge badge--rating skeleton-editable" id="editor-badge-rating" data-field="rating"
@@ -931,6 +930,41 @@
           <label for="editor-stream-url" class="form-label">Primary Stream URL (.m3u8, proxied link, PeerTube, .mp4, or YouTube URL) <span
               class="req">*</span></label>
           <input type="text" inputmode="url" id="editor-stream-url" class="admin-input" placeholder="https://.../master.m3u8, https://peertube.../w/..., /api/v1/m3u8-proxy?url=..., or YouTube URL" required>
+        </div>
+
+        <!-- Mandatory Video Resolution & Source -->
+        <div class="stream-meta-grid">
+          <div class="form-field">
+            <label for="editor-stream-resolution" class="form-label">Video Resolution <span class="req">*</span></label>
+            <select id="editor-stream-resolution" class="admin-select" required>
+              <option value="">Select Resolution...</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="editor-stream-source" class="form-label">Video Source <span class="req">*</span></label>
+            <select id="editor-stream-source" class="admin-select" required>
+              <option value="">Select Source...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Re-encode Mode Toggle + Live Preview -->
+        <div class="stream-reencode-row">
+          <div class="stream-reencode-control">
+            <span class="form-label" style="margin:0;">Source Encode Mode:</span>
+            <button type="button" id="editor-reencoded-toggle" class="reencode-toggle-btn" aria-pressed="false">
+              Original Source
+            </button>
+          </div>
+          <span id="editor-stream-preview-badge" class="badge badge--quality stream-preview-badge">Select Resolution &amp; Source</span>
+        </div>
+
+        <!-- Optional Technical Release Tags -->
+        <div class="editor-modal__section">
+          <div class="section-header-row">
+            <label class="form-label">Technical Tags <span style="opacity:0.65;font-weight:500;">(Optional)</span></label>
+          </div>
+          <div id="editor-tech-tags-wrap" class="taxonomy-chips-wrap"></div>
         </div>
 
         <!-- Alternative Multi-Servers Repeater -->

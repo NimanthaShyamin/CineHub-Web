@@ -4,7 +4,7 @@
  * Curated real cinema blockbusters fallback + live Express/MongoDB fetcher.
  */
 
-import { inferMovieTaxonomy } from './taxonomy.js';
+import { inferMovieTaxonomy, computeStreamQualityInfo, normalizeAudienceRatingValue } from './taxonomy.js';
 
 // Multi-port / Live Server fallback
 const API_BASE = (typeof window !== 'undefined' && (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '5000')))
@@ -74,6 +74,7 @@ export const MOVIES_CATALOG = [];
 
 // ─── Live Catalog State (updated by fetchMoviesCatalog) ─────────────────────
 let _activeCatalog = [...MOVIES_CATALOG];
+let _catalogFetchState = { resolved: false, ok: false, count: 0 };
 
 /**
  * Returns the currently active catalog (live API data or static fallback).
@@ -81,6 +82,13 @@ let _activeCatalog = [...MOVIES_CATALOG];
  */
 export function getActiveCatalog() {
   return _activeCatalog;
+}
+
+/**
+ * Returns whether the live catalog fetch has resolved and succeeded.
+ */
+export function getCatalogFetchState() {
+  return { ..._catalogFetchState };
 }
 
 /**
@@ -138,6 +146,13 @@ export function dedupeCastEntries(rawCast) {
 export function normalizeMovie(raw) {
   if (!raw) return null;
   const primaryId = String(raw._id || raw.id || raw.slug || Math.random());
+  const streamMeta = computeStreamQualityInfo({
+    resolution: raw.resolution || '',
+    videoSource: raw.videoSource || '',
+    isReencoded: Boolean(raw.isReencoded),
+    techTags: Array.isArray(raw.techTags) ? raw.techTags : [],
+    quality: raw.quality || '',
+  });
   const base = {
     _id:            String(raw._id || raw.id || ''),
     id:             primaryId,
@@ -147,7 +162,12 @@ export function normalizeMovie(raw) {
     year:           raw.year         || null,
     rating:         raw.rating       || 'NR',
     duration:       raw.duration     || '',
-    quality:        raw.quality      || 'HD',
+    quality:        streamMeta.isConfigured ? streamMeta.cardBadge : (raw.quality || ''),
+    resolution:     streamMeta.resolution,
+    videoSource:    streamMeta.videoSource,
+    effectiveSource: raw.effectiveSource || streamMeta.effectiveSource,
+    isReencoded:    streamMeta.isReencoded,
+    techTags:       streamMeta.techTags,
     genres:         Array.isArray(raw.genres) ? raw.genres : [],
     cast:           dedupeCastEntries(raw.cast),
     synopsis:       raw.synopsis     || '',
@@ -175,7 +195,7 @@ export function normalizeMovie(raw) {
     similarTitles:  Array.isArray(raw.similarTitles)  ? raw.similarTitles  : [],
     formatMedium:   Array.isArray(raw.formatMedium)   ? raw.formatMedium   : [],
     filmIndustry:   raw.filmIndustry   || '',
-    audienceRating: raw.audienceRating || '',
+    audienceRating: normalizeAudienceRatingValue(raw.audienceRating || ''),
     productionScale: Array.isArray(raw.productionScale) ? raw.productionScale : [],
     subGenres:      Array.isArray(raw.subGenres)      ? raw.subGenres      : [],
     downloads:      Array.isArray(raw.downloads) ? raw.downloads : [],
@@ -203,7 +223,7 @@ export function normalizeMovie(raw) {
  */
 export async function fetchMoviesCatalog() {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3500);
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
 
   try {
     const apiUrl = `${API_BASE}/api/v1/movies`;
@@ -221,10 +241,11 @@ export async function fetchMoviesCatalog() {
     const rawMovies = Array.isArray(json.data) ? json.data : [];
     const movies = rawMovies.map(normalizeMovie).filter(Boolean);
     _activeCatalog = movies;
+    _catalogFetchState = { resolved: true, ok: true, count: movies.length };
 
     window.dispatchEvent(
       new CustomEvent('cinehub:catalogloaded', {
-        detail: { movies, source: 'api' },
+        detail: { movies, source: 'api', ok: true },
       })
     );
 
@@ -245,10 +266,11 @@ export async function fetchMoviesCatalog() {
     );
 
     _activeCatalog = MOVIES_CATALOG.map(normalizeMovie).filter(Boolean);
+    _catalogFetchState = { resolved: true, ok: false, count: _activeCatalog.length };
 
     window.dispatchEvent(
       new CustomEvent('cinehub:catalogloaded', {
-        detail: { movies: _activeCatalog, source: 'static' },
+        detail: { movies: _activeCatalog, source: 'static', ok: false },
       })
     );
 

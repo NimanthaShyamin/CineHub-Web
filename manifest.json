@@ -2,6 +2,7 @@
   "name": "Cinehub — High Performance Streaming",
   "short_name": "Cinehub",
   "description": "Ultra-lightweight, high-performance streaming platform with adaptive HLS playback.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,15 +11,21 @@
   "background_color": "#0a0d14",
   "icons": [
     {
-      "src": "/assets/icons/logo.svg",
-      "sizes": "1254x1254",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/cinehub%20Logo.jpeg",
+      "src": "/assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

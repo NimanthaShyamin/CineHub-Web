@@ -52,10 +52,225 @@ export const FILM_INDUSTRIES = [
 ];
 
 export const AUDIENCE_RATINGS = [
-  'G / U',
-  'PG / PG-13 / UA',
-  'R / NC-17 / A',
+  'G / U (All Ages / Family)',
+  'PG / PG-13 / UA (Parental Guidance / 13+)',
+  'R / NC-17 / A (18+ Adults Only)',
 ];
+
+export const VIDEO_RESOLUTIONS = [
+  '360p (SD)',
+  '480p (SD)',
+  '720p (HD)',
+  '1080p (Full HD)',
+  '1440p (2K / QHD)',
+  '2160p (4K UHD)',
+  '4320p (8K UHD)',
+];
+
+export const VIDEO_SOURCES = [
+  'CAM / CamRip',
+  'TS / Telesync',
+  'HDTS / HD CAM',
+  'TC / Telecine',
+  'DVDScr / Screener',
+  'R5',
+  'DVDRip',
+  'HDTV',
+  'WEBRip',
+  'WEB-DL',
+  'HDRip',
+  'BDRip',
+  'BluRay / BR Remux',
+];
+
+export const VIDEO_TECH_TAGS = [
+  'x265 / HEVC',
+  'x264',
+  'HDR10',
+  'HDR10+',
+  'Dolby Vision',
+  'SDR',
+  'PROPER',
+  'REPACK',
+];
+
+const RESOLUTION_LABELS_MAP = {
+  '360p (SD)':        { short: '360p',  hero: '360p SD' },
+  '480p (SD)':        { short: '480p',  hero: '480p SD' },
+  '720p (HD)':        { short: '720p',  hero: '720p HD' },
+  '1080p (Full HD)':  { short: '1080p', hero: '1080p FHD' },
+  '1440p (2K / QHD)': { short: '2K',    hero: '2K QHD' },
+  '2160p (4K UHD)':   { short: '4K',    hero: '4K UHD' },
+  '4320p (8K UHD)':   { short: '8K',    hero: '8K UHD' },
+};
+
+const COMPACT_SOURCE_MAP = {
+  'CAM / CamRip':      'CAM',
+  'TS / Telesync':     'TS',
+  'HDTS / HD CAM':     'HDTS',
+  'TC / Telecine':     'TC',
+  'DVDScr / Screener': 'DVDScr',
+  'BluRay / BR Remux': 'BluRay',
+};
+
+const REENCODE_TRANSFORM_MAP = {
+  'CAM / CamRip':      { effective: 'CAM Re-encode',    note: '' },
+  'TS / Telesync':     { effective: 'TS Re-encode',     note: '' },
+  'HDTS / HD CAM':     { effective: 'HDTS Re-encode',   note: '' },
+  'TC / Telecine':     { effective: 'TC Re-encode',     note: '' },
+  'DVDScr / Screener': { effective: 'DVDScr Re-encode', note: '' },
+  'R5':                { effective: 'R5 Re-encode',     note: '' },
+  'DVDRip':            { effective: 'DVDRip Re-encode', note: '' },
+  'HDTV':              { effective: 'HDTV Re-encode',   note: '' },
+  'WEB-DL':            { effective: 'WEBRip',           note: 'WEB-DL Re-encode' },
+  'BluRay / BR Remux': { effective: 'BDRip',            note: '' },
+  'HDRip':             { effective: 'HDRip Re-encode',  note: '' },
+  'WEBRip':            { effective: 'WEBRip',           note: '' },
+  'BDRip':             { effective: 'BDRip',            note: '' },
+};
+
+export function normalizeAudienceRatingValue(raw = '') {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const lower = s.toLowerCase();
+  if (lower.startsWith('g / u') || /^(g|u|all ages|tv-g|tv-y|tv-y7|approved)$/i.test(lower)) {
+    return AUDIENCE_RATINGS[0];
+  }
+  if (lower.startsWith('pg / pg-13') || /^(pg|pg-13|pg13|ua|u\/a|tv-pg|tv-14|12|12a|13\+|14\+|15)$/i.test(lower)) {
+    return AUDIENCE_RATINGS[1];
+  }
+  if (lower.startsWith('r / nc-17') || /^(r|nc-17|nc17|a|tv-ma|18|18\+|x|ma15\+|adult)$/i.test(lower)) {
+    return AUDIENCE_RATINGS[2];
+  }
+  return s;
+}
+
+/**
+ * Formats BOTH CineHub combined taxonomy buckets AND individual IMDb/TMDB certification
+ * tokens into user-friendly parenthesized age restriction labels.
+ */
+export function formatAgeRatingLabel(rawRating = '') {
+  const clean = String(rawRating || '').trim();
+  if (!clean) return '';
+
+  const lower = clean.toLowerCase();
+  if (lower.startsWith('g / u')) return AUDIENCE_RATINGS[0];
+  if (lower.startsWith('pg / pg-13')) return AUDIENCE_RATINGS[1];
+  if (lower.startsWith('r / nc-17')) return AUDIENCE_RATINGS[2];
+
+  // Already parenthesized custom string -> return trimmed
+  if (/^[^()]+\([^)]+\)$/.test(clean)) return clean;
+
+  const upper = clean.toUpperCase();
+  if (upper === 'U' || upper === 'ALL') return 'U (All Ages / Family)';
+  if (/^(G|TV-G|TV-Y|TV-Y7|APPROVED)$/.test(upper)) {
+    return `${upper} (All Ages / Family)`;
+  }
+  if (/^(PG|TV-PG)$/.test(upper)) {
+    return `${upper} (Parental Guidance)`;
+  }
+  if (/^(PG-13|PG13|UA|U\/A|12|12A|TV-14)$/.test(upper)) {
+    const code = upper === 'PG13' ? 'PG-13' : upper;
+    return `${code} (Parental Guidance / 13+)`;
+  }
+  if (/^(R|A|NC-17|NC17|18|18\+|X|MA15\+|TV-MA|ADULT)$/.test(upper)) {
+    const code = upper === 'NC17' ? 'NC-17' : upper;
+    return `${code} (18+ Adults Only)`;
+  }
+
+  return clean;
+}
+
+export function transformVideoSourceForReencode(rawSource = '', isReencoded = false) {
+  const base = String(rawSource || '').trim();
+  if (!base) {
+    return { baseSource: '', effectiveSource: '', compactSource: '', note: '' };
+  }
+  if (!isReencoded) {
+    return {
+      baseSource: base,
+      effectiveSource: base,
+      compactSource: COMPACT_SOURCE_MAP[base] || base,
+      note: '',
+    };
+  }
+  const mapped = REENCODE_TRANSFORM_MAP[base];
+  const effectiveSource = mapped ? mapped.effective : `${COMPACT_SOURCE_MAP[base] || base} Re-encode`;
+  return {
+    baseSource: base,
+    effectiveSource,
+    compactSource: COMPACT_SOURCE_MAP[effectiveSource] || effectiveSource,
+    note: mapped?.note || '',
+  };
+}
+
+export function inferLegacyResolution(movie = {}) {
+  const res = String(movie?.resolution || '').trim();
+  if (res && RESOLUTION_LABELS_MAP[res]) return res;
+  const q = String(movie?.quality || '').trim().toLowerCase();
+  if (!q) return '';
+  if (q.includes('8k') || q.includes('4320')) return '4320p (8K UHD)';
+  if (q.includes('4k') || q.includes('2160')) return '2160p (4K UHD)';
+  if (q.includes('2k') || q.includes('1440')) return '1440p (2K / QHD)';
+  if (q.includes('1080')) return '1080p (Full HD)';
+  if (q.includes('720') || q === 'hd') return '720p (HD)';
+  if (q.includes('480') || q === 'sd') return '480p (SD)';
+  if (q.includes('360')) return '360p (SD)';
+  return '';
+}
+
+export function computeStreamQualityInfo(movie = {}) {
+  const resolution = String(movie?.resolution || '').trim();
+  const videoSource = String(movie?.videoSource || '').trim();
+  const isReencoded = Boolean(movie?.isReencoded);
+  const techTags = Array.isArray(movie?.techTags)
+    ? movie.techTags.map((t) => String(t || '').trim()).filter(Boolean)
+    : [];
+  const resMeta = RESOLUTION_LABELS_MAP[resolution] || null;
+  const srcMeta = transformVideoSourceForReencode(videoSource, isReencoded);
+
+  if (resolution && videoSource) {
+    const shortRes = resMeta ? resMeta.short : resolution;
+    const heroRes = resMeta ? resMeta.hero : resolution;
+    const cardBadge = `${shortRes} • ${srcMeta.compactSource}`;
+    const heroBadge = `${heroRes} • ${srcMeta.compactSource}`;
+    const previewBadge = `${shortRes} • ${srcMeta.compactSource}${srcMeta.note ? ` (${srcMeta.note})` : ''}`;
+    const detailBadge = `${heroRes} • ${srcMeta.compactSource}${srcMeta.note ? ` (${srcMeta.note})` : ''}${techTags.length ? ` • ${techTags.join(' • ')}` : ''}`;
+    return {
+      isConfigured: true,
+      resolution,
+      videoSource,
+      effectiveSource: srcMeta.effectiveSource,
+      compactSource: srcMeta.compactSource,
+      sourceNote: srcMeta.note,
+      isReencoded,
+      techTags,
+      cardBadge,
+      heroBadge,
+      previewBadge,
+      detailBadge,
+    };
+  }
+
+  const legacyQual = String(movie?.quality || '').trim();
+  const legacyDetail = legacyQual
+    ? (/^(4K|1080p|720p|HD|SD)$/i.test(legacyQual) && !legacyQual.includes('•') ? `${legacyQual}${legacyQual.toUpperCase() === '4K' ? ' ULTRA HD' : ''}` : legacyQual)
+    : '';
+  return {
+    isConfigured: false,
+    resolution,
+    videoSource,
+    effectiveSource: srcMeta.effectiveSource,
+    compactSource: srcMeta.compactSource,
+    sourceNote: srcMeta.note,
+    isReencoded,
+    techTags,
+    cardBadge: legacyQual,
+    heroBadge: legacyDetail,
+    previewBadge: '',
+    detailBadge: legacyDetail,
+  };
+}
 
 export const PRODUCTION_SCALES = [
   'Blockbuster / Studio Film',
@@ -296,22 +511,22 @@ export function inferAudienceRating(movie = {}) {
   const genres = (Array.isArray(movie.genres) ? movie.genres : []).map((g) => String(g).toLowerCase());
 
   if (/^(G|U|TV-G|TV-Y|TV-Y7|ALL|APPROVED)$/.test(cert)) {
-    return 'G / U';
+    return AUDIENCE_RATINGS[0];
   }
   if (/^(R|NC-17|NC17|A|TV-MA|18|18\+|X|MA15\+|ADULT)$/.test(cert)) {
-    return 'R / NC-17 / A';
+    return AUDIENCE_RATINGS[2];
   }
   if (/^(PG|PG-13|PG13|UA|U\/A|TV-PG|TV-14|12|12A|13\+|14\+|15|M)$/.test(cert)) {
-    return 'PG / PG-13 / UA';
+    return AUDIENCE_RATINGS[1];
   }
 
   // Fallback inference when certification is NR or missing
-  if (genres.includes('adult')) return 'R / NC-17 / A';
-  if (genres.includes('family') && !genres.includes('horror') && !genres.includes('crime')) return 'G / U';
+  if (genres.includes('adult')) return AUDIENCE_RATINGS[2];
+  if (genres.includes('family') && !genres.includes('horror') && !genres.includes('crime')) return AUDIENCE_RATINGS[0];
   if (genres.includes('horror') || (genres.includes('crime') && genres.includes('thriller'))) {
-    return 'R / NC-17 / A';
+    return AUDIENCE_RATINGS[2];
   }
-  return 'PG / PG-13 / UA';
+  return AUDIENCE_RATINGS[1];
 }
 
 /**
@@ -427,7 +642,9 @@ export function inferMovieTaxonomy(movie = {}, { preserveManual = true } = {}) {
   const filmIndustry = hasIndustry ? movie.filmIndustry.trim() : inferFilmIndustry(movie);
 
   const hasRating = preserveManual && typeof movie.audienceRating === 'string' && movie.audienceRating.trim();
-  const audienceRating = hasRating ? movie.audienceRating.trim() : inferAudienceRating({ ...movie, genres: normalizedGenres });
+  const audienceRating = hasRating
+    ? normalizeAudienceRatingValue(movie.audienceRating)
+    : inferAudienceRating({ ...movie, genres: normalizedGenres });
 
   const hasScale = preserveManual && Array.isArray(movie.productionScale) && movie.productionScale.length > 0;
   const productionScale = hasScale
@@ -456,6 +673,8 @@ export const QUICK_FILTER_CATEGORIES = [
   { key: 'subGenre',        label: 'Sub-Genre / Tag',  field: 'subGenres',       multi: true },
   { key: 'language',        label: 'Language',         field: 'language',        multi: true },
   { key: 'releaseYear',     label: 'Release Year',     field: 'year',            multi: false },
+  { key: 'resolution',      label: 'Resolution',       field: 'resolution',      multi: false },
+  { key: 'videoSource',     label: 'Source',           field: 'videoSource',     multi: false },
 ];
 
 export const QUICK_FILTER_CATEGORY_LABELS = Object.fromEntries(
@@ -497,6 +716,8 @@ export function collectCatalogFilterPools(movies = []) {
     seriesLanguage: new Map(),
     yearCounts: new Map(),
     year: new Set(),
+    resolutions: new Map(),
+    videoSources: new Map(),
   };
 
   const bump = (map, rawVal) => {
@@ -517,6 +738,11 @@ export function collectCatalogFilterPools(movies = []) {
     if (tax.audienceRating) bump(maps.ageRating, tax.audienceRating);
     (tax.productionScale || []).forEach((p) => bump(maps.productionScale, p));
     (tax.subGenres || []).forEach((s) => bump(maps.subGenre, s));
+
+    const resVal = inferLegacyResolution(m);
+    if (resVal) bump(maps.resolutions, resVal);
+    const effSrc = String(m.effectiveSource || transformVideoSourceForReencode(m.videoSource, m.isReencoded).effectiveSource || '').trim();
+    if (effSrc) bump(maps.videoSources, effSrc);
 
     const isSeries = m.contentType === 'series';
     splitLanguageTokens(m.language).forEach((lang) => {
@@ -539,6 +765,17 @@ export function collectCatalogFilterPools(movies = []) {
   const sortedByCount = (map) =>
     Array.from(map.values()).sort((a, b) => (b.count - a.count) || a.value.localeCompare(b.value));
 
+  const sortedResolutions = Array.from(maps.resolutions.values())
+    .map((e) => e.value)
+    .sort((a, b) => {
+      const ia = VIDEO_RESOLUTIONS.indexOf(a);
+      const ib = VIDEO_RESOLUTIONS.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
   return {
     genres: sortedAlpha(maps.storyGenre),
     formatMediums: sortedAlpha(maps.formatMedium),
@@ -550,6 +787,8 @@ export function collectCatalogFilterPools(movies = []) {
     filmLanguages: sortedAlpha(maps.filmLanguage),
     seriesLanguages: sortedAlpha(maps.seriesLanguage),
     years: Array.from(maps.year).sort((a, b) => b - a).map(String),
+    resolutions: sortedResolutions,
+    videoSources: sortedAlpha(maps.videoSources),
     ranked: {
       storyGenre: sortedByCount(maps.storyGenre),
       formatMedium: sortedByCount(maps.formatMedium),
@@ -559,6 +798,8 @@ export function collectCatalogFilterPools(movies = []) {
       subGenre: sortedByCount(maps.subGenre),
       language: sortedByCount(maps.language),
       releaseYear: Array.from(maps.yearCounts.values()).sort((a, b) => (b.count - a.count) || Number(b.value) - Number(a.value)),
+      resolution: sortedByCount(maps.resolutions),
+      videoSource: sortedByCount(maps.videoSources),
     },
   };
 }
@@ -583,7 +824,7 @@ export function movieMatchesQuickFilter(movie, pill) {
     case 'filmIndustry':
       return String(tax.filmIndustry || '').trim().toLowerCase() === targetLower;
     case 'ageRating':
-      return String(tax.audienceRating || '').trim().toLowerCase() === targetLower;
+      return String(tax.audienceRating || '').trim().toLowerCase() === normalizeAudienceRatingValue(value).toLowerCase();
     case 'productionScale':
       return (tax.productionScale || []).some((p) => String(p).toLowerCase() === targetLower);
     case 'subGenre':
@@ -592,6 +833,13 @@ export function movieMatchesQuickFilter(movie, pill) {
       return splitLanguageTokens(movie.language).some((tok) => tok.toLowerCase() === targetLower);
     case 'releaseYear':
       return String(movie.year ?? '').trim() === value;
+    case 'resolution':
+      return inferLegacyResolution(movie).toLowerCase() === targetLower;
+    case 'videoSource': {
+      const eff = String(movie.effectiveSource || transformVideoSourceForReencode(movie.videoSource, movie.isReencoded).effectiveSource || '').toLowerCase();
+      const base = String(movie.videoSource || '').toLowerCase();
+      return eff === targetLower || base === targetLower;
+    }
     default:
       return (tax.genres || []).some((g) => String(g).toLowerCase() === targetLower);
   }
@@ -690,6 +938,8 @@ export function matchesTaxonomyFilters(movie, filters = {}) {
     subGenre = '',
     language = '',
     releaseYear = '',
+    resolution = '',
+    videoSource = '',
     q = '',
   } = filters;
 
@@ -722,7 +972,7 @@ export function matchesTaxonomyFilters(movie, filters = {}) {
   }
 
   if (audienceRating) {
-    if (String(tax.audienceRating || '').toLowerCase() !== String(audienceRating).toLowerCase()) return false;
+    if (String(tax.audienceRating || '').toLowerCase() !== normalizeAudienceRatingValue(audienceRating).toLowerCase()) return false;
   }
 
   if (productionScale) {
@@ -748,6 +998,17 @@ export function matchesTaxonomyFilters(movie, filters = {}) {
     const targetYear = String(releaseYear).trim();
     const movieYear = String(movie.year ?? '').trim();
     if (!movieYear || movieYear !== targetYear) return false;
+  }
+
+  if (resolution) {
+    if (inferLegacyResolution(movie).toLowerCase() !== String(resolution).trim().toLowerCase()) return false;
+  }
+
+  if (videoSource) {
+    const srcTarget = String(videoSource).trim().toLowerCase();
+    const effSrc = String(movie.effectiveSource || transformVideoSourceForReencode(movie.videoSource, movie.isReencoded).effectiveSource || '').toLowerCase();
+    const baseSrc = String(movie.videoSource || '').toLowerCase();
+    if (effSrc !== srcTarget && baseSrc !== srcTarget) return false;
   }
 
   if (q && String(q).trim()) {

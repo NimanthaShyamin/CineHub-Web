@@ -735,29 +735,130 @@ body.low-data-mode .welcome-modal__card,
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   flex-shrink: 0;
   order: 1;
 }
 
-.pwa-install-btn {
+.pwa-install-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
+}
+
+.pwa-install-wrap[hidden] {
+  display: none !important;
+}
+
+.pwa-install-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 6px 12px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 13px;
   border-radius: var(--radius-pill);
-  background: var(--bg-glass);
-  border: 1px solid var(--primary-accent);
-  color: var(--primary-accent);
+  background-color: var(--bg-glass);
+  border: 1px solid rgba(var(--primary-accent-rgb), 0.34);
+  color: var(--text-main);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all var(--transition-smooth);
 }
 
-.pwa-install-btn:hover {
-  background: var(--primary-accent);
-  color: #000;
+.pwa-install-btn__icon {
+  color: var(--primary-accent);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.pwa-install-btn:hover,
+.pwa-install-btn[aria-expanded="true"] {
+  border-color: var(--primary-accent);
+  background-color: rgba(var(--primary-accent-rgb), 0.16);
+  color: var(--primary-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(var(--primary-accent-rgb), 0.26);
+}
+
+.pwa-install-btn:hover .pwa-install-btn__icon,
+.pwa-install-btn[aria-expanded="true"] .pwa-install-btn__icon {
+  color: var(--primary-accent-hover);
+}
+
+.pwa-install-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(296px, calc(100vw - 24px));
+  border-radius: var(--surface-dropdown-radius);
+  z-index: 99999 !important;
+  background: var(--surface-dropdown-bg) !important;
+  -webkit-backdrop-filter: var(--surface-dropdown-blur) !important;
+  backdrop-filter: var(--surface-dropdown-blur) !important;
+  border: var(--surface-dropdown-border) !important;
+  box-shadow: var(--surface-dropdown-shadow) !important;
+  padding: 10px 14px 12px;
+}
+
+.pwa-install-popover[hidden] {
+  display: none !important;
+}
+
+.pwa-install-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--surface-dropdown-divider);
+}
+
+.pwa-install-popover__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pwa-install-popover__close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pwa-install-popover__close:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  background: rgba(var(--primary-accent-rgb), 0.14);
+}
+
+.pwa-install-popover__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.pwa-install-popover__step strong {
+  color: var(--primary-accent);
+  font-weight: 700;
 }
 
 .data-mode-control {
@@ -766,18 +867,40 @@ body.low-data-mode .welcome-modal__card,
 }
 
 .data-mode-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  height: 36px;
+  padding: 0 12px;
   background-color: var(--bg-glass);
   border: 1px solid rgba(var(--primary-accent-rgb), 0.28);
   border-radius: var(--radius-pill);
   color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all var(--transition-smooth);
+}
+
+.data-mode-btn__dot {
+  display: none;
+}
+
+html.low-data-mode .pwa-install-btn,
+body.low-data-mode .pwa-install-btn,
+[data-low-data="true"] .pwa-install-btn,
+html.low-data-mode .data-mode-btn,
+body.low-data-mode .data-mode-btn,
+[data-low-data="true"] .data-mode-btn,
+html.low-data-mode .watchlist-nav-btn,
+body.low-data-mode .watchlist-nav-btn,
+[data-low-data="true"] .watchlist-nav-btn {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: #141926 !important;
+  transition: none !important;
 }
 
 .data-mode-btn:hover {
@@ -835,7 +958,7 @@ body.low-data-mode .welcome-modal__card,
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 34px;
+  height: 36px;
   min-width: 36px;
   padding: 0 10px;
   border-radius: var(--radius-pill);
@@ -1155,8 +1278,13 @@ body.low-data-mode .welcome-modal__card,
   );
 }
 
+.hero__slide.is-active-slide {
+  opacity: 1;
+  visibility: visible;
+}
+
 .hero__slide.is-active-slide .hero__backdrop-wrapper {
-  transform: scale(1);
+  transform: none;
   opacity: 1;
 }
 
@@ -1218,7 +1346,7 @@ body.low-data-mode .hero__content,
 
 .hero__slide.is-active-slide .hero__content {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .hero__badge-row {
@@ -2300,10 +2428,6 @@ body.low-data-mode .card-watchlist-btn {
     flex-shrink: 0;
   }
 
-  #pwa-install-btn {
-    order: 55;
-  }
-
   .genre-rail__container {
     padding-inline: 6px;
     scroll-padding-inline: 6px;
@@ -3289,14 +3413,17 @@ body.low-data-mode .imdb-explorer-modal::backdrop {
 html.low-data-mode .nav-lang-card,
 html.low-data-mode .search-dropdown,
 html.low-data-mode .watchlist-popover,
+html.low-data-mode .pwa-install-popover,
 html.low-data-mode .filters-popover,
 body.low-data-mode .nav-lang-card,
 body.low-data-mode .search-dropdown,
 body.low-data-mode .watchlist-popover,
+body.low-data-mode .pwa-install-popover,
 body.low-data-mode .filters-popover,
 [data-low-data="true"] .nav-lang-card,
 [data-low-data="true"] .search-dropdown,
 [data-low-data="true"] .watchlist-popover,
+[data-low-data="true"] .pwa-install-popover,
 [data-low-data="true"] .filters-popover {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -3607,6 +3734,122 @@ body.low-data-mode .footer-info-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background-color: rgba(10, 13, 20, 0.96);
+  }
+
+  /* Compact Single-Row Mobile Header (Zero Height Bloat / Zero Wrapping) */
+  .header,
+  .header.glass-panel,
+  .header.glass-header,
+  #main-header {
+    min-height: 56px;
+    padding: 6px 0;
+  }
+
+  .header__container {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .header__brand {
+    order: 0 !important;
+    gap: 7px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .header__brand .brand__logo-svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .header__brand .brand__text {
+    font-size: 1.08rem;
+    white-space: nowrap;
+  }
+
+  .header__actions {
+    order: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end;
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+
+  .data-mode-control,
+  .watchlist-nav-wrap,
+  .pwa-install-wrap {
+    order: 0 !important;
+  }
+
+  .data-mode-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .data-mode-btn__label,
+  .data-mode-btn__state {
+    display: none;
+  }
+
+  .data-mode-btn__dot {
+    display: block;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: rgba(156, 163, 175, 0.55);
+    border: 1px solid rgba(10, 13, 20, 0.9);
+    pointer-events: none;
+  }
+
+  .data-mode-btn[aria-checked="true"] .data-mode-btn__dot {
+    background-color: var(--primary-accent);
+    box-shadow: 0 0 6px var(--primary-accent);
+  }
+
+  .watchlist-nav-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .watchlist-nav-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.625rem;
+  }
+
+  .pwa-install-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    border-color: rgba(var(--primary-accent-rgb), 0.42);
+  }
+
+  .pwa-install-btn__label {
+    display: none;
   }
 
   .header__search,

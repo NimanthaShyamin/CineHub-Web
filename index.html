@@ -23,9 +23,10 @@
   <link rel="stylesheet" href="css/movie-page.css">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Favicon / Brand Symbol (Pure SVG) & PWA Manifest -->
+  <!-- Favicon / Brand Symbol (Pure SVG + PNG) & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
-  <link rel="apple-touch-icon" href="cinehub%20Logo.jpeg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -117,6 +118,7 @@
             </span>
             <span class="data-mode-btn__label">Data Saver</span>
             <span class="data-mode-btn__state" id="data-mode-state">OFF</span>
+            <span class="data-mode-btn__dot" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -153,15 +155,40 @@
           </div>
         </div>
 
-        <!-- PWA Native App Install Button (Dynamic) -->
-        <button type="button" id="pwa-install-btn" class="btn btn--secondary btn--sm pwa-install-btn" aria-label="Install Cinehub App" hidden>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Install</span>
-        </button>
+        <!-- PWA Native App Install Button & Fallback Instructions Popover -->
+        <div class="pwa-install-wrap" id="pwa-install-wrap">
+          <button
+            type="button"
+            id="pwa-install-btn"
+            class="pwa-install-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="pwa-install-popover"
+            aria-label="Install App"
+            title="Install CineHub App"
+          >
+            <svg class="pwa-install-btn__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="pwa-install-btn__label">Install</span>
+          </button>
+
+          <div
+            id="pwa-install-popover"
+            class="pwa-install-popover glass-panel"
+            role="dialog"
+            aria-label="Install CineHub App"
+            hidden
+          >
+            <div class="pwa-install-popover__header">
+              <span class="pwa-install-popover__title">Install CineHub App</span>
+              <button type="button" id="pwa-install-close-btn" class="pwa-install-popover__close" aria-label="Close install instructions">&times;</button>
+            </div>
+            <div id="pwa-install-popover-body" class="pwa-install-popover__body"></div>
+          </div>
+        </div>
 
         <!-- Navigation Menu Links (Desktop) -->
         <nav class="header__nav" aria-label="Primary Navigation">
@@ -213,7 +240,7 @@
               </div>
 
               <div class="hero__content">
-                <div class="hero__badge-row" id="hero-badge-row">
+                <div class="hero__badge-row" id="hero-badge-row" hidden>
                   <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating" hidden>
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -226,10 +253,8 @@
                   <span class="badge badge--meta" id="hero-badge-duration" hidden></span>
                 </div>
 
-                <h1 class="hero__title" id="hero-title">Cinehub</h1>
-                <p class="hero__synopsis" id="hero-synopsis">
-                  No titles have been published yet. Sign in to Admin CMS to import and publish your first movie or series.
-                </p>
+                <h1 class="hero__title" id="hero-title" hidden></h1>
+                <p class="hero__synopsis" id="hero-synopsis" hidden></p>
 
                 <div class="hero__actions" id="hero-actions-row">
                   <button 
@@ -331,6 +356,14 @@
               <div class="filter-field">
                 <span class="filter-field__label">Release Year</span>
                 <select id="home-filter-year" class="filter-select" aria-label="Release Year"><option value="">All Years</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Resolution</span>
+                <select id="home-filter-resolution" class="filter-select" aria-label="Resolution"><option value="">All Resolutions</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Source</span>
+                <select id="home-filter-source" class="filter-select" aria-label="Source"><option value="">All Sources</option></select>
               </div>
             </div>
           </div>
@@ -1065,6 +1098,14 @@
           <div class="filter-field">
             <span class="filter-field__label">Sub-Genre / Tag</span>
             <select id="imdb-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Resolution</span>
+            <select id="imdb-filter-resolution" class="filter-select" aria-label="Resolution"><option value="">All Resolutions</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Source</span>
+            <select id="imdb-filter-source" class="filter-select" aria-label="Source"><option value="">All Sources</option></select>
           </div>
         </div>
       </div>

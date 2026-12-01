@@ -10,6 +10,9 @@ import {
   AUDIENCE_RATINGS,
   PRODUCTION_SCALES,
   COMMON_MICRO_TAGS,
+  VIDEO_RESOLUTIONS,
+  VIDEO_SOURCES,
+  VIDEO_TECH_TAGS,
   QUICK_FILTER_CATEGORIES,
   QUICK_FILTER_CATEGORY_LABELS,
   collectCatalogFilterPools,
@@ -17,8 +20,12 @@ import {
   splitLanguageTokens,
   inferMovieTaxonomy,
   matchesTaxonomyFilters,
-  mergeCustomTaxonomy
+  mergeCustomTaxonomy,
+  normalizeAudienceRatingValue,
+  transformVideoSourceForReencode,
+  computeStreamQualityInfo
 } from './taxonomy.js';
+import { validateMovieStreamSelection } from './validation.js';
 import { enhanceAllGlassSelects } from './glass-select.js';
 import {
   formatCountryWithFlags,
@@ -131,7 +138,9 @@ const adminFilters = {
   productionScale: '',
   subGenre: '',
   language: '',
-  releaseYear: ''
+  releaseYear: '',
+  resolution: '',
+  videoSource: ''
 };
 
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
@@ -803,6 +812,11 @@ function getDefaultMoviePayload() {
     rating: '',
     duration: '',
     quality: '',
+    resolution: '',
+    videoSource: '',
+    effectiveSource: '',
+    isReencoded: false,
+    techTags: [],
     section: '',
     isFeatured: false,
     genres: [],
@@ -842,7 +856,7 @@ function getDefaultMoviePayload() {
 
 // ─── Close all open badge dropdown menus ─────────────────────────────────────
 function closeAllBadgeDropdowns() {
-  ['dropdown-content-type', 'dropdown-quality'].forEach((id) => {
+  ['dropdown-content-type'].forEach((id) => {
     const el = $(id);
     if (el) el.hidden = true;
   });
@@ -891,6 +905,11 @@ function openVisualEditor(movie = null, fromPopState = false) {
   if (!Array.isArray(currentEditingMovie.formatMedium)) currentEditingMovie.formatMedium = [];
   if (!Array.isArray(currentEditingMovie.productionScale)) currentEditingMovie.productionScale = [];
   if (!Array.isArray(currentEditingMovie.subGenres)) currentEditingMovie.subGenres = [];
+  if (!Array.isArray(currentEditingMovie.techTags)) currentEditingMovie.techTags = [];
+  currentEditingMovie.isReencoded = Boolean(currentEditingMovie.isReencoded);
+  if (currentEditingMovie.audienceRating) {
+    currentEditingMovie.audienceRating = normalizeAudienceRatingValue(currentEditingMovie.audienceRating);
+  }
 
   if (movie) {
     const inferred = inferMovieTaxonomy(currentEditingMovie, { preserveManual: true });
@@ -1051,13 +1070,18 @@ function renderVisualEditorCanvas() {
   }
 
   const qualityBadge = $('editor-badge-quality');
+  const streamMeta = computeStreamQualityInfo(m);
   if (qualityBadge) {
-    if (m.quality && m.quality.trim()) {
-      qualityBadge.textContent = `${m.quality} ULTRA HD ▾`;
+    if (streamMeta.isConfigured) {
+      qualityBadge.textContent = streamMeta.heroBadge;
+      qualityBadge.classList.remove('skeleton-ghost-badge', 'badge--quality-unset');
+    } else if (m.quality && m.quality.trim()) {
+      qualityBadge.textContent = `${streamMeta.heroBadge} • Set Source *`;
       qualityBadge.classList.remove('skeleton-ghost-badge');
+      qualityBadge.classList.add('badge--quality-unset');
     } else {
-      qualityBadge.textContent = 'Select Quality ▾';
-      qualityBadge.classList.add('skeleton-ghost-badge');
+      qualityBadge.textContent = 'Set Resolution & Source *';
+      qualityBadge.classList.add('skeleton-ghost-badge', 'badge--quality-unset');
     }
   }
 
@@ -1157,9 +1181,13 @@ function renderVisualEditorCanvas() {
   // Action Buttons Status
   const streamStatusText = $('editor-stream-status-text');
   if (streamStatusText) {
-    streamStatusText.textContent = m.hlsUrl && m.hlsUrl.trim()
-      ? '▶ Stream Ready (Click to edit)'
-      : '⚙️ Configure Video Stream (Required)';
+    const streamReady = Boolean(m.hlsUrl?.trim() && m.resolution?.trim() && m.videoSource?.trim());
+    const legacyStreamReady = Boolean(m.hlsUrl?.trim() && !streamReady);
+    streamStatusText.textContent = streamReady
+      ? `▶ ${computeStreamQualityInfo(m).cardBadge} (Click to edit)`
+      : legacyStreamReady
+        ? '⚙️ Set Resolution & Source *'
+        : '⚙️ Configure Video Stream (Required)';
   }
   const trailerStatusText = $('editor-trailer-status-text');
   if (trailerStatusText) {
@@ -1265,11 +1293,12 @@ function getCombinedFormatsList() {
 }
 
 function getCombinedRatingsList() {
-  const dbRatings = collectCatalogFilterPools(catalogMovies).audienceRatings;
+  const dbRatings = collectCatalogFilterPools(catalogMovies).audienceRatings.map(normalizeAudienceRatingValue);
+  const currentNorm = currentEditingMovie?.audienceRating ? [normalizeAudienceRatingValue(currentEditingMovie.audienceRating)] : [];
   return mergeUniqueStrings(
     AUDIENCE_RATINGS,
     dbRatings,
-    currentEditingMovie?.audienceRating ? [currentEditingMovie.audienceRating] : []
+    currentNorm
   );
 }
 
@@ -1695,7 +1724,9 @@ function renderEditorTaxonomyPanel() {
       opt.textContent = rat;
       ratingSelect.appendChild(opt);
     });
-    ratingSelect.value = currentEditingMovie.audienceRating || '';
+    ratingSelect.value = currentEditingMovie.audienceRating
+      ? normalizeAudienceRatingValue(currentEditingMovie.audienceRating)
+      : '';
     ratingSelect._glassSync?.();
   }
 
@@ -1831,7 +1862,9 @@ function initAdminTaxonomyControls() {
   });
 
   $('editor-audience-rating')?.addEventListener('change', (e) => {
-    if (currentEditingMovie) currentEditingMovie.audienceRating = (e.target.value || '').trim();
+    if (currentEditingMovie) {
+      currentEditingMovie.audienceRating = normalizeAudienceRatingValue((e.target.value || '').trim());
+    }
   });
 
   $('editor-rating-custom-btn')?.addEventListener('click', () => {
@@ -2068,27 +2101,11 @@ function initBadgeDropdowns() {
     });
   });
 
-  // Quality Dropdown
+  // Quality/Source Status Pill -> Opens Configure Video Stream & Sources Modal
   $('editor-badge-quality')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const dropdown = $('dropdown-quality');
-    if (!dropdown) return;
-    const isShown = !dropdown.hidden;
     closeAllBadgeDropdowns();
-    dropdown.hidden = isShown;
-  });
-
-  document.querySelectorAll('#dropdown-quality .editor-badge-option').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const val = btn.dataset.val;
-      if (currentEditingMovie) {
-        currentEditingMovie.quality = val;
-        $('editor-badge-quality')?.classList.remove('is-invalid-field');
-        renderVisualEditorCanvas();
-      }
-      closeAllBadgeDropdowns();
-    });
+    openEditorStreamModal();
   });
 
   // Close dropdowns on outside click
@@ -2711,24 +2728,197 @@ function initUrlModal() {
 }
 
 // ─── Stream & Multi-Server Modal Controller ──────────────────────────────────
+let streamModalDraftReencoded = false;
+let streamModalDraftTechTags = [];
+
+function syncStreamModalSourceLabels() {
+  const sourceSel = $('editor-stream-source');
+  if (!sourceSel) return;
+  const currentVal = sourceSel.value;
+
+  sourceSel.innerHTML = '<option value="">Select Source...</option>';
+  VIDEO_SOURCES.forEach((src) => {
+    const opt = document.createElement('option');
+    opt.value = src;
+    if (streamModalDraftReencoded) {
+      const transformed = transformVideoSourceForReencode(src, true);
+      const displayTarget = transformed.note
+        ? `${transformed.effectiveSource} (${transformed.note})`
+        : transformed.effectiveSource;
+      opt.textContent = displayTarget === src ? src : `${src} → ${displayTarget}`;
+    } else {
+      opt.textContent = src;
+    }
+    sourceSel.appendChild(opt);
+  });
+
+  if (currentVal && VIDEO_SOURCES.includes(currentVal)) {
+    sourceSel.value = currentVal;
+  } else {
+    sourceSel.value = '';
+  }
+  sourceSel._glassSync?.();
+}
+
+function syncStreamModalPreview() {
+  const previewEl = $('editor-stream-preview-badge');
+  const toggleBtn = $('editor-reencoded-toggle');
+  if (toggleBtn) {
+    toggleBtn.classList.toggle('is-on', streamModalDraftReencoded);
+    toggleBtn.setAttribute('aria-pressed', String(streamModalDraftReencoded));
+    toggleBtn.textContent = streamModalDraftReencoded ? 'Re-encoded: ON' : 'Original Source';
+  }
+  if (!previewEl) return;
+
+  const resVal = $('editor-stream-resolution')?.value || '';
+  const srcVal = $('editor-stream-source')?.value || '';
+  const meta = computeStreamQualityInfo({
+    resolution: resVal,
+    videoSource: srcVal,
+    isReencoded: streamModalDraftReencoded,
+    techTags: streamModalDraftTechTags,
+  });
+
+  if (meta.isConfigured) {
+    previewEl.textContent = meta.previewBadge;
+    previewEl.classList.remove('badge--quality-unset');
+  } else if (resVal || srcVal) {
+    previewEl.textContent = `${resVal || 'Select Resolution'} • ${srcVal ? transformVideoSourceForReencode(srcVal, streamModalDraftReencoded).effectiveSource : 'Select Source'}`;
+    previewEl.classList.add('badge--quality-unset');
+  } else {
+    previewEl.textContent = 'Select Resolution & Source';
+    previewEl.classList.add('badge--quality-unset');
+  }
+}
+
+function renderModalTechTags() {
+  const wrap = $('editor-tech-tags-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const activeLower = new Set(streamModalDraftTechTags.map((t) => t.toLowerCase()));
+  VIDEO_TECH_TAGS.forEach((tag) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isOn = activeLower.has(tag.toLowerCase());
+    btn.className = `taxonomy-chip-btn${isOn ? ' is-active' : ''}`;
+    btn.textContent = tag;
+    btn.setAttribute('aria-pressed', String(isOn));
+    btn.addEventListener('click', () => {
+      const idx = streamModalDraftTechTags.findIndex((t) => t.toLowerCase() === tag.toLowerCase());
+      if (idx >= 0) streamModalDraftTechTags.splice(idx, 1);
+      else streamModalDraftTechTags.push(tag);
+      renderModalTechTags();
+      syncStreamModalPreview();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function clearStreamModalInvalidMarks() {
+  [$('editor-stream-url'), $('editor-stream-resolution'), $('editor-stream-source')].forEach((el) => {
+    el?.classList.remove('is-invalid-field');
+    el?.closest('.glass-select')?.classList.remove('is-invalid-field');
+  });
+}
+
+function highlightMissingStreamModalFields(errors) {
+  clearStreamModalInvalidMarks();
+  let firstTarget = null;
+  const markInvalid = (el) => {
+    if (!el) return;
+    el.classList.add('is-invalid-field');
+    const glassWrap = el.closest('.glass-select');
+    if (glassWrap) glassWrap.classList.add('is-invalid-field');
+    const focusTarget = glassWrap?.querySelector('.glass-select__trigger') || el;
+    if (!firstTarget) firstTarget = focusTarget;
+  };
+  if (errors.hlsUrl) markInvalid($('editor-stream-url'));
+  if (errors.resolution) markInvalid($('editor-stream-resolution'));
+  if (errors.videoSource) markInvalid($('editor-stream-source'));
+  if (firstTarget) firstTarget.focus?.();
+}
+
+function openEditorStreamModal({ highlightMissing = false } = {}) {
+  const dialog = $('editor-stream-modal');
+  if (!dialog || !currentEditingMovie) return;
+  $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
+
+  const streamUrlInput = $('editor-stream-url');
+  const resSelect = $('editor-stream-resolution');
+  const srcSelect = $('editor-stream-source');
+
+  if (streamUrlInput) streamUrlInput.value = currentEditingMovie.hlsUrl || '';
+
+  if (resSelect) {
+    resSelect.innerHTML = '<option value="">Select Resolution...</option>';
+    VIDEO_RESOLUTIONS.forEach((res) => {
+      const opt = document.createElement('option');
+      opt.value = res;
+      opt.textContent = res;
+      resSelect.appendChild(opt);
+    });
+    resSelect.value = VIDEO_RESOLUTIONS.includes(currentEditingMovie.resolution) ? currentEditingMovie.resolution : '';
+    resSelect._glassSync?.();
+  }
+
+  streamModalDraftReencoded = Boolean(currentEditingMovie.isReencoded);
+  streamModalDraftTechTags = Array.isArray(currentEditingMovie.techTags) ? [...currentEditingMovie.techTags] : [];
+
+  syncStreamModalSourceLabels();
+  if (srcSelect) {
+    srcSelect.value = VIDEO_SOURCES.includes(currentEditingMovie.videoSource) ? currentEditingMovie.videoSource : '';
+    srcSelect._glassSync?.();
+  }
+
+  renderModalTechTags();
+  syncStreamModalPreview();
+  clearStreamModalInvalidMarks();
+
+  renderModalServers();
+  renderModalSubtitles();
+  enhanceAllGlassSelects(dialog);
+  if (!dialog.open) dialog.showModal();
+
+  if (highlightMissing) {
+    const check = validateMovieStreamSelection({
+      hlsUrl: streamUrlInput?.value || '',
+      resolution: resSelect?.value || '',
+      videoSource: srcSelect?.value || '',
+    });
+    if (!check.valid) highlightMissingStreamModalFields(check.errors);
+  }
+}
+
 function initStreamModal() {
   const dialog = $('editor-stream-modal');
   if (!dialog) return;
 
-  $('editor-config-stream-btn')?.addEventListener('click', () => {
-    if (!currentEditingMovie) return;
-    $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
-
-    const streamUrlInput = $('editor-stream-url');
-    if (streamUrlInput) streamUrlInput.value = currentEditingMovie.hlsUrl || '';
-
-    renderModalServers();
-    renderModalSubtitles();
-    dialog.showModal();
-  });
+  $('editor-config-stream-btn')?.addEventListener('click', () => openEditorStreamModal());
 
   $('stream-modal-close')?.addEventListener('click', () => dialog.close());
   bindDialogBackdropClose(dialog, () => dialog.close());
+
+  $('editor-stream-url')?.addEventListener('input', () => {
+    $('editor-stream-url')?.classList.remove('is-invalid-field');
+  });
+
+  $('editor-stream-resolution')?.addEventListener('change', () => {
+    $('editor-stream-resolution')?.classList.remove('is-invalid-field');
+    $('editor-stream-resolution')?.closest('.glass-select')?.classList.remove('is-invalid-field');
+    syncStreamModalPreview();
+  });
+
+  $('editor-stream-source')?.addEventListener('change', () => {
+    $('editor-stream-source')?.classList.remove('is-invalid-field');
+    $('editor-stream-source')?.closest('.glass-select')?.classList.remove('is-invalid-field');
+    syncStreamModalPreview();
+  });
+
+  $('editor-reencoded-toggle')?.addEventListener('click', () => {
+    streamModalDraftReencoded = !streamModalDraftReencoded;
+    syncStreamModalSourceLabels();
+    syncStreamModalPreview();
+  });
 
   // Servers repeater inside modal
   $('editor-add-server-btn')?.addEventListener('click', () => {
@@ -2746,16 +2936,38 @@ function initStreamModal() {
 
   $('stream-modal-save')?.addEventListener('click', () => {
     if (!currentEditingMovie) return;
-    const url = $('editor-stream-url')?.value.trim();
-    if (!url) {
-      showToast('Please provide a stream URL.', true);
+    const hlsUrl = ($('editor-stream-url')?.value || '').trim();
+    const resolution = ($('editor-stream-resolution')?.value || '').trim();
+    const videoSource = ($('editor-stream-source')?.value || '').trim();
+
+    const check = validateMovieStreamSelection({ hlsUrl, resolution, videoSource });
+    if (!check.valid) {
+      highlightMissingStreamModalFields(check.errors);
+      showToast(`Please select ${check.missing.join(' & ')} before applying.`, true);
       return;
     }
-    currentEditingMovie.hlsUrl = url;
+
+    const meta = computeStreamQualityInfo({
+      resolution,
+      videoSource,
+      isReencoded: streamModalDraftReencoded,
+      techTags: streamModalDraftTechTags,
+    });
+
+    currentEditingMovie.hlsUrl = hlsUrl;
+    currentEditingMovie.resolution = resolution;
+    currentEditingMovie.videoSource = videoSource;
+    currentEditingMovie.isReencoded = streamModalDraftReencoded;
+    currentEditingMovie.effectiveSource = meta.effectiveSource;
+    currentEditingMovie.techTags = [...meta.techTags];
+    currentEditingMovie.quality = meta.cardBadge;
+
     $('editor-config-stream-btn')?.classList.remove('is-invalid-field');
+    $('editor-badge-quality')?.classList.remove('is-invalid-field');
+    clearStreamModalInvalidMarks();
     dialog.close();
     renderVisualEditorCanvas();
-    showToast('Video stream configuration updated.');
+    showToast(`Stream configured (${meta.heroBadge}).`);
   });
 }
 
@@ -2940,7 +3152,7 @@ function initVisualEditorTopbar() {
         currentEditingMovie.filmIndustry = meta.filmIndustry;
       }
       if (meta.audienceRating) {
-        currentEditingMovie.audienceRating = meta.audienceRating;
+        currentEditingMovie.audienceRating = normalizeAudienceRatingValue(meta.audienceRating);
       }
       if (Array.isArray(meta.productionScale) && meta.productionScale.length) {
         currentEditingMovie.productionScale = meta.productionScale;
@@ -2949,8 +3161,7 @@ function initVisualEditorTopbar() {
         currentEditingMovie.subGenres = meta.subGenres;
       }
 
-      // If quality or section or content type not set, infer sensible defaults
-      if (!currentEditingMovie.quality) currentEditingMovie.quality = '4K';
+      // Leave Resolution & Source explicitly unset for admin verification; only default section & contentType
       if (!currentEditingMovie.section) currentEditingMovie.section = 'trending';
       if (meta.contentType) {
         currentEditingMovie.contentType = meta.contentType;
@@ -2996,7 +3207,18 @@ function initVisualEditorTopbar() {
     const hlsUrl = (currentEditingMovie.hlsUrl || '').trim();
     const posterNormal = (currentEditingMovie.posterNormal || '').trim();
     const contentType = (currentEditingMovie.contentType || '').trim();
-    const quality = (currentEditingMovie.quality || '').trim();
+    const resolution = (currentEditingMovie.resolution || '').trim();
+    const videoSource = (currentEditingMovie.videoSource || '').trim();
+    const isReencoded = Boolean(currentEditingMovie.isReencoded);
+    const techTags = Array.isArray(currentEditingMovie.techTags) ? currentEditingMovie.techTags : [];
+    const streamMeta = computeStreamQualityInfo({
+      resolution,
+      videoSource,
+      isReencoded,
+      techTags,
+      quality: currentEditingMovie.quality || '',
+    });
+    const quality = streamMeta.isConfigured ? streamMeta.cardBadge : (currentEditingMovie.quality || '').trim();
     const section = (currentEditingMovie.section || 'trending').trim();
 
     const missingFields = [];
@@ -3020,15 +3242,6 @@ function initVisualEditorTopbar() {
       }
     }
 
-    if (!hlsUrl) {
-      missingFields.push('Video Stream URL');
-      const el = $('editor-config-stream-btn');
-      if (el) {
-        el.classList.add('is-invalid-field');
-        if (!firstInvalidEl) firstInvalidEl = el;
-      }
-    }
-
     if (!contentType) {
       missingFields.push('Content Type');
       const el = $('editor-badge-content-type');
@@ -3038,19 +3251,31 @@ function initVisualEditorTopbar() {
       }
     }
 
-    if (!quality) {
-      missingFields.push('Quality');
-      const el = $('editor-badge-quality');
-      if (el) {
-        el.classList.add('is-invalid-field');
-        if (!firstInvalidEl) firstInvalidEl = el;
+    const streamCheck = validateMovieStreamSelection({ hlsUrl, resolution, videoSource });
+    if (!streamCheck.valid) {
+      missingFields.push(...streamCheck.missing);
+      const btn = $('editor-config-stream-btn');
+      const badgeEl = $('editor-badge-quality');
+      if (btn) {
+        btn.classList.add('is-invalid-field');
+        if (!firstInvalidEl) firstInvalidEl = btn;
       }
+      if (badgeEl) badgeEl.classList.add('is-invalid-field');
     }
 
     if (missingFields.length > 0) {
-      showToast(`Please fill required fields: ${missingFields.join(', ')}`, true);
-      if (firstInvalidEl) {
-        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!streamCheck.valid) {
+        showToast(`Please select ${streamCheck.missing.join(' & ')} in Configure Video Stream & Sources.`, true);
+        if (!title || !posterNormal || !contentType) {
+          firstInvalidEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          openEditorStreamModal({ highlightMissing: true });
+        }
+      } else {
+        showToast(`Please fill required fields: ${missingFields.join(', ')}`, true);
+        if (firstInvalidEl) {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }
       return;
     }
@@ -3061,6 +3286,11 @@ function initVisualEditorTopbar() {
       hlsUrl,
       posterNormal,
       contentType,
+      resolution,
+      videoSource,
+      effectiveSource: streamMeta.effectiveSource,
+      isReencoded,
+      techTags,
       quality,
       section,
       isFeatured: Boolean(currentEditingMovie.isFeatured),
@@ -3142,6 +3372,8 @@ function countActiveAdminFilters() {
   if (adminFilters.subGenre) count++;
   if (adminFilters.language) count++;
   if (adminFilters.releaseYear) count++;
+  if (adminFilters.resolution) count++;
+  if (adminFilters.videoSource) count++;
   return count;
 }
 
@@ -3191,6 +3423,8 @@ function populateAdminFilterSelects(movies = catalogMovies) {
   populateAdminFilterSelect($('admin-filter-subgenre'), 'All Micro-Tags', '', pools.subGenres);
   populateAdminFilterSelect($('admin-filter-year'), 'All Years', '', pools.years);
   populateAdminFilterSelect($('admin-filter-language'), 'All Languages', '', pools.languages);
+  populateAdminFilterSelect($('admin-filter-resolution'), 'All Resolutions', '', pools.resolutions);
+  populateAdminFilterSelect($('admin-filter-source'), 'All Sources', '', pools.videoSources);
   updateAdminFiltersUI();
 }
 
@@ -3230,7 +3464,9 @@ function initAdminFiltersPopover() {
     ['admin-filter-scale', 'productionScale'],
     ['admin-filter-subgenre', 'subGenre'],
     ['admin-filter-language', 'language'],
-    ['admin-filter-year', 'releaseYear']
+    ['admin-filter-year', 'releaseYear'],
+    ['admin-filter-resolution', 'resolution'],
+    ['admin-filter-source', 'videoSource']
   ];
 
   bindings.forEach(([id, key]) => {
@@ -3250,9 +3486,14 @@ function initAdminFiltersPopover() {
     adminFilters.subGenre = '';
     adminFilters.language = '';
     adminFilters.releaseYear = '';
+    adminFilters.resolution = '';
+    adminFilters.videoSource = '';
     if ($('admin-filter-genre')) $('admin-filter-genre').value = 'all';
-    ['admin-filter-format', 'admin-filter-industry', 'admin-filter-rating', 'admin-filter-scale', 'admin-filter-subgenre', 'admin-filter-language', 'admin-filter-year']
-      .forEach((id) => { if ($(id)) $(id).value = ''; });
+    ['admin-filter-format', 'admin-filter-industry', 'admin-filter-rating', 'admin-filter-scale', 'admin-filter-subgenre', 'admin-filter-language', 'admin-filter-year', 'admin-filter-resolution', 'admin-filter-source']
+      .forEach((id) => {
+        const el = $(id);
+        if (el) { el.value = ''; el._glassSync?.(); }
+      });
     updateAdminFiltersUI();
     renderCatalogTable();
   });
@@ -3361,7 +3602,7 @@ function renderCatalogTable() {
     const qualTd = document.createElement('td');
     const qualTag = document.createElement('span');
     qualTag.className = 'pill-tag';
-    qualTag.textContent = movie.quality || 'HD';
+    qualTag.textContent = computeStreamQualityInfo(movie).cardBadge || movie.quality || 'HD';
     qualTd.appendChild(qualTag);
 
     // Rating cell
@@ -4151,6 +4392,8 @@ function renderHpGenrePillsEditor() {
       subGenre: pools.subGenres,
       language: pools.languages,
       releaseYear: pools.years,
+      resolution: pools.resolutions,
+      videoSource: pools.videoSources,
     };
 
     const choices = [];

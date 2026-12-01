@@ -27,6 +27,7 @@ import { initSearch } from './search.js';
 import { validateCommentFields } from './validation.js';
 import { enhanceAllGlassSelects } from './glass-select.js';
 import { formatCountryWithFlags } from './countries.js';
+import { computeStreamQualityInfo, formatAgeRatingLabel } from './taxonomy.js';
 import { normalizeHomePageConfig, normalizeWelcomePopupConfig, formatWelcomeMessageHtml } from './homepage-defaults.js';
 
 let hlsInstance = null;
@@ -772,8 +773,12 @@ function renderMovieDetails(movie) {
 
   const certBadge = $('movie-certification');
   if (certBadge) {
-    if (movie.certification && movie.certification.trim()) {
-      certBadge.textContent = movie.certification.trim();
+    const rawAge = (movie.audienceRating && String(movie.audienceRating).trim())
+      || (movie.certification && String(movie.certification).trim())
+      || '';
+    const formattedAge = formatAgeRatingLabel(rawAge);
+    if (formattedAge) {
+      certBadge.textContent = formattedAge;
       certBadge.hidden = false;
     } else {
       certBadge.hidden = true;
@@ -782,8 +787,9 @@ function renderMovieDetails(movie) {
 
   const qualityBadge = $('movie-quality');
   if (qualityBadge) {
-    if (movie.quality && movie.quality.trim()) {
-      qualityBadge.textContent = `${movie.quality.trim()} ULTRA HD`;
+    const qMeta = computeStreamQualityInfo(movie);
+    if (qMeta.detailBadge) {
+      qualityBadge.textContent = qMeta.detailBadge;
       qualityBadge.hidden = false;
     } else {
       qualityBadge.hidden = true;
@@ -1693,7 +1699,7 @@ async function navigateToPerson(personNameOrSlug) {
                             class="movie-card__poster" 
                             loading="lazy"
                           >
-                          <span class="badge badge--quality movie-card__badge-quality">${m.quality || 'HD'}</span>
+                          <span class="badge badge--quality movie-card__badge-quality">${computeStreamQualityInfo(m).cardBadge || m.quality || 'HD'}</span>
                         </div>
                         <div class="movie-card__body">
                           <h3 class="movie-card__title">${m.title}</h3>

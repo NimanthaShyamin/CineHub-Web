@@ -9,8 +9,8 @@ import { fileURLToPath } from 'url';
 import Movie from '../models/Movie.js';
 import Person from '../models/Person.js';
 import { requireApiKey } from '../middleware/auth.js';
-import { inferMovieTaxonomy } from '../../js/taxonomy.js';
-import { validateCommentFields } from '../../js/validation.js';
+import { inferMovieTaxonomy, computeStreamQualityInfo, normalizeAudienceRatingValue } from '../../js/taxonomy.js';
+import { validateCommentFields, validateMovieStreamSelection } from '../../js/validation.js';
 import { syncMoviePeople, syncAllCatalogPeople, removeMovieFromPeople, cleanupOrphanedPeople, readJsonPeople } from '../services/peopleService.js';
 import { fetchDualApiMetadata, fetchTvMazeMetadata } from '../services/metadataService.js';
 import { syncHomePageConfigAutoFill } from './homepageRoutes.js';
@@ -80,6 +80,23 @@ function normalizePayload(body, existing = null) {
     posterLow = posterNormal.replace(/\._V1_.*?\.jpg$/i, '._V1_UX150_.jpg');
   }
 
+  const resolution = body.resolution !== undefined ? String(body.resolution || '').trim() : String(existing?.resolution || '').trim();
+  const videoSource = body.videoSource !== undefined ? String(body.videoSource || '').trim() : String(existing?.videoSource || '').trim();
+  const isReencoded = body.isReencoded !== undefined ? Boolean(body.isReencoded) : Boolean(existing?.isReencoded);
+  const techTags = Array.isArray(body.techTags)
+    ? body.techTags.map((s) => String(s || '').trim()).filter(Boolean)
+    : Array.isArray(existing?.techTags)
+      ? existing.techTags.map((s) => String(s || '').trim()).filter(Boolean)
+      : [];
+  const rawQuality = body.quality !== undefined ? String(body.quality || '').trim() : String(existing?.quality || '').trim();
+  const streamQuality = computeStreamQualityInfo({
+    resolution,
+    videoSource,
+    isReencoded,
+    techTags,
+    quality: rawQuality,
+  });
+
   const basePayload = {
     title,
     slug: body.slug ? slugify(body.slug) : existing?.slug || slugify(title),
@@ -87,7 +104,12 @@ function normalizePayload(body, existing = null) {
     year: body.year !== undefined ? Number(body.year) || null : existing?.year ?? null,
     rating: String(body.rating ?? existing?.rating ?? 'NR').trim(),
     duration: (body.duration ?? existing?.duration ?? '').trim(),
-    quality: ['HD', '4K', 'SD', '1080p', '720p'].includes(body.quality) ? body.quality : existing?.quality || 'HD',
+    quality: streamQuality.isConfigured ? streamQuality.cardBadge : rawQuality,
+    resolution,
+    videoSource,
+    effectiveSource: streamQuality.effectiveSource,
+    isReencoded,
+    techTags,
     genres: Array.isArray(body.genres)
       ? body.genres
       : body.genres !== undefined
@@ -176,9 +198,11 @@ function normalizePayload(body, existing = null) {
     filmIndustry: body.filmIndustry !== undefined
       ? String(body.filmIndustry || '').trim()
       : (existing?.filmIndustry || '').trim(),
-    audienceRating: body.audienceRating !== undefined
-      ? String(body.audienceRating || '').trim()
-      : (existing?.audienceRating || '').trim(),
+    audienceRating: normalizeAudienceRatingValue(
+      body.audienceRating !== undefined
+        ? String(body.audienceRating || '').trim()
+        : (existing?.audienceRating || '').trim()
+    ),
     productionScale: Array.isArray(body.productionScale)
       ? body.productionScale.map((s) => String(s).trim()).filter(Boolean)
       : body.productionScale !== undefined
@@ -923,8 +947,15 @@ router.get('/:id', async (req, res) => {
 router.post('/', requireApiKey, async (req, res) => {
   try {
     const payload = normalizePayload(req.body);
-    if (!payload.title || !payload.hlsUrl) {
-      return res.status(400).json({ error: 'Title and HLS Stream URL are required.' });
+    if (!payload.title) {
+      return res.status(400).json({ error: 'Title is required.' });
+    }
+    const streamCheck = validateMovieStreamSelection(payload);
+    if (!streamCheck.valid) {
+      return res.status(400).json({
+        error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
+        fieldErrors: streamCheck.errors,
+      });
     }
 
     if (isDbConnected()) {
@@ -973,6 +1004,16 @@ router.put('/:id', requireApiKey, async (req, res) => {
       if (!existing) return res.status(404).json({ error: 'Movie not found.' });
 
       const payload = normalizePayload(req.body, existing);
+      const streamFieldsSubmitted = req.body?.hlsUrl !== undefined || req.body?.resolution !== undefined || req.body?.videoSource !== undefined;
+      if (streamFieldsSubmitted) {
+        const streamCheck = validateMovieStreamSelection(payload);
+        if (!streamCheck.valid) {
+          return res.status(400).json({
+            error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
+            fieldErrors: streamCheck.errors,
+          });
+        }
+      }
       if (req.body?.resetOthersHero && payload.isFeatured) {
         await Movie.updateMany({ _id: { $ne: existing._id } }, { $set: { isFeatured: false } });
       }
@@ -992,6 +1033,16 @@ router.put('/:id', requireApiKey, async (req, res) => {
     if (idx === -1) return res.status(404).json({ error: 'Movie not found.' });
 
     const payload = normalizePayload(req.body, allJson[idx]);
+    const streamFieldsSubmitted = req.body?.hlsUrl !== undefined || req.body?.resolution !== undefined || req.body?.videoSource !== undefined;
+    if (streamFieldsSubmitted) {
+      const streamCheck = validateMovieStreamSelection(payload);
+      if (!streamCheck.valid) {
+        return res.status(400).json({
+          error: `Please select ${streamCheck.missing.join(', ')} in Configure Video Stream & Sources.`,
+          fieldErrors: streamCheck.errors,
+        });
+      }
+    }
     if (req.body?.resetOthersHero && payload.isFeatured) {
       allJson.forEach((m, i) => {
         if (i !== idx) m.isFeatured = false;

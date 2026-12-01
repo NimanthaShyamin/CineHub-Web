@@ -9,7 +9,7 @@
  * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.50.0';
+const CACHE_VERSION = 'cinehub-v1.55.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -36,6 +36,8 @@ const STATIC_ASSETS = [
   '/js/client-guard.js',
   '/js/player.js',
   '/assets/icons/logo.svg',
+  '/assets/icons/icon-192.png',
+  '/assets/icons/icon-512.png',
 ];
 
 // Install: pre-cache application shell

@@ -23,9 +23,10 @@
   <link rel="stylesheet" href="css/movie-page.css">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Favicon / Brand Symbol (Pure SVG) & PWA Manifest -->
+  <!-- Favicon / Brand Symbol (Pure SVG + PNG) & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
-  <link rel="apple-touch-icon" href="cinehub%20Logo.jpeg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -117,6 +118,7 @@
             </span>
             <span class="data-mode-btn__label">Data Saver</span>
             <span class="data-mode-btn__state" id="data-mode-state">OFF</span>
+            <span class="data-mode-btn__dot" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -153,15 +155,40 @@
           </div>
         </div>
 
-        <!-- PWA Native App Install Button (Dynamic) -->
-        <button type="button" id="pwa-install-btn" class="btn btn--secondary btn--sm pwa-install-btn" aria-label="Install Cinehub App" hidden>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Install</span>
-        </button>
+        <!-- PWA Native App Install Button & Fallback Instructions Popover -->
+        <div class="pwa-install-wrap" id="pwa-install-wrap">
+          <button
+            type="button"
+            id="pwa-install-btn"
+            class="pwa-install-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="pwa-install-popover"
+            aria-label="Install App"
+            title="Install CineHub App"
+          >
+            <svg class="pwa-install-btn__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="pwa-install-btn__label">Install</span>
+          </button>
+
+          <div
+            id="pwa-install-popover"
+            class="pwa-install-popover glass-panel"
+            role="dialog"
+            aria-label="Install CineHub App"
+            hidden
+          >
+            <div class="pwa-install-popover__header">
+              <span class="pwa-install-popover__title">Install CineHub App</span>
+              <button type="button" id="pwa-install-close-btn" class="pwa-install-popover__close" aria-label="Close install instructions">&times;</button>
+            </div>
+            <div id="pwa-install-popover-body" class="pwa-install-popover__body"></div>
+          </div>
+        </div>
 
         <!-- Navigation Menu Links (Desktop) -->
         <nav class="header__nav" aria-label="Primary Navigation">
@@ -195,61 +222,73 @@
 
       <!-- FEATURED HERO BANNER -->
       <section class="hero" id="hero-banner" aria-label="Featured Movie">
-        <div class="hero__backdrop-wrapper">
-          <img 
-            src="" 
-            alt="Hero Backdrop" 
-            class="hero__backdrop"
-            id="hero-backdrop-img"
-            width="1600" 
-            height="900" 
-            fetchpriority="high"
-            hidden
-          >
-          <div class="hero__gradient-overlay"></div>
-        </div>
+        <div class="hero__viewport" id="hero-viewport">
+          <div class="hero__track" id="hero-track">
+            <article class="hero__slide is-active-slide" id="hero-initial-slide">
+              <div class="hero__backdrop-wrapper">
+                <img 
+                  src="" 
+                  alt="Hero Backdrop" 
+                  class="hero__backdrop"
+                  id="hero-backdrop-img"
+                  width="1600" 
+                  height="900" 
+                  fetchpriority="high"
+                  hidden
+                >
+                <div class="hero__gradient-overlay"></div>
+              </div>
 
-        <div class="hero__content">
-          <div class="hero__badge-row" id="hero-badge-row">
-            <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating" hidden>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span id="hero-rating-text">IMDB</span>
-            </button>
-            <span class="badge badge--primary" id="hero-featured-badge" hidden>FEATURED SPOTLIGHT</span>
-            <span class="badge badge--quality" id="hero-badge-quality" hidden>4K ULTRA HD</span>
-            <span class="badge badge--meta" id="hero-badge-year" hidden></span>
-            <span class="badge badge--meta" id="hero-badge-duration" hidden></span>
-          </div>
+              <div class="hero__content">
+                <div class="hero__badge-row" id="hero-badge-row" hidden>
+                  <button type="button" class="badge badge--rating badge--rating-interactive badge--imdb-cta" id="hero-badge-rating" title="Explore titles by IMDb rating" hidden>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="hero-rating-text">IMDB</span>
+                  </button>
+                  <span class="badge badge--primary" id="hero-featured-badge" hidden>FEATURED SPOTLIGHT</span>
+                  <span class="badge badge--quality" id="hero-badge-quality" hidden>4K ULTRA HD</span>
+                  <span class="badge badge--meta" id="hero-badge-year" hidden></span>
+                  <span class="badge badge--meta" id="hero-badge-duration" hidden></span>
+                </div>
 
-          <h1 class="hero__title" id="hero-title">Cinehub</h1>
-          <p class="hero__synopsis" id="hero-synopsis">
-            No titles have been published yet. Sign in to Admin CMS to import and publish your first movie or series.
-          </p>
+                <h1 class="hero__title" id="hero-title" hidden></h1>
+                <p class="hero__synopsis" id="hero-synopsis" hidden></p>
 
-          <div class="hero__actions" id="hero-actions-row">
-            <button 
-              type="button" 
-              class="btn btn--primary btn--play" 
-              id="hero-play-btn"
-              aria-label="Watch featured movie"
-              hidden
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
-              </svg>
-              <span>Watch Now</span>
-            </button>
-            
-            <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie" hidden>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              <span>More Info</span>
-            </button>
+                <div class="hero__actions" id="hero-actions-row">
+                  <button 
+                    type="button" 
+                    class="btn btn--primary btn--play" 
+                    id="hero-play-btn"
+                    aria-label="Watch featured movie"
+                    hidden
+                  >
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path>
+                    </svg>
+                    <span>Watch Now</span>
+                  </button>
+
+                  <button type="button" class="btn btn--trailer" id="hero-home-trailer-btn" aria-label="Watch movie trailer" hidden>
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                      <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"></rect>
+                      <path d="M10 8.8L15.8 12L10 15.2Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"></path>
+                    </svg>
+                    <span>Trailer</span>
+                  </button>
+                  
+                  <button type="button" class="btn btn--glass" id="hero-info-btn" aria-label="View more details about featured movie" hidden>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>More Info</span>
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -310,19 +349,28 @@
                 <span class="filter-field__label">Sub-Genre / Tag</span>
                 <select id="home-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
               </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Language</span>
+                <select id="home-filter-language" class="filter-select" aria-label="Language"><option value="">All Languages</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Release Year</span>
+                <select id="home-filter-year" class="filter-select" aria-label="Release Year"><option value="">All Years</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Resolution</span>
+                <select id="home-filter-resolution" class="filter-select" aria-label="Resolution"><option value="">All Resolutions</option></select>
+              </div>
+              <div class="filter-field">
+                <span class="filter-field__label">Source</span>
+                <select id="home-filter-source" class="filter-select" aria-label="Source"><option value="">All Sources</option></select>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="genre-rail__container">
-          <button type="button" class="genre-pill active" data-genre="all">All Genres</button>
-          <button type="button" class="genre-pill" data-genre="Action">Action</button>
-          <button type="button" class="genre-pill" data-genre="Sci-Fi">Sci-Fi</button>
-          <button type="button" class="genre-pill" data-genre="Thriller">Thriller</button>
-          <button type="button" class="genre-pill" data-genre="Cyberpunk">Cyberpunk</button>
-          <button type="button" class="genre-pill" data-genre="Adventure">Adventure</button>
-          <button type="button" class="genre-pill" data-genre="Drama">Drama</button>
-          <button type="button" class="genre-pill" data-genre="Horror">Horror</button>
+          <button type="button" class="genre-pill active" data-category="all" data-value="all" data-genre="all">All</button>
         </div>
       </nav>
 
@@ -786,34 +834,12 @@
             <div class="directory-filters-row">
               <select id="dir-role-select" class="admin-select directory-select" aria-label="Filter by role">
                 <option value="">All Roles</option>
-                <option value="actor">Actors</option>
-                <option value="actress">Actresses</option>
-                <option value="director">Directors</option>
-                <option value="writer">Writers</option>
-                <option value="producer">Producers</option>
               </select>
               <select id="dir-industry-select" class="admin-select directory-select" aria-label="Filter by industry">
                 <option value="">All Industries</option>
-                <option value="Hollywood">Hollywood</option>
-                <option value="Kollywood">Kollywood</option>
-                <option value="Bollywood">Bollywood</option>
-                <option value="Tollywood">Tollywood</option>
-                <option value="Korean">Korean</option>
-                <option value="Sri Lankan">Sri Lankan</option>
-                <option value="Anime / Japanese">Anime / Japanese</option>
-                <option value="European">European</option>
               </select>
               <select id="dir-language-select" class="admin-select directory-select" aria-label="Filter by language">
                 <option value="">All Languages</option>
-                <option value="English">English</option>
-                <option value="Hindi">Hindi</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Telugu">Telugu</option>
-                <option value="Malayalam">Malayalam</option>
-                <option value="Kannada">Kannada</option>
-                <option value="Sinhala">Sinhala</option>
-                <option value="Korean">Korean</option>
-                <option value="Japanese">Japanese</option>
               </select>
               <select id="dir-sort-select" class="admin-select directory-select" aria-label="Sort people">
                 <option value="name">Sort: Name (A-Z)</option>
@@ -1072,6 +1098,14 @@
           <div class="filter-field">
             <span class="filter-field__label">Sub-Genre / Tag</span>
             <select id="imdb-filter-subgenre" class="filter-select" aria-label="Sub-Genre or Tag"><option value="">All Micro-Tags</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Resolution</span>
+            <select id="imdb-filter-resolution" class="filter-select" aria-label="Resolution"><option value="">All Resolutions</option></select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-field__label">Source</span>
+            <select id="imdb-filter-source" class="filter-select" aria-label="Source"><option value="">All Sources</option></select>
           </div>
         </div>
       </div>

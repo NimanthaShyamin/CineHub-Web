@@ -1,7 +1,7 @@
 # Cinehub — Project State & Architectural Blueprint
 
 > **Current Status**: PHASE 10 COMPLETED — Smart Search & Cast Photo Fixes, Admin People Manager, WebP Image Optimizer (Cloudflare R2 + Local Fallback) & Home People Discovery Ready  
-> **Last Updated**: 2026-11-30    
+> **Last Updated**: 2026-12-01    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
 ---
@@ -1391,6 +1391,77 @@ Cinehub Website/
 **Files modified in this update:**
 - `server/routes/m3u8ProxyRoutes.js` & `js/player.js` — Hardened `.m3u8` fMP4 `URI=` rewriting + `Range`/`206` binary streaming and added automatic `hls.js` -> PeerTube multi-MP4 fallback.
 - `index.html`, `movie.html`, `css/player.css`, `sw.js`, & `project_state.md` — Fixed Pause (`⏸`) icon markup, CSS state rules, and SVG sizing in both center and bottom-left buttons; bumped SW cache to `cinehub-v1.50.0` (`Last Updated: 2026-11-30`).
+
+---
+
+### Phase 10 Post-Verification Part 56: Hero Spotlight Async Race Guard, Hidden Initial Empty Fallback & Tab Visibility Sync [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Async Catalog vs Config Race Guard (`index.html`, `js/catalog.js`, `js/app.js`: hid static `#hero-title` and `#hero-synopsis` empty fallback by default in `index.html` until catalog confirms `0` movies; blocked `applyHeroElementsConfig()` from revealing `FEATURED SPOTLIGHT` on `#hero-initial-slide` prior to Hero hydration; raised `fetchMoviesCatalog()` timeout to `8000ms` with `getCatalogFetchState()`; hoisted `renderPublicWelcomePopup()` out of `initApp()`, added `renderHeroSpotlight()` with populated-hero empty-overwrite guard + `cinehub:catalogloaded` re-hydration + 1.5s retry self-heal) | [x] DONE |
+| 2 | Background-Tab & Transition Desync Hardening (`js/app.js`, `css/layout.css`: added `snapActiveSlideClean()` settling transitions immediately when `document.hidden === true` and snapping the active Hero slide to `transform: none; opacity: 1` with attached backdrop and synced dots on tab return before resuming auto-swipe; reinforced `.hero__slide.is-active-slide` visibility/transform rules in `css/layout.css`) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.51.0`, verified JS syntax, CSS brace balance, and live HTML/SW/API responses on Express port `5000`, and logged Part 56 (`Last Updated: 2026-12-01`)) | [x] DONE |
+
+**Files modified in this update:**
+- `index.html`, `js/catalog.js`, `js/app.js`, & `css/layout.css` — Eliminated Hero static empty-fallback leakage during async hydration/retries and enforced clean active slide reset on `visibilitychange`.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.51.0` and logged Part 56 (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 10 Post-Verification Part 57: Parenthesized Age Ratings & Mandatory Resolution/Source/Re-encode Architecture [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Friendly Audience Age Ratings (`js/taxonomy.js`, `js/catalog.js`, `js/admin.js`, `server/routes/movieRoutes.js`: standardized parenthesized labels `G / U (All Ages / Family)`, `PG / PG-13 / UA (Parental Guidance / 13+)`, `R / NC-17 / A (18+ Adults Only)` via `normalizeAudienceRatingValue()` with full backward-compatible inference and filter matching) | [x] DONE |
+| 2 | Stream Modal Mandatory Resolution, Source & Re-encode Transform (`admin.html`, `css/admin.css`, `js/admin.js`, `js/taxonomy.js`: removed `#dropdown-quality` auto-select in Hero Editor and kept clickable `#editor-badge-quality` pill (`Set Resolution & Source *` / live `4K UHD • WEB-DL` opening Stream modal); added unset mandatory `Video Resolution *` & ordered `Video Source *` selectors, `Re-encoded` toggle with dynamic option transformation + live preview pill, and optional `VIDEO_TECH_TAGS` chip row inside `#editor-stream-modal`) | [x] DONE |
+| 3 | Schema Persistence, Strict Validation & Filters (`server/models/Movie.js`, `server/routes/movieRoutes.js`, `js/validation.js`, `index.html`, `movie.html`, `js/app.js`, `js/movie-page.js`: persisted `resolution`, `videoSource`, `effectiveSource`, `isReencoded`, `techTags`, and compact `quality` badge (`4K • WEB-DL` / `1080p • BDRip`); enforced `validateMovieStreamSelection()` in modal Apply, Publish/Save, and backend POST/PUT; added separate Resolution & Source filter dropdowns in Admin Catalog, Home Filters, and IMDb Explorer with legacy fallback; displayed full Resolution + Effective Source + tech tags on Hero & `movie.html`) | [x] DONE |
+| 4 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.52.0`, verified JS syntax, CSS brace balance, taxonomy/re-encode/validation unit assertions, and live endpoints, and logged Part 57 (`Last Updated: 2026-12-01`)) | [x] DONE |
+
+**Files modified in this update:**
+- `js/taxonomy.js`, `js/validation.js`, `js/catalog.js`, `server/models/Movie.js`, & `server/routes/movieRoutes.js` — Added parenthesized age ratings, Resolution/Source/Re-encode/Tech-Tags schema, shared mandatory validator, and separate Resolution & Source filter pools.
+- `admin.html`, `css/admin.css`, `js/admin.js`, `index.html`, `movie.html`, `js/app.js`, `js/movie-page.js`, `sw.js`, & `project_state.md` — Upgraded Stream modal controls, Hero status pill, compact card badges, detail badges, and separate filter dropdowns; bumped SW cache to `cinehub-v1.52.0` (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 10 Post-Verification Part 58: Browser Back-Nav Hero Blank Root Fix & Friendly `formatAgeRatingLabel` Badges [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Back-Navigation Hero Blank & `bfcache` Fix (`index.html`, `js/app.js`: fixed root cause where navigating to Movie view via `navigateToMovie` hid `homeView` without pausing `#hero-banner`'s auto-swipe timer or resetting transition state in `navigateToHome`, and full `pagehide`/`pageshow` lacked `bfcache` lifecycle cleanup; added `ctrl.onBackgroundPause` / `ctrl.onForegroundResume` wired to `navigateToMovie`, `navigateToHome`, `pagehide`, and `pageshow` (`event.persisted`) snapping active Hero slides to `opacity: 1; transform: none` + re-hydrating non-empty Hero if needed; hid `#hero-badge-row` on `#hero-initial-slide` so empty HTML fallback can never flash) | [x] DONE |
+| 2 | User-Facing Age Restriction Badges (`js/taxonomy.js`, `js/movie-page.js`, `js/app.js`: added `formatAgeRatingLabel(rawRating)` mapping both combined buckets and individual certifications (`U`, `G`, `TV-G`, `TV-Y`, `TV-Y7`, `PG`, `TV-PG`, `PG-13`, `UA`, `U/A`, `12`, `12A`, `TV-14`, `R`, `A`, `NC-17`, `18`, `TV-MA`) cleanly; wired `movie.audienceRating || movie.certification` precedence into `#movie-certification` on both `movie.html` and `index.html` plus quick-filter pills and filter dropdowns) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.53.0`, ran `node --check`, CSS brace balance, `formatAgeRatingLabel` unit assertions, and live HTTP checks, and logged Part 58 (`Last Updated: 2026-12-01`)) | [x] DONE |
+
+**Files modified in this update:**
+- `index.html`, `js/app.js`, `js/movie-page.js`, & `js/taxonomy.js` — Fixed Back-nav / `bfcache` Hero blanking with `pagehide`/`pageshow` + SPA pause/resume hooks and added shared `formatAgeRatingLabel()` badges prioritizing `audienceRating`.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.53.0` and logged Part 58 (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 10 Post-Verification Part 59: `movie.html` Hero Carousel Sync & `setupHeroCarousel` Self-Healing Root Fix [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Deterministic `movie.html` Reload -> Return Hero Fix (`movie.html`, `index.html`, `js/app.js`: diagnosed exact root cause where `F5` on `movie.html?id=...` loaded `movie.html` whose stale `#hero-banner` lacked `#hero-viewport`, `#hero-track`, and `#hero-home-trailer-btn`, causing `setupHeroCarousel()` (`if (!track) return;`) to silently abort while setting `renderedNonEmptyHero = true` and revealing dimmed `opacity: 0.42` `"Cinehub / No titles have been published yet..."` on logo click or `popstate` Back; synced `movie.html` 100% with `index.html`, removed static empty placeholder text from `#hero-title`/`#hero-synopsis`, added `ensureHeroTrackNode()` self-healing in `setupHeroCarousel()`, gated `renderedNonEmptyHero` on actual render success, and added `ensureHomeHeroVisibleAndHydrated()` + `150ms` post-boot/post-navigation health check) | [x] DONE |
+| 2 | Verify & Cache Bump (`sw.js`, `project_state.md`: bumped SW cache to `cinehub-v1.54.0`, verified `node --check`, `index.html`/`movie.html` sync, and live Edge CDP exact reproduction (`index.html` -> movie click -> `F5` reload on `movie.html?id=...` -> BOTH Header Logo click AND Browser `history.back()`), and logged Part 59 (`Last Updated: 2026-12-01`)) | [x] DONE |
+
+**Files modified in this update:**
+- `index.html`, `movie.html`, & `js/app.js` — Synced `movie.html` SPA shell with `index.html`, stripped static empty Hero copy until JS verifies empty catalog, added `ensureHeroTrackNode()` self-healing inside `setupHeroCarousel()`, and added `150ms` `ensureHomeHeroVisibleAndHydrated()` guards on boot & Home return.
+- `sw.js` & `project_state.md` — Bumped SW cache to `cinehub-v1.54.0` and logged Part 59 (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 10 Post-Verification Part 60: Single-Row Mobile Header & Desktop/Mobile PWA Install UX [COMPLETED ✅]
+
+| Fix / Upgrade | Component | Status |
+|---|---|---|
+| 1 | Compact Single-Row Mobile Header & Desktop Install Pill (`index.html`, `movie.html`, `css/layout.css`: kept `<= 768px` header strictly single-row (`min-height: 56px`, `flex-wrap: nowrap`, `CINEHUB` left `order: 0`, right action cluster `order: 1` with `gap: 8px` of matching `36px` circular frosted-glass buttons: Data Saver icon + status dot, Watchlist `♥`, and Install `↓` with orange accent border); on Desktop (`>= 769px`) added matching `36px` `↓ Install` pill inside `.pwa-install-wrap` beside `Data Saver` & `♥` on both `index.html` and `movie.html` with full Low Data Mode matte solid fallback) | [x] DONE |
+| 2 | PWA Manifest Icons & Hybrid Install Controller (`manifest.json`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, `js/app.js`: generated true `192x192` & `512x512` PNG icons with `sharp`, updated `manifest.json` with valid `id`, `start_url`, `scope`, `display: "standalone"`, and `"purpose": "any"` PNG + SVG icons; upgraded `initPWA()` to stay visible unless running in standalone mode or after `appinstalled`, trigger `beforeinstallprompt.prompt()` natively when ready or open `#pwa-install-popover` with OS/browser install steps otherwise, and slot `.pwa-install-wrap` right beside Watchlist/Data Saver inside `applyNavbarConfig()`) | [x] DONE |
+| 3 | Verify & Cache Bump (`sw.js`, `project_state.md`: cached `icon-192.png`/`icon-512.png` and bumped SW cache to `cinehub-v1.55.0`, verified `node --check`, CSS brace balance, `manifest.json` icons, and live Edge CDP checks across `1280px`, `375px`, `320px`, Low Data Mode, fallback popover, and `movie.html`, and logged Part 60 (`Last Updated: 2026-12-01`)) | [x] DONE |
+
+**Files modified in this update:**
+- `manifest.json`, `assets/icons/icon-192.png`, & `assets/icons/icon-512.png` — Added crisp `192x192`/`512x512` PNG app icons (`purpose: "any"`) and clean standalone manifest metadata for Chromium desktop & mobile installability.
+- `index.html`, `movie.html`, `css/layout.css`, & `js/app.js` — Implemented single-row `36px` mobile header controls (`Data Saver + dot`, `♥`, `↓`), desktop `Install` pill aligned beside Watchlist, Low Data Mode matte fallback, standalone-only hiding, and `#pwa-install-popover` fallback guide.
+- `sw.js` & `project_state.md` — Cached PNG PWA icons, bumped SW cache to `cinehub-v1.55.0`, and logged Part 60 (`Last Updated: 2026-12-01`).
 
 
 
