@@ -498,6 +498,22 @@
                   <span>Watch Trailer</span>
                 </button>
 
+                <!-- Download Options Button (Positioned between Trailer & Watchlist) -->
+                <button 
+                  type="button" 
+                  class="btn btn--glass btn--download-hero" 
+                  id="hero-download-jump-btn" 
+                  aria-label="Download options" 
+                  hidden
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download</span>
+                </button>
+
                 <!-- Watchlist Toggle Button -->
                 <button 
                   type="button" 
@@ -506,17 +522,6 @@
                   aria-label="Toggle title in watchlist"
                 >
                   ♡ Add to Watchlist
-                </button>
-
-                <!-- Jump to Download Button -->
-                <button 
-                  type="button" 
-                  class="btn btn--glass" 
-                  id="hero-download-jump-btn" 
-                  aria-label="Jump to download options" 
-                  hidden
-                >
-                  💾 Downloads
                 </button>
               </div>
             </div>
@@ -1135,6 +1140,34 @@
       </button>
     </div>
     <div class="footer-info-dialog__body" id="footer-info-body"></div>
+  </dialog>
+
+  <!-- Multi-Platform Download Options Modal -->
+  <dialog id="download-options-modal" class="download-modal glass-dialog" aria-labelledby="download-modal-title" aria-modal="true">
+    <div class="download-modal__header">
+      <div class="download-modal__title-wrap">
+        <span class="download-modal__badge-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </span>
+        <div class="download-modal__heading-col">
+          <h2 id="download-modal-title" class="download-modal__title">Download Options</h2>
+          <p id="download-modal-subtitle" class="download-modal__subtitle"></p>
+        </div>
+      </div>
+      <button type="button" id="download-modal-close" class="imdb-explorer__close" aria-label="Close download options modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="download-modal__body">
+      <div id="download-modal-list" class="download-modal__list"></div>
+    </div>
   </dialog>
 
   <!-- Hard AdBlock & Brave Shields Wall is mounted dynamically by js/client-guard.js when enabled -->

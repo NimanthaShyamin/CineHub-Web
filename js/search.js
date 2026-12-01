@@ -16,6 +16,7 @@ import {
 } from './catalog.js';
 import { isLowDataMode } from './data-mode.js';
 import { isInWatchlist, toggleWatchlist } from './player.js';
+import { applyWatchProgressToCardElement } from './watch-state.js';
 import { syncImageDecodedState } from './ui-utils.js';
 
 /**
@@ -215,6 +216,7 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
           id="search-item-${idx}"
           data-index="${idx}"
           data-type="movie"
+          data-movie-id="${movieId}"
           aria-selected="false"
         >
           ${posterThumbHtml}
@@ -245,6 +247,11 @@ function renderResults(movieResults, peopleResults, resultsContainer, countBadge
   resultsList.replaceChildren(tpl.content);
   resultsList.querySelectorAll('img.search-item__thumb').forEach((img) => {
     syncImageDecodedState(img, LOW_DATA_POSTER_PLACEHOLDER);
+  });
+  resultsList.querySelectorAll('li.search-item[data-movie-id]').forEach((li) => {
+    const mid = li.dataset.movieId;
+    const movie = movies.find((m) => String(m.id || m._id || '') === mid);
+    if (movie) applyWatchProgressToCardElement(li, movie, { surface: 'search' });
   });
   resultsContainer.hidden = false;
 }

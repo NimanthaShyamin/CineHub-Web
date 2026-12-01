@@ -9,7 +9,7 @@
  * - Streams (.m3u8, .ts): Network-Only
  */
 
-const CACHE_VERSION = 'cinehub-v1.62.0';
+const CACHE_VERSION = 'cinehub-v1.63.0';
 const STATIC_CACHE = `cinehub-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -25,6 +25,8 @@ const STATIC_ASSETS = [
   '/js/app.js',
   '/js/ui-utils.js',
   '/js/ui-scroll.js',
+  '/js/watch-state.js',
+  '/js/ui-downloads.js',
   '/js/catalog.js',
   '/js/taxonomy.js',
   '/js/validation.js',

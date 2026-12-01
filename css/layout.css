@@ -575,12 +575,19 @@ body.low-data-mode .welcome-modal__card,
 }
 
 .search-item {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
   cursor: pointer;
   transition: background-color var(--transition-fast);
+}
+
+.search-item > *:not(.card-watch-water) {
+  position: relative;
+  z-index: 3;
 }
 
 .search-item:hover,
@@ -3764,4 +3771,199 @@ body.low-data-mode .footer-info-card {
   .footer {
     padding-bottom: 84px;
   }
+}
+
+/* =========================================================================
+   PHASE 12 STEP 12.3: Liquid Watch-Progress Fill, Watched States & CW Next
+   ========================================================================= */
+@keyframes cinehubWaterWave {
+  0% {
+    transform: translateY(-6%) scaleY(1.03);
+  }
+  50% {
+    transform: translateY(6%) scaleY(0.97);
+  }
+  100% {
+    transform: translateY(-6%) scaleY(1.03);
+  }
+}
+
+/* Hero & Watch Now Button Liquid Water-Fill / Watched / Next Episode */
+.btn--play {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn--play > svg,
+.btn--play > span {
+  position: relative;
+  z-index: 2;
+}
+
+.btn--play.is-water-filling {
+  background: linear-gradient(135deg, rgba(20, 26, 40, 0.94), rgba(12, 16, 26, 0.98)) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 197, 94, 0.5) !important;
+  box-shadow: 0 4px 18px rgba(22, 163, 74, 0.24);
+}
+
+.btn--play.is-water-filling::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--watch-pct, 0%);
+  background: linear-gradient(90deg, rgba(21, 128, 61, 0.94) 0%, rgba(34, 197, 94, 0.88) 85%, rgba(74, 222, 128, 0.94) 100%);
+  border-right: 2px solid rgba(134, 239, 172, 0.85);
+  z-index: 0;
+  pointer-events: none;
+  transition: width 0.35s ease;
+}
+
+.btn--play.is-water-filling::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: calc(var(--watch-pct, 0%) - 14px);
+  width: 24px;
+  height: 170%;
+  background: radial-gradient(circle at center, rgba(187, 247, 208, 0.48) 0%, transparent 72%);
+  border-radius: 42%;
+  z-index: 1;
+  pointer-events: none;
+  animation: cinehubWaterWave 2.4s ease-in-out infinite;
+}
+
+.btn--play.is-watched-complete {
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%) !important;
+  color: #052e16 !important;
+  border: 1px solid #4ade80 !important;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.42);
+}
+
+.btn--play.is-watched-complete:hover {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%) !important;
+  box-shadow: 0 6px 26px rgba(34, 197, 94, 0.55);
+}
+
+.btn--play.is-next-episode {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.34) 0%, rgba(251, 146, 2, 0.25) 42%, rgba(16, 20, 32, 0.96) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(251, 146, 2, 0.55) !important;
+  border-top: 3px solid #ef4444 !important;
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.3);
+}
+
+.btn--play.is-next-episode:hover {
+  border-color: var(--primary-accent) !important;
+  border-top-color: #f87171 !important;
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.42);
+}
+
+/* Global Left-to-Right Green Water-Fill & Watched Card Overlays */
+.movie-card__badge-quality,
+.imdb-explorer-card__rating {
+  z-index: 3;
+}
+
+.movie-card__overlay {
+  z-index: 5;
+}
+
+.movie-card__progress-bar {
+  z-index: 4;
+}
+
+.card-watch-water {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--watch-pct, 0%);
+  background: linear-gradient(90deg, rgba(21, 128, 61, 0.34) 0%, rgba(34, 197, 94, 0.44) 100%);
+  border-right: 2px solid rgba(74, 222, 128, 0.78);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.is-card-water-fill > .card-watch-water::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  right: -5px;
+  width: 10px;
+  background: linear-gradient(180deg, transparent, rgba(134, 239, 172, 0.58), transparent);
+  animation: cinehubWaterWave 2.6s ease-in-out infinite;
+}
+
+.search-item .card-watch-water {
+  z-index: 1;
+}
+
+.card-watch-water--complete {
+  width: 100% !important;
+  background: rgba(22, 163, 74, 0.34);
+  border-right: none;
+  box-shadow: inset 0 0 0 1.5px rgba(74, 222, 128, 0.58);
+}
+
+.card-watched-pill {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 4;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(21, 128, 61, 0.92);
+  border: 1px solid rgba(134, 239, 172, 0.65);
+  color: #ecfdf5;
+  font-size: 0.64rem;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Continue Watching Next-Episode Clean Indicator Overlay */
+.cw-next-badge {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 8px;
+  z-index: 4;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(10, 13, 20, 0.9);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-top: 2px solid #ef4444;
+  color: #fef2f2;
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Low Data Mode: Static Left-to-Right Fill (Zero Wave Animations) */
+html.low-data-mode .btn--play.is-water-filling::after,
+body.low-data-mode .btn--play.is-water-filling::after,
+[data-low-data="true"] .btn--play.is-water-filling::after,
+html.low-data-mode .is-card-water-fill > .card-watch-water::after,
+body.low-data-mode .is-card-water-fill > .card-watch-water::after,
+[data-low-data="true"] .is-card-water-fill > .card-watch-water::after {
+  display: none !important;
+  animation: none !important;
+}
+
+html.low-data-mode .btn--play.is-water-filling::before,
+body.low-data-mode .btn--play.is-water-filling::before,
+[data-low-data="true"] .btn--play.is-water-filling::before,
+html.low-data-mode .card-watch-water,
+body.low-data-mode .card-watch-water,
+[data-low-data="true"] .card-watch-water {
+  animation: none !important;
+  transition: none !important;
 }

@@ -72,12 +72,26 @@ import {
 import {
   atomicSwapChildren,
   decodedImageCache,
+  escapeHtml,
   loadAndDecodeImage,
   syncImageDecodedState,
   formatDate,
   slugify,
   populateSelectWithOptions
 } from './ui-utils.js';
+import {
+  getMovieWatchStatus,
+  getSeriesWatchSummary,
+  getEpisodeProgress,
+  applyWatchProgressToCardElement,
+  WATCH_START_PERCENT,
+  WATCH_COMPLETE_PERCENT
+} from './watch-state.js';
+import {
+  initDownloadModal,
+  openDownloadModal,
+  buildDownloadOptionAnchor
+} from './ui-downloads.js';
 import {
   enableModernRailScrolling,
   enableVerticalEdgeAutoScroll
@@ -726,12 +740,11 @@ function renderMovieDetailsView(movie) {
     });
   });
 
-  // Actions: Watch Now Button
+  // Actions: Watch Now Button (Liquid Water-Fill / Watched / Next Episode)
   const watchBtn = $('hero-watch-btn');
   if (watchBtn) {
-    watchBtn.onclick = () => {
-      playMovieStream(movie);
-    };
+    applyWatchButtonProgressUI(watchBtn, $('hero-watch-btn-text'), movie);
+    watchBtn.onclick = () => playMovieHeroTarget(movie);
   }
 
   // Actions: Trailer Button
@@ -742,6 +755,62 @@ function renderMovieDetailsView(movie) {
       trailerBtn.onclick = () => playTrailer(movie);
     } else {
       trailerBtn.hidden = true;
+    }
+  }
+
+  // Actions: Download Button (Movies -> open modal; Series -> scroll to Episodes & pulse)
+  const dlJumpBtn = $('hero-download-jump-btn');
+  const dlSection = $('download-section');
+  const downloads = Array.isArray(movie.downloads) ? movie.downloads.filter((d) => d && d.url) : [];
+  const isSeriesTitle = movie.contentType === 'series';
+  const anyEpisodeDownloads = isSeriesTitle && Array.isArray(movie.episodes) && movie.episodes.some(
+    (ep) => Array.isArray(ep?.downloads) && ep.downloads.some((d) => d && String(d.url || '').trim())
+  );
+
+  if (dlJumpBtn) {
+    if (isSeriesTitle) {
+      if (anyEpisodeDownloads || downloads.length > 0) {
+        dlJumpBtn.hidden = false;
+        dlJumpBtn.onclick = () => {
+          const targetSection = anyEpisodeDownloads ? ($('episode-selector') || dlSection) : dlSection;
+          if (!targetSection) return;
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          targetSection.classList.remove('is-highlight-pulse');
+          void targetSection.offsetWidth;
+          targetSection.classList.add('is-highlight-pulse');
+          clearTimeout(targetSection._pulseTimer);
+          targetSection._pulseTimer = setTimeout(() => {
+            targetSection.classList.remove('is-highlight-pulse');
+          }, 1250);
+        };
+      } else {
+        dlJumpBtn.hidden = true;
+      }
+    } else if (downloads.length > 0) {
+      dlJumpBtn.hidden = false;
+      dlJumpBtn.onclick = () => openDownloadModal(movie.title, downloads);
+    } else {
+      dlJumpBtn.hidden = true;
+    }
+  }
+
+  if (dlSection) {
+    dlSection.dataset.hasDownloads = downloads.length ? '1' : '';
+    if (downloads.length) {
+      dlSection.hidden = false;
+      dlSection.style.display = 'flex';
+      const dlList = $('download-links-list');
+      if (dlList) {
+        const frag = document.createDocumentFragment();
+        downloads.forEach((d) => {
+          const anchor = buildDownloadOptionAnchor(d);
+          if (anchor) frag.appendChild(anchor);
+        });
+        dlList.replaceChildren(frag);
+      }
+    } else {
+      dlSection.hidden = true;
+      dlSection.style.display = 'none';
     }
   }
 
@@ -760,48 +829,6 @@ function renderMovieDetailsView(movie) {
     };
   }
 
-  // Actions: Downloads Jump
-  const dlJumpBtn = $('hero-download-jump-btn');
-  const dlSection = $('download-section');
-  const downloads = Array.isArray(movie.downloads) ? movie.downloads.filter((d) => d && d.url) : [];
-
-  if (dlJumpBtn && dlSection) {
-    dlSection.dataset.hasDownloads = downloads.length ? '1' : '';
-    if (downloads.length) {
-      dlJumpBtn.hidden = false;
-      dlSection.hidden = false;
-      dlSection.style.display = 'flex';
-      dlJumpBtn.onclick = () => dlSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      const dlList = $('download-links-list');
-      if (dlList) {
-        dlList.innerHTML = downloads.map((d) => `
-          <div class="download-card">
-            <div class="dl-info">
-              <div class="dl-badge-wrap">
-                <span class="dl-quality">${d.quality || '1080p'}</span>
-                <span class="dl-size">${d.size || 'Direct'}</span>
-              </div>
-              <span class="dl-filename">${d.format || 'MP4'} • High Speed</span>
-            </div>
-            <a href="${d.url}" class="btn-download-action" target="_blank" rel="noopener noreferrer" download>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        `).join('');
-      }
-    } else {
-      dlJumpBtn.hidden = true;
-      dlSection.hidden = true;
-      dlSection.style.display = 'none';
-    }
-  }
-
   // TV Series Episode Selector
   renderTvEpisodes(movie);
 
@@ -813,6 +840,131 @@ function renderMovieDetailsView(movie) {
 
   // Trigger view counter on visit
   fetch(`${API_BASE}/api/v1/movies/${encodeURIComponent(movie.id || movie._id)}/view`, { method: 'POST' }).catch(() => {});
+}
+
+// ─── Shared Watch-Button Progress & Hero Playback Helpers ────────────────────
+function playMovieHeroTarget(movie) {
+  if (!movie) return;
+  if (movie.contentType === 'series' && Array.isArray(movie.episodes) && movie.episodes.length > 0) {
+    const summary = getSeriesWatchSummary(movie);
+    if (summary.hasNextEpisode && summary.nextEpisode) {
+      playMovieStream(movie, {
+        season: summary.nextEpisode.season,
+        episode: summary.nextEpisode.episode,
+        forceStartTime: 0,
+        autoPlay: true,
+      });
+      return;
+    }
+    if (summary.activeEpisode) {
+      playMovieStream(movie, {
+        season: summary.activeEpisode.season,
+        episode: summary.activeEpisode.episode,
+        autoPlay: true,
+      });
+      return;
+    }
+    const first = movie.episodes[0];
+    playMovieStream(movie, {
+      season: Number(first?.season || 1),
+      episode: Number(first?.episode || first?.episodeNumber || 1),
+      autoPlay: true,
+    });
+    return;
+  }
+  playMovieStream(movie);
+}
+
+function applyWatchButtonProgressUI(btn, labelEl, movie) {
+  if (!btn || !movie) return;
+  const movieId = String(movie.id || movie._id || '').trim();
+  if (movieId) btn.dataset.watchBtnMovieId = movieId;
+
+  btn.classList.remove('is-water-filling', 'is-watched-complete', 'is-next-episode');
+  btn.style.removeProperty('--watch-pct');
+  const txtTarget = labelEl || btn.querySelector('span');
+
+  const isSeries = movie.contentType === 'series' && Array.isArray(movie.episodes) && movie.episodes.length > 0;
+  if (isSeries) {
+    const summary = getSeriesWatchSummary(movie);
+    if (summary.status === 'completed') {
+      btn.classList.add('is-watched-complete');
+      if (txtTarget) txtTarget.textContent = 'Completed ✓';
+      return;
+    }
+    if (summary.hasNextEpisode && summary.nextEpisode) {
+      btn.classList.add('is-next-episode');
+      if (txtTarget) txtTarget.textContent = `Next: S${summary.nextEpisode.season} E${summary.nextEpisode.episode}`;
+      return;
+    }
+    if (summary.status === 'watching' && summary.activePercent >= WATCH_START_PERCENT && summary.activePercent < WATCH_COMPLETE_PERCENT) {
+      const pct = Math.max(WATCH_START_PERCENT, Math.min(94, summary.activePercent));
+      btn.classList.add('is-water-filling');
+      btn.style.setProperty('--watch-pct', `${pct}%`);
+      const epTag = summary.activeEpisode ? `S${summary.activeEpisode.season} E${summary.activeEpisode.episode}` : '';
+      if (txtTarget) txtTarget.textContent = epTag ? `Resume ${epTag} • ${pct}%` : `Resume • ${pct}%`;
+      return;
+    }
+    if (txtTarget) txtTarget.textContent = 'Watch Now';
+    return;
+  }
+
+  const st = getMovieWatchStatus(movie);
+  if (st.status === 'completed') {
+    btn.classList.add('is-watched-complete');
+    if (txtTarget) txtTarget.textContent = 'Watched ✓';
+  } else if (st.status === 'watching' && st.percent >= WATCH_START_PERCENT) {
+    btn.classList.add('is-water-filling');
+    btn.style.setProperty('--watch-pct', `${st.percent}%`);
+    if (txtTarget) txtTarget.textContent = `Resume • ${st.percent}%`;
+  } else {
+    if (txtTarget) txtTarget.textContent = 'Watch Now';
+  }
+}
+
+function syncAllVisibleWatchProgressUI() {
+  const catalog = getActiveCatalog();
+  if (currentViewedMovie) {
+    applyWatchButtonProgressUI($('hero-watch-btn'), $('hero-watch-btn-text'), currentViewedMovie);
+    if (!$('view-movie')?.hidden && currentViewedMovie.contentType === 'series') {
+      syncTvEpisodeGridProgressUI(currentViewedMovie);
+    }
+  }
+  document.querySelectorAll('#hero-track .btn--play[data-watch-btn-movie-id]').forEach((btn) => {
+    const m = findWatchlistMovie(catalog, btn.dataset.watchBtnMovieId);
+    if (m) applyWatchButtonProgressUI(btn, btn.querySelector('span'), m);
+  });
+  document.querySelectorAll('[data-watch-movie-id]').forEach((cardEl) => {
+    if (cardEl.closest('#continue-watching-rail')) return;
+    const m = findWatchlistMovie(catalog, cardEl.dataset.watchMovieId);
+    if (!m) return;
+    const surface = cardEl.classList.contains('search-item') ? 'search' : 'card';
+    applyWatchProgressToCardElement(cardEl, m, { surface });
+  });
+}
+
+function syncTvEpisodeGridProgressUI(movie) {
+  const gridWrap = $('episode-grid');
+  if (!gridWrap || !movie) return;
+  const movieId = movie.id || movie._id;
+  gridWrap.querySelectorAll('.episode-btn').forEach((epCard) => {
+    const sNum = Number(epCard.dataset.season || 1);
+    const eNum = Number(epCard.dataset.episode || 1);
+    const epProg = getEpisodeProgress(movieId, sNum, eNum);
+    epCard.classList.remove('is-ep-watched', 'is-ep-watching');
+    epCard.style.removeProperty('--ep-watch-pct');
+    const progPill = epCard.querySelector('.ep-progress-badge');
+    if (epProg && epProg.percent >= WATCH_COMPLETE_PERCENT) {
+      epCard.classList.add('is-ep-watched');
+      if (progPill) { progPill.textContent = '✓'; progPill.hidden = false; }
+    } else if (epProg && epProg.percent >= WATCH_START_PERCENT) {
+      epCard.classList.add('is-ep-watching');
+      epCard.style.setProperty('--ep-watch-pct', `${epProg.percent}%`);
+      if (progPill) { progPill.textContent = `${epProg.percent}%`; progPill.hidden = false; }
+    } else if (progPill) {
+      progPill.hidden = true;
+    }
+  });
 }
 
 // ─── TV Series Episode Grid ──────────────────────────────────────────────────
@@ -836,36 +988,103 @@ function renderTvEpisodes(movie) {
   container.style.display = 'flex';
 
   const seasons = {};
-  episodes.forEach((ep) => {
-    const s = ep.season || 1;
+  episodes.forEach((ep, idx) => {
+    const s = Math.max(1, Number(ep.season || 1));
     if (!seasons[s]) seasons[s] = [];
-    seasons[s].push(ep);
+    seasons[s].push({ ...ep, season: s, episode: Math.max(1, Number(ep.episode || ep.episodeNumber || idx + 1)) });
   });
 
   const seasonKeys = Object.keys(seasons).sort((a, b) => Number(a) - Number(b));
-  let activeSeason = seasonKeys[0] || '1';
+  seasonKeys.forEach((sKey) => {
+    seasons[sKey].sort((a, b) => a.episode - b.episode);
+  });
+
+  const summary = getSeriesWatchSummary(movie);
+  const preferredEp = summary.hasNextEpisode && summary.nextEpisode
+    ? summary.nextEpisode
+    : (summary.activeEpisode || null);
+  let activeSeason = preferredEp && seasons[String(preferredEp.season)]
+    ? String(preferredEp.season)
+    : (seasonKeys[0] || '1');
 
   function renderGrid(sNum) {
     const eps = seasons[sNum] || [];
-    gridWrap.innerHTML = eps.map((ep, idx) => `
-      <button type="button" class="episode-btn ${idx === 0 ? 'is-active' : ''}" data-url="${ep.hlsUrl || ep.videoUrl || movie.hlsUrl}">
-        <span class="ep-num">E${ep.episodeNumber || idx + 1}</span>
-        <span class="ep-title">${ep.title || 'Episode ' + (idx + 1)}</span>
-        <span class="ep-dur">${ep.duration || ''}</span>
-      </button>
-    `).join('');
+    const frag = document.createDocumentFragment();
+    const movieId = movie.id || movie._id;
 
-    gridWrap.querySelectorAll('.episode-btn').forEach((btn) => {
-      btn.onclick = () => {
+    eps.forEach((ep, idx) => {
+      const s = Number(ep.season || sNum || 1);
+      const e = Number(ep.episode || idx + 1);
+      const epDownloads = Array.isArray(ep.downloads) ? ep.downloads.filter((d) => d && String(d.url || '').trim()) : [];
+      const epProg = getEpisodeProgress(movieId, s, e);
+      const isHighlighted = preferredEp ? (Number(preferredEp.season) === s && Number(preferredEp.episode) === e) : idx === 0;
+
+      const card = document.createElement('div');
+      card.className = `episode-btn${isHighlighted ? ' is-active' : ''}`;
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.dataset.season = String(s);
+      card.dataset.episode = String(e);
+      card.setAttribute('aria-label', `Play Season ${s} Episode ${e}: ${ep.title || `Episode ${e}`}`);
+
+      const epTitleText = ep.title || `Episode ${e}`;
+      const dlButtonHtml = epDownloads.length > 0
+        ? `<button type="button" class="episode-dl-icon-btn" aria-label="Download ${escapeHtml(movie.title)} S${s} E${e}" title="Download S${s} E${e} (${epDownloads.length} mirror${epDownloads.length === 1 ? '' : 's'})"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></button>`
+        : '';
+
+      card.innerHTML = `
+        <span class="ep-num">E${e}</span>
+        <span class="ep-title">${escapeHtml(epTitleText)}</span>
+        <span class="ep-progress-badge" hidden></span>
+        ${ep.duration ? `<span class="ep-dur">${escapeHtml(ep.duration)}</span>` : ''}
+        ${dlButtonHtml}
+      `;
+
+      if (epProg && epProg.percent >= WATCH_COMPLETE_PERCENT) {
+        card.classList.add('is-ep-watched');
+        const pill = card.querySelector('.ep-progress-badge');
+        if (pill) { pill.textContent = '✓'; pill.hidden = false; }
+      } else if (epProg && epProg.percent >= WATCH_START_PERCENT) {
+        card.classList.add('is-ep-watching');
+        card.style.setProperty('--ep-watch-pct', `${epProg.percent}%`);
+        const pill = card.querySelector('.ep-progress-badge');
+        if (pill) { pill.textContent = `${epProg.percent}%`; pill.hidden = false; }
+      }
+
+      const activateEpisode = () => {
         gridWrap.querySelectorAll('.episode-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        playMovieStream(movie, btn.dataset.url);
+        card.classList.add('is-active');
+        playMovieStream(movie, { season: s, episode: e });
       };
+
+      card.addEventListener('click', (evt) => {
+        if (evt.target.closest('.episode-dl-icon-btn')) return;
+        activateEpisode();
+      });
+      card.addEventListener('keydown', (evt) => {
+        if (evt.target.closest('.episode-dl-icon-btn')) return;
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          activateEpisode();
+        }
+      });
+
+      const dlIconBtn = card.querySelector('.episode-dl-icon-btn');
+      if (dlIconBtn) {
+        dlIconBtn.addEventListener('click', (evt) => {
+          evt.stopPropagation();
+          openDownloadModal(`${movie.title} — S${s} E${e}`, epDownloads);
+        });
+      }
+
+      frag.appendChild(card);
     });
+
+    gridWrap.replaceChildren(frag);
   }
 
-  tabsWrap.innerHTML = seasonKeys.map((s, idx) => `
-    <button type="button" class="season-tab ${idx === 0 ? 'is-active' : ''}" data-season="${s}">
+  tabsWrap.innerHTML = seasonKeys.map((s) => `
+    <button type="button" class="season-tab ${s === activeSeason ? 'is-active' : ''}" data-season="${s}">
       Season ${s}
     </button>
   `).join('');
@@ -2074,6 +2293,7 @@ function buildMovieCard(movie, { eager = false, highPriority = false } = {}) {
     info.appendChild(meta);
   }
   article.append(media, info);
+  applyWatchProgressToCardElement(article, movie, { surface: 'card' });
 
   // Clicking card triggers soft navigation!
   article.onclick = (e) => {
@@ -3328,7 +3548,8 @@ function buildHeroSlideNode(movie, index, config, { isClone = false } = {}) {
   if (!isClone && index === 0) playBtn.id = 'hero-play-btn';
   playBtn.setAttribute('aria-label', `Watch ${movie.title || 'featured movie'}`);
   playBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.8 5.4C7.1 4.4 5 5.6 5 7.6V16.4C5 18.4 7.1 19.6 8.8 18.6L16.8 13.9C18.5 12.9 18.5 11.1 16.8 10.1Z"></path></svg><span>Watch Now</span>';
-  playBtn.onclick = () => playMovieStream(movie);
+  applyWatchButtonProgressUI(playBtn, playBtn.querySelector('span'), movie);
+  playBtn.onclick = () => playMovieHeroTarget(movie);
 
   const trailerUrl = String(movie.trailerUrl || '').trim();
   const hasTrailer = Boolean(trailerUrl);
@@ -3984,13 +4205,63 @@ function renderContinueWatchingRail() {
   if (!section || !rail) return;
   const catalog = getActiveCatalog();
   const progress = getWatchProgress();
-  const cwMovies = Object.values(progress)
-    .filter((p) => Number.isFinite(p?.currentTime) && Number.isFinite(p?.duration) && p.duration > 0 && p.currentTime > 10 && (p.currentTime / p.duration) < 0.95)
-    .sort((a, b) => b.updatedAt - a.updatedAt)
-    .map((p) => ({ movie: catalog.find((m) => (m.id && m.id === p.movieId) || (m._id && m._id === p.movieId)), progress: p }))
-    .filter((x) => x.movie);
 
-  if (!cwMovies.length) {
+  const cwEntries = [];
+  const seenIds = new Set();
+
+  // Collect all in-progress movies and active/next-episode series cleanly
+  catalog.forEach((m) => {
+    const mid = String(m.id || m._id || '');
+    if (!mid || seenIds.has(mid)) return;
+
+    const isSeries = m.contentType === 'series' && Array.isArray(m.episodes) && m.episodes.length > 0;
+    if (isSeries) {
+      const summary = getSeriesWatchSummary(m);
+      if (summary.status === 'completed') return;
+      const inMidEpisode = summary.activeEpisode && (
+        (summary.activePercent >= WATCH_START_PERCENT && summary.activePercent < WATCH_COMPLETE_PERCENT) ||
+        (summary.activeCurrentTime > 10 && summary.activePercent < WATCH_COMPLETE_PERCENT)
+      );
+      const hasNext = Boolean(summary.hasNextEpisode && summary.nextEpisode);
+      if (!inMidEpisode && !hasNext) return;
+
+      seenIds.add(mid);
+      cwEntries.push({
+        movie: m,
+        isSeries: true,
+        summary,
+        pct: hasNext ? summary.overallPercent : Math.max(WATCH_START_PERCENT, Math.min(94, summary.activePercent || 0)),
+        updatedAt: Number(summary.updatedAt || 0),
+        resumeTime: hasNext ? 0 : Number(summary.activeCurrentTime || 0),
+        targetSeason: hasNext ? summary.nextEpisode.season : summary.activeEpisode.season,
+        targetEpisode: hasNext ? summary.nextEpisode.episode : summary.activeEpisode.episode,
+        nextEp: hasNext ? summary.nextEpisode : null,
+      });
+      return;
+    }
+
+    const p = progress[mid] || (m._id && progress[String(m._id)]) || (m.slug && progress[String(m.slug)]);
+    if (!p || !Number.isFinite(p.currentTime) || !Number.isFinite(p.duration) || p.duration <= 0) return;
+    const rawPct = Math.round((p.currentTime / p.duration) * 100);
+    if (p.currentTime <= 10 || rawPct >= WATCH_COMPLETE_PERCENT) return;
+
+    seenIds.add(mid);
+    cwEntries.push({
+      movie: m,
+      isSeries: false,
+      summary: null,
+      pct: Math.max(WATCH_START_PERCENT, Math.min(94, rawPct)),
+      updatedAt: Number(p.updatedAt || 0),
+      resumeTime: Number(p.currentTime || 0),
+      targetSeason: null,
+      targetEpisode: null,
+      nextEp: null,
+    });
+  });
+
+  cwEntries.sort((a, b) => b.updatedAt - a.updatedAt);
+
+  if (!cwEntries.length) {
     section.hidden = true;
     syncHomeSocialBarPlacement(activeHomePageConfig);
     return;
@@ -3998,13 +4269,13 @@ function renderContinueWatchingRail() {
 
   const frag = document.createDocumentFragment();
   const low = isLowDataMode();
-  cwMovies.forEach(({ movie: m, progress: p }, idx) => {
-    const pct = Math.round((p.currentTime / p.duration) * 100);
+  cwEntries.forEach((entry, idx) => {
+    const { movie: m, pct, nextEp } = entry;
     const { posterNormal, posterLow } = getCanonicalPosterPair(m);
     const posterSrc = getCanonicalMoviePoster(m, low);
 
     const article = document.createElement('article');
-    article.className = 'movie-card';
+    article.className = 'movie-card movie-card--cw';
     article.dataset.movieId = String(m.id || m._id);
     article.tabIndex = 0;
     article.setAttribute('role', 'button');
@@ -4033,6 +4304,13 @@ function renderContinueWatchingRail() {
 
     media.append(img, progressBar, overlay, createCardWatchlistButton(m));
 
+    if (nextEp) {
+      const nextBadge = document.createElement('div');
+      nextBadge.className = 'cw-next-badge';
+      nextBadge.textContent = `Next: S${nextEp.season} E${nextEp.episode} • Click to Play`;
+      media.appendChild(nextBadge);
+    }
+
     const info = document.createElement('div');
     info.className = 'movie-card__info';
     const titleEl = document.createElement('h3');
@@ -4041,10 +4319,29 @@ function renderContinueWatchingRail() {
     info.appendChild(titleEl);
 
     article.append(media, info);
-    article.onclick = (e) => {
-      if (e.target.closest('.card-watchlist-btn')) return;
-      e.preventDefault();
-      navigateToMovie(article.dataset.movieId);
+    applyWatchProgressToCardElement(article, m, { surface: 'card' });
+
+    const startCwPlayback = (e) => {
+      if (e && e.target.closest('.card-watchlist-btn')) return;
+      if (e) e.preventDefault();
+      if (entry.isSeries && entry.targetSeason != null && entry.targetEpisode != null) {
+        playMovieStream(m, {
+          season: entry.targetSeason,
+          episode: entry.targetEpisode,
+          forceStartTime: entry.nextEp ? 0 : (entry.resumeTime > 2 ? entry.resumeTime : 0),
+          autoPlay: true,
+        });
+      } else {
+        playMovieStream(m, {
+          forceStartTime: entry.resumeTime > 2 ? entry.resumeTime : 0,
+          autoPlay: true,
+        });
+      }
+    };
+
+    article.onclick = startCwPlayback;
+    article.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') startCwPlayback(e);
     };
     frag.appendChild(article);
   });
@@ -4443,6 +4740,7 @@ function initNavigationEvents() {
     }
   });
   window.addEventListener('cinehub:progressupdate', () => renderContinueWatchingRail());
+  window.addEventListener('cinehub:progresschange', () => syncAllVisibleWatchProgressUI());
 }
 
 // ─── PWA Service Worker Registration & Native/Fallback Install ───────────────
@@ -4765,6 +5063,7 @@ async function initApp() {
   initDataMode();
   enhanceAllGlassSelects(document);
   initPWA();
+  initDownloadModal();
   initFloatingPlayer();
   initNavigationEvents();
 
@@ -5210,6 +5509,7 @@ function renderImdbExplorerResults() {
     info.append(titleEl, metaEl);
 
     card.append(media, info);
+    applyWatchProgressToCardElement(card, m, { surface: 'card' });
     card.addEventListener('click', () => {
       if (modal?.open) modal.close();
       navigateToMovie(m.id || m._id);

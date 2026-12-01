@@ -12,6 +12,15 @@
  */
 
 import { isLowDataMode } from './data-mode.js';
+import {
+  getWatchProgress,
+  getMovieProgress,
+  getEpisodeProgress,
+  saveMovieWatchProgress,
+  recordEpisodeProgress,
+} from './watch-state.js';
+
+export { getWatchProgress, getMovieProgress, recordEpisodeProgress };
 
 const API_BASE =
   (typeof window !== 'undefined' &&
@@ -147,11 +156,7 @@ export function showPlayerOsd(text, durationMs = 650) {
 let lastTrackedMediaMeta = { movieId: '', duration: 0, currentTime: 0 };
 let activeEpisodeContext = null;
 
-export function getWatchProgress() {
-  try { return JSON.parse(localStorage.getItem(CW_KEY) || '{}'); } catch { return {}; }
-}
-
-export function saveWatchProgress(movieId, currentTime, duration) {
+export function saveWatchProgress(movieId, currentTime, duration, episodeCtx = activeEpisodeContext) {
   if (!movieId) return;
   const cleanTime = Number(currentTime);
   let cleanDur = Number(duration);
@@ -167,31 +172,7 @@ export function saveWatchProgress(movieId, currentTime, duration) {
     cleanDur = lastTrackedMediaMeta.duration;
   }
 
-  if (!Number.isFinite(cleanDur) || cleanDur < 1) return;
-
-  const all = getWatchProgress();
-  const prev = all[movieId];
-  // Never let a teardown reset overwrite a meaningfully larger saved position or shrink true movie duration
-  if (prev && Number.isFinite(prev.currentTime) && prev.currentTime > 10 && cleanTime < 2) {
-    return;
-  }
-  const safeDuration =
-    prev && Number.isFinite(prev.duration) && prev.duration > cleanDur * 1.25
-      ? prev.duration
-      : cleanDur;
-
-  all[movieId] = {
-    movieId,
-    currentTime: cleanTime,
-    duration: safeDuration,
-    updatedAt: Date.now(),
-  };
-  localStorage.setItem(CW_KEY, JSON.stringify(all));
-  window.dispatchEvent(new CustomEvent('cinehub:progressupdate', { detail: { movieId } }));
-}
-
-export function getMovieProgress(movieId) {
-  return getWatchProgress()[movieId] || null;
+  saveMovieWatchProgress(movieId, cleanTime, cleanDur, episodeCtx);
 }
 
 // ─── Watchlist (localStorage) ─────────────────────────────────────────────────
@@ -1443,6 +1424,16 @@ export function playMovieStream(movie, serverUrlOrOpts = null, resumeTime = 0, o
 
   let resolvedResume = Number(secondIsOpts ? (opts.resumeTime ?? 0) : resumeTime) || 0;
 
+  if (isPlayerActive && !isTrailerActive && currentMovie && video && Number.isFinite(video.currentTime) && video.currentTime > 2) {
+    const prevId = currentMovie.id || currentMovie._id;
+    const prevDur = (Number.isFinite(video.duration) && video.duration >= 1)
+      ? video.duration
+      : (lastTrackedMediaMeta.movieId === String(prevId) ? lastTrackedMediaMeta.duration : 0);
+    if (prevId && prevDur >= 1) {
+      saveWatchProgress(prevId, video.currentTime, prevDur, activeEpisodeContext);
+    }
+  }
+
   isPlayerActive = true;
   isTrailerActive = false;
   isEmbedActive = false;
@@ -1515,14 +1506,21 @@ export function playMovieStream(movie, serverUrlOrOpts = null, resumeTime = 0, o
   if (video) applySubtitles(video, activeSubtitles, { resetSelection: true });
   buildFloatingServerPicker(movie);
 
-  // Respect explicit forceStartTime first; otherwise auto-resume from Continue Watching progress
+  // Respect explicit forceStartTime first; otherwise auto-resume from Continue Watching / Episode progress
   const hasForcedStart = forceStartTime !== null && forceStartTime !== undefined && Number.isFinite(Number(forceStartTime)) && Number(forceStartTime) >= 0;
   if (hasForcedStart) {
     resolvedResume = Number(forceStartTime);
   } else if (resolvedResume <= 0) {
-    const prog = getMovieProgress(movie.id || movie._id);
-    if (prog && prog.currentTime > 15 && prog.duration && prog.currentTime < prog.duration - 30) {
-      resolvedResume = prog.currentTime;
+    if (activeEpisodeContext) {
+      const epProg = getEpisodeProgress(movie.id || movie._id, activeEpisodeContext.season, activeEpisodeContext.episode);
+      if (epProg && epProg.currentTime > 15 && epProg.duration && epProg.currentTime < epProg.duration - 30) {
+        resolvedResume = epProg.currentTime;
+      }
+    } else {
+      const prog = getMovieProgress(movie);
+      if (prog && prog.currentTime > 15 && prog.duration && prog.currentTime < prog.duration - 30) {
+        resolvedResume = prog.currentTime;
+      }
     }
   }
 
@@ -2425,6 +2423,13 @@ export function initFloatingPlayer() {
   video.addEventListener('ended', () => {
     syncPlayIcons(true);
     clearIdleTimer();
+    const mid = currentMovie ? String(currentMovie.id || currentMovie._id || '') : '';
+    const dur = (Number.isFinite(video.duration) && video.duration >= 1)
+      ? video.duration
+      : (lastTrackedMediaMeta.movieId === mid ? lastTrackedMediaMeta.duration : 0);
+    if (isPlayerActive && !isTrailerActive && mid && dur >= 1) {
+      saveWatchProgress(mid, dur, dur, activeEpisodeContext);
+    }
     persistPlayerState();
   });
   video.addEventListener('loadeddata', () => syncPlayIcons(video.paused));

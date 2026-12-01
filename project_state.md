@@ -1,6 +1,6 @@
 # Cinehub — Project State & Architectural Blueprint
 
-> **Current Status**: PHASE 12 IN PROGRESS — Step 12.2 Completed (Admin Season-by-Season Episode Builder, Multi-Platform Downloads & Series Validation); Phase 11 COMPLETED ✅  
+> **Current Status**: PHASE 12 COMPLETED ✅ — All Steps 12.1–12.3 Done (TV Series Season Builder, Multi-Platform Downloads Modal, Liquid Watch-Progress UI & CW Direct-Play)  
 > **Last Updated**: 2026-12-01    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
@@ -104,8 +104,10 @@ Cinehub Website/
 │   ├── countries.js           # [COMPLETED] Country/origin lookup helpers
 │   ├── glass-select.js        # [COMPLETED] Glassmorphic custom select component
 │   ├── homepage-defaults.js   # [COMPLETED] Default Hero/rows/social/footer config & auto-fill helpers (shared)
-│   ├── ui-utils.js            # [COMPLETED] Shared pure UI helpers (escapeHtml, formatDate, slugify, atomicSwapChildren)
-│   └── ui-scroll.js           # [COMPLETED] Shared horizontal rail drag/inertia & edge auto-scroll helpers
+│   ├── ui-utils.js            # [COMPLETED] Shared pure UI helpers (escapeHtml, formatDate, slugify, atomicSwapChildren, decodedImageCache)
+│   ├── ui-scroll.js           # [COMPLETED] Shared horizontal rail drag/inertia & edge auto-scroll helpers
+│   ├── watch-state.js         # [COMPLETED] Versioned movie/episode watch progress store, series summary & water-fill card sync
+│   └── ui-downloads.js        # [COMPLETED] Multi-platform download modal & glassmorphic platform card builder
 ├── media/                     # Transcoded HLS video directories (gitignored / mounted)
 └── assets/
     └── icons/                 # SVG icon definitions (or modular inline sprites)
@@ -1521,7 +1523,7 @@ Cinehub Website/
 
 ---
 
-### Phase 12: TV Series Season Builder, Multi-Platform Downloads & Liquid Watch-Progress UI [IN PROGRESS]
+### Phase 12: TV Series Season Builder, Multi-Platform Downloads & Liquid Watch-Progress UI [COMPLETED ✅]
 
 > **Last Updated**: 2026-12-01  
 
@@ -1529,13 +1531,11 @@ Cinehub Website/
 |---|---|---|
 | 12.1 | Backend Episode Streams/Downloads Schema, Server-Switch Timestamp Resume & Version-Safe Backup/Restore (`server/models/Movie.js`, `js/catalog.js`, `server/routes/movieRoutes.js`: extended `episodes[]` to support per-episode `streamUrl` (+ `hlsUrl` legacy alias), `resolution`, `videoSource`, `effectiveSource`, `isReencoded`, `servers[]`, `subtitles[]`, and `downloads[]`, and upgraded movie-level & episode `downloads[]` with `platform` (`telegram`, `gdrive`, `mega`, `usersdrive`, `mediafire`, `direct`, `custom`), `label`, `quality`, `size`, and `url` via shared `normalizeDownloadEntries()` & `normalizeEpisodeEntries()`; `js/player.js`: preserved playback position (`savedTime`) & play/pause state (`wasPlaying`) across server/mirror switches with metadata duration guard & OSD notice (`Switched to <Server> • Resumed at <Time>`), plus added `{ season, episode, forceStartTime }` options to `playMovieStream()`; `server/routes/backupRoutes.js`: stamped `schemaVersion: 2` & `appPhase: "phase-12"` in backup manifests while normalizing legacy `schemaVersion: 1` / unversioned archives on restore; bumped `sw.js` cache to `cinehub-v1.60.0`) | [x] DONE |
 | 12.2 | Admin Season-by-Season Episode Builder, Multi-Platform Downloads, Separate Series Validation & SWR Image Unification (`js/validation.js`, `server/models/Movie.js`, `server/routes/movieRoutes.js`: updated `validateMovieStreamSelection()` so `contentType === 'series'` requires `resolution`, `videoSource`, and >= 1 valid episode stream on publish while keeping movie-level `hlsUrl` optional, and made `enrichWithHybridTrending()` strictly non-blocking on cold/stale TMDB cache via background refresh; `admin.html`, `css/admin.css`, `js/admin.js`: implemented Season-Grouped Builder with independent per-season episode numbering, preset download slots, and inline drawers; `js/catalog.js`, `js/ui-utils.js`, `js/data-mode.js`, `js/app.js`, `js/search.js`: added canonical `getCanonicalMoviePoster()`/`getCanonicalPosterPair()`, shared `decodedImageCache` + `loadAndDecodeImage()` + `syncImageDecodedState()`, eager priority loading on active Hero + initial visible posters, and instant 0ms SWR boot from `cinehub_catalog_snapshot_v1` & `cinehub_homeconfig_snapshot_v1` with diff-guarded background revalidation; bumped `sw.js` to `cinehub-v1.62.0`) | [x] DONE |
-| 12.3 | Public Season Switcher, Per-Episode Streams/Downloads & Liquid Watch-Progress UI | [ ] PENDING |
+| 12.3 | Public Multi-Platform Download Popups, Episode Download Icons, Left-to-Right Green Water-Fill Watch Progress & Continue Watching Direct-Play (`js/watch-state.js`: centralized `cinehub_watch_progress` + versioned `cinehub_episode_progress_v1` storage with `getMovieWatchStatus()`, `getSeriesWatchSummary()`, `recordEpisodeProgress()`, and shared `applyWatchProgressToCardElement()`, wired into `js/player.js` for episode progress tracking & completion detection and `cinehub:progresschange` events; `js/ui-downloads.js`, `index.html`, `css/movie-page.css`: built glassmorphic `#download-options-modal` supporting Telegram, Google Drive, Mega, UsersDrive, MediaFire & Direct/Custom links with Low Data matte fallback, repositioned `#hero-download-jump-btn` (`Download`) cleanly between `#hero-trailer-btn` & `#watchlist-toggle-btn` (opening modal on Movies, smooth-scrolling/pulsing `#episode-selector` on Series), and added `.episode-dl-icon-btn` (`⬇`) per downloadable episode without starting playback; `css/layout.css`, `js/app.js`, `js/search.js`: added left-to-right green water-fill animation (`.is-water-filling` / `.is-card-water-fill`), solid green completion states (`Watched ✓` / `Completed ✓` / `.is-card-watched`), distinct red/orange-top `.is-next-episode` button styling (`Next: S1 E2`), static Low Data Mode fallbacks, and clean direct-play `#continue-watching-rail` cards with `Next: S1 E3 • Click to Play` badges; added `/js/watch-state.js` & `/js/ui-downloads.js` to `sw.js` `STATIC_ASSETS` and bumped cache to `cinehub-v1.63.0`) | [x] DONE |
 
-**Files modified in Phase 12 (Steps 12.1–12.2):**
-- `js/catalog.js`, `server/models/Movie.js`, & `server/routes/movieRoutes.js` — Extended `episodes[]` and `downloads[]` schemas, shared normalization, series vs. movie API validation, canonical `getCanonicalMoviePoster()` + `cinehub_catalog_snapshot_v1` SWR snapshot, and non-blocking `enrichWithHybridTrending()`.
-- `js/ui-utils.js`, `js/data-mode.js`, `js/app.js`, `js/search.js`, & `sw.js` — Added shared `decodedImageCache` + `loadAndDecodeImage()` + `syncImageDecodedState()`, unified poster URLs across rails/Search/CW, wired 0ms SWR Hero & home hydration (`cinehub_homeconfig_snapshot_v1`), preserved player server-switch resume, and bumped `sw.js` to `cinehub-v1.62.0`.
-- `admin.html`, `css/admin.css`, `js/admin.js`, & `js/validation.js` — Implemented separate series vs. movie stream validation, Season-Grouped Episode Builder with inline Downloads/Servers/Subtitles drawers, and multi-platform Download selectors.
-- `server/routes/backupRoutes.js` & `project_state.md` — Upgraded backup `manifest.json` (`schemaVersion: 2`, `appPhase: "phase-12"`) with legacy restore normalization and logged Steps 12.1–12.2 (`Last Updated: 2026-12-01`).
+**Files added/modified in Phase 12 (Steps 12.1–12.3):**
+- Added `js/watch-state.js` & `js/ui-downloads.js`.
+- Modified `index.html`, `admin.html`, `sw.js` (`cinehub-v1.63.0`), `css/layout.css`, `css/movie-page.css`, `css/admin.css`, `js/app.js`, `js/admin.js`, `js/player.js`, `js/catalog.js`, `js/ui-utils.js`, `js/data-mode.js`, `js/search.js`, `js/validation.js`, `server/models/Movie.js`, `server/routes/movieRoutes.js`, `server/routes/backupRoutes.js`, & `project_state.md` (`Last Updated: 2026-12-01`).
 
 
 
