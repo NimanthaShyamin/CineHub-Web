@@ -10,6 +10,7 @@ import Person from '../models/Person.js';
 import { requireApiKey } from '../middleware/auth.js';
 import { isDbConnected, slugify as sharedSlugify, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import { inferMovieTaxonomy, computeStreamQualityInfo, normalizeAudienceRatingValue } from '../../js/taxonomy.js';
+import { normalizeDownloadEntries, normalizeEpisodeEntries } from '../../js/catalog.js';
 import { validateCommentFields, validateMovieStreamSelection } from '../../js/validation.js';
 import { syncMoviePeople, syncAllCatalogPeople, removeMovieFromPeople, cleanupOrphanedPeople, readJsonPeople } from '../services/peopleService.js';
 import { fetchExternalMetadata } from '../services/metadataService.js';
@@ -42,7 +43,7 @@ function slugify(text) {
   return sharedSlugify(text, 'movie');
 }
 
-function normalizePayload(body, existing = null) {
+export function normalizePayload(body, existing = null) {
   const title = (body.title ?? existing?.title ?? '').trim();
   const posterNormal = (body.posterNormal ?? existing?.posterNormal ?? '').trim();
   const posterChanged =
@@ -135,7 +136,9 @@ function normalizePayload(body, existing = null) {
     contentType: ['movie', 'series'].includes(body.contentType)
       ? body.contentType
       : existing?.contentType || 'movie',
-    episodes: Array.isArray(body.episodes) ? body.episodes : existing?.episodes || [],
+    episodes: normalizeEpisodeEntries(
+      Array.isArray(body.episodes) ? body.episodes : existing?.episodes || []
+    ),
     director: (body.director ?? existing?.director ?? '').trim(),
     country: (body.country ?? existing?.country ?? '').trim(),
     language: (body.language ?? existing?.language ?? '').trim(),
@@ -192,13 +195,9 @@ function normalizePayload(body, existing = null) {
       : body.subGenres !== undefined
         ? String(body.subGenres).split(',').map((s) => s.trim()).filter(Boolean)
         : Array.isArray(existing?.subGenres) ? existing.subGenres : [],
-    downloads: Array.isArray(body.downloads)
-      ? body.downloads.filter((d) => d && d.url).map((d) => ({
-        quality: String(d.quality || '1080p').trim(),
-        size: String(d.size || '').trim(),
-        url: String(d.url || '').trim(),
-      }))
-      : existing?.downloads || [],
+    downloads: normalizeDownloadEntries(
+      Array.isArray(body.downloads) ? body.downloads : existing?.downloads || []
+    ),
     comments: Array.isArray(body.comments)
       ? body.comments
       : existing?.comments || [],

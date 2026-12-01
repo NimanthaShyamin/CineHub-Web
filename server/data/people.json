@@ -86,6 +86,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1aad",
+    "name": "Ali Adler",
+    "slug": "ali-adler",
+    "roles": [
+      "director"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "director",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aae"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.362Z",
+    "updatedAt": "2026-12-01T17:02:51.362Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ab1c391cebe48177eb2cd",
     "name": "Alia Bhatt",
     "slug": "alia-bhatt",
@@ -276,11 +304,21 @@
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
         "_id": "6b0eceaf615854117c685a39"
+      },
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "director",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aaa"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.151Z",
-    "updatedAt": "2026-12-01T13:42:07.456Z",
-    "__v": 0
+    "updatedAt": "2026-12-01T17:02:51.356Z",
+    "__v": 1
   },
   {
     "_id": "6b0da352733b6ed923b1550f",
@@ -420,6 +458,34 @@
     ],
     "createdAt": "2026-11-30T16:24:50.179Z",
     "updatedAt": "2026-12-01T15:48:16.039Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1a95",
+    "name": "Azie Tesfai",
+    "slug": "azie-tesfai",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/fWQtyjPDHArabFap9w4GuDhv7Qf.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Kelly Olsen / Guardian",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a96"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.317Z",
+    "updatedAt": "2026-12-01T17:02:51.317Z",
     "__v": 0
   },
   {
@@ -619,6 +685,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1acd",
+    "name": "Carl Ogawa",
+    "slug": "carl-ogawa",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "producer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ace"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.398Z",
+    "updatedAt": "2026-12-01T17:02:51.398Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0aa2828c2a54e3b54bab5c",
     "name": "Casey Affleck",
     "slug": "casey-affleck",
@@ -733,6 +827,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1a81",
+    "name": "Chyler Leigh",
+    "slug": "chyler-leigh",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/yoL8HbWhnoTVugTV5qLJP8gVpIq.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Alex Danvers / Sentinel",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a82"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.284Z",
+    "updatedAt": "2026-12-01T17:02:51.284Z",
+    "__v": 0
+  },
+  {
     "_id": "6b092b6ae358cceffd6149bd",
     "name": "Claudio Moneta",
     "slug": "claudio-moneta",
@@ -809,11 +931,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e325c"
+        "_id": "6b0efcf14a005b3767ad19bc"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.602Z",
-    "updatedAt": "2026-12-01T15:48:25.389Z",
+    "updatedAt": "2026-12-01T16:59:29.710Z",
     "__v": 0
   },
   {
@@ -865,11 +987,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3258"
+        "_id": "6b0efcf14a005b3767ad19b8"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.598Z",
-    "updatedAt": "2026-12-01T15:48:25.384Z",
+    "updatedAt": "2026-12-01T16:59:29.700Z",
     "__v": 0
   },
   {
@@ -901,6 +1023,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1a85",
+    "name": "David Harewood",
+    "slug": "david-harewood",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/kjWRYwRGQco0C4p2iIh2RV86fi7.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "J'onn J'onzz / Martian Manhunter",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a86"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.290Z",
+    "updatedAt": "2026-12-01T17:02:51.290Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ece6c615854117c6859b6",
     "name": "David Nutter",
     "slug": "david-nutter",
@@ -921,11 +1071,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e326c"
+        "_id": "6b0efcf14a005b3767ad19cc"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.620Z",
-    "updatedAt": "2026-12-01T15:48:25.411Z",
+    "updatedAt": "2026-12-01T16:59:29.754Z",
     "__v": 0
   },
   {
@@ -977,11 +1127,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3270"
+        "_id": "6b0efcf14a005b3767ad19d0"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.624Z",
-    "updatedAt": "2026-12-01T15:48:25.414Z",
+    "updatedAt": "2026-12-01T16:59:29.761Z",
     "__v": 0
   },
   {
@@ -1201,11 +1351,39 @@
         "character": "Daenerys Targaryen",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3230"
+        "_id": "6b0efcf14a005b3767ad1990"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.548Z",
-    "updatedAt": "2026-12-01T15:48:25.332Z",
+    "updatedAt": "2026-12-01T16:59:29.627Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1ac5",
+    "name": "Emilio Ortega Aldrich",
+    "slug": "emilio-ortega-aldrich",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "producer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ac6"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.389Z",
+    "updatedAt": "2026-12-01T17:02:51.389Z",
     "__v": 0
   },
   {
@@ -1257,11 +1435,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3264"
+        "_id": "6b0efcf14a005b3767ad19c4"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.611Z",
-    "updatedAt": "2026-12-01T15:48:25.400Z",
+    "updatedAt": "2026-12-01T16:59:29.728Z",
     "__v": 0
   },
   {
@@ -1341,11 +1519,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3268"
+        "_id": "6b0efcf14a005b3767ad19c8"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.615Z",
-    "updatedAt": "2026-12-01T15:48:25.404Z",
+    "updatedAt": "2026-12-01T16:59:29.746Z",
     "__v": 0
   },
   {
@@ -1485,11 +1663,21 @@
         "year": 2012,
         "posterNormal": "https://image.tmdb.org/t/p/w780/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
         "_id": "6b0eceaf615854117c685a3d"
+      },
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "director",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aa6"
       }
     ],
     "createdAt": "2026-11-29T11:15:23.154Z",
-    "updatedAt": "2026-12-01T13:42:07.462Z",
-    "__v": 0
+    "updatedAt": "2026-12-01T17:02:51.344Z",
+    "__v": 1
   },
   {
     "_id": "6b0ece6c615854117c6859c6",
@@ -1512,11 +1700,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e327c"
+        "_id": "6b0efcf14a005b3767ad19dc"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.638Z",
-    "updatedAt": "2026-12-01T15:48:25.430Z",
+    "updatedAt": "2026-12-01T16:59:29.779Z",
     "__v": 0
   },
   {
@@ -1540,11 +1728,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3260"
+        "_id": "6b0efcf14a005b3767ad19c0"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.607Z",
-    "updatedAt": "2026-12-01T15:48:25.394Z",
+    "updatedAt": "2026-12-01T16:59:29.719Z",
     "__v": 0
   },
   {
@@ -1568,11 +1756,11 @@
         "character": "Brienne of Tarth",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3250"
+        "_id": "6b0efcf14a005b3767ad19b0"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.587Z",
-    "updatedAt": "2026-12-01T15:48:25.374Z",
+    "updatedAt": "2026-12-01T16:59:29.685Z",
     "__v": 0
   },
   {
@@ -1737,11 +1925,11 @@
         "character": "Brandon 'Bran' Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e323c"
+        "_id": "6b0efcf14a005b3767ad199c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.563Z",
-    "updatedAt": "2026-12-01T15:48:25.347Z",
+    "updatedAt": "2026-12-01T16:59:29.648Z",
     "__v": 0
   },
   {
@@ -1849,11 +2037,11 @@
         "character": "Grey Worm",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3254"
+        "_id": "6b0efcf14a005b3767ad19b4"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.593Z",
-    "updatedAt": "2026-12-01T15:48:25.378Z",
+    "updatedAt": "2026-12-01T16:59:29.695Z",
     "__v": 0
   },
   {
@@ -2053,6 +2241,118 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1ac9",
+    "name": "Jennifer Lence",
+    "slug": "jennifer-lence",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "producer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aca"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.394Z",
+    "updatedAt": "2026-12-01T17:02:51.394Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1ab9",
+    "name": "Jerry Siegel",
+    "slug": "jerry-siegel",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aba"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.375Z",
+    "updatedAt": "2026-12-01T17:02:51.375Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1ab5",
+    "name": "Jess Kardos",
+    "slug": "jess-kardos",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ab6"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.371Z",
+    "updatedAt": "2026-12-01T17:02:51.371Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1a8d",
+    "name": "Jesse Rath",
+    "slug": "jesse-rath",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/AphsaApS4dINg5y3oO9Y2qDDbeV.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Querl 'Brainy' Dox / Brainiac-5",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a8e"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.304Z",
+    "updatedAt": "2026-12-01T17:02:51.304Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0aa2828c2a54e3b54bab58",
     "name": "Jessica Chastain",
     "slug": "jessica-chastain",
@@ -2081,6 +2381,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1ad1",
+    "name": "Joanie L. Woehler",
+    "slug": "joanie-l-woehler",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "producer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ad2"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.402Z",
+    "updatedAt": "2026-12-01T17:02:51.402Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ece6c615854117c685996",
     "name": "Joe Dempsie",
     "slug": "joe-dempsie",
@@ -2101,11 +2429,39 @@
         "character": "Gendry",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e324c"
+        "_id": "6b0efcf14a005b3767ad19ac"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.583Z",
-    "updatedAt": "2026-12-01T15:48:25.369Z",
+    "updatedAt": "2026-12-01T16:59:29.680Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1abd",
+    "name": "Joe Shuster",
+    "slug": "joe-shuster",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1abe"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.378Z",
+    "updatedAt": "2026-12-01T17:02:51.378Z",
     "__v": 0
   },
   {
@@ -2129,11 +2485,11 @@
         "character": "Samwell 'Sam' Tarly",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3244"
+        "_id": "6b0efcf14a005b3767ad19a4"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.574Z",
-    "updatedAt": "2026-12-01T15:48:25.357Z",
+    "updatedAt": "2026-12-01T16:59:29.668Z",
     "__v": 0
   },
   {
@@ -2361,6 +2717,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1a99",
+    "name": "Julie Gonzalo",
+    "slug": "julie-gonzalo",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/6clO3lFK6dn3lBXe8zZoRNPbERr.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Andrea Rojas / Acrata",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a9a"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.323Z",
+    "updatedAt": "2026-12-01T17:02:51.323Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ab1c391cebe48177eb301",
     "name": "K. Shiva Dutta",
     "slug": "k-shiva-dutta",
@@ -2445,6 +2829,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1a89",
+    "name": "Katie McGrath",
+    "slug": "katie-mcgrath",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/x6t5YamBlK8NlqXKu6zKaW0gRrh.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Lena Luthor",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a8a"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.297Z",
+    "updatedAt": "2026-12-01T17:02:51.297Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ece6c615854117c68596e",
     "name": "Kit Harington",
     "slug": "kit-harington",
@@ -2465,11 +2877,11 @@
         "character": "Jon Snow",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3224"
+        "_id": "6b0efcf14a005b3767ad1984"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.526Z",
-    "updatedAt": "2026-12-01T15:48:25.316Z",
+    "updatedAt": "2026-12-01T16:59:29.594Z",
     "__v": 0
   },
   {
@@ -2549,11 +2961,11 @@
         "character": "Cersei Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e322c"
+        "_id": "6b0efcf14a005b3767ad198c"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.541Z",
-    "updatedAt": "2026-12-01T15:48:25.327Z",
+    "updatedAt": "2026-12-01T16:59:29.618Z",
     "__v": 0
   },
   {
@@ -2577,11 +2989,11 @@
         "character": "Davos Seaworth",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3234"
+        "_id": "6b0efcf14a005b3767ad1994"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.553Z",
-    "updatedAt": "2026-12-01T15:48:25.336Z",
+    "updatedAt": "2026-12-01T16:59:29.632Z",
     "__v": 0
   },
   {
@@ -2605,11 +3017,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3278"
+        "_id": "6b0efcf14a005b3767ad19d8"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.634Z",
-    "updatedAt": "2026-12-01T15:48:25.426Z",
+    "updatedAt": "2026-12-01T16:59:29.773Z",
     "__v": 0
   },
   {
@@ -2745,11 +3157,11 @@
         "character": "Arya Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3238"
+        "_id": "6b0efcf14a005b3767ad1998"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.558Z",
-    "updatedAt": "2026-12-01T15:48:25.342Z",
+    "updatedAt": "2026-12-01T16:59:29.638Z",
     "__v": 0
   },
   {
@@ -2950,6 +3362,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1a7d",
+    "name": "Melissa Benoist",
+    "slug": "melissa-benoist",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/1F0fCPNhb5W0WyFe8Tszfbx1DEp.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Kara Danvers / Supergirl / Kara Zor-El",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a7e"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.274Z",
+    "updatedAt": "2026-12-01T17:02:51.274Z",
+    "__v": 0
+  },
+  {
     "_id": "6b092555e358cceffd6144c8",
     "name": "Mi-Sun Choi",
     "slug": "mi-sun-choi",
@@ -3082,11 +3522,11 @@
         "character": "",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3274"
+        "_id": "6b0efcf14a005b3767ad19d4"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.629Z",
-    "updatedAt": "2026-12-01T15:48:25.420Z",
+    "updatedAt": "2026-12-01T16:59:29.765Z",
     "__v": 0
   },
   {
@@ -3146,6 +3586,62 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1ab1",
+    "name": "Nicki Holcomb",
+    "slug": "nicki-holcomb",
+    "roles": [
+      "writer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "writer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ab2"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.368Z",
+    "updatedAt": "2026-12-01T17:02:51.368Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1a91",
+    "name": "Nicole Maines",
+    "slug": "nicole-maines",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/g0Wv8JJBsHrGbF0ZlDBVIGUifwT.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Nia Nal / Dreamer",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a92"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.312Z",
+    "updatedAt": "2026-12-01T17:02:51.312Z",
+    "__v": 0
+  },
+  {
     "_id": "6b092676e358cceffd6145d7",
     "name": "Nicole Vervil",
     "slug": "nicole-vervil",
@@ -3194,11 +3690,11 @@
         "character": "Sir Jaime 'Kingslayer' Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3228"
+        "_id": "6b0efcf14a005b3767ad1988"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.534Z",
-    "updatedAt": "2026-12-01T15:48:25.321Z",
+    "updatedAt": "2026-12-01T16:59:29.610Z",
     "__v": 0
   },
   {
@@ -3316,6 +3812,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1aa1",
+    "name": "Peta Sergeant",
+    "slug": "peta-sergeant",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/owkSN29t7P6hpazZKsUMt7FybrP.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "Nyxlygsptlnz / 'Nyxly'",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1aa2"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.335Z",
+    "updatedAt": "2026-12-01T17:02:51.335Z",
+    "__v": 0
+  },
+  {
     "_id": "6b0ece6c615854117c68596a",
     "name": "Peter Dinklage",
     "slug": "peter-dinklage",
@@ -3336,11 +3860,11 @@
         "character": "Tyrion 'The Halfman' Lannister",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3220"
+        "_id": "6b0efcf14a005b3767ad1980"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.502Z",
-    "updatedAt": "2026-12-01T15:48:25.307Z",
+    "updatedAt": "2026-12-01T16:59:29.581Z",
     "__v": 0
   },
   {
@@ -3712,6 +4236,34 @@
     "__v": 0
   },
   {
+    "_id": "6b0efdbb4a005b3767ad1ac1",
+    "name": "Rob Wright",
+    "slug": "rob-wright",
+    "roles": [
+      "producer"
+    ],
+    "profileUrl": "",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "producer",
+        "character": "",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1ac2"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.382Z",
+    "updatedAt": "2026-12-01T17:02:51.382Z",
+    "__v": 0
+  },
+  {
     "_id": "6b091efae358cceffd613fd3",
     "name": "Robert Webber",
     "slug": "robert-webber",
@@ -3816,11 +4368,11 @@
         "character": "Sandor 'The Hound' Clegane",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3248"
+        "_id": "6b0efcf14a005b3767ad19a8"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.578Z",
-    "updatedAt": "2026-12-01T15:48:25.362Z",
+    "updatedAt": "2026-12-01T16:59:29.674Z",
     "__v": 0
   },
   {
@@ -4264,11 +4816,39 @@
         "character": "Sansa Stark",
         "year": 2011,
         "posterNormal": "https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
-        "_id": "6b0eec49bdffb1ea5f1e3240"
+        "_id": "6b0efcf14a005b3767ad19a0"
       }
     ],
     "createdAt": "2026-12-01T13:41:00.569Z",
-    "updatedAt": "2026-12-01T15:48:25.352Z",
+    "updatedAt": "2026-12-01T16:59:29.658Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b0efdbb4a005b3767ad1a9d",
+    "name": "Staz Nair",
+    "slug": "staz-nair",
+    "roles": [
+      "actor"
+    ],
+    "profileUrl": "https://image.tmdb.org/t/p/w185/jCZEQ4ZsZRFA7a8dWj92YAa9TTQ.jpg",
+    "country": "United States",
+    "language": "English",
+    "industry": "Hollywood",
+    "bio": "",
+    "movies": [
+      {
+        "movieId": "6b0efdbb4a005b3767ad1a75",
+        "title": "Supergirl",
+        "slug": "supergirl",
+        "role": "actor",
+        "character": "William Dey",
+        "year": 2015,
+        "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+        "_id": "6b0efdbb4a005b3767ad1a9e"
+      }
+    ],
+    "createdAt": "2026-12-01T17:02:51.330Z",
+    "updatedAt": "2026-12-01T17:02:51.330Z",
     "__v": 0
   },
   {

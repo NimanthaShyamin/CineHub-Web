@@ -1,163 +1,224 @@
 [
   {
-    "_id": "6b0da2eb733b6ed923b15453",
-    "title": "Mili",
-    "slug": "mili",
-    "imdbId": "tt4279684",
+    "_id": "6b0efdbb4a005b3767ad1a75",
+    "title": "Supergirl",
+    "slug": "supergirl",
+    "imdbId": "tt4016454",
     "year": 2015,
-    "rating": "6.0",
-    "duration": "1h 54m",
-    "quality": "1080p • TC Re-encode",
+    "rating": "6.2",
+    "duration": "42m",
+    "quality": "720p • TS",
+    "resolution": "720p (HD)",
+    "videoSource": "TS / Telesync",
+    "effectiveSource": "TS / Telesync",
+    "isReencoded": false,
+    "techTags": [],
     "genres": [
-      "Drama"
+      "Drama",
+      "Sci-Fi",
+      "Fantasy",
+      "Action",
+      "Adventure"
     ],
     "cast": [
       {
-        "name": "Amala Paul",
-        "character": "Mili Nair",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg"
+        "name": "Melissa Benoist",
+        "character": "Kara Danvers / Supergirl / Kara Zor-El",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/1F0fCPNhb5W0WyFe8Tszfbx1DEp.jpg"
       },
       {
-        "name": "Nivin Pauly",
-        "character": "Naveen",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg"
+        "name": "Chyler Leigh",
+        "character": "Alex Danvers / Sentinel",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/yoL8HbWhnoTVugTV5qLJP8gVpIq.jpg"
       },
       {
-        "name": "Praveena",
-        "character": "Nancy",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg"
+        "name": "David Harewood",
+        "character": "J'onn J'onzz / Martian Manhunter",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/kjWRYwRGQco0C4p2iIh2RV86fi7.jpg"
       },
       {
-        "name": "Saikumar",
-        "character": "Prabhakaran Nair",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
+        "name": "Katie McGrath",
+        "character": "Lena Luthor",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/x6t5YamBlK8NlqXKu6zKaW0gRrh.jpg"
       },
       {
-        "name": "Sanusha Santhosh",
-        "character": "Anupama",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg"
+        "name": "Jesse Rath",
+        "character": "Querl 'Brainy' Dox / Brainiac-5",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/AphsaApS4dINg5y3oO9Y2qDDbeV.jpg"
       },
       {
-        "name": "Ambika",
-        "character": "Mercy",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg"
+        "name": "Nicole Maines",
+        "character": "Nia Nal / Dreamer",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/g0Wv8JJBsHrGbF0ZlDBVIGUifwT.jpg"
       },
       {
-        "name": "Idavela Babu",
-        "character": "Philip",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg"
+        "name": "Azie Tesfai",
+        "character": "Kelly Olsen / Guardian",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/fWQtyjPDHArabFap9w4GuDhv7Qf.jpg"
       },
       {
-        "name": "Shamna Kasim",
-        "character": "Renuka",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
+        "name": "Julie Gonzalo",
+        "character": "Andrea Rojas / Acrata",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/6clO3lFK6dn3lBXe8zZoRNPbERr.jpg"
       },
       {
-        "name": "Nandana Varma",
-        "character": "Young Mili",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg"
+        "name": "Staz Nair",
+        "character": "William Dey",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/jCZEQ4ZsZRFA7a8dWj92YAa9TTQ.jpg"
       },
       {
-        "name": "Bindu Panicker",
-        "character": "Ramani",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg"
-      },
-      {
-        "name": "Anjali P Nair",
-        "character": "Anitha",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg"
-      },
-      {
-        "name": "Amol Parashar",
-        "character": "Arun Iyer",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg"
-      },
-      {
-        "name": "Sija Rose",
-        "character": "Raji",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg"
-      },
-      {
-        "name": "Poojappura Radhakrishnan",
-        "character": "Security guard",
-        "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg"
-      },
-      {
-        "name": "Ashraf Pezhumoodu",
-        "character": "Assication Member",
-        "profileUrl": ""
+        "name": "Peta Sergeant",
+        "character": "Nyxlygsptlnz / 'Nyxly'",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/owkSN29t7P6hpazZKsUMt7FybrP.jpg"
       }
     ],
-    "synopsis": "Mili is a motivational film about Mili, an introvert girl who is very depressed. But she finds it in herself to think of her nadir as but a stepping stone to success. She chooses to rise above the challenges and take back the reins of her life.",
-    "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "posterLow": "https://image.tmdb.org/t/p/w185/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "backdropUrl": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
-    "backdropPosition": "center 34%",
+    "synopsis": "Twenty-four-year-old Kara Zor-El, who was taken in by the Danvers family when she was 13 after being sent away from Krypton, must learn to embrace her powers after previously hiding them. The Danvers teach her to be careful with her powers, until she has to reveal them during an unexpected disaster, setting her on her journey of heroism.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/90mSQajf4STPROA6H7Hh8OvyWdK.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/mmprryb2r0X8u9JkZCnaJIzyYX4.jpg",
+    "backdropPosition": "center 20%",
     "backdropFlip": false,
-    "hlsUrl": "https://peertube.uno/videos/embed/uxQyqcubwtMjd1CHHcGah7",
+    "hlsUrl": "sdvs",
     "servers": [],
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 90,
-    "lastViewedAt": "2026-12-01T15:43:46.481Z",
+    "views": 0,
+    "lastViewedAt": null,
     "tmdbId": "",
-    "contentType": "movie",
-    "episodes": [],
-    "director": "Rajesh Pillai",
-    "country": "India",
-    "language": "Malayalam",
-    "subtitleAuthor": "",
-    "trailerUrl": "",
-    "originalTitle": "മിലി",
-    "releaseDate": "2015-01-23",
-    "certification": "U",
-    "imdbVotes": "749",
-    "writers": [
-      "Mahesh Narayanan",
-      "B. K. Hari Narayanan"
+    "contentType": "series",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Episode 1",
+        "streamUrl": "",
+        "hlsUrl": "",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0efdbb4a005b3767ad1a76"
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Episode 2",
+        "streamUrl": "",
+        "hlsUrl": "",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0efdbb4a005b3767ad1a77"
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Episode 3",
+        "streamUrl": "",
+        "hlsUrl": "",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0efdbb4a005b3767ad1a78"
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Episode 4",
+        "streamUrl": "",
+        "hlsUrl": "",
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0efdbb4a005b3767ad1a79"
+      }
     ],
-    "producers": [],
+    "director": "Greg Berlanti, Andrew Kreisberg, Ali Adler",
+    "country": "United States",
+    "language": "English",
+    "subtitleAuthor": "",
+    "trailerUrl": "https://www.youtube.com/watch?v=G3feO7J7U9E",
+    "originalTitle": "Supergirl",
+    "releaseDate": "2015-10-26",
+    "certification": "TV-14",
+    "imdbVotes": "136,311",
+    "writers": [
+      "Nicki Holcomb",
+      "Jess Kardos",
+      "Jerry Siegel",
+      "Joe Shuster"
+    ],
+    "producers": [
+      "Rob Wright",
+      "Emilio Ortega Aldrich",
+      "Jennifer Lence",
+      "Carl Ogawa",
+      "Joanie L. Woehler"
+    ],
     "keywords": [
-      "suicide attempt",
-      "crush",
-      "daycare"
+      "superhero",
+      "based on comic",
+      "alien",
+      "female protagonist",
+      "meditative",
+      "candid",
+      "thoughtful",
+      "loving",
+      "introspective",
+      "inspirational"
     ],
     "similarTitles": [
-      "Stay",
-      "Love Me If You Dare",
-      "Nairu Pidicha Pulivalu",
-      "Charlie Bartlett",
-      "Nawal the Jewel",
-      "Cast Away",
-      "Kendra and Beth",
-      "Viswasapoorvam Mansoor"
+      "RiseMan",
+      "Power of Paanch",
+      "Slow Horses",
+      "X-Men: Evolution",
+      "Happy Valley",
+      "Kyuukyuu Sentai GoGoFive",
+      "Zyuden Sentai Kyoryuger",
+      "Gatchaman Crowds"
     ],
     "formatMedium": [
-      "Live-Action",
-      "Feature Film"
+      "Live-Action"
     ],
-    "filmIndustry": "Mollywood",
-    "audienceRating": "G / U (All Ages / Family)",
+    "filmIndustry": "Hollywood",
+    "audienceRating": "PG / PG-13 / UA (Parental Guidance / 13+)",
     "productionScale": [
-      "Independent (Indie) Film",
-      "Theatrical Release"
+      "Streaming Original",
+      "Blockbuster / Studio Film"
     ],
     "subGenres": [
-      "Suicide Attempt",
-      "Crush",
-      "Daycare"
+      "Superhero",
+      "Based On Comic",
+      "Alien",
+      "Female Protagonist",
+      "Meditative",
+      "Candid",
+      "Thoughtful",
+      "Loving",
+      "Introspective",
+      "Inspirational"
     ],
     "downloads": [],
     "comments": [],
-    "createdAt": "2026-11-30T16:23:07.332Z",
-    "updatedAt": "2026-12-01T15:48:15.859Z",
-    "__v": 0,
-    "effectiveSource": "TC Re-encode",
-    "isReencoded": true,
-    "resolution": "1080p (Full HD)",
-    "techTags": [],
-    "videoSource": "TC / Telecine"
+    "createdAt": "2026-12-01T17:02:51.243Z",
+    "updatedAt": "2026-12-01T17:02:51.243Z",
+    "__v": 0
   },
   {
     "_id": "6b0ece6c615854117c685966",
@@ -288,8 +349,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 12,
-    "lastViewedAt": "2026-12-01T15:33:32.106Z",
+    "views": 14,
+    "lastViewedAt": "2026-12-01T16:59:59.135Z",
     "tmdbId": "",
     "contentType": "series",
     "episodes": [
@@ -297,218 +358,16 @@
         "season": 1,
         "episode": 1,
         "title": "Episode 1",
+        "streamUrl": "vz",
         "hlsUrl": "vz",
-        "_id": "6b0ed053615854117c685c3d"
-      },
-      {
-        "season": 1,
-        "episode": 2,
-        "title": "Episode 2",
-        "hlsUrl": "vsvs",
-        "_id": "6b0ed053615854117c685c3e"
-      },
-      {
-        "season": 1,
-        "episode": 3,
-        "title": "Episode 3",
-        "hlsUrl": "vzvz",
-        "_id": "6b0ed053615854117c685c3f"
-      },
-      {
-        "season": 2,
-        "episode": 1,
-        "title": "Episode 4",
-        "hlsUrl": "",
-        "_id": "6b0ed424615854117c685d61"
-      },
-      {
-        "season": 3,
-        "episode": 5,
-        "title": "Episode 5",
-        "hlsUrl": "",
-        "_id": "6b0ed424615854117c685d62"
-      },
-      {
-        "season": 2,
-        "episode": 6,
-        "title": "Episode 6",
-        "hlsUrl": "",
-        "_id": "6b0ed424615854117c685d63"
-      },
-      {
-        "season": 1,
-        "episode": 7,
-        "title": "Episode 7",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed3"
-      },
-      {
-        "season": 1,
-        "episode": 8,
-        "title": "Episode 8",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed4"
-      },
-      {
-        "season": 1,
-        "episode": 9,
-        "title": "Episode 9",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed5"
-      },
-      {
-        "season": 1,
-        "episode": 10,
-        "title": "Episode 10",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed6"
-      },
-      {
-        "season": 1,
-        "episode": 11,
-        "title": "Episode 11",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed7"
-      },
-      {
-        "season": 1,
-        "episode": 12,
-        "title": "Episode 12",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed8"
-      },
-      {
-        "season": 1,
-        "episode": 13,
-        "title": "Episode 13",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ed9"
-      },
-      {
-        "season": 1,
-        "episode": 14,
-        "title": "Episode 14",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685eda"
-      },
-      {
-        "season": 1,
-        "episode": 15,
-        "title": "Episode 15",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685edb"
-      },
-      {
-        "season": 1,
-        "episode": 16,
-        "title": "Episode 16",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685edc"
-      },
-      {
-        "season": 1,
-        "episode": 17,
-        "title": "Episode 17",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685edd"
-      },
-      {
-        "season": 1,
-        "episode": 18,
-        "title": "Episode 18",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ede"
-      },
-      {
-        "season": 1,
-        "episode": 19,
-        "title": "Episode 19",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685edf"
-      },
-      {
-        "season": 1,
-        "episode": 20,
-        "title": "Episode 20",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee0"
-      },
-      {
-        "season": 1,
-        "episode": 21,
-        "title": "Episode 21",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee1"
-      },
-      {
-        "season": 1,
-        "episode": 22,
-        "title": "Episode 22",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee2"
-      },
-      {
-        "season": 1,
-        "episode": 23,
-        "title": "Episode 23",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee3"
-      },
-      {
-        "season": 1,
-        "episode": 24,
-        "title": "Episode 24",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee4"
-      },
-      {
-        "season": 1,
-        "episode": 25,
-        "title": "Episode 25",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee5"
-      },
-      {
-        "season": 1,
-        "episode": 26,
-        "title": "Episode 26",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee6"
-      },
-      {
-        "season": 1,
-        "episode": 27,
-        "title": "Episode 27",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee7"
-      },
-      {
-        "season": 1,
-        "episode": 28,
-        "title": "Episode 28",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee8"
-      },
-      {
-        "season": 1,
-        "episode": 29,
-        "title": "Episode 29",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685ee9"
-      },
-      {
-        "season": 1,
-        "episode": 30,
-        "title": "Episode 30",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685eea"
-      },
-      {
-        "season": 1,
-        "episode": 31,
-        "title": "Episode 31",
-        "hlsUrl": "",
-        "_id": "6b0ed49b615854117c685eeb"
+        "resolution": "",
+        "videoSource": "",
+        "effectiveSource": "",
+        "isReencoded": false,
+        "servers": [],
+        "subtitles": [],
+        "downloads": [],
+        "_id": "6b0efcf14a005b3767ad1976"
       }
     ],
     "director": "David Benioff, D.B. Weiss",
@@ -571,8 +430,168 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-12-01T13:41:00.475Z",
-    "updatedAt": "2026-12-01T15:48:25.269Z",
+    "updatedAt": "2026-12-01T16:59:59.135Z",
     "__v": 0
+  },
+  {
+    "_id": "6b0da2eb733b6ed923b15453",
+    "title": "Mili",
+    "slug": "mili",
+    "imdbId": "tt4279684",
+    "year": 2015,
+    "rating": "6.0",
+    "duration": "1h 54m",
+    "quality": "1080p • TC Re-encode",
+    "genres": [
+      "Drama"
+    ],
+    "cast": [
+      {
+        "name": "Amala Paul",
+        "character": "Mili Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/11tTCca9pl89XaPhaE2o8UQLUVr.jpg"
+      },
+      {
+        "name": "Nivin Pauly",
+        "character": "Naveen",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/v8duBiKG9cfOy3RX1cW6JnrLuDe.jpg"
+      },
+      {
+        "name": "Praveena",
+        "character": "Nancy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gFMQzuudrxexXMuUUY0FzQzdkiK.jpg"
+      },
+      {
+        "name": "Saikumar",
+        "character": "Prabhakaran Nair",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
+      },
+      {
+        "name": "Sanusha Santhosh",
+        "character": "Anupama",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/gQbjZL2dbQKICtgNRCHuhGvolMg.jpg"
+      },
+      {
+        "name": "Ambika",
+        "character": "Mercy",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2AyTWcw1j61iFSywtYONZJKEWKw.jpg"
+      },
+      {
+        "name": "Idavela Babu",
+        "character": "Philip",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/aVzMDHCh5qCRPXKxCeala7XBDJ8.jpg"
+      },
+      {
+        "name": "Shamna Kasim",
+        "character": "Renuka",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
+      },
+      {
+        "name": "Nandana Varma",
+        "character": "Young Mili",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/2d9MN5J4IFLZiN3lBRgEFYDgGxk.jpg"
+      },
+      {
+        "name": "Bindu Panicker",
+        "character": "Ramani",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/18KNkcI2UpSASkztGHJCGDtw4bP.jpg"
+      },
+      {
+        "name": "Anjali P Nair",
+        "character": "Anitha",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/fTIzE4tOACsbnVlyrf6pukmC7WE.jpg"
+      },
+      {
+        "name": "Amol Parashar",
+        "character": "Arun Iyer",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/hSsd0Xk7xyuK8HpXmaxIDJ7bWTI.jpg"
+      },
+      {
+        "name": "Sija Rose",
+        "character": "Raji",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/3peHyGU5dkCKpDCbi6eFn422Nry.jpg"
+      },
+      {
+        "name": "Poojappura Radhakrishnan",
+        "character": "Security guard",
+        "profileUrl": "https://image.tmdb.org/t/p/w185/az97nJZNxSFVIDLB5FCqcCfc5jd.jpg"
+      },
+      {
+        "name": "Ashraf Pezhumoodu",
+        "character": "Assication Member",
+        "profileUrl": ""
+      }
+    ],
+    "synopsis": "Mili is a motivational film about Mili, an introvert girl who is very depressed. But she finds it in herself to think of her nadir as but a stepping stone to success. She chooses to rise above the challenges and take back the reins of her life.",
+    "posterNormal": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "posterLow": "https://image.tmdb.org/t/p/w185/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w780/6wWcgNo5MZbfMBCgRRIa4bmMM9f.jpg",
+    "backdropPosition": "center 34%",
+    "backdropFlip": false,
+    "hlsUrl": "https://peertube.uno/videos/embed/uxQyqcubwtMjd1CHHcGah7",
+    "servers": [],
+    "subtitles": [],
+    "section": "trending",
+    "isFeatured": false,
+    "views": 98,
+    "lastViewedAt": "2026-12-01T17:00:55.408Z",
+    "tmdbId": "",
+    "contentType": "movie",
+    "episodes": [],
+    "director": "Rajesh Pillai",
+    "country": "India",
+    "language": "Malayalam",
+    "subtitleAuthor": "",
+    "trailerUrl": "",
+    "originalTitle": "മിലി",
+    "releaseDate": "2015-01-23",
+    "certification": "U",
+    "imdbVotes": "749",
+    "writers": [
+      "Mahesh Narayanan",
+      "B. K. Hari Narayanan"
+    ],
+    "producers": [],
+    "keywords": [
+      "suicide attempt",
+      "crush",
+      "daycare"
+    ],
+    "similarTitles": [
+      "Stay",
+      "Love Me If You Dare",
+      "Nairu Pidicha Pulivalu",
+      "Charlie Bartlett",
+      "Nawal the Jewel",
+      "Cast Away",
+      "Kendra and Beth",
+      "Viswasapoorvam Mansoor"
+    ],
+    "formatMedium": [
+      "Live-Action",
+      "Feature Film"
+    ],
+    "filmIndustry": "Mollywood",
+    "audienceRating": "G / U (All Ages / Family)",
+    "productionScale": [
+      "Independent (Indie) Film",
+      "Theatrical Release"
+    ],
+    "subGenres": [
+      "Suicide Attempt",
+      "Crush",
+      "Daycare"
+    ],
+    "downloads": [],
+    "comments": [],
+    "createdAt": "2026-11-30T16:23:07.332Z",
+    "updatedAt": "2026-12-01T17:00:55.408Z",
+    "__v": 0,
+    "effectiveSource": "TC Re-encode",
+    "isReencoded": true,
+    "resolution": "1080p (Full HD)",
+    "techTags": [],
+    "videoSource": "TC / Telecine"
   },
   {
     "_id": "6b0c094bf6502dc2890201a1",
@@ -1048,8 +1067,8 @@
     "subtitles": [],
     "section": "trending",
     "isFeatured": false,
-    "views": 52,
-    "lastViewedAt": "2026-12-01T15:43:47.322Z",
+    "views": 55,
+    "lastViewedAt": "2026-12-01T16:58:30.761Z",
     "tmdbId": "",
     "contentType": "movie",
     "episodes": [],
@@ -1120,7 +1139,7 @@
     "downloads": [],
     "comments": [],
     "createdAt": "2026-11-28T09:44:34.187Z",
-    "updatedAt": "2026-12-01T15:43:47.322Z",
+    "updatedAt": "2026-12-01T16:58:30.763Z",
     "__v": 0
   },
   {

@@ -17,7 +17,8 @@ import Person from '../models/Person.js';
 import HomePageConfig from '../models/HomePageConfig.js';
 import { requireApiKey } from '../middleware/auth.js';
 import { persistHomePageConfigDoc } from './homepageRoutes.js';
-import { isDbConnected, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
+import { normalizePayload } from './movieRoutes.js';
+import { isDbConnected, slugify, readJsonFileSafe, writeJsonFileAtomic } from '../utils/dbHelpers.js';
 import { cloneDefaultHomePageConfig, normalizeHomePageConfig } from '../../js/homepage-defaults.js';
 
 const router = Router();
@@ -147,8 +148,10 @@ async function collectSiteSnapshot() {
   const uploads = await collectUploadFiles();
   const manifest = {
     app: 'Cinehub',
-    formatVersion: 1,
-    appVersion: '1.47.0',
+    schemaVersion: 2,
+    appPhase: 'phase-12',
+    formatVersion: 2,
+    appVersion: '1.60.0',
     createdAt: new Date().toISOString(),
     counts: {
       movies: movies.length,
@@ -296,6 +299,56 @@ function sanitizeMongoRestoredDoc(doc) {
   return clone;
 }
 
+export function normalizeRestoredMovie(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const normalized = normalizePayload(raw, null);
+  return {
+    ...normalized,
+    ...(raw._id !== undefined ? { _id: raw._id } : {}),
+    tmdbId: String(raw.tmdbId || '').trim(),
+    views: Number(raw.views || 0),
+    lastViewedAt: raw.lastViewedAt || null,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || raw.createdAt || new Date().toISOString(),
+  };
+}
+
+export function normalizeRestoredPerson(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const cleanName = String(raw.name || '').trim();
+  if (!cleanName || cleanName === '[object Object]') return null;
+  const roles = Array.isArray(raw.roles) && raw.roles.length
+    ? raw.roles.map((r) => String(r || '').trim()).filter(Boolean)
+    : ['actor'];
+  const movies = Array.isArray(raw.movies)
+    ? raw.movies
+        .filter((m) => m && (m.movieId || m.title))
+        .map((m) => ({
+          movieId: String(m.movieId || ''),
+          title: String(m.title || 'Untitled').trim(),
+          slug: String(m.slug || slugify(m.title || 'movie', 'movie')).trim(),
+          role: String(m.role || 'actor').trim(),
+          character: String(m.character || '').trim(),
+          year: m.year !== undefined && m.year !== null ? Number(m.year) || null : null,
+          posterNormal: String(m.posterNormal || '').trim(),
+        }))
+    : [];
+  return {
+    ...(raw._id !== undefined ? { _id: raw._id } : {}),
+    name: cleanName,
+    slug: String(raw.slug || slugify(cleanName, 'person')).trim().toLowerCase(),
+    roles,
+    profileUrl: String(raw.profileUrl || '').trim(),
+    country: String(raw.country || '').trim(),
+    language: String(raw.language || '').trim(),
+    industry: String(raw.industry || 'Hollywood').trim() || 'Hollywood',
+    bio: String(raw.bio || '').trim(),
+    movies,
+    ...(raw.createdAt !== undefined ? { createdAt: raw.createdAt } : {}),
+    ...(raw.updatedAt !== undefined ? { updatedAt: raw.updatedAt } : {}),
+  };
+}
+
 async function restoreFromZipFile(zipFilePath) {
   const zip = new AdmZip(zipFilePath);
   const entries = zip.getEntries();
@@ -324,6 +377,8 @@ async function restoreFromZipFile(zipFilePath) {
     throw new Error('Unrecognized backup manifest (expected app: "Cinehub").');
   }
 
+  const archiveSchemaVersion = Number(manifest.schemaVersion || manifest.formatVersion || 1);
+
   let movies = null;
   let people = null;
   let homepageConfig = null;
@@ -331,12 +386,12 @@ async function restoreFromZipFile(zipFilePath) {
   if (entryMap.has('data/movies.json')) {
     const parsed = JSON.parse(entryMap.get('data/movies.json').getData().toString('utf8'));
     if (!Array.isArray(parsed)) throw new Error('Backup data/movies.json must be an array.');
-    movies = parsed;
+    movies = parsed.map(normalizeRestoredMovie).filter(Boolean);
   }
   if (entryMap.has('data/people.json')) {
     const parsed = JSON.parse(entryMap.get('data/people.json').getData().toString('utf8'));
     if (!Array.isArray(parsed)) throw new Error('Backup data/people.json must be an array.');
-    people = parsed;
+    people = parsed.map(normalizeRestoredPerson).filter(Boolean);
   }
   if (entryMap.has('data/homepage-config.json')) {
     const parsed = JSON.parse(entryMap.get('data/homepage-config.json').getData().toString('utf8'));
@@ -390,6 +445,7 @@ async function restoreFromZipFile(zipFilePath) {
 
   return {
     manifest,
+    schemaVersion: archiveSchemaVersion,
     restored: {
       movies: movies ? movies.length : 0,
       people: people ? people.length : 0,

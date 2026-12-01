@@ -35,7 +35,7 @@ const MovieSchema = new mongoose.Schema(
     servers: [{
       name: { type: String, default: '' },
       url:  { type: String, default: '' },
-      type: { type: String, enum: ['hls', 'embed'], default: 'hls' },
+      type: { type: String, enum: ['hls', 'embed', 'mp4', 'peertube', ''], default: 'hls' },
     }],
     subtitles: [{
       lang:  { type: String, default: 'en' },
@@ -54,13 +54,35 @@ const MovieSchema = new mongoose.Schema(
     lastViewedAt: { type: Date, default: null },
     tmdbId:       { type: String, default: '', trim: true },
 
-    // TV Series Support (D2)
+    // TV Series Support (D2 + Phase 12 Per-Episode Streams/Downloads)
     contentType: { type: String, enum: ['movie', 'series'], default: 'movie' },
     episodes: [{
-      season:  { type: Number, default: 1 },
-      episode: { type: Number, default: 1 },
-      title:   { type: String, default: '' },
-      hlsUrl:  { type: String, default: '' },
+      season:          { type: Number, default: 1 },
+      episode:         { type: Number, default: 1 },
+      title:           { type: String, default: '', trim: true },
+      streamUrl:       { type: String, default: '', trim: true },
+      hlsUrl:          { type: String, default: '', trim: true },
+      resolution:      { type: String, default: '', trim: true },
+      videoSource:     { type: String, default: '', trim: true },
+      effectiveSource: { type: String, default: '', trim: true },
+      isReencoded:     { type: Boolean, default: false },
+      servers: [{
+        name: { type: String, default: '', trim: true },
+        type: { type: String, enum: ['hls', 'embed', 'mp4', 'peertube', ''], default: 'hls' },
+        url:  { type: String, default: '', trim: true },
+      }],
+      subtitles: [{
+        label: { type: String, default: 'English', trim: true },
+        lang:  { type: String, default: 'en', trim: true },
+        url:   { type: String, default: '', trim: true },
+      }],
+      downloads: [{
+        platform: { type: String, default: 'direct', trim: true },
+        label:    { type: String, default: '', trim: true },
+        quality:  { type: String, default: '1080p', trim: true },
+        size:     { type: String, default: '', trim: true },
+        url:      { type: String, default: '', trim: true },
+      }],
     }],
 
     // Extended Metadata (Phase 6 / Milestone F1)
@@ -87,11 +109,13 @@ const MovieSchema = new mongoose.Schema(
     productionScale: [{ type: String, trim: true }],
     subGenres:       [{ type: String, trim: true }],
 
-    // Downloads (Phase 6 / Milestone F1)
+    // Downloads (Phase 6 / Milestone F1 + Phase 12 Multi-Platform)
     downloads: [{
-      quality: { type: String, default: '1080p', trim: true },
-      size:    { type: String, default: '', trim: true },
-      url:     { type: String, default: '', trim: true },
+      platform: { type: String, default: 'direct', trim: true },
+      label:    { type: String, default: '', trim: true },
+      quality:  { type: String, default: '1080p', trim: true },
+      size:     { type: String, default: '', trim: true },
+      url:      { type: String, default: '', trim: true },
     }],
 
     // Public Comments (Phase 6 / Milestone F1)

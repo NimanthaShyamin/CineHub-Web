@@ -67,6 +67,8 @@ function persistPlayerState() {
       slug: currentMovie.slug || '',
       title: currentMovie.title || '',
       streamUrl: currentServerUrl || currentMovie.hlsUrl || '',
+      season: activeEpisodeContext?.season ?? null,
+      episode: activeEpisodeContext?.episode ?? null,
       trailerUrl: isTrailerActive ? (currentMovie.trailerUrl || '') : '',
       isTrailer: Boolean(isTrailerActive),
       movieSnapshot: {
@@ -128,7 +130,7 @@ function formatTime(seconds) {
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 }
 
-export function showPlayerOsd(text) {
+export function showPlayerOsd(text, durationMs = 650) {
   const osd = $('floating-osd');
   if (!osd) return;
   osd.textContent = text;
@@ -138,11 +140,12 @@ export function showPlayerOsd(text) {
   osdTimer = setTimeout(() => {
     osd.classList.remove('is-visible');
     setTimeout(() => { if (!osd.classList.contains('is-visible')) osd.hidden = true; }, 200);
-  }, 650);
+  }, Math.max(400, Number(durationMs) || 650));
 }
 
 // ─── Continue Watching (localStorage) ────────────────────────────────────────
 let lastTrackedMediaMeta = { movieId: '', duration: 0, currentTime: 0 };
+let activeEpisodeContext = null;
 
 export function getWatchProgress() {
   try { return JSON.parse(localStorage.getItem(CW_KEY) || '{}'); } catch { return {}; }
@@ -473,7 +476,45 @@ function findLowDataMp4QualityIndex(qualities) {
   return cappedIdx >= 0 ? cappedIdx : qualities.length - 1;
 }
 
-function loadMp4SourceAtTime(url, resumeTime = 0, autoPlay = true, { labelHint = '' } = {}) {
+function applyStreamResumeOnMetadata(
+  video,
+  savedTime = 0,
+  autoPlay = true,
+  { isCurrent = () => true, labelHint = '', serverLabel = '', onReady = null } = {}
+) {
+  if (!video || !isCurrent()) return;
+  const cleanTime = Number(savedTime) || 0;
+  let didResume = false;
+  const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
+
+  video.playbackRate = basePlaybackRate || 1;
+  if (cleanTime > 1 && cleanTime < dur - 2) {
+    try {
+      video.currentTime = cleanTime;
+      didResume = true;
+    } catch {}
+  }
+
+  if (typeof onReady === 'function') onReady();
+  if (autoPlay) {
+    video.play().catch(() => syncPlayIcons(true));
+  } else {
+    syncPlayIcons(true);
+  }
+
+  if (serverLabel) {
+    showPlayerOsd(
+      didResume
+        ? `Switched to ${serverLabel} • Resumed at ${formatTime(cleanTime)}`
+        : `Switched to ${serverLabel}`,
+      didResume ? 1800 : 950
+    );
+  } else if (labelHint) {
+    showPlayerOsd(`Quality: ${labelHint}`);
+  }
+}
+
+function loadMp4SourceAtTime(url, resumeTime = 0, autoPlay = true, { labelHint = '', serverLabel = '' } = {}) {
   const video = $('floating-video');
   const overlay = $('floating-overlay');
   if (!video || !url) return;
@@ -485,19 +526,15 @@ function loadMp4SourceAtTime(url, resumeTime = 0, autoPlay = true, { labelHint =
     if (seq === mp4SwitchSeq && overlay) overlay.hidden = true;
   }, { once: true });
   video.addEventListener('loadedmetadata', () => {
-    if (seq !== mp4SwitchSeq) return;
-    if (overlay) overlay.hidden = true;
-    video.playbackRate = basePlaybackRate || 1;
-    if (resumeTime > 0 && video.duration) {
-      video.currentTime = Math.min(resumeTime, video.duration);
-    }
-    updateLiveResolutionBadge(video.videoHeight || 0);
-    if (autoPlay) {
-      video.play().catch(() => syncPlayIcons(true));
-    } else {
-      syncPlayIcons(true);
-    }
-    if (labelHint) showPlayerOsd(`Quality: ${labelHint}`);
+    applyStreamResumeOnMetadata(video, resumeTime, autoPlay, {
+      isCurrent: () => seq === mp4SwitchSeq,
+      labelHint,
+      serverLabel,
+      onReady: () => {
+        if (overlay) overlay.hidden = true;
+        updateLiveResolutionBadge(video.videoHeight || 0);
+      },
+    });
   }, { once: true });
 }
 
@@ -721,7 +758,7 @@ function syncEmbedShellControls(embedActive) {
   }
 }
 
-function startDirectMp4(videoUrl, resumeTime = 0, { autoPlay = true, qualities = [] } = {}) {
+function startDirectMp4(videoUrl, resumeTime = 0, { autoPlay = true, qualities = [], serverLabel = '' } = {}) {
   const video = $('floating-video');
   const overlay = $('floating-overlay');
   const badge = $('floating-stream-badge');
@@ -755,7 +792,7 @@ function startDirectMp4(videoUrl, resumeTime = 0, { autoPlay = true, qualities =
       select._glassSync?.();
     }
     if (badge) badge.textContent = chosen.label ? `MP4 • ${chosen.label}` : 'MP4';
-    loadMp4SourceAtTime(chosen.url, resumeTime, autoPlay);
+    loadMp4SourceAtTime(chosen.url, resumeTime, autoPlay, { serverLabel });
     return;
   }
 
@@ -769,10 +806,10 @@ function startDirectMp4(videoUrl, resumeTime = 0, { autoPlay = true, qualities =
     select._glassSync?.();
   }
   if (badge) badge.textContent = 'MP4';
-  loadMp4SourceAtTime(videoUrl, resumeTime, autoPlay);
+  loadMp4SourceAtTime(videoUrl, resumeTime, autoPlay, { serverLabel });
 }
 
-async function activateStreamSource(url, serverType = '', resumeTime = 0, { autoPlay = true } = {}) {
+async function activateStreamSource(url, serverType = '', resumeTime = 0, { autoPlay = true, serverLabel = '' } = {}) {
   const root = $('cinehub-floating-player');
   const video = $('floating-video');
   const iframe = $('floating-trailer-iframe');
@@ -780,7 +817,9 @@ async function activateStreamSource(url, serverType = '', resumeTime = 0, { auto
   const controls = $('floating-controls');
   const overlay = $('floating-overlay');
   const seq = ++streamActivationSeq;
-  const baseSubtitles = Array.isArray(currentMovie?.subtitles) ? currentMovie.subtitles : [];
+  const baseSubtitles = activeEpisodeContext?.subtitles?.length
+    ? activeEpisodeContext.subtitles
+    : (Array.isArray(currentMovie?.subtitles) ? currentMovie.subtitles : []);
 
   if (isPeerTubeUrl(url)) {
     stopEmbedIframe();
@@ -811,9 +850,9 @@ async function activateStreamSource(url, serverType = '', resumeTime = 0, { auto
           try { hlsInstance.destroy(); } catch {}
           hlsInstance = null;
         }
-        startDirectMp4(pt.streamUrl, resumeTime, { autoPlay, qualities: pt.qualities || [] });
+        startDirectMp4(pt.streamUrl, resumeTime, { autoPlay, qualities: pt.qualities || [], serverLabel });
       } else {
-        startHls(pt.streamUrl, resumeTime, { autoPlay, fallbackQualities: pt.qualities || [] });
+        startHls(pt.streamUrl, resumeTime, { autoPlay, fallbackQualities: pt.qualities || [], serverLabel });
       }
     } catch (err) {
       if (seq !== streamActivationSeq) return;
@@ -850,6 +889,9 @@ async function activateStreamSource(url, serverType = '', resumeTime = 0, { auto
       iframe.src = resolved.src;
       iframe.hidden = false;
     }
+    if (serverLabel) {
+      showPlayerOsd(`Switched to ${serverLabel}`, 950);
+    }
     return;
   }
 
@@ -871,17 +913,18 @@ async function activateStreamSource(url, serverType = '', resumeTime = 0, { auto
       try { hlsInstance.destroy(); } catch {}
       hlsInstance = null;
     }
-    startDirectMp4(resolved.src, resumeTime, { autoPlay });
+    startDirectMp4(resolved.src, resumeTime, { autoPlay, serverLabel });
   } else {
-    startHls(resolved.src, resumeTime, { autoPlay });
+    startHls(resolved.src, resumeTime, { autoPlay, serverLabel });
   }
 }
 
 // ─── HLS.js Adaptive Bitrate Engine ──────────────────────────────────────────
-function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities = [] } = {}) {
+function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities = [], serverLabel = '' } = {}) {
   const video = $('floating-video');
   const overlay = $('floating-overlay');
   if (!video || !videoUrl) return;
+  const hlsSeq = streamActivationSeq;
 
   activeMp4Qualities = [];
   activeMp4QualityIdx = -1;
@@ -900,7 +943,7 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities
     const currentResume = Number.isFinite(video.currentTime) && video.currentTime > 0 ? video.currentTime : resumeTime;
     try { hlsInstance?.destroy(); } catch {}
     hlsInstance = null;
-    startDirectMp4(fallbackQualities[0].url, currentResume, { autoPlay, qualities: fallbackQualities });
+    startDirectMp4(fallbackQualities[0].url, currentResume, { autoPlay, qualities: fallbackQualities, serverLabel });
     return true;
   };
 
@@ -909,6 +952,7 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities
   if (typeof Hls !== 'undefined' && Hls.isSupported()) {
     hlsInstance = new Hls({
       startLevel: isLow || playerMode === 'minimized' ? 0 : -1,
+      startPosition: resumeTime > 1 ? resumeTime : -1,
       capLevelToPlayerSize: true,
       autoStartLoad: true,
       maxBufferLength: isLow ? 12 : 30,
@@ -918,17 +962,25 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities
     hlsInstance.attachMedia(video);
 
     hlsInstance.on(Hls.Events.MANIFEST_PARSED, (event, data) => {
+      if (hlsSeq !== streamActivationSeq) return;
       populateQualitySelector(data.levels || []);
       applyQualityCapping();
-      video.playbackRate = basePlaybackRate || 1;
-      if (resumeTime > 0) video.currentTime = resumeTime;
-      if (autoPlay) {
-        video.play().catch(() => syncPlayIcons(true));
-      } else {
-        syncPlayIcons(true);
-      }
       if (overlay) overlay.hidden = true;
       updateLiveResolutionBadge();
+
+      const applyOnMetadata = () => {
+        applyStreamResumeOnMetadata(video, resumeTime, autoPlay, {
+          isCurrent: () => hlsSeq === streamActivationSeq,
+          serverLabel,
+          onReady: () => updateLiveResolutionBadge(video.videoHeight || 0),
+        });
+      };
+
+      if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+        applyOnMetadata();
+      } else {
+        video.addEventListener('loadedmetadata', applyOnMetadata, { once: true });
+      }
     });
 
     hlsInstance.on(Hls.Events.LEVEL_SWITCHED, (event, data) => {
@@ -967,8 +1019,13 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities
               hlsInstance = null;
               if (video.canPlayType('application/vnd.apple.mpegurl')) {
                 video.src = videoUrl;
-                if (resumeTime > 0) video.currentTime = resumeTime;
-                if (autoPlay) video.play().catch(() => syncPlayIcons(true));
+                video.addEventListener('loadedmetadata', () => {
+                  applyStreamResumeOnMetadata(video, resumeTime, autoPlay, {
+                    isCurrent: () => hlsSeq === streamActivationSeq,
+                    serverLabel,
+                    onReady: () => updateLiveResolutionBadge(video.videoHeight || 0),
+                  });
+                }, { once: true });
               }
               if (overlay) overlay.hidden = true;
             }
@@ -1001,20 +1058,28 @@ function startHls(videoUrl, resumeTime = 0, { autoPlay = true, fallbackQualities
     // Native Apple HLS (Safari iOS/macOS)
     video.src = videoUrl;
     video.addEventListener('loadedmetadata', () => {
-      video.playbackRate = basePlaybackRate || 1;
-      if (resumeTime > 0) video.currentTime = resumeTime;
-      if (autoPlay) video.play().catch(() => syncPlayIcons(true));
-      if (overlay) overlay.hidden = true;
-      updateLiveResolutionBadge(video.videoHeight);
+      applyStreamResumeOnMetadata(video, resumeTime, autoPlay, {
+        isCurrent: () => hlsSeq === streamActivationSeq,
+        serverLabel,
+        onReady: () => {
+          if (overlay) overlay.hidden = true;
+          updateLiveResolutionBadge(video.videoHeight);
+        },
+      });
     }, { once: true });
   } else {
     // Direct video fallback
     video.src = videoUrl;
-    video.playbackRate = basePlaybackRate || 1;
-    if (resumeTime > 0) video.currentTime = resumeTime;
-    if (autoPlay) video.play().catch(() => syncPlayIcons(true));
-    if (overlay) overlay.hidden = true;
-    updateLiveResolutionBadge(video.videoHeight);
+    video.addEventListener('loadedmetadata', () => {
+      applyStreamResumeOnMetadata(video, resumeTime, autoPlay, {
+        isCurrent: () => hlsSeq === streamActivationSeq,
+        serverLabel,
+        onReady: () => {
+          if (overlay) overlay.hidden = true;
+          updateLiveResolutionBadge(video.videoHeight);
+        },
+      });
+    }, { once: true });
   }
 }
 
@@ -1025,9 +1090,11 @@ function buildFloatingServerPicker(movie) {
   const dropdown = $('floating-server-dropdown');
   if (!wrap || !dropdown) return;
 
-  const servers = Array.isArray(movie.servers) && movie.servers.length ? movie.servers : [
-    { name: 'Server 1 (Primary)', url: movie.hlsUrl, type: '' }
-  ];
+  const epServers = activeEpisodeContext?.servers;
+  const movieServers = Array.isArray(movie.servers) ? movie.servers : [];
+  const servers = Array.isArray(epServers) && epServers.length
+    ? epServers
+    : (movieServers.length ? movieServers : [{ name: 'Server 1 (Primary)', url: movie.hlsUrl, type: '' }]);
 
   if (servers.length <= 1) {
     wrap.hidden = true;
@@ -1049,17 +1116,24 @@ function buildFloatingServerPicker(movie) {
   dropdown.querySelectorAll('.server-opt-btn').forEach((btn) => {
     btn.onclick = (e) => {
       e.stopPropagation();
+      const serverLabel = btn.textContent.trim();
       dropdown.querySelectorAll('.server-opt-btn').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      if (nameEl) nameEl.textContent = btn.textContent.trim();
+      if (nameEl) nameEl.textContent = serverLabel;
       dropdown.hidden = true;
 
       currentServerUrl = btn.dataset.url;
       const serverType = btn.dataset.type || '';
       const video = $('floating-video');
-      const cur = (video && !isEmbedActive && !isTrailerActive) ? video.currentTime : 0;
-      activateStreamSource(currentServerUrl, serverType, cur, { autoPlay: true });
-      showPlayerOsd(`Server: ${btn.textContent.trim()}`);
+      const canCaptureVideo = Boolean(video && !isEmbedActive && !isTrailerActive);
+      const mid = currentMovie ? String(currentMovie.id || currentMovie._id || '') : '';
+      const rawTime = canCaptureVideo && Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      const savedTime = rawTime > 0
+        ? rawTime
+        : (canCaptureVideo && lastTrackedMediaMeta.movieId === mid ? Number(lastTrackedMediaMeta.currentTime || 0) : 0);
+      const wasPlaying = canCaptureVideo && video ? !video.paused : true;
+
+      activateStreamSource(currentServerUrl, serverType, savedTime, { autoPlay: wasPlaying, serverLabel });
       persistPlayerState();
     };
   });
@@ -1349,14 +1423,25 @@ export function togglePlayerMode() {
 }
 
 // ─── Play / Stream Activation (Strict Persistence) ──────────────────────────
-export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options = {}) {
+export function playMovieStream(movie, serverUrlOrOpts = null, resumeTime = 0, options = {}) {
   const root = $('cinehub-floating-player');
   const video = $('floating-video');
   const titleEl = $('floating-player-title');
-  const trailerIframe = $('floating-trailer-iframe');
   if (!root || !movie) return;
 
-  const { autoPlay = true, restoreMode = null } = options;
+  // Support both playMovieStream(movie, serverUrl, resumeTime, options) and playMovieStream(movie, options)
+  const secondIsOpts = Boolean(serverUrlOrOpts && typeof serverUrlOrOpts === 'object' && !Array.isArray(serverUrlOrOpts));
+  const opts = secondIsOpts ? serverUrlOrOpts : (options && typeof options === 'object' ? options : {});
+  const explicitServerUrl = secondIsOpts ? (opts.serverUrl || null) : serverUrlOrOpts;
+  const {
+    autoPlay = true,
+    restoreMode = null,
+    season = null,
+    episode = null,
+    forceStartTime = null,
+  } = opts;
+
+  let resolvedResume = Number(secondIsOpts ? (opts.resumeTime ?? 0) : resumeTime) || 0;
 
   isPlayerActive = true;
   isTrailerActive = false;
@@ -1381,29 +1466,71 @@ export function playMovieStream(movie, serverUrl = null, resumeTime = 0, options
   }
 
   currentMovie = movie;
-  const serversList = Array.isArray(movie.servers) ? movie.servers : [];
-  currentServerUrl = serverUrl || movie.hlsUrl || serversList[0]?.url || '';
 
-  if (titleEl) titleEl.textContent = movie.title;
-  window.dispatchEvent(new CustomEvent('cinehub:playerstatechange', { detail: { movie } }));
+  // Resolve episode context when season & episode are provided
+  let matchedEp = null;
+  if (season !== null && season !== undefined && episode !== null && episode !== undefined && Array.isArray(movie.episodes)) {
+    matchedEp = movie.episodes.find(
+      (ep) => Number(ep.season || 1) === Number(season) && Number(ep.episode || 1) === Number(episode)
+    ) || null;
+  }
+
+  let serversList = Array.isArray(movie.servers) ? [...movie.servers] : [];
+  let activeSubtitles = Array.isArray(movie.subtitles) ? movie.subtitles : [];
+  let fallbackUrl = movie.hlsUrl || serversList[0]?.url || '';
+
+  if (matchedEp) {
+    const epPrimary = String(matchedEp.streamUrl || matchedEp.hlsUrl || '').trim();
+    const epMirrorList = Array.isArray(matchedEp.servers) ? matchedEp.servers.filter((s) => s && s.url) : [];
+    const combined = [];
+    if (epPrimary && !epMirrorList.some((s) => s.url === epPrimary)) {
+      combined.push({ name: 'Server 1 (Primary)', type: '', url: epPrimary });
+    }
+    combined.push(...epMirrorList);
+    serversList = combined.length ? combined : serversList;
+    if (Array.isArray(matchedEp.subtitles) && matchedEp.subtitles.length) {
+      activeSubtitles = matchedEp.subtitles;
+    }
+    fallbackUrl = epPrimary || epMirrorList[0]?.url || fallbackUrl;
+    activeEpisodeContext = {
+      season: Number(matchedEp.season || 1),
+      episode: Number(matchedEp.episode || 1),
+      title: matchedEp.title || '',
+      servers: serversList,
+      subtitles: activeSubtitles,
+    };
+  } else {
+    activeEpisodeContext = null;
+  }
+
+  currentServerUrl = explicitServerUrl || fallbackUrl;
+  const displayTitle = matchedEp
+    ? `${movie.title} — S${String(activeEpisodeContext.season).padStart(2, '0')}E${String(activeEpisodeContext.episode).padStart(2, '0')}${matchedEp.title ? `: ${matchedEp.title}` : ''}`
+    : movie.title;
+
+  if (titleEl) titleEl.textContent = displayTitle;
+  window.dispatchEvent(new CustomEvent('cinehub:playerstatechange', { detail: { movie, episode: activeEpisodeContext } }));
 
   // Apply Subtitles & Server Picker
-  if (video) applySubtitles(video, movie.subtitles || [], { resetSelection: true });
+  if (video) applySubtitles(video, activeSubtitles, { resetSelection: true });
   buildFloatingServerPicker(movie);
 
-  // Resume time if not explicitly provided
-  if (resumeTime <= 0) {
+  // Respect explicit forceStartTime first; otherwise auto-resume from Continue Watching progress
+  const hasForcedStart = forceStartTime !== null && forceStartTime !== undefined && Number.isFinite(Number(forceStartTime)) && Number(forceStartTime) >= 0;
+  if (hasForcedStart) {
+    resolvedResume = Number(forceStartTime);
+  } else if (resolvedResume <= 0) {
     const prog = getMovieProgress(movie.id || movie._id);
     if (prog && prog.currentTime > 15 && prog.duration && prog.currentTime < prog.duration - 30) {
-      resumeTime = prog.currentTime;
+      resolvedResume = prog.currentTime;
     }
   }
 
   const matchedSrv = serversList.find((s) => s && s.url === currentServerUrl);
-  activateStreamSource(currentServerUrl, matchedSrv?.type || '', resumeTime, { autoPlay });
+  activateStreamSource(currentServerUrl, matchedSrv?.type || '', resolvedResume, { autoPlay });
   syncPlayIcons(!autoPlay);
   persistPlayerState();
-  showPlayerOsd(`Now Playing: ${movie.title}`);
+  showPlayerOsd(`Now Playing: ${displayTitle}`);
 }
 
 /**
@@ -1564,6 +1691,7 @@ export function closeFloatingPlayer(options = {}) {
 
   currentMovie = null;
   currentServerUrl = null;
+  activeEpisodeContext = null;
   lastTrackedMediaMeta = { movieId: '', duration: 0, currentTime: 0 };
 }
 
@@ -1609,6 +1737,8 @@ export function restorePersistentPlayerState(catalog = []) {
   playMovieStream(matched, saved.streamUrl || matched.hlsUrl, Number(saved.currentTime || 0), {
     autoPlay: !saved.paused,
     restoreMode: saved.mode || 'expanded',
+    season: saved.season ?? null,
+    episode: saved.episode ?? null,
   });
   return true;
 }

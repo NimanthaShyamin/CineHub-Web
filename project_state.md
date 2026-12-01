@@ -1,6 +1,6 @@
 # Cinehub — Project State & Architectural Blueprint
 
-> **Current Status**: PHASE 11 COMPLETED ✅ — Codebase Restructuring, Deduplication, HTML Shell Unification & Lightweight Optimization Ready  
+> **Current Status**: PHASE 12 IN PROGRESS — Step 12.1 Completed (Episode Streams/Downloads Schema, Server-Switch Timestamp Resume & Backup v2); Phase 11 COMPLETED ✅  
 > **Last Updated**: 2026-12-01    
 > **Architecture**: Full-Stack Modular Vanilla JS + Node.js/Express + Self-Hosted/Atlas MongoDB (Mongoose)
 
@@ -1518,6 +1518,22 @@ Cinehub Website/
 - Added `REFACTOR_MAP.md`, `js/ui-utils.js`, `js/ui-scroll.js`, & `server/utils/dbHelpers.js`.
 - Removed orphan `js/movie-page.js` (`-2,291 lines / -84,951 B`) and duplicate `movie.html` (`-1,152 lines / -67,479 B`).
 - Updated `js/app.js`, `js/player.js`, `js/admin.js`, `js/search.js`, `sw.js` (`cinehub-v1.59.0`), `css/variables.css`, `css/glassmorphism.css`, `css/layout.css`, `css/admin.css`, `css/movie-page.css`, `css/player.css`, `css/style.css`, `server/server.js`, `server/services/metadataService.js`, `server/services/authService.js`, `server/services/peopleService.js`, `server/routes/movieRoutes.js`, `server/routes/backupRoutes.js`, `server/routes/homepageRoutes.js`, `server/routes/imageRoutes.js`, `server/routes/taxonomyRoutes.js`, and `project_state.md` (`Last Updated: 2026-12-01`).
+
+---
+
+### Phase 12: TV Series Season Builder, Multi-Platform Downloads & Liquid Watch-Progress UI [IN PROGRESS]
+
+> **Last Updated**: 2026-12-01  
+
+| Step | Scope & Changes | Status |
+|---|---|---|
+| 12.1 | Backend Episode Streams/Downloads Schema, Server-Switch Timestamp Resume & Version-Safe Backup/Restore (`server/models/Movie.js`, `js/catalog.js`, `server/routes/movieRoutes.js`: extended `episodes[]` to support per-episode `streamUrl` (+ `hlsUrl` legacy alias), `resolution`, `videoSource`, `effectiveSource`, `isReencoded`, `servers[]`, `subtitles[]`, and `downloads[]`, and upgraded movie-level & episode `downloads[]` with `platform` (`telegram`, `gdrive`, `mega`, `usersdrive`, `mediafire`, `direct`, `custom`), `label`, `quality`, `size`, and `url` via shared `normalizeDownloadEntries()` & `normalizeEpisodeEntries()`; `js/player.js`: preserved playback position (`savedTime`) & play/pause state (`wasPlaying`) across server/mirror switches with metadata duration guard & OSD notice (`Switched to <Server> • Resumed at <Time>`), plus added `{ season, episode, forceStartTime }` options to `playMovieStream()`; `server/routes/backupRoutes.js`: stamped `schemaVersion: 2` & `appPhase: "phase-12"` in backup manifests while normalizing legacy `schemaVersion: 1` / unversioned archives on restore; bumped `sw.js` cache to `cinehub-v1.60.0`) | [x] DONE |
+| 12.2–12.3 | TV Series Season Builder, Multi-Platform Downloads & Liquid Watch-Progress UI | [ ] PENDING |
+
+**Files modified in Phase 12 (Step 12.1):**
+- `js/catalog.js`, `server/models/Movie.js`, & `server/routes/movieRoutes.js` — Extended `episodes[]` and `downloads[]` schemas and shared normalization (`normalizeDownloadEntries`, `normalizeEpisodeEntries`, exported `normalizePayload`).
+- `js/player.js` & `sw.js` — Added `applyStreamResumeOnMetadata()` for server-switch timestamp & play/pause preservation, `{ season, episode, forceStartTime }` support in `playMovieStream()`, and bumped `sw.js` to `cinehub-v1.60.0`.
+- `server/routes/backupRoutes.js` & `project_state.md` — Upgraded backup `manifest.json` (`schemaVersion: 2`, `appPhase: "phase-12"`), added `normalizeRestoredMovie()` & `normalizeRestoredPerson()` on restore for v1/unversioned/v2 compatibility, and logged Step 12.1 (`Last Updated: 2026-12-01`).
 
 
 

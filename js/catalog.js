@@ -140,6 +140,136 @@ export function dedupeCastEntries(rawCast) {
   });
 }
 
+export const DOWNLOAD_PLATFORMS = Object.freeze([
+  'telegram',
+  'gdrive',
+  'mega',
+  'usersdrive',
+  'mediafire',
+  'direct',
+  'custom',
+]);
+
+const PLATFORM_ALIAS_MAP = new Map([
+  ['telegram', 'telegram'],
+  ['tg', 'telegram'],
+  ['gdrive', 'gdrive'],
+  ['google-drive', 'gdrive'],
+  ['googledrive', 'gdrive'],
+  ['google_drive', 'gdrive'],
+  ['drive', 'gdrive'],
+  ['mega', 'mega'],
+  ['usersdrive', 'usersdrive'],
+  ['userdrive', 'usersdrive'],
+  ['mediafire', 'mediafire'],
+  ['direct', 'direct'],
+  ['custom', 'custom'],
+]);
+
+/**
+ * Infers or normalizes a download mirror platform key cleanly.
+ */
+export function inferDownloadPlatform(rawPlatform = '', url = '') {
+  const key = String(rawPlatform || '').trim().toLowerCase();
+  if (key && PLATFORM_ALIAS_MAP.has(key)) return PLATFORM_ALIAS_MAP.get(key);
+  if (key) return 'custom';
+
+  const lowUrl = String(url || '').trim().toLowerCase();
+  if (lowUrl.includes('t.me/') || lowUrl.includes('telegram.')) return 'telegram';
+  if (lowUrl.includes('drive.google.com') || lowUrl.includes('docs.google.com')) return 'gdrive';
+  if (lowUrl.includes('mega.nz') || lowUrl.includes('mega.co.nz')) return 'mega';
+  if (lowUrl.includes('usersdrive.')) return 'usersdrive';
+  if (lowUrl.includes('mediafire.')) return 'mediafire';
+  return 'direct';
+}
+
+function sanitizeServerList(rawServers) {
+  if (!Array.isArray(rawServers)) return [];
+  return rawServers
+    .filter((s) => s && String(s.url || '').trim())
+    .map((s) => ({
+      name: String(s.name || '').trim() || 'Mirror',
+      type: String(s.type || 'hls').trim().toLowerCase() === 'embed' ? 'embed' : 'hls',
+      url: String(s.url || '').trim(),
+    }));
+}
+
+function sanitizeSubtitleList(rawSubtitles) {
+  if (!Array.isArray(rawSubtitles)) return [];
+  return rawSubtitles
+    .filter((s) => s && String(s.url || '').trim())
+    .map((s) => ({
+      label: String(s.label || 'English').trim(),
+      lang: String(s.lang || 'en').trim() || 'en',
+      url: String(s.url || '').trim(),
+    }));
+}
+
+/**
+ * Normalizes download mirror entries (movie-level or per-episode).
+ */
+export function normalizeDownloadEntries(rawDownloads) {
+  if (!Array.isArray(rawDownloads)) return [];
+  return rawDownloads
+    .filter((d) => d && String(d.url || '').trim())
+    .map((d) => {
+      const url = String(d.url || '').trim();
+      return {
+        platform: inferDownloadPlatform(d.platform, url),
+        label: String(d.label || '').trim(),
+        quality: String(d.quality || '1080p').trim() || '1080p',
+        size: String(d.size || '').trim(),
+        url,
+      };
+    });
+}
+
+/**
+ * Normalizes TV episode entries while preserving full backward compatibility
+ * with legacy { season, episode, title, hlsUrl/streamUrl } objects.
+ */
+export function normalizeEpisodeEntries(rawEpisodes) {
+  if (!Array.isArray(rawEpisodes)) return [];
+  return rawEpisodes
+    .filter((ep) => ep && typeof ep === 'object')
+    .map((ep, idx) => {
+      const servers = sanitizeServerList(ep.servers);
+      const subtitles = sanitizeSubtitleList(ep.subtitles);
+      const downloads = normalizeDownloadEntries(ep.downloads);
+      const primaryUrl = String(
+        ep.streamUrl || ep.hlsUrl || ep.videoUrl || servers[0]?.url || ''
+      ).trim();
+
+      const resolution = String(ep.resolution || '').trim();
+      const videoSource = String(ep.videoSource || '').trim();
+      const isReencoded = Boolean(ep.isReencoded);
+      const qualityInfo = computeStreamQualityInfo({
+        resolution,
+        videoSource,
+        isReencoded,
+        techTags: [],
+        quality: '',
+      });
+
+      const seasonNum = parseInt(ep.season, 10);
+      const episodeNum = parseInt(ep.episode, 10);
+      return {
+        season: Number.isFinite(seasonNum) && seasonNum >= 1 ? seasonNum : 1,
+        episode: Number.isFinite(episodeNum) && episodeNum >= 1 ? episodeNum : idx + 1,
+        title: String(ep.title || '').trim(),
+        streamUrl: primaryUrl,
+        hlsUrl: primaryUrl,
+        resolution: qualityInfo.resolution,
+        videoSource: qualityInfo.videoSource,
+        effectiveSource: String(ep.effectiveSource || qualityInfo.effectiveSource || '').trim(),
+        isReencoded: qualityInfo.isReencoded,
+        servers,
+        subtitles,
+        downloads,
+      };
+    });
+}
+
 /**
  * Normalizes a raw MongoDB/JSON movie document into the frontend catalog shape.
  */
@@ -198,11 +328,11 @@ export function normalizeMovie(raw) {
     audienceRating: normalizeAudienceRatingValue(raw.audienceRating || ''),
     productionScale: Array.isArray(raw.productionScale) ? raw.productionScale : [],
     subGenres:      Array.isArray(raw.subGenres)      ? raw.subGenres      : [],
-    downloads:      Array.isArray(raw.downloads) ? raw.downloads : [],
+    downloads:      normalizeDownloadEntries(raw.downloads),
     comments:       Array.isArray(raw.comments)  ? raw.comments  : [],
     servers:        Array.isArray(raw.servers)   ? raw.servers   : [],
     subtitles:      Array.isArray(raw.subtitles) ? raw.subtitles : [],
-    episodes:       Array.isArray(raw.episodes)  ? raw.episodes  : [],
+    episodes:       normalizeEpisodeEntries(raw.episodes),
     contentType:    raw.contentType  || 'movie',
     views:          Number(raw.views || 0),
     lastViewedAt:   raw.lastViewedAt || null,
